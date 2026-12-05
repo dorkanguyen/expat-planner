@@ -1,12 +1,13 @@
 "use client";
 import { useEffect } from "react";
-import { ArrowLeftRight, BookOpen, Building2, Columns3, Map as MapGlyph, Palmtree, UserRound, X } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Building2, Columns3, Map as MapGlyph, Palmtree, StickyNote, UserRound, X } from "lucide-react";
 import { useApp, type View } from "./AppState";
 import { MapView } from "./MapView";
 
 const NAV: { v: View; label: string; icon: typeof MapGlyph; soon?: boolean }[] = [
   { v: "map", label: "Map", icon: MapGlyph },
   { v: "profile", label: "Profile", icon: UserRound },
+  { v: "community", label: "Community", icon: StickyNote },
   { v: "swap", label: "Life swap", icon: ArrowLeftRight },
   { v: "city", label: "City", icon: Building2 },
   { v: "compare", label: "Compare", icon: Columns3 },

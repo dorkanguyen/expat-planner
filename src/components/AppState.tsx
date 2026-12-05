@@ -4,8 +4,8 @@ import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile"
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
-export type View = "map" | "profile" | "swap" | "city" | "compare" | "method" | "vacation";
-export const VIEWS: View[] = ["map", "profile", "swap", "city", "compare", "method", "vacation"];
+export type View = "map" | "profile" | "community" | "swap" | "city" | "compare" | "method" | "vacation";
+export const VIEWS: View[] = ["map", "profile", "community", "swap", "city", "compare", "method", "vacation"];
 
 export interface AiNote { text: string; source: "ai" | "fallback" }
 
@@ -74,6 +74,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           p.spend = p.spend && typeof p.spend === "object" ? p.spend : {};
           p.weights = p.weights && typeof p.weights === "object" ? p.weights : {};
           p.offers = Object.fromEntries(Object.entries(p.offers ?? {}).filter(([k]) => isLiveCity(k)));
+          if (!s.profile.education && s.profile.hasMasters) p.education = "master";
           setProfile(p);
         }
         if (s.sentence) setSentence(s.sentence);

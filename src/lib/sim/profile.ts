@@ -22,7 +22,14 @@ export interface Profile {
   spend: Partial<Record<"food" | "transport" | "fun" | "other", number>>;
   children: number;
   isMother: boolean;
+  /** derived from education: master's degree or higher (used by the Dutch 30% ruling) */
   hasMasters: boolean;
+  /** highest finished education */
+  education: Education;
+  /** citizenship, as a country name; "" = the country of the home city */
+  nationality: string;
+  /** already holds a work permit / visa for the target country */
+  hasWorkPermit: boolean;
   /** concrete job offers, annual gross EUR */
   offers: Partial<Record<LiveCityId, number>>;
   targetCity: LiveCityId;
@@ -35,6 +42,16 @@ export interface Profile {
   /** importance of each life dimension (relative, by dimension id); missing = default */
   weights: Partial<Record<string, number>>;
 }
+
+export type Education = "secondary" | "vocational" | "bachelor" | "master" | "phd";
+export const EDUCATION: [Education, string][] = [
+  ["secondary", "High school"],
+  ["vocational", "Vocational"],
+  ["bachelor", "Bachelor’s"],
+  ["master", "Master’s"],
+  ["phd", "PhD"],
+];
+export const isMastersOrUp = (e: Education) => e === "master" || e === "phd";
 
 export const DEMO_SENTENCE =
   "I'm a 24-year-old junior developer earning 700k HUF gross, renting a flat, with 1.5 million HUF in savings and a €45k offer in Vienna.";
@@ -55,6 +72,9 @@ export const DEFAULT_PROFILE: Profile = {
   children: 0,
   isMother: false,
   hasMasters: false,
+  education: "secondary",
+  nationality: "",
+  hasWorkPermit: false,
   offers: {},
   targetCity: "vienna",
   german: "basic",
@@ -142,11 +162,16 @@ export function parseProfileFallback(text: string): Profile {
   const kids = t.match(/(one|two|three|four|egy|két|kettő|három|\d)\s*(?:kids?|child(?:ren)?|gyerek)/);
   if (kids) p.children = WORDNUM[kids[1]] ?? parseInt(kids[1]);
   if (/\b(?:mother|mom|mum)\b|anya|anyuka|édesanya/.test(t)) p.isMother = p.children > 0;
-  if (/master|msc|mester/.test(t)) p.hasMasters = true;
+  if (/\bphd\b|doctorate|doktor/.test(t)) p.education = "phd";
+  else if (/master|msc|\bma\b|mester/.test(t)) p.education = "master";
+  else if (/bachelor|\bbsc\b|\bba\b|degree|university|egyetem|főiskola|diploma/.test(t)) p.education = "bachelor";
+  else if (/vocational|szakma|szakiskola|technikum/.test(t)) p.education = "vocational";
+  p.hasMasters = isMastersOrUp(p.education);
 
   if (/fluent (?:in )?german|german\s*(?:b2|c1|c2)|native german|speak german well|jól beszélek németül|folyékony(an)? német|német\s*(b2|c1|c2)/.test(t)) p.german = "good";
   else if (/no german|(?:don'?t|do not) speak german|nem beszélek németül|nem tudok németül/.test(t)) p.german = "none";
   if (/(?:don'?t|do not) speak english|no english|nem beszélek angolul|nem tudok angolul/.test(t)) p.english = "none";
+  else if (/(?:fluent|good|native|excellent)\s+(?:in\s+)?english|english\s*(?:b2|c1|c2|fluent|native)|jól beszélek angolul|folyékony(?:an)? angol|angol\s*(?:b2|c1|c2)/.test(t)) p.english = "good";
 
   const trips = t.match(/(\d+)\s*(?:trips? home|times a year)/) ?? t.match(/home\s*(\d+)\s*times/) ??
     t.match(/évente\s*(\d+)\s*(?:-szor|szor|alkalommal)?\s*(?:jár|megy|utaz)/) ?? t.match(/(\d+)\s*(?:-szor|szor)\s*(?:járok|megyek|utazom)\s*haza/);
