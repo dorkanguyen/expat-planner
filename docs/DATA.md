@@ -30,7 +30,7 @@ Az appban minden tétel mellett látszik a forrás és a jegy (`itemsFor` az eng
 |---|---|---|
 | Saját bér (Profil fül) | Te adod meg. Ha nem, a KSH 2026. jan–aug. bruttó átlagbére: **760 000 Ft** | Pontos, ha te írod be |
 | Fejlesztő külföldön | Euro Top Tech medián (2026. dec.), junior/medior/szenior szinten. Városonként 19–101 adatpont, a hiányzó szinteket becsültük. | **C**, a hiba kb. ±10–20%. A kis minta miatt egy-egy kiugró érték sokat torzít. |
-| Nem fejlesztő külföldön | A hazai bér × (`otherFactor` a célvárosban / `otherFactor` otthon). Az `otherFactor` egy kézzel becsült bérszorzó, például Bécs 2,1, München 2,4, Amszterdam 2,3. | **D**, ±20–30%. Ez az egyik leggyengébb pont. |
+| Nem fejlesztő külföldön | A hazai bér ÷ hazai átlagbér × a célország átlagbére. Az átlagbér: Magyarország = KSH (760 000 Ft), máshol **Eurostat** (`earn_nt_net`, 2025, CH/NO/IS 2023), euróban rögzítve, így az árfolyam nem mozgatja. Ahol nincs Eurostat-adat (UK, nem EU-s Európa), a régi becsült szorzó × az Eurostat magyar átlagbér. | **A–B**, országos átlag, foglalkozás szerinti bontás nélkül. Becsült szorzónál D. |
 | Forgatókönyv-szorzó | Az elérhető bérre: optimista ×1,1, reális ×0,95, pesszimista ×0,8 | Feltevés |
 
 ### 2. Nettó bér, SZJA és járulékok (tax.ts)
@@ -51,7 +51,7 @@ Az adót **sosem az AI számolja**, mindig ez a determinisztikus kód.
 - **Képlet:** a városi bérleti díj (`cost.rent`) egy **45 m²**-es lakásra vonatkozik, ezt a te lakásméretedre arányosítjuk: `rent / 45 × m²`.
 - **Otthon:** ha megadod a saját lakbéredet, azt használjuk.
 - **Források:**
-  - a pontos városoknál kézzel egyeztetett értékek (Budapest 564 €, Bécs 1 100 €, München 1 450 €, Amszterdam 1 650 €);
+  - a pontos városoknál kézzel egyeztetett értékek (Budapest 220 000 Ft ≈ 595 €, Bécs 1 100 €, München 1 450 €, Amszterdam 1 650 €);
   - az ellenőrzött városoknál ONS, Daft.ie, IBB, Bolighub, Otodom stb. (az appban tételenként);
   - a többinél becslés.
 - **Növekedés:** itthon évi 4,7%, külföldön 2/4/6% a forgatókönyvtől függően.
@@ -102,7 +102,7 @@ Mind feltevés (D), de nagyságrendben reálisak.
 | Megtakarítás hozama | 6% | 4% | 2% |
 | Magyar kedvezmények vége | — | — | 3. év |
 
-Ezek **szakmai becslések, nem forrásból valók**. A forint árfolyama fix **390 Ft/€**-ról indul.
+Ezek **szakmai becslések, nem forrásból valók**. A forint árfolyama fix **370 Ft/€**-ról indul (EKB, 2026. 12. 04.: 369,65).
 
 ### 8. Szórakoztató lencsék (fun.ts)
 
@@ -110,7 +110,7 @@ Ezek **szakmai becslések, nem forrásból valók**. A forint árfolyama fix **3
 |---|---|---|
 | Boldogság | World Happiness Report 2026, **országos** érték (HLI összefoglaló, 2026. 03. 19.) | Az adat pontos, de nem városi szintű |
 | Napsütés | Kerekített éghajlati átlag (óra/év) városonként | ±10% |
-| Kávé ára | max(0,8 €, 2,2 € × célváros/budapesti étel-árarány) | D, levezetett érték, nem mért adat |
+| Kávé ára | max(0,8 €, 860 Ft (≈ 2,3 €) × célváros/budapesti étel-árarány) | D, levezetett érték, nem mért adat |
 | Távolság | Légvonalban (haversine) | Pontos |
 
 ---
@@ -119,7 +119,7 @@ Ezek **szakmai becslések, nem forrásból valók**. A forint árfolyama fix **3
 
 1. **Megélhetési árarányok (étel, szórakozás, egyéb).** Kézzel becsült számok, és a teljes költési oldal ezekre épül.
 2. **A nem fejlesztői bérek (`otherFactor`).** Egyetlen szorzó városonként, foglalkozás szerinti bontás nélkül.
-3. **Fix árfolyam (390 Ft/€) és fix devizaárfolyamok** (Kč, zł, kr., £, CHF).
+3. **Fix árfolyam (370 Ft/€) és fix devizaárfolyamok** (Kč, zł, kr., £, CHF).
 4. **A közelítő adómodellek nincsenek hivatalos kalkulátorhoz tesztelve.** A precise motorokra vannak tesztek, a többi városra nincsenek.
 5. **A forgatókönyvek paraméterei** forrás nélküli feltevések, és nem adnak valószínűségi sávot.
 6. **A fejlesztői bér** kis mintás crowdsourcing (19–101 adat/város).

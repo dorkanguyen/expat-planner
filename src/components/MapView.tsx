@@ -12,7 +12,7 @@ import { RankLegend, rankColor } from "./viz";
 import { ScenarioSwitch } from "./ScenarioSwitch";
 import { HiddenCosts } from "./HiddenCosts";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
-import { HAPPINESS, SUN, coffeePrice, distanceKm } from "@/lib/data/fun";
+import { HAPPINESS, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
 import { MONTHS } from "@/lib/sim/engine";
 import { eur, plainEur, ratio, signedEur } from "@/lib/ui/format";
@@ -252,8 +252,6 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "happy": return HAPPINESS[LIVE_CITIES[id].iso] ?? null;
       case "save": return res.cities[id].month1.savings;
       case "flat": return res.m2[id][MONTHS];
-      case "sun": return SUN[id] ?? null;
-      case "coffee": return Math.max(0, res.cities[id].month1.savings) / coffeePrice(id);
       case "far": return id === home ? null : distanceKm(home, id);
       default: return null;
     }
@@ -271,8 +269,6 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "happy": return `${v.toFixed(1)}/10`;
       case "save": return `${plainEur(v)}/mo`;
       case "flat": return `${Math.round(v)} m²`;
-      case "sun": return `${v.toLocaleString("en-GB")} h`;
-      case "coffee": return `${Math.round(v).toLocaleString("en-GB")} coffees`;
       case "far": return `${Math.round(v).toLocaleString("en-GB")} km`;
       default: return "";
     }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ALL_LIVE, CITY_ID_LIST, type LiveCityId } from "@/lib/data/cities";
+import { ALL_LIVE, CITY_ID_LIST, FX_EUR_HUF, type LiveCityId } from "@/lib/data/cities";
 import { DEFAULT_PROFILE, isMastersOrUp, parseProfileFallback, type Profile } from "@/lib/sim/profile";
 import { NATIONALITIES } from "@/lib/visa";
 
@@ -32,7 +32,7 @@ export const Extracted = z.object({
 export const PROFILE_SYSTEM = `You extract a profile for an "expat reality check" planner. You get either a sentence or two about the person (English or Hungarian) or their CV.
 Read out the fields. Rules:
 - Only fill a field when the input states it or it follows directly (e.g. a CV's newest degree, years of experience → level). Otherwise null. Never invent numbers.
-- Store money in HUF: monthly gross salary, savings and monthly rent. "700k" or "700 ezer" = 700000, "1.2 million" = 1200000. If the user gives euros, convert at 1 EUR = 390 HUF (an annual euro salary: divide by 12 first).
+- Store money in HUF: monthly gross salary, savings and monthly rent. "700k" or "700 ezer" = 700000, "1.2 million" = 1200000. If the user gives euros, convert at 1 EUR = ${FX_EUR_HUF} HUF (an annual euro salary: divide by 12 first).
 - The job offer abroad is annual gross EUR; "€45k" = 45000. If they give a monthly figure, multiply by 12 (by 14 for Austria).
 - targetCity must be one of: ${CITY_ID_LIST}. If they mention another city, null. The city they live in now is not the target.
 - occupation: "dev" for software developers/engineers, otherwise "other". occupationLabel: a short English job title, e.g. "nurse", "mid-level software developer".

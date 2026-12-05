@@ -1,0 +1,601 @@
+{
+  "about": "Work and visa rules. Every fact has a source link, the date it was checked and a status. See docs/SOURCING.md.",
+  "facts": [
+    {
+      "id": "eu-members",
+      "claim": "The EU has 27 member states.",
+      "value": [
+        "Austria",
+        "Belgium",
+        "Bulgaria",
+        "Croatia",
+        "Cyprus",
+        "Czechia",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Ireland",
+        "Italy",
+        "Latvia",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden"
+      ],
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+        "publisher": "European Union",
+        "title": "EU countries"
+      },
+      "quote": "EU countries (27): Austria, Belgium, … Sweden. Each listed as “EU Member State since …”.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "eu-free-movement",
+      "claim": "EU citizens can work in any other EU country without a work permit.",
+      "value": true,
+      "source": {
+        "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/working-another-eu-country/free-movement-eu-nationals_en",
+        "publisher": "European Commission",
+        "title": "Free movement – EU nationals"
+      },
+      "quote": "EU citizens are entitled to: look for a job in another EU country; work there without needing a work permit",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "eea-free-movement",
+      "claim": "Free movement of workers also covers Iceland, Liechtenstein and Norway.",
+      "value": [
+        "Iceland",
+        "Liechtenstein",
+        "Norway"
+      ],
+      "source": {
+        "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/working-another-eu-country/free-movement-eu-nationals_en",
+        "publisher": "European Commission",
+        "title": "Free movement – EU nationals"
+      },
+      "quote": "Free movement of workers also applies, in general terms, to the countries in the European Economic Area (Iceland, Liechtenstein and Norway).",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "ch-free-movement",
+      "claim": "EU/EFTA citizens can work in Switzerland; they need a residence permit, which doubles as the work permit and needs written confirmation of employment.",
+      "value": true,
+      "source": {
+        "url": "https://www.sem.admin.ch/en/faq-free-movement-of-persons",
+        "publisher": "Swiss State Secretariat for Migration (SEM)",
+        "title": "FAQ – Free movement of persons"
+      },
+      "quote": "Nationals of an EU/EFTA state only need a residence permit: this residence permit doubles as work permit. However, a residence permit will only be issued if you have a written confirmation of employment",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "blue-card",
+      "claim": "The EU Blue Card applies in 25 of the 27 EU countries; not in Denmark and Ireland. It needs higher professional qualifications (or skills), a job contract of at least 6 months and a minimum salary.",
+      "value": {
+        "excluded": [
+          "Denmark",
+          "Ireland"
+        ]
+      },
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "EU Blue Card"
+      },
+      "quote": "The EU Blue Card applies in 25 of the 27 EU Member States. It does not apply in Denmark and Ireland.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "uk-eu",
+      "claim": "Free movement between the UK and the EU ended on 31 December 2020; EU citizens without earlier rights need a visa to work in the UK.",
+      "value": true,
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-uks-points-based-immigration-system-information-for-eu-citizens",
+        "publisher": "GOV.UK",
+        "title": "The UK’s points-based immigration system: information for EU citizens"
+      },
+      "quote": "Free movement between the UK and the European Union ended on 31 December 2020 and on 1 January 2021, the UK implemented a points-based immigration system",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Austria",
+      "claim": "Non-EU citizens need a permit to work in Austria.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-austria_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Austria"
+      },
+      "quote": "In general, to work in Austria, you must be in possession of the necessary residence title (or visa in case of short-term economic activities).",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Belgium",
+      "claim": "Non-EU citizens need a permit to work in Belgium.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-belgium_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Belgium"
+      },
+      "quote": "If you fulfil the conditions, you will be issued a single permit for residence and work and a long stay visa type D.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Bulgaria",
+      "claim": "Non-EU citizens need a permit to work in Bulgaria.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-bulgaria_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Bulgaria"
+      },
+      "quote": "To work as an employed worker in Bulgaria, you must obtain: a single/work permit; a visa \"type D\"; and a residence permit (not applicable in case of a single permit).",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Croatia",
+      "claim": "Non-EU citizens need a permit to work in Croatia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-croatia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Croatia"
+      },
+      "quote": "Pursuant to the provisions of the Aliens Act, third-country nationals may stay and work in the Republic of Croatia on the basis of: a stay and work permit,",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Cyprus",
+      "claim": "Non-EU citizens need a permit to work in Cyprus.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-cyprus_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Cyprus"
+      },
+      "quote": "To work in Cyprus as a temporary employed worker, you must have: an entry permit for the purposes of employment; and a temporary residence and employment permit.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Czechia",
+      "claim": "Non-EU citizens need a permit to work in Czechia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-czechia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Czechia"
+      },
+      "quote": "To become an employed worker in the territory of Czechia, you must obtain the Employee Card. The Employee Card is a type of a long-term residence permit that entitles its holder to reside in the territory of Czechia for more than three months and, concurrently, to work on the job position that the Employee Card is …",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Denmark",
+      "claim": "Non-EU citizens need a residence and work permit to work in Denmark.",
+      "value": true,
+      "source": {
+        "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work",
+        "publisher": "Danish Agency for International Recruitment and Integration (nyidanmark.dk)",
+        "title": "You want to apply for a work permit"
+      },
+      "quote": "You want to work in Denmark and must apply for a residence and work permit.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Estonia",
+      "claim": "Non-EU citizens need a permit to work in Estonia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-estonia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Estonia"
+      },
+      "quote": "To come to Estonia with the purpose of working as an employee, you can register a short-term employment or apply for a temporary residence permit for employment.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Finland",
+      "claim": "Non-EU citizens need a permit to work in Finland.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-finland_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Finland"
+      },
+      "quote": "To work as an employee in Finland, you must obtain a residence permit for employed person.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:France",
+      "claim": "Non-EU citizens need a permit to work in France.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-france_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in France"
+      },
+      "quote": "Permanent and temporary employees If you have a work contract valid for more than three months for a fixed-term (temporary employee) or for an indefinite period (permanent employee) you need to have this contract approved by the competent department responsible for foreign labour. Once approved, you must obtain a lo…",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Germany",
+      "claim": "Non-EU citizens need a permit to work in Germany.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-germany_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Germany"
+      },
+      "quote": "To work as an employee in Germany, you must first obtain a visa to enter Germany.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Greece",
+      "claim": "Non-EU citizens need a permit to work in Greece.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-greece_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Greece"
+      },
+      "quote": "To work in Greece as an employed worker, you need: a national visa for employment; a residence permit for employment.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Hungary",
+      "claim": "Non-EU citizens need a permit to work in Hungary.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-hungary_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Hungary"
+      },
+      "quote": "To work in Hungary as an employee, you need: a single permit for residence and work",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "5 August 2025"
+    },
+    {
+      "id": "work-permit:Ireland",
+      "claim": "Non-EU citizens need a permit to work in Ireland.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-ireland_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Ireland"
+      },
+      "quote": "To work in Ireland, you must, in general, have: a valid entry visa (if necessary); a valid employment permit; and a certificate of registration called an Irish Residence Permit",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Italy",
+      "claim": "Non-EU citizens need a permit to work in Italy.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-italy_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Italy"
+      },
+      "quote": "To work in Italy as an employed worker, you must obtain: a visa and an authorisation for employed work before you enter Italy; a residence permit within eight days of entering Italy.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Latvia",
+      "claim": "Non-EU citizens need a permit to work in Latvia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-latvia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Latvia"
+      },
+      "quote": "If you want to be admitted as a worker to reside in Latvia for a period longer than 90 days within half a year counting from the first day of entrance, you must obtain a temporary residence permit. Visit the",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Lithuania",
+      "claim": "Non-EU citizens need a permit to work in Lithuania.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-lithuania_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Lithuania"
+      },
+      "quote": "To work in Lithuania as an employed worker, you must, in general, obtain: a national long-term visa or a temporary residence permit; a decision of the Employment Service that your work will correspond to the demands of the Lithuanian labour market needs can be required (in case you apply for a temporary residence pe…",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Luxembourg",
+      "claim": "Non-EU citizens need a permit to work in Luxembourg.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-luxembourg_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Luxembourg"
+      },
+      "quote": "In order to work as an employed worker, the third-country worker who wishes to work for a period of more than three months must fulfil the following conditions before entering the country: submit an application for a temporary authorisation to stay to the Directorate of Immigration of the Ministry of Foreign and Eur…",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Malta",
+      "claim": "Non-EU citizens need a permit to work in Malta.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-malta_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Malta"
+      },
+      "quote": "To work as an employed worker in Malta, you must obtain an Employment Licence.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Netherlands",
+      "claim": "Non-EU citizens need a permit to work in Netherlands.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-netherlands_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Netherlands"
+      },
+      "quote": "Most of the times, you can apply for a GVVA (single permit for residence and work).",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Poland",
+      "claim": "Non-EU citizens need a permit to work in Poland.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-poland_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Poland"
+      },
+      "quote": "The temporary residence and work permit is issued for third-country nationals who intend to work or continue to work (classified as non-seasonal work) on the territory of Poland, provided that these circumstances justify the residence on the territory of the Republic of Poland for a longer period than 3 months.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Portugal",
+      "claim": "Non-EU citizens need a permit to work in Portugal.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-portugal_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Portugal"
+      },
+      "quote": "For longer periods, you must obtain a residence visa. The residence visa does not automatically grant you a right of residence. Once in Portugal, you must apply for a residence permit.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Romania",
+      "claim": "Non-EU citizens need a permit to work in Romania.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-romania_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Romania"
+      },
+      "quote": "To work in Romania as an employed worker, you must obtain a work authorisation and a long-stay visa; If you intend to work in Romania for more than 90 days, you must also get a temporary residence permit after you arrive in Romania.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Slovakia",
+      "claim": "Non-EU citizens need a permit to work in Slovakia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-slovakia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Slovakia"
+      },
+      "quote": "To work as an employed worker in Slovakia, you must, in general, obtain: a single permit to reside and work; or a work permit and a temporary residence for the purpose of employment; or",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Slovenia",
+      "claim": "Non-EU citizens need a permit to work in Slovenia.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-slovenia_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Slovenia"
+      },
+      "quote": "If you intend to be employed or work in Slovenia, you must obtain a single residence and work permit (hereinafter: single permit for work based on which you can enter the country and reside in Slovenia and be employed or work in the country.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Spain",
+      "claim": "Non-EU citizens need a permit to work in Spain.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-spain_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Spain"
+      },
+      "quote": "To work in Spain as an employed worker, you must obtain: a work and residence permit; and a work and residence visa.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:Sweden",
+      "claim": "Non-EU citizens need a permit to work in Sweden.",
+      "value": true,
+      "source": {
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-sweden_en",
+        "publisher": "European Commission – EU Immigration Portal",
+        "title": "Employed worker in Sweden"
+      },
+      "quote": "If you wish to work in Sweden as an employed worker for more than three months, you must have: a work and residence permit; and a valid passport.",
+      "checked": "2026-12-05",
+      "status": "verified",
+      "sourceUpdated": "1 April 2025"
+    },
+    {
+      "id": "work-permit:United Kingdom",
+      "claim": "Since 2021 most people need a visa (usually the Skilled Worker visa) to work in the UK.",
+      "value": true,
+      "source": {
+        "url": "https://www.gov.uk/skilled-worker-visa",
+        "publisher": "GOV.UK",
+        "title": "Skilled Worker visa"
+      },
+      "quote": "A Skilled Worker visa allows you to come to or stay in the UK to do an eligible job with an approved employer. You must have a confirmed job offer before you apply for your visa.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Switzerland",
+      "claim": "Non-EU/EFTA citizens can work in Switzerland only if highly qualified (usually a degree and several years of experience).",
+      "value": true,
+      "source": {
+        "url": "https://www.sem.admin.ch/en/non-eu-efta-nationals",
+        "publisher": "Swiss State Secretariat for Migration (SEM)",
+        "title": "Non-EU/EFTA nationals"
+      },
+      "quote": "If you come from a non EU/EFTA state and would like to work in Switzerland, you may only do so if you are highly qualified, i.e. if you are a manager, specialist or other skilled professional.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Norway",
+      "claim": "Non-EU/EEA citizens need a residence permit to work in Norway, normally after finding a job.",
+      "value": true,
+      "source": {
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/",
+        "publisher": "Norwegian Directorate of Immigration (UDI)",
+        "title": "Work immigration"
+      },
+      "quote": "If you wish to come to Norway to work, you need a residence permit. You must normally find a job first.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Iceland",
+      "claim": "Citizens of countries outside the EEA and EFTA generally need a permit to work in Iceland.",
+      "value": true,
+      "source": {
+        "url": "https://island.is/en/apply-for-a-work-permit",
+        "publisher": "Ísland.is – Directorate of Immigration",
+        "title": "Apply for a work permit"
+      },
+      "quote": "Persons who are nationals of countries outside the EEA and EFTA generally need a permit to work in Iceland.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Serbia",
+      "claim": "Foreigners need a type D work visa or a temporary residence and work permit to work in Serbia.",
+      "value": true,
+      "source": {
+        "url": "https://welcometoserbia.gov.rs/residence-and-work-permit",
+        "publisher": "Government of Serbia – Welcome to Serbia",
+        "title": "Residence and work permit"
+      },
+      "quote": "In order to work in Serbia, you must have an appropriate visa D issued on the basis of employment or a temporary residence and and work permit.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Montenegro",
+      "claim": "Foreigners need a temporary residence and work permit (or a work registration certificate) to work in Montenegro.",
+      "value": true,
+      "source": {
+        "url": "https://www.gov.me/en/article/labour-and-employment",
+        "publisher": "Government of Montenegro",
+        "title": "Labour and employment"
+      },
+      "quote": "A foreigner can perform in Montenegro only those activities that the temporary residence and work permit or work registration certificate was issued for, and only for the employer who employs him/her.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Bosnia and Herzegovina",
+      "claim": "Foreigners need a work permit to work in Bosnia and Herzegovina; the employer obtains it first.",
+      "value": true,
+      "source": {
+        "url": "https://sps.gov.ba/en/information-for-foreigners/faq/",
+        "publisher": "Service for Foreigners’ Affairs of Bosnia and Herzegovina",
+        "title": "FAQ – Information for foreigners"
+      },
+      "quote": "If a foreigner intends to reside in BiH for the purpose of paid work, he or she must have a work permit issued by the authority responsible for employment of foreigners",
+      "checked": "2026-12-05",
+      "status": "verified"
+    },
+    {
+      "id": "work-permit:Moldova",
+      "claim": "Foreigners need a work permit from the National Agency for Employment to work in Moldova.",
+      "value": true,
+      "source": {
+        "url": "https://mfa.gov.md/en/content/residence-and-work-permits",
+        "publisher": "Ministry of Foreign Affairs of Moldova",
+        "title": "Residence and work permits"
+      },
+      "quote": "Foreign citizens and stateless persons who want to engage in employment in the Republic of Moldova must obtain work permit from the National Agency for Employment of the Ministry of Economy.",
+      "checked": "2026-12-05",
+      "status": "verified"
+    }
+  ]
+}

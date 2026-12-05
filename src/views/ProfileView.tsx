@@ -8,7 +8,8 @@ import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Pro
 import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { avgGross, BASE_M2, grossFor, householdScale, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
 import { eur, huf } from "@/lib/ui/format";
-import { NATIONALITIES, nationalityOf, rightToWork } from "@/lib/visa";
+import { NATIONALITIES, nationalityOf, rightToWork, shortVisit } from "@/lib/visa";
+import type { Citation } from "@/lib/facts";
 
 /* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
@@ -61,6 +62,7 @@ export function ProfileView() {
   const avgMonthly = avgGross(profile.home, profile) / 12;
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
   const work = rightToWork(profile);
+  const visit = shortVisit(profile, profile.targetCity);
   const nat = nationalityOf(profile);
   const there = LIVE_CITIES[profile.targetCity];
 
@@ -182,6 +184,12 @@ export function ProfileView() {
               <p className="text-[13px] leading-snug" title="A quick guide, not legal advice. Check the official immigration site before you move.">
                 <b>Right to work {there.inName}:</b> {work.text}
               </p>
+              {work.sources.map((c) => <SourceLine key={c.url + c.label} c={c} />)}
+              {visit && (
+                <p className="mt-1 text-[12px] leading-snug text-fg-2">
+                  {visit.text} <SourceLine c={visit.source} inline note={visit.note} />
+                </p>
+              )}
               {(work.kind === "visa" || work.kind === "permit") && (
                 <label className="mt-1 flex items-center gap-1.5 text-[12px] text-fg-2">
                   <input type="checkbox" checked={profile.hasWorkPermit} onChange={(e) => set({ hasWorkPermit: e.target.checked })} className="h-3.5 w-3.5 accent-[var(--color-acc)]" />
@@ -367,4 +375,15 @@ function SpendFields() {
 function AvgReset({ on, onReset }: { on: boolean; onReset: () => void }) {
   if (!on) return null;
   return <button type="button" onClick={onReset} title="Back to the average" className="font-mono text-[10.5px] text-acc hover:underline">avg</button>;
+}
+
+/** "Source: <publisher>, checked <date>" with a link; unverified sources are labelled. See docs/SOURCING.md. */
+function SourceLine({ c, inline, note }: { c: Citation; inline?: boolean; note?: string }) {
+  const body = (
+    <>
+      Source: <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-2 hover:text-fg">{c.label}</a>, checked {c.checked}
+      {c.status === "unverified" && <span className="text-behind" title={note}> · unverified</span>}
+    </>
+  );
+  return inline ? <span className="text-[11px] text-dim">({body})</span> : <p className="mt-0.5 text-[11px] leading-snug text-dim">{body}</p>;
 }

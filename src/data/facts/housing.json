@@ -1,0 +1,2240 @@
+{
+ "about": "Housing: asking rents, new-build prices, transfer tax, mortgage rates. See docs/SOURCING.md.",
+ "facts": [
+  {
+   "id": "rent:budapest",
+   "claim": "Median asking rent for 40–60 m² flats in Budapest: HUF 260,000 a month (≈ HUF 5,200/m² at 50 m²).",
+   "value": {
+    "perM2": 5200,
+    "currency": "HUF",
+    "fxPerEur": null,
+    "basis": "median asking rent, 40–60 m² flats (HUF 260,000 ÷ 50 m²), excluding utilities"
+   },
+   "source": {
+    "url": "https://www.economx.hu/ingatlan/2026/05/26/sokkolo-mennyibe-kerul-ma-egy-alberlet-a-magyar-fizetesekhez-kepest/",
+    "publisher": "economx.hu (ingatlan.com data)",
+    "title": "Sokkoló, mennyibe kerül ma egy albérlet a magyar fizetésekhez képest"
+   },
+   "quote": "Budapesten a kiadó 40-60 négyzetméteres társasházi lakások bérleti díjának középértéke 260 ezer forint",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "26 May 2026"
+  },
+  {
+   "id": "rent:vienna",
+   "claim": "Average asking rent in Vienna: €22.6/m² a month, including service charges (Q1–Q3 2026).",
+   "value": {
+    "perM2": 22.6,
+    "currency": "EUR",
+    "basis": "average asking rent, gross (incl. service charges)"
+   },
+   "source": {
+    "url": "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/13-10-2026-mietpreise.html",
+    "publisher": "ImmoScout24 Austria",
+    "title": "Mietpreise – Presseaussendung 13.10.2026"
+   },
+   "quote": "Mit 22,6 Euro pro Quadratmeter bleibt die Bundeshauptstadt das teuerste Bundesland. Für 70 Quadratmeter bedeutet das monatlich 1.581 Euro.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "13 October 2026"
+  },
+  {
+   "id": "rent:munich",
+   "claim": "Average re-letting rent for unfurnished flats in Munich: €22.93/m² a month, net cold (H1 2026).",
+   "value": {
+    "perM2": 22.93,
+    "currency": "EUR",
+    "basis": "average re-letting rent, net cold (excl. service charges), unfurnished"
+   },
+   "source": {
+    "url": "https://lhm.muenchen.swm.de/dam/jcr:37d1fda8-9941-4579-8974-5a69b20dd3b5/Wohnungsmarktbarometer_2026HJ1.pdf",
+    "publisher": "City of Munich (Landeshauptstadt München)",
+    "title": "Wohnungsmarktbarometer 2026, 1. Halbjahr"
+   },
+   "quote": "Mieten in München – unmöblierte Wohnungen: 26,20 €/m² Durchschnittliche Miete Erstbezug; 22,93 €/m² Durchschnittliche Miete Wiedervermietung",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "H1 2026"
+  },
+  {
+   "id": "rent:amsterdam",
+   "claim": "Average free-sector rent in Amsterdam: €28.68/m² a month (Pararius, Q4 2025).",
+   "value": {
+    "perM2": 28.68,
+    "currency": "EUR",
+    "basis": "average free-sector rent of let homes (Pararius), excl. service charges"
+   },
+   "source": {
+    "url": "https://www.nhnieuws.nl/nieuws/356211/amsterdam-nog-steeds-met-afstand-duurste-stad-huurprijzen-stijgen-met-9-procent",
+    "publisher": "NH Nieuws / AT5 (Pararius data)",
+    "title": "Amsterdam nog steeds met afstand duurste stad"
+   },
+   "quote": "De gemiddelde vierkantemeterprijs van huurwoningen in de vrije sector stond in het vierde kwartaal op 28,68 euro",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "14 January 2026"
+  },
+  {
+   "id": "price:amsterdam",
+   "claim": "Average new-dwelling price in Amsterdam: €8,650/m² (2025).",
+   "value": {
+    "perM2": 8650,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Amsterdam is a transaction price of all dwellings (new + older)."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Amsterdam*# 8,650",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:athens",
+   "claim": "Average new-dwelling price in Athens: €4,364/m² (2025).",
+   "value": {
+    "perM2": 4364,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Athens 4,364",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:belgrade",
+   "claim": "Average new-dwelling price in Belgrade: €2,923/m² (2025).",
+   "value": {
+    "perM2": 2923,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Belgrade 2,923",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:berlin",
+   "claim": "Average new-dwelling price in Berlin: €7,500/m² (2025).",
+   "value": {
+    "perM2": 7500,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Berlin 7,500",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:bratislava",
+   "claim": "Average new-dwelling price in Bratislava: €4,582/m² (2025).",
+   "value": {
+    "perM2": 4582,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Bratislava 4,582",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:brussels",
+   "claim": "Average new-dwelling price in Brussels: €4,457/m² (2025).",
+   "value": {
+    "perM2": 4457,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Brussels 4,457",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:bucharest",
+   "claim": "Average new-dwelling price in Bucharest: €2,026/m² (2025).",
+   "value": {
+    "perM2": 2026,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "All dwellings (new + older)."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Bucharest* 2,026",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:budapest",
+   "claim": "Average new-dwelling price in Budapest: €4,291/m² (2025).",
+   "value": {
+    "perM2": 4291,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Budapest 4,291",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:copenhagen",
+   "claim": "Average new-dwelling price in Copenhagen: €7,001/m² (2025).",
+   "value": {
+    "perM2": 7001,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Copenhagen 7,001",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:dublin",
+   "claim": "Average new-dwelling price in Dublin City: €6,315/m² (2025).",
+   "value": {
+    "perM2": 6315,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Dublin City 6,315",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:helsinki",
+   "claim": "Average new-dwelling price in Helsinki: €6,131/m² (2025).",
+   "value": {
+    "perM2": 6131,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Helsinki 6,131",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:istanbul",
+   "claim": "Average new-dwelling price in Istanbul: €1,339/m² (2025).",
+   "value": {
+    "perM2": 1339,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Istanbul 1,339",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:lisbon",
+   "claim": "Average new-dwelling price in Lisbon: €6,320/m² (2025).",
+   "value": {
+    "perM2": 6320,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Lisbon 6,320",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:luxembourg",
+   "claim": "Average new-dwelling price in Luxembourg-City: €10,567/m² (2025).",
+   "value": {
+    "perM2": 10567,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Luxembourg-City 10,567",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:madrid",
+   "claim": "Average new-dwelling price in Madrid: €6,135/m² (2025).",
+   "value": {
+    "perM2": 6135,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Madrid 6,135",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:milan",
+   "claim": "Average new-dwelling price in Milan: €4,568/m² (2025).",
+   "value": {
+    "perM2": 4568,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Milan 4,568",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:munich",
+   "claim": "Average new-dwelling price in Munich: €11,200/m² (2025).",
+   "value": {
+    "perM2": 11200,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Munich 11,200",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:oslo",
+   "claim": "Average new-dwelling price in Oslo: €6,930/m² (2025).",
+   "value": {
+    "perM2": 6930,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Oslo 6,930",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:paris",
+   "claim": "Average new-dwelling price in Paris: €5,754/m² (2025).",
+   "value": {
+    "perM2": 5754,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Deloitte's Paris figure is far below typical inner-Paris new-build prices; it may cover a wider area."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Paris 5,754",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:prague",
+   "claim": "Average new-dwelling price in Prague: €7,352/m² (2025).",
+   "value": {
+    "perM2": 7352,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Prague 7,352",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:tirana",
+   "claim": "Average new-dwelling price in Tirana: €2,100/m² (2025).",
+   "value": {
+    "perM2": 2100,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "All dwellings (new + older)."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Tirana* 2,100",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:vienna",
+   "claim": "Average new-dwelling price in Vienna: €6,711/m² (2025).",
+   "value": {
+    "perM2": 6711,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Vienna 6,711",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:warsaw",
+   "claim": "Average new-dwelling price in Warsaw: €4,087/m² (2025).",
+   "value": {
+    "perM2": 4087,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Warsaw 4,087",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "price:zagreb",
+   "claim": "Average new-dwelling price in Zagreb: €3,172/m² (2025).",
+   "value": {
+    "perM2": 3172,
+    "currency": "EUR",
+    "year": 2025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Zagreb 3,172",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Czechia",
+   "claim": "Real estate transfer tax on an owner-occupied home in Czechia: 0%.",
+   "value": {
+    "rate": 0
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Czech Republic 0%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Romania",
+   "claim": "Real estate transfer tax on an owner-occupied home in Romania: 0%.",
+   "value": {
+    "rate": 0
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Romania 0%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Slovakia",
+   "claim": "Real estate transfer tax on an owner-occupied home in Slovakia: 0%.",
+   "value": {
+    "rate": 0
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Slovakia 0%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Denmark",
+   "claim": "Real estate transfer tax on an owner-occupied home in Denmark: 0.6.",
+   "value": {
+    "rate": 0.006
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Denmark 0.6",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Ireland",
+   "claim": "Real estate transfer tax on an owner-occupied home in Ireland: 2%.",
+   "value": {
+    "rate": 0.02
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Ireland 2%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Italy",
+   "claim": "Real estate transfer tax on an owner-occupied home in Italy: 2%.",
+   "value": {
+    "rate": 0.02
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Italy 2%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Netherlands",
+   "claim": "Real estate transfer tax on an owner-occupied home in Netherlands: 2%.",
+   "value": {
+    "rate": 0.02
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Netherlands 2%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Poland",
+   "claim": "Real estate transfer tax on an owner-occupied home in Poland: 2%.",
+   "value": {
+    "rate": 0.02
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Poland 2%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Belgium",
+   "claim": "Real estate transfer tax on an owner-occupied home in Belgium: 2–3%.",
+   "value": {
+    "rate": 0.02,
+    "note": "Deloitte gives a range (2–3%); the lower end is used."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Belgium 2–3%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Norway",
+   "claim": "Real estate transfer tax on an owner-occupied home in Norway: 2.5%.",
+   "value": {
+    "rate": 0.025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Norway 2.5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Serbia",
+   "claim": "Real estate transfer tax on an owner-occupied home in Serbia: 2.5%.",
+   "value": {
+    "rate": 0.025
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Serbia 2.5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Croatia",
+   "claim": "Real estate transfer tax on an owner-occupied home in Croatia: 3%.",
+   "value": {
+    "rate": 0.03
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Croatia 3%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Greece",
+   "claim": "Real estate transfer tax on an owner-occupied home in Greece: 3%.",
+   "value": {
+    "rate": 0.03
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Greece 3%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Austria",
+   "claim": "Real estate transfer tax on an owner-occupied home in Austria: 3.5%.",
+   "value": {
+    "rate": 0.035
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Austria 3.5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Germany",
+   "claim": "Real estate transfer tax on an owner-occupied home in Germany: 3.5–6.5%.",
+   "value": {
+    "rate": 0.035,
+    "note": "Deloitte gives a range (3.5–6.5%); the lower end is used."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Germany 3.5–6.5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Hungary",
+   "claim": "Real estate transfer tax on an owner-occupied home in Hungary: 4%.",
+   "value": {
+    "rate": 0.04
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Hungary 4%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Luxembourg",
+   "claim": "Real estate transfer tax on an owner-occupied home in Luxembourg: 7%.",
+   "value": {
+    "rate": 0.07
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Luxembourg 7%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "transfer-tax:Portugal",
+   "claim": "Real estate transfer tax on an owner-occupied home in Portugal: 7–8%.",
+   "value": {
+    "rate": 0.07,
+    "note": "Deloitte gives a range (7–8%); the lower end is used."
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Transaction Taxes for Owner-Occupied Homes – Real estate transfer tax / stamp duty, by country: Portugal 7–8%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "mortgage:Austria",
+   "claim": "Cost of borrowing for new house-purchase loans in Austria: 3.7% a year (2026-10).",
+   "value": {
+    "rate": 0.037000000000000005,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.AT.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.7 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Belgium",
+   "claim": "Cost of borrowing for new house-purchase loans in Belgium: 3.87% a year (2026-10).",
+   "value": {
+    "rate": 0.0387,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.BE.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.87 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Bulgaria",
+   "claim": "Cost of borrowing for new house-purchase loans in Bulgaria: 2.43% a year (2026-10).",
+   "value": {
+    "rate": 0.024300000000000002,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.BG.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 2.43 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Cyprus",
+   "claim": "Cost of borrowing for new house-purchase loans in Cyprus: 3.42% a year (2026-10).",
+   "value": {
+    "rate": 0.0342,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.CY.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.42 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Germany",
+   "claim": "Cost of borrowing for new house-purchase loans in Germany: 4.26% a year (2026-10).",
+   "value": {
+    "rate": 0.0426,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.DE.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 4.26 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Estonia",
+   "claim": "Cost of borrowing for new house-purchase loans in Estonia: 4.52% a year (2026-10).",
+   "value": {
+    "rate": 0.0452,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.EE.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 4.52 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Spain",
+   "claim": "Cost of borrowing for new house-purchase loans in Spain: 3.0% a year (2026-10).",
+   "value": {
+    "rate": 0.03,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.ES.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Finland",
+   "claim": "Cost of borrowing for new house-purchase loans in Finland: 3.4% a year (2026-10).",
+   "value": {
+    "rate": 0.034,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.FI.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.4 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:France",
+   "claim": "Cost of borrowing for new house-purchase loans in France: 3.23% a year (2026-10).",
+   "value": {
+    "rate": 0.0323,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.FR.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.23 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Greece",
+   "claim": "Cost of borrowing for new house-purchase loans in Greece: 3.24% a year (2026-10).",
+   "value": {
+    "rate": 0.032400000000000005,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.GR.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.24 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Croatia",
+   "claim": "Cost of borrowing for new house-purchase loans in Croatia: 2.93% a year (2026-10).",
+   "value": {
+    "rate": 0.029300000000000003,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.HR.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 2.93 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Ireland",
+   "claim": "Cost of borrowing for new house-purchase loans in Ireland: 3.49% a year (2026-10).",
+   "value": {
+    "rate": 0.0349,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.IE.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.49 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Italy",
+   "claim": "Cost of borrowing for new house-purchase loans in Italy: 3.72% a year (2026-10).",
+   "value": {
+    "rate": 0.037200000000000004,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.IT.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.72 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Lithuania",
+   "claim": "Cost of borrowing for new house-purchase loans in Lithuania: 4.37% a year (2026-10).",
+   "value": {
+    "rate": 0.0437,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.LT.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 4.37 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Luxembourg",
+   "claim": "Cost of borrowing for new house-purchase loans in Luxembourg: 3.74% a year (2026-10).",
+   "value": {
+    "rate": 0.0374,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.LU.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.74 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Latvia",
+   "claim": "Cost of borrowing for new house-purchase loans in Latvia: 4.55% a year (2026-10).",
+   "value": {
+    "rate": 0.0455,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.LV.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 4.55 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Malta",
+   "claim": "Cost of borrowing for new house-purchase loans in Malta: 1.86% a year (2026-10).",
+   "value": {
+    "rate": 0.018600000000000002,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.MT.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 1.86 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Netherlands",
+   "claim": "Cost of borrowing for new house-purchase loans in Netherlands: 3.96% a year (2026-10).",
+   "value": {
+    "rate": 0.039599999999999996,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.NL.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.96 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Portugal",
+   "claim": "Cost of borrowing for new house-purchase loans in Portugal: 3.16% a year (2026-10).",
+   "value": {
+    "rate": 0.0316,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.PT.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.16 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Slovenia",
+   "claim": "Cost of borrowing for new house-purchase loans in Slovenia: 3.28% a year (2026-10).",
+   "value": {
+    "rate": 0.032799999999999996,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.SI.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.28 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Slovakia",
+   "claim": "Cost of borrowing for new house-purchase loans in Slovakia: 3.87% a year (2026-10).",
+   "value": {
+    "rate": 0.0387,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+    "publisher": "European Central Bank",
+    "title": "MFI interest rate statistics – cost of borrowing for households for house purchase"
+   },
+   "quote": "MIR.M.SK.B.A2C.AM.R.A.2250.EUR.N, 2026-10: 3.87 (Cost of borrowing for households for house purchase)",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "mortgage:Hungary",
+   "claim": "Average mortgage interest rate in Hungary: 7.4% (2025).",
+   "value": {
+    "rate": 0.07400000000000001,
+    "period": "2025"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Hungary once again recorded the highest average commercial market mortgage interest rate, reaching 7.40%.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "mortgage:Poland",
+   "claim": "Average mortgage interest rate in Poland: 6.91% (2025).",
+   "value": {
+    "rate": 0.0691,
+    "period": "2025"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Other countries where average mortgage rates remained above the 5% threshold were Poland (6.91%), Romania (5.86%) and Norway (5.44%).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "mortgage:Romania",
+   "claim": "Average mortgage interest rate in Romania: 5.86% (2025).",
+   "value": {
+    "rate": 0.058600000000000006,
+    "period": "2025"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Other countries where average mortgage rates remained above the 5% threshold were Poland (6.91%), Romania (5.86%) and Norway (5.44%).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "mortgage:Norway",
+   "claim": "Average mortgage interest rate in Norway: 5.44% (2025).",
+   "value": {
+    "rate": 0.054400000000000004,
+    "period": "2025"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
+    "publisher": "Deloitte Property Index 2026",
+    "title": "Property Index, 15th edition (October 2026)"
+   },
+   "quote": "Other countries where average mortgage rates remained above the 5% threshold were Poland (6.91%), Romania (5.86%) and Norway (5.44%).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "rent:berlin",
+   "claim": "Median asking rent in Berlin: €15.78/m² a month, net cold (2025).",
+   "value": {
+    "perM2": 15.78,
+    "currency": "EUR",
+    "basis": "median asking rent, net cold (excl. service charges)"
+   },
+   "source": {
+    "url": "https://www.ibb.de/media/dokumente/publikationen/berliner-wohnungsmarkt/wohnungsmarktbericht/2025/ibb-wmb_tabellenband_2025_bf.pdf",
+    "publisher": "IBB (Investitionsbank Berlin)",
+    "title": "Wohnungsmarktbericht 2025 – Tabellenband"
+   },
+   "quote": "Angebotsmieten nettokalt (Median): Berlin insgesamt 15,78",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2025"
+  },
+  {
+   "id": "rent:dublin",
+   "claim": "Average asking rent for a 1-bed apartment in Dublin City Centre: €1,966 a month (Q1 2026).",
+   "value": {
+    "perFlat": 1966,
+    "currency": "EUR",
+    "basis": "average asking rent, 1-bed apartment, Dublin City Centre"
+   },
+   "source": {
+    "url": "https://www.rte.ie/documents/news/2026/05/daft.ie-rental-report-2026q1.pdf",
+    "publisher": "Daft.ie (report hosted by RTÉ)",
+    "title": "Daft.ie Rental Report 2026 Q1"
+   },
+   "quote": "Apartment 1-bed €1,966 6.3% (Dublin City Centre)",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "May 2026"
+  },
+  {
+   "id": "rent:warsaw",
+   "claim": "Average asking rent for flats up to 40 m² in Warsaw: 2,957 zł a month (May 2026).",
+   "value": {
+    "perFlat": 2957,
+    "currency": "PLN",
+    "basis": "average asking rent, flats 0–40 m² (Otodom Analytics)",
+    "fxPerEur": 4.2396576470588,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.bankier.pl/wiadomosc/Ceny-ofertowe-wynajmu-mieszkan-czerwiec-2026-Raport-Bankier-pl-9154152.html",
+    "publisher": "Bankier.pl (Otodom Analytics data)",
+    "title": "Ceny ofertowe wynajmu mieszkań – czerwiec 2026"
+   },
+   "quote": "Warszawa 0-40 2957 -0,1",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "June 2026"
+  },
+  {
+   "id": "rent:london",
+   "claim": "Average private rent in London: £2,350 a month (October 2026, all property sizes).",
+   "value": {
+    "perFlat": 2350,
+    "currency": "GBP",
+    "basis": "average private rent, all property types and sizes (ONS)",
+    "fxPerEur": 0.8567923137255,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/november2026",
+    "publisher": "Office for National Statistics (ONS)",
+    "title": "Private rent and house prices, UK: November 2026"
+   },
+   "quote": "Average rent was highest in London (£2,350) and lowest in the North East (£793) in October 2026.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "November 2026"
+  },
+  {
+   "id": "rent:prague",
+   "claim": "Average asking rent in Prague: 462 Kč/m² a month (Q2 2026).",
+   "value": {
+    "perM2": 462,
+    "currency": "CZK",
+    "basis": "average asking rent (Deloitte Rent Index)",
+    "fxPerEur": 24.6879411764706,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/cz-sk/cs/about/press-room/najemne-v-praze-i-vetsine-krajskych-mest-mirne-zlevnilo.html",
+    "publisher": "Deloitte Czech Republic",
+    "title": "Rent Index Q2 2026"
+   },
+   "quote": "průměrná cena nájemního bydlení mezičtvrtletně klesla o 0,9 % na 462 Kč/m²",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:bratislava",
+   "claim": "Average asking rent per flat in Bratislava: €931 a month (Q2 2026, flat size not stated).",
+   "value": {
+    "perFlat": 931,
+    "currency": "EUR",
+    "basis": "average asking rent per flat, size not stated (Deloitte Rent Index)"
+   },
+   "source": {
+    "url": "https://www.deloitte.com/cz-sk/sk/about/press-room/rent-index-2-2026.html",
+    "publisher": "Deloitte Slovakia",
+    "title": "Rent Index Q2 2026"
+   },
+   "quote": "Najvyššiu priemernú cenu si naďalej drží Bratislava, kde priemerné nájomné dosiahlo 931 eur.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "21 August 2026"
+  },
+  {
+   "id": "rent:zurich",
+   "claim": "Average rent for new leases in existing buildings in the city of Zurich: CHF 30.5/m² a month (2026).",
+   "value": {
+    "perM2": 30.5,
+    "currency": "CHF",
+    "basis": "median rent of new leases in existing buildings (city statistics)",
+    "fxPerEur": 0.9370309803922,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.stadt-zuerich.ch/artikel/de/statistik-und-daten/mietpreise-2026-in-der-stadt-zuerich.html",
+    "publisher": "Statistik Stadt Zürich",
+    "title": "Mietpreise 2026 in der Stadt Zürich"
+   },
+   "quote": "… bei Neubezügen in bereits bestehenden Gebäuden 30,5 Franken.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:stockholm",
+   "claim": "New monthly rent per m² in Greater Stockholm: 148 kr (2026, first-hand rentals).",
+   "value": {
+    "perM2": 148,
+    "currency": "SEK",
+    "basis": "first-hand rental flats (often allocated by queue), Statistics Sweden",
+    "fxPerEur": 11.0663058823529,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.scb.se/hitta-statistik/statistik-efter-amne/boende-bebyggelse-och-mark/bostader-och-boende/hyror-i-bostadslagenheter/pong/tabell-och-diagram/hyra-och-hyresforandring-efter-region/",
+    "publisher": "Statistics Sweden (SCB)",
+    "title": "Hyra och hyresförändring efter region"
+   },
+   "quote": "Ny månadshyra per kvm, 2026: Stor-Stockholm 148 ± 1",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:paris",
+   "claim": "Average asking rent for 1–2 room flats in Paris: €33.96/m² a month incl. charges (Q3 2025).",
+   "value": {
+    "perM2": 33.96,
+    "currency": "EUR",
+    "basis": "asking rent incl. charges, unfurnished 1–2 room flats, listings-weighted average of the 20 arrondissements"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+    "publisher": "French Ministry of Housing / ANIL (data.gouv.fr)",
+    "title": "Carte des loyers – indicateurs de loyers d'annonce par commune en 2025 (appartements 1–2 pièces)"
+   },
+   "quote": "Paris arrondissements 75101–75120: loypredm2 30.02–40.43 €/m², 191,727 listings; weighted average 33.96",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "11 December 2025"
+  },
+  {
+   "id": "rent:copenhagen",
+   "claim": "Median asking rent for a 2-room flat in Copenhagen: 14,850 kr a month (2026).",
+   "value": {
+    "perFlat": 14850,
+    "currency": "DKK",
+    "basis": "median asking rent, 2-room flat (Bolighub)",
+    "fxPerEur": 7.4633949019608,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://bolighub.dk",
+    "publisher": "Bolighub",
+    "title": "Copenhagen rent statistics"
+   },
+   "quote": "(not re-checked: the site refuses automated readers)",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:helsinki",
+   "claim": "Average rent of new free-market leases for 2-room flats in Helsinki: €20.99/m² a month (Q3 2026).",
+   "value": {
+    "perM2": 20.99,
+    "currency": "EUR",
+    "basis": "new free-market leases, 2-room flats (Statistics Finland)"
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+    "publisher": "Statistics Finland",
+    "title": "15fa – Vuokraindeksi ja keskineliövuokrat (keskineliövuokra uusille vuokrasuhteille)"
+   },
+   "quote": "Helsinki, vapaarahoitteinen, kaksiot, 2026Q3: 20.99 eur/m2 (yksiöt 26.81)",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "15 October 2026"
+  },
+  {
+   "id": "rent:lisbon",
+   "claim": "Median rent of new lease contracts in Lisbon: €17.79/m² a month (Q2 2026).",
+   "value": {
+    "perM2": 17.79,
+    "currency": "EUR",
+    "basis": "median rent of new lease contracts (INE)"
+   },
+   "source": {
+    "url": "https://eco.sapo.pt/2026/09/29/novas-rendas-sobem-102-num-ano-e-nenhuma-regiao-escapa/",
+    "publisher": "ECO (INE data)",
+    "title": "Novas rendas sobem 10,2% num ano e nenhuma região escapa"
+   },
+   "quote": "Lisboa manteve a renda mais alta (17,79 €/m2)",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "29 September 2026"
+  },
+  {
+   "id": "rent:luxembourg",
+   "claim": "Median asking rent for flats in Luxembourg-City: €39.1/m² a month (2025).",
+   "value": {
+    "perM2": 39.1,
+    "currency": "EUR",
+    "basis": "median asking rent, apartments (Observatoire de l'Habitat)"
+   },
+   "source": {
+    "url": "https://gouvernement.lu/dam-assets/images-documents/actualites/2026/09-septembre/30-observatoire-habitat/rapport-loyers-annoncs-en-2025.pdf",
+    "publisher": "Observatoire de l'Habitat (Government of Luxembourg)",
+    "title": "Les loyers annoncés en 2025"
+   },
+   "quote": "Luxembourg-Ville: 5 535 annonces, loyer moyen 45,4 €/m², médian 39,1 €/m²",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "September 2026"
+  },
+  {
+   "id": "rent:oslo",
+   "claim": "Average annual rent per m² for 2-room flats in Oslo and Bærum: 4,060 kr (2025), i.e. 338 kr/m² a month.",
+   "value": {
+    "perM2": 338.3333333333333,
+    "currency": "NOK",
+    "basis": "average rent of 2-room flats, all leases (Statistics Norway rental survey)",
+    "fxPerEur": 11.7172878431373,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.ssb.no/statbank/table/09895/",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "09895: Gjennomsnittlig leie per kvm (kr)"
+   },
+   "quote": "Oslo og Bærum kommune, 2 rom, 2025: Gjennomsnittlig årlig leie per kvm 4060",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "22 December 2025"
+  },
+  {
+   "id": "rent:milan",
+   "claim": "Average asking rent in Milan: €22.4/m² a month (October 2026).",
+   "value": {
+    "perM2": 22.4,
+    "currency": "EUR",
+    "basis": "average asking rent (Immobiliare.it Insights)"
+   },
+   "source": {
+    "url": "https://www.finanza.com/fisco/casa/affitti-milano-canoni-piu-alti",
+    "publisher": "Finanza.com (Immobiliare.it Insights data)",
+    "title": "Affitti: a Milano i canoni più alti, 22 euro al metro quadro"
+   },
+   "quote": "Milano è la città più cara d’Italia con canoni medi di 22,4 euro al metro quadro",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "18 October 2026"
+  },
+  {
+   "id": "rent:madrid",
+   "claim": "Average asking rent in the province of Madrid: €21.45/m² a month (Q3 2026).",
+   "value": {
+    "perM2": 21.45,
+    "currency": "EUR",
+    "basis": "average asking rent, Madrid province (Fotocasa); the city of Madrid is usually somewhat higher"
+   },
+   "source": {
+    "url": "https://www.democrata.es/economia/el-alquiler-baja-un-4-7-en-el-tercer-trimestre-de-2026-pero-sube-un-3-en-un-ano-segun-fotocasa/",
+    "publisher": "Demócrata (Fotocasa data)",
+    "title": "El alquiler baja un 4,7% en el tercer trimestre de 2026"
+   },
+   "quote": "En cuanto a precios absolutos por provincia, Madrid lidera con 21,45 euros/m2 al mes",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "Q3 2026"
+  },
+  {
+   "id": "rent:brussels",
+   "claim": "Average rent in Brussels across all dwellings: €1,401 a month (H1 2026).",
+   "value": {
+    "perFlat": 1401,
+    "currency": "EUR",
+    "basis": "average rent of new leases, all dwelling types (Federia barometer)"
+   },
+   "source": {
+    "url": "https://econostrum.info/belgique/loyers-la-bonne-nouvelle-se-confirme/",
+    "publisher": "Econostrum (Federia barometer)",
+    "title": "Loyers : la bonne nouvelle se confirme"
+   },
+   "quote": "À Bruxelles, le loyer moyen pour l’ensemble des logements atteint désormais 1 401 euros par mois.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:bucharest",
+   "claim": "Average asking rent in Bucharest: €605 a month (2025).",
+   "value": {
+    "perFlat": 605,
+    "currency": "EUR",
+    "basis": "average asking rent per flat (Storia)"
+   },
+   "source": {
+    "url": "https://www.storia.ro/blog/newsroom/analiza-storia-cum-au-evoluat-chiriile-in-2025-si-la-inceput-de-2026",
+    "publisher": "Storia.ro",
+    "title": "Analiza Storia: cum au evoluat chiriile în 2025 și la început de 2026"
+   },
+   "quote": "București rămâne în topul orașelor cu cele mai scumpe chirii, având un preț mediu de cerere de 605 euro/lună.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:sofia",
+   "claim": "Median asking rent for flats in Sofia: €9.5/m² a month (active listings, December 2026).",
+   "value": {
+    "perM2": 9.5,
+    "currency": "EUR",
+    "basis": "median asking rent of active listings (alo.bg)"
+   },
+   "source": {
+    "url": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/",
+    "publisher": "alo.bg",
+    "title": "Средни цени на наемите – апартаменти"
+   },
+   "quote": "Средни цени на наемите – апартаменти, големите градове: София 9,5 €/м²",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "December 2026"
+  },
+  {
+   "id": "mortgage:United Kingdom",
+   "claim": "Effective interest rate on newly drawn mortgages in the UK: 4.70% (October 2026).",
+   "value": {
+    "rate": 0.047,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://www.ajbell.co.uk/news/articles/uk-mortgage-approvals-rise-october-consumer-credit-holds-steady",
+    "publisher": "AJ Bell (Bank of England data)",
+    "title": "UK mortgage approvals rise in October"
+   },
+   "quote": "The effective interest rate on newly drawn mortgages rose to 4.70% in October from 4.63% in September.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "December 2026"
+  },
+  {
+   "id": "mortgage:Czechia",
+   "claim": "Average rate on new housing loans in Czechia: 5.15% (October 2026, ČNB).",
+   "value": {
+    "rate": 0.0515,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://www.hyponamiru.cz/?p=19461",
+    "publisher": "hyponamiru.cz (Czech National Bank data)",
+    "title": "Sazby hypoték podle ČNB v říjnu 2026"
+   },
+   "quote": "Sazby hypoték podle ČNB v říjnu 2026: 5,15 %, za rok o 0,57 bodu výš",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "30 November 2026"
+  },
+  {
+   "id": "mortgage:Sweden",
+   "claim": "Average rate on new and renegotiated household mortgages in Sweden: 2.91% (October 2026).",
+   "value": {
+    "rate": 0.029141,
+    "period": "2026-10"
+   },
+   "source": {
+    "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__FM__FM5001__FM5001C/RantaT04N/",
+    "publisher": "Statistics Sweden (SCB)",
+    "title": "RantaT04N – Bolåneräntor till hushåll fördelat på räntebindningstid"
+   },
+   "quote": "MFI, bostadskreditinstitut och AIF; hushåll; nya och omförhandlade avtal; samtliga lån; 2026M10: 2.9141 procent",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "November 2026"
+  },
+  {
+   "id": "mortgage:Denmark",
+   "claim": "Average interest rate (incl. administration fee) on Danish housing debt: 3.52% (2026).",
+   "value": {
+    "rate": 0.0352,
+    "period": "2026-07"
+   },
+   "source": {
+    "url": "https://www.nationalbanken.dk/en/news-and-knowledge/data-and-statistics/banking-and-mortgage-lending/lending/20260827-housing-debt-has-become-slightly-more-expensive",
+    "publisher": "Danmarks Nationalbank",
+    "title": "Housing debt has become slightly more expensive"
+   },
+   "quote": "The average interest rate (including administration fee) on Danes’ total housing debt in banks and mortgage credit institutions has increased by 0.11 percentage points to 3.52 per cent in 2026.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "27 August 2026"
+  },
+  {
+   "id": "mortgage:Switzerland",
+   "claim": "Swiss mortgage reference rate (based on the banks' average mortgage rate): 1.25%.",
+   "value": {
+    "rate": 0.0125,
+    "period": "2026"
+   },
+   "source": {
+    "url": "https://www.bwo.admin.ch/de/referenzzinssatz",
+    "publisher": "Federal Office for Housing (BWO)",
+    "title": "Hypothekarischer Referenzzinssatz"
+   },
+   "quote": "Aktueller Referenzzinssatz: 1,25%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "December 2026"
+  },
+  {
+   "id": "down-payment:Hungary",
+   "claim": "A forint mortgage in Hungary may not exceed 80% of the property's market value, so at least 20% must be paid upfront.",
+   "value": {
+    "share": 0.2
+   },
+   "source": {
+    "url": "https://njt.jog.gov.hu/jogszabaly/2014-32-20-2C",
+    "publisher": "Magyar Nemzeti Bank – 32/2014. (IX. 10.) MNB rendelet (Nemzeti Jogszabálytár)",
+    "title": "A jövedelemarányos törlesztőrészlet és a hitelfedezeti arányok szabályozásáról"
+   },
+   "quote": "A forintalapú jelzáloghitelnél a kitettség hitelkérelem elbíráláskori értéke nem haladhatja meg az ingatlan forgalmi értékének 80%-át",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "deposit:Germany",
+   "claim": "A rental deposit in Germany may be at most three months' rent excluding service charges.",
+   "value": {
+    "months": 3
+   },
+   "source": {
+    "url": "https://www.gesetze-im-internet.de/bgb/__551.html",
+    "publisher": "Bundesministerium der Justiz – BGB § 551",
+    "title": "§ 551 Begrenzung und Anlage von Mietsicherheiten"
+   },
+   "quote": "… so darf diese … höchstens das Dreifache der auf einen Monat entfallenden Miete ohne die als Pauschale oder als Vorauszahlung ausgewiesenen Betriebskosten betragen",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "deposit:Netherlands",
+   "claim": "For leases from 1 July 2023 a Dutch landlord may ask at most two months' bare rent as deposit.",
+   "value": {
+    "months": 2
+   },
+   "source": {
+    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/woning-huren/woning-huren-waarborgsom",
+    "publisher": "Rijksoverheid (Government of the Netherlands)",
+    "title": "Woning huren: waarborgsom"
+   },
+   "quote": "Voor contracten afgesloten vanaf 1 juli 2023 mag dit maximaal 2 maanden kale huur zijn.",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "upkeep:Belgium",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Belgium: €70 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 70,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo BE, 2022: 70",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Bulgaria",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Bulgaria: €80 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 80,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo BG, 2022: 80",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Czechia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Czechia: €140 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 140,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo CZ, 2022: 140",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Denmark",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Denmark: €300 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 300,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo DK, 2022: 300",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Germany",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Germany: €210 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 210,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo DE, 2022: 210",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Estonia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Estonia: €30 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 30,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo EE, 2022: 30",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Ireland",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Ireland: €40 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 40,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo IE, 2023: 40",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Greece",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Greece: €20 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 20,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo EL, 2023: 20",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Spain",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Spain: €110 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 110,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo ES, 2022: 110",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:France",
+   "claim": "Average household spending on maintenance and repair of the dwelling in France: €340 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 340,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo FR, 2022: 340",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Croatia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Croatia: €30 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 30,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo HR, 2023: 30",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Italy",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Italy: €150 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 150,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo IT, 2022: 150",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Cyprus",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Cyprus: €70 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 70,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo CY, 2022: 70",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Latvia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Latvia: €40 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 40,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo LV, 2022: 40",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Lithuania",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Lithuania: €240 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 240,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo LT, 2023: 240",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Luxembourg",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Luxembourg: €740 per person a year (2024).",
+   "value": {
+    "perCapitaYear": 740,
+    "year": 2024
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo LU, 2024: 740",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Hungary",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Hungary: €30 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 30,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo HU, 2022: 30",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Malta",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Malta: €50 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 50,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo MT, 2023: 50",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Netherlands",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Netherlands: €100 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 100,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo NL, 2022: 100",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Austria",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Austria: €290 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 290,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo AT, 2022: 290",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Poland",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Poland: €460 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 460,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo PL, 2023: 460",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Portugal",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Portugal: €30 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 30,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo PT, 2022: 30",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Romania",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Romania: €90 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 90,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo RO, 2022: 90",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Slovenia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Slovenia: €60 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 60,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo SI, 2022: 60",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Slovakia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Slovakia: €150 per person a year (2024).",
+   "value": {
+    "perCapitaYear": 150,
+    "year": 2024
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo SK, 2024: 150",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Finland",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Finland: €40 per person a year (2024).",
+   "value": {
+    "perCapitaYear": 40,
+    "year": 2024
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo FI, 2024: 40",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Sweden",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Sweden: €120 per person a year (2022).",
+   "value": {
+    "perCapitaYear": 120,
+    "year": 2022
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo SE, 2022: 120",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Iceland",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Iceland: €320 per person a year (2025).",
+   "value": {
+    "perCapitaYear": 320,
+    "year": 2025
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo IS, 2025: 320",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Norway",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Norway: €40 per person a year (2021).",
+   "value": {
+    "perCapitaYear": 40,
+    "year": 2021
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo NO, 2021: 40",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:North Macedonia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in North Macedonia: €30 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 30,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo MK, 2023: 30",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Albania",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Albania: €130 per person a year (2024).",
+   "value": {
+    "perCapitaYear": 130,
+    "year": 2024
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo AL, 2024: 130",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "upkeep:Serbia",
+   "claim": "Average household spending on maintenance and repair of the dwelling in Serbia: €60 per person a year (2023).",
+   "value": {
+    "perCapitaYear": 60,
+    "year": 2023
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "Final consumption expenditure of households by consumption purpose (nama_10_co3_p3), CP043"
+   },
+   "quote": "nama_10_co3_p3, unit CP_EUR_HAB, coicop CP043 (maintenance and repair of the dwelling), geo RS, 2023: 60",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  }
+ ]
+}

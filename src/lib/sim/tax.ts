@@ -224,6 +224,10 @@ export interface ApproxTax {
   deductionPhaseOut?: { above: number; cap: number; divisor: number };
   /** expense allowance from the base (e.g. FR 10%) */
   deductionPct?: number;
+  /** cap on the deductionPct amount, same currency (e.g. TH 50% up to THB 100,000) */
+  deductionPctCap?: number;
+  /** tax rebate up to `max` when the taxable base does not exceed `income` (e.g. IN) */
+  rebateUpTo?: { income: number; max: number };
   /** tax bands: [upper limit EUR/year, rate] */
   brackets: [number, number][];
   /** tax credit, EUR/year */
@@ -232,15 +236,58 @@ export interface ApproxTax {
   surcharge?: number;
 }
 
+/**
+ * Net pay from Eurostat's tax and social contributions for a single person at 50–167% of the average wage
+ * (earn_nt_net). Linear between the published points; below the lowest point the same share as there,
+ * above the highest the marginal rate between the last two points.
+ */
+export function eurostatNetAnnual(grossAnnual: number, points: [number, number, number][]): NetResult {
+  const g = points.map((p) => p[0]);
+  const at = (i: number) => ({ tax: points[i][1], social: points[i][2] });
+  let tax: number, social: number;
+  if (grossAnnual <= g[0]) {
+    const k = grossAnnual / g[0]; tax = at(0).tax * k; social = at(0).social * k;
+  } else if (grossAnnual >= g[g.length - 1]) {
+    const n = g.length - 1, span = g[n] - g[n - 1], extra = grossAnnual - g[n];
+    tax = at(n).tax + ((at(n).tax - at(n - 1).tax) / span) * extra;
+    social = at(n).social + ((at(n).social - at(n - 1).social) / span) * extra;
+  } else {
+    const i = g.findIndex((x) => x >= grossAnnual) - 1, k = (grossAnnual - g[i]) / (g[i + 1] - g[i]);
+    tax = at(i).tax + (at(i + 1).tax - at(i).tax) * k;
+    social = at(i).social + (at(i + 1).social - at(i).social) * k;
+  }
+  return { gross: grossAnnual, tax, social, net: grossAnnual - tax - social, reliefs: [] };
+}
+
 export function approxNetAnnual(grossAnnual: number, t: ApproxTax): NetResult {
   const social = progressive(grossAnnual, t.ssc);
   const share = t.sscDeductible === undefined || t.sscDeductible === true ? 1 : t.sscDeductible === false ? 0 : t.sscDeductible;
-  let base = (grossAnnual - social * share) * (1 - (t.deductionPct ?? 0));
+  let base = grossAnnual - social * share;
+  base -= Math.min(base * (t.deductionPct ?? 0), t.deductionPctCap ?? Infinity);
   let deduction = t.deduction ?? 0;
   const po = t.deductionPhaseOut;
   if (po && base > po.above) deduction = Math.max(0, po.cap - base / po.divisor);
   base -= deduction;
   let tax = Math.max(0, progressive(Math.max(0, base), t.brackets) - (t.credit ?? 0));
+  if (t.rebateUpTo && base <= t.rebateUpTo.income) tax = Math.max(0, tax - t.rebateUpTo.max);
   tax *= 1 + (t.surcharge ?? 0);
   return { gross: grossAnnual, tax, social, net: grossAnnual - social - tax, reliefs: [] };
+}
+
+/** Band limits from JSON: null = no upper limit. */
+const bands = (b: unknown): [number, number][] => (b as [number | null, number][]).map(([l, r]) => [l ?? Infinity, r]);
+
+/**
+ * Net pay from a sourced tax fact (src/data/facts/tax.json), in EUR.
+ * The gross is converted to local currency with the fact's exchange rate, taxed there, and converted back.
+ */
+export function factNetAnnual(grossEur: number, v: { kind: string; fxPerEur: number; points?: [number, number, number][]; rules?: Record<string, unknown> }): NetResult {
+  const fx = v.fxPerEur, local = grossEur * fx;
+  let r: NetResult;
+  if (v.kind === "points") r = eurostatNetAnnual(local, v.points!);
+  else {
+    const t = v.rules as unknown as ApproxTax;
+    r = approxNetAnnual(local, { ...t, ssc: bands(t.ssc), brackets: bands(t.brackets) });
+  }
+  return { gross: grossEur, tax: r.tax / fx, social: r.social / fx, net: r.net / fx, reliefs: [] };
 }

@@ -2,10 +2,11 @@ import {
   ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, PLI_CATS, PLI_SRC,
   type CostCat, type Grade, type LiveCityId,
 } from "../data/cities";
+import { AVG_WAGE } from "../data/eurostat";
 import type { Profile } from "./profile";
-import { distanceKm, tripCostKm } from "../data/fun";
 import { HIDDEN_ITEMS, hiddenAmount, itemApplies, type HiddenAmount, type HiddenItem } from "../data/hidden";
-import { approxNetAnnual, atNetAnnual, deNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
+import { approxNetAnnual, atNetAnnual, deNetAnnual, factNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
+import { fact, TAX_BY_ISO } from "../facts";
 
 export type Scenario = "opt" | "real" | "pess";
 export const MONTHS = 60;
@@ -24,11 +25,20 @@ export interface ScenarioParams {
   inflationHuEur: number;
 }
 
-export const SCENARIOS: Record<Scenario, ScenarioParams> = {
-  opt: { gapMonths: 0, salaryFactor: 1.1, doubleRentMonths: 0, rentGrowthAbroad: 0.02, wageGrowthHu: 0.06, wageGrowthAbroad: 0.05, fxDrift: 0.03, returnRate: 0.06, huReliefsEndYear: null, inflationAbroad: 0.02, inflationHuEur: 0.03 },
-  real: { gapMonths: 2, salaryFactor: 0.95, doubleRentMonths: 1, rentGrowthAbroad: 0.04, wageGrowthHu: 0.08, wageGrowthAbroad: 0.03, fxDrift: 0.01, returnRate: 0.04, huReliefsEndYear: null, inflationAbroad: 0.025, inflationHuEur: 0.035 },
-  pess: { gapMonths: 4, salaryFactor: 0.8, doubleRentMonths: 2, rentGrowthAbroad: 0.06, wageGrowthHu: 0.1, wageGrowthAbroad: 0.02, fxDrift: -0.02, returnRate: 0.02, huReliefsEndYear: 3, inflationAbroad: 0.03, inflationHuEur: 0.04 },
-};
+/**
+ * Scenarios from 10 years of Eurostat/ECB data (fact "scenarios"): realistic = average,
+ * optimistic/pessimistic = average ± one standard deviation in the direction that helps/hurts a move.
+ * No credible source was found for a job-search gap, double rent or a newcomer pay discount, so those are off.
+ */
+const SCEN = fact<{ P: Record<string, [number, number, number]>; huRentGrowth: number }>("scenarios")!.value;
+const scen = (i: 0 | 1 | 2): ScenarioParams => ({
+  gapMonths: 0, salaryFactor: 1, doubleRentMonths: 0, huReliefsEndYear: null,
+  rentGrowthAbroad: SCEN.P.rentGrowthAbroad[i], wageGrowthHu: SCEN.P.wageGrowthHu[i], wageGrowthAbroad: SCEN.P.wageGrowthAbroad[i],
+  fxDrift: SCEN.P.fxDrift[i], returnRate: SCEN.P.returnRate[i], inflationAbroad: SCEN.P.inflationAbroad[i], inflationHuEur: SCEN.P.inflationHuEur[i],
+});
+export const SCENARIOS: Record<Scenario, ScenarioParams> = { opt: scen(0), real: scen(1), pess: scen(2) };
+/** Hungarian rent growth a year: Eurostat HICP actual rentals, 10-year average. */
+const HU_RENT_GROWTH = SCEN.huRentGrowth;
 
 export type ItemId =
   | "tax" | "huRelief" | "nl30" | "double" | "move" | "gap" | "lang" | "buy" | "benefit"
@@ -112,12 +122,24 @@ const isHU = (id: LiveCityId) => id === "budapest";
 /** HUF → € for profile amounts (fixed rate) */
 export const hufToEur = (huf: number) => huf / FX_EUR_HUF;
 
-/** The "average" annual gross in a city for the profile's occupation, EUR */
+/**
+ * The "average" annual gross in a city for the profile's occupation, EUR.
+ * Non-developers: Hungary = KSH average (HUF, converted at today's rate); elsewhere the Eurostat
+ * average wage of the country, fixed in EUR, so the forint rate does not move foreign pay.
+ * No Eurostat figure → estimated multiplier × the Eurostat Hungarian average (also fixed EUR).
+ */
 export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level">) {
   const c = LIVE_CITIES[id];
   if (p.occupation === "dev") return c.devSalary[p.level];
-  return ((HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF) * c.otherFactor;
+  if (isHU(id)) return (HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF;
+  return AVG_WAGE[c.iso]?.eur ?? c.otherFactor * AVG_WAGE[LIVE_CITIES.budapest.iso].eur;
 }
+
+/** Salary source per city for non-developers */
+export const wageSrc = (id: LiveCityId) => {
+  const c = LIVE_CITIES[id], w = AVG_WAGE[c.iso];
+  return isHU(id) ? "KSH average earnings 2026" : w ? `Eurostat average wage ${w.year}` : "estimated multiplier × Eurostat HU average";
+};
 
 /** The user's monthly home spending in a category, EUR (own number or the home average) */
 export function homeSpend(p: Profile, cat: SpendCat) {
@@ -128,13 +150,29 @@ export function homeSpend(p: Profile, cat: SpendCat) {
 export const flatPrice = (id: LiveCityId, m2: number) => LIVE_CITIES[id].pricePerM2 * m2;
 
 /** Monthly housing cost with a mortgage: interest + upkeep (principal repayment stays as wealth) */
-function ownCostMonthly(price: number, month: number) {
-  const i = MORTGAGE.rate / 12, n = MORTGAGE.years * 12;
+/** Mortgage rate for the city's country: ECB (euro area) or Deloitte; otherwise the default (unsourced). */
+export function mortgageRate(id: LiveCityId) {
+  return fact<{ rate: number }>(`mortgage:${LIVE_CITIES[id].country}`)?.value.rate ?? MORTGAGE.rate;
+}
+
+/**
+ * Monthly upkeep of an owned flat: Eurostat household spending on dwelling maintenance and repair
+ * (per person, upkeep:<country>); without a sourced figure the 1%-of-price default (unsourced).
+ */
+export function upkeepMonthly(id: LiveCityId, price: number) {
+  const f = fact<{ perCapitaYear: number }>(`upkeep:${LIVE_CITIES[id].country}`);
+  return f ? f.value.perCapitaYear / 12 : (price * MORTGAGE.upkeep) / 12;
+}
+/** Legal maximum rental deposit in months (deposit:<country>); 0 = no sourced rule, nothing shown. */
+export const depositMonths = (id: LiveCityId) => fact<{ months: number }>(`deposit:${LIVE_CITIES[id].country}`)?.value.months ?? 0;
+
+function ownCostMonthly(price: number, month: number, rate = MORTGAGE.rate, upkeep = (price * MORTGAGE.upkeep) / 12) {
+  const i = rate / 12, n = MORTGAGE.years * 12;
   const L0 = price * (1 - MORTGAGE.down);
   const A = (L0 * i) / (1 - Math.pow(1 + i, -n));
   const g = Math.pow(1 + i, month);
   const bal = Math.max(0, L0 * g - (A * (g - 1)) / i);
-  return bal * i + (price * MORTGAGE.upkeep) / 12;
+  return bal * i + upkeep;
 }
 
 export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gross: number; source: CityResult["grossSource"] } {
@@ -145,7 +183,8 @@ export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gros
   if (offer) return { gross: offer, source: "offer" };
   const c = LIVE_CITIES[id];
   if (p.occupation === "dev") return { gross: c.devSalary[p.level] * sc.salaryFactor, source: "median" };
-  return { gross: mine * (c.otherFactor / LIVE_CITIES[home].otherFactor) * sc.salaryFactor, source: "estimated" };
+  // same position relative to the local average: your pay ÷ home average × destination average
+  return { gross: mine * (avgGross(id, p) / avgGross(home, p)) * sc.salaryFactor, source: "estimated" };
 }
 
 /** Partner's annual gross, EUR: their own pay at home; abroad the same job at local pay levels. 0 = no partner income. */
@@ -153,7 +192,8 @@ export function partnerGrossFor(id: LiveCityId, p: Profile, sc: ScenarioParams):
   if (!p.partner || !(p.partnerHufGross > 0)) return 0;
   const atHome = hufToEur(p.partnerHufGross * 12);
   if (id === p.home) return atHome;
-  return atHome * (LIVE_CITIES[id].otherFactor / LIVE_CITIES[p.home].otherFactor) * sc.salaryFactor;
+  const other = { occupation: "other", level: p.level } as const;
+  return atHome * (avgGross(id, other) / avgGross(p.home, other)) * sc.salaryFactor;
 }
 
 /**
@@ -161,6 +201,18 @@ export function partnerGrossFor(id: LiveCityId, p: Profile, sc: ScenarioParams):
  * first adult 1, a partner +0.5, each child +0.3.
  */
 export const householdScale = (p: Pick<Profile, "partner" | "children">) => 1 + (p.partner ? 0.5 : 0) + 0.3 * (p.children || 0);
+
+/** Sourced tax fact (Eurostat, OECD or PwC) for cities without a full tax engine. */
+export const taxFact = (id: LiveCityId) => TAX_BY_ISO.get(LIVE_CITIES[id].iso);
+/** "Eurostat net earnings 2025", "OECD Taxing Wages 2025", "PwC Worldwide Tax Summaries, reviewed …" */
+export function taxSourceLabel(id: LiveCityId) {
+  const f = taxFact(id);
+  if (!f) return undefined;
+  const pub = f.source.publisher;
+  return pub === "Eurostat" ? `Eurostat net earnings ${f.value.year} (earn_nt_net), single person`
+    : pub === "OECD" ? `OECD Taxing Wages ${f.value.year}, single person`
+    : `${pub}, reviewed ${f.sourceUpdated}${f.value.kind === "rules" && f.value.simplified ? `. ${f.value.simplified}` : ""}`;
+}
 
 function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: Toggles, fx: number, reliefs: boolean) {
   if (isHU(id)) {
@@ -173,6 +225,8 @@ function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: To
   if (id === "vienna") return atNetAnnual(gross);
   if (id === "munich" || id === "berlin") return deNetAnnual(gross, { age, children: p.children });
   if (id === "amsterdam") return nlNetAnnual(gross, { age, hasMasters: p.hasMasters, use30: isOn(t, "nl30") });
+  const tf = taxFact(id);
+  if (tf) return factNetAnnual(gross, tf.value);
   const tax = LIVE_CITIES[id].tax;
   if (!tax) throw new Error(`No tax model: ${id}`);
   return approxNetAnnual(gross, tax);
@@ -189,7 +243,7 @@ function breakdown(
   // Hungarian pay grows in HUF; in EUR less, as the forint weakens
   const wageG = hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
   const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
-  const rentG = Math.pow(1 + (hu ? 0.047 : sc.rentGrowthAbroad), month / 12);
+  const rentG = Math.pow(1 + (hu ? HU_RENT_GROWTH : sc.rentGrowthAbroad), month / 12);
 
   const grossA = gross0 * Math.pow(1 + wageG, year);
   const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
@@ -207,7 +261,7 @@ function breakdown(
 
   const m2 = p.flatM2;
   const costs = {} as Record<CostCat, number>;
-  if (p.housing === "own") costs.rent = ownCostMonthly(flatPrice(id, m2), month);
+  if (p.housing === "own") costs.rent = ownCostMonthly(flatPrice(id, m2), month, mortgageRate(id), upkeepMonthly(id, flatPrice(id, m2)) * infl);
   else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / (isHU(p.home) ? fx : FX_EUR_HUF)) * rentG;
   else costs.rent = (c.cost.rent / BASE_M2) * m2 * rentG;
   costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
@@ -219,7 +273,9 @@ function breakdown(
   }
   const adults = p.partner ? 2 : 1;
   costs.health = c.cost.health * adults * infl;
-  costs.flights = id === p.home ? 0 : ((p.tripsPerYear ?? 4) * (adults + (p.children || 0)) * tripCostKm(distanceKm(p.home, id)) * infl) / 12;
+  // trips home: average European return flight per person (fact trip-home, unverified: peak-summer study)
+  const fare = fact<{ perPersonReturn: number }>("trip-home")?.value.perPersonReturn ?? 0;
+  costs.flights = id === p.home ? 0 : ((p.tripsPerYear ?? 4) * (adults + (p.children || 0)) * fare * infl) / 12;
 
   if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
@@ -244,18 +300,15 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     const b1 = id === home ? h1 : breakdown(id, p, t, sc, 0, gross);
     const oneOffs: CityResult["oneOffs"] = [];
     if (id !== home) {
-      const km = distanceKm(home, id);
       if (p.housing === "rent" && isOn(t, "double") && sc.doubleRentMonths > 0 && isOn(t, "cost_rent"))
         oneOffs.push({ id: "double", label: `Double rent (${sc.doubleRentMonths} mo)`, amount: b1.costs.rent * sc.doubleRentMonths });
       if (p.housing === "own" && isOn(t, "buy"))
         oneOffs.push({ id: "buy", label: "Home purchase costs (transfer tax, agent)", amount: flatPrice(id, p.flatM2) * LIVE_CITIES[id].buyCost });
-      if (isOn(t, "move")) oneOffs.push({ id: "move", label: "Moving", amount: km > 2500 ? 4500 : 2000 });
       if (isOn(t, "gap") && sc.gapMonths > 0)
         oneOffs.push({ id: "gap", label: `Job-search gap (${sc.gapMonths} mo)`, amount: h1.net * sc.gapMonths });
-      const lang = LIVE_CITIES[id].lang;
-      const level = lang ? (p[lang] ?? "basic") : "good";
-      if (isOn(t, "lang") && level !== "good" && lang !== LIVE_CITIES[home].lang)
-        oneOffs.push({ id: "lang", label: level === "none" ? "Language course (0 → B1)" : "Language course (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
+      const moving = fact<{ amount: number }>("one-off:moving")?.value.amount;
+      if (moving && isOn(t, "move")) oneOffs.push({ id: "move", label: "Moving (removal price guide, unverified)", amount: moving });
+      // language course: no credible source found, so it is not counted
       for (const l of hiddenLines(id, p, t, b1.tax)) if (l.once > 0) oneOffs.push({ id: `hid_${l.item.id}`, label: l.item.label, amount: l.once });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
@@ -270,7 +323,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       id, grossAnnual: gross, grossSource: source,
       month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
-      deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * 3,
+      deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * depositMonths(id),
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,
     };
   }
@@ -355,10 +408,19 @@ export function itemsFor(id: LiveCityId, p: Profile, res: SimResult): (CalcItem 
         amount = `${eur(c.month1.costs[cat])}/mo (${hn}: ${eur(bp.month1.costs[cat])})`;
       }
     }
+    // sourced housing facts first (rent, transfer tax)
+    const rentF = fact(`rent:${id}`);
+    if (it.id === "cost_rent" && rentF && p.housing !== "own")
+      return { ...it, amount, applicable, grade: "B" as Grade, src: `${rentF.source.publisher}: ${(rentF.value as { basis: string }).basis} (checked ${rentF.checked})` };
+    const ttF = fact(`transfer-tax:${LIVE_CITIES[id].country}`);
+    if (it.id === "buy" && ttF) return { ...it, amount, applicable, grade: "B" as Grade, src: `Transfer tax: ${ttF.source.publisher}` };
     // for non-precise cities the source and grade differ per city
     const lc = LIVE_CITIES[id];
     if (lc.approx) {
       const v = lc.verified;
+      const tl = id !== "berlin" ? taxSourceLabel(id) : undefined;
+      if (it.id === "tax" && tl)
+        return { ...it, amount, applicable, grade: (taxFact(id)!.source.publisher === "PwC Worldwide Tax Summaries" ? "B" : "A") as Grade, src: tl };
       if (it.id === "tax")
         return { ...it, amount, applicable, ...(v ? v.tax : lc.mock
           ? { grade: "D" as Grade, src: "Demo: rounded effective tax rate, not a real calculation" }
