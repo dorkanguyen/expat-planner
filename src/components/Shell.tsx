@@ -41,7 +41,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <X size={18} />
               </button>
             </div>
-            <div className="-mt-16 px-5 pb-36 pt-8 md:-mt-20 md:px-12 md:pt-12">{children}</div>
+            <div className="-mt-16 px-5 pb-36 pt-8 md:-mt-20 md:px-10 md:pb-28 md:pt-9">{children}</div>
           </section>
         </>
       )}

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, CircleAlert, FileUp, Home, MapPin, RotateCcw, Search, Sparkles, Undo2 } from "lucide-react";
+import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
@@ -9,6 +9,7 @@ import { avgGross, BASE_M2, grossFor, partnerGrossFor, SCENARIOS, SPEND_CATS, ty
 import { eur, huf } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork } from "@/lib/visa";
 import { WeightsEditor } from "@/components/Weights";
+import { Modal } from "@/components/ui";
 
 /* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
@@ -58,195 +59,153 @@ export function ProfileView() {
   };
   const changedNames = FIELD_NAMES.filter(([k]) => changed.has(k)).map(([, n]) => n);
 
+  const [more, setMore] = useState(false);
   const avgMonthly = avgGross(profile.home, profile) / 12;
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
   const work = rightToWork(profile);
   const nat = nationalityOf(profile);
+  const there = LIVE_CITIES[profile.targetCity];
 
   return (
-    <div className="flex flex-col gap-7">
-      <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
-        <div className="max-w-[720px]">
+    <div className="flex flex-col gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 pr-12 md:pr-14">
+        <div className="min-w-0">
           <span className="label">Profile</span>
-          <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[44px]">This is you. Or close to it.</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-fg-2 md:text-[16px]">
-            We start from a typical person {home.inName}. Change anything by hand, or let the AI read your CV.
-          </p>
+          <h1 className="mt-1.5 text-[26px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[34px]">This is you. Or close to it.</h1>
+          <p className="mt-1.5 text-[14px] text-fg-2">We start from a typical person {home.inName}. Change anything by hand, or let the AI read your CV.</p>
         </div>
-        <button type="button" onClick={() => { setProfile({ ...DEFAULT_PROFILE, home: profile.home, targetCity: profile.targetCity }); setChanged(new Set()); setUndo(null); setProfileSource("demo"); }}
-          className="btn-ghost"><RotateCcw size={15} aria-hidden />Start from a typical person</button>
+        {changedNames.length > 0 ? (
+          <div className="pop-in flex max-w-[560px] flex-wrap items-center gap-x-3 gap-y-2 rounded-[16px] border border-acc/35 bg-acc/[0.05] px-3.5 py-2">
+            <p className="min-w-0 flex-1 text-[13px] leading-snug"><b>The AI changed {changedNames.length}:</b> <span className="text-fg-2">{changedNames.join(", ")}</span></p>
+            {undo && <button type="button" onClick={() => { setProfile(undo); setUndo(null); setChanged(new Set()); }} className="btn-ghost h-9"><Undo2 size={14} aria-hidden />Undo</button>}
+            <button type="button" onClick={() => { setChanged(new Set()); setUndo(null); }} className="btn-acc h-9">Keep</button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setMore(true)} className="btn-ghost"><SlidersHorizontal size={15} aria-hidden />Spending &amp; priorities</button>
+            <button type="button" onClick={() => { setProfile({ ...DEFAULT_PROFILE, home: profile.home, targetCity: profile.targetCity }); setChanged(new Set()); setUndo(null); setProfileSource("demo"); }}
+              className="btn-ghost"><RotateCcw size={15} aria-hidden />Typical person</button>
+          </div>
+        )}
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.3fr)] lg:items-start">
-        <AiCard onResult={applyAi} />
+      <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-stretch">
+        <AiCard onResult={applyAi} questions={changedNames.length > 0 ? questions : []} />
 
-        <section aria-label="Your details" className="flex flex-col gap-5">
-          {changedNames.length > 0 && (
-            <div className="pop-in flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-acc/35 bg-acc/[0.05] px-4 py-3">
-              <p className="text-[14px]">
-                <b>The AI changed {changedNames.length} {changedNames.length === 1 ? "field" : "fields"}:</b>{" "}
-                <span className="text-fg-2">{changedNames.join(", ")}.</span>
-              </p>
-              <div className="flex gap-2">
-                {undo && <button type="button" onClick={() => { setProfile(undo); setUndo(null); setChanged(new Set()); }} className="btn-ghost"><Undo2 size={15} aria-hidden />Undo</button>}
-                <button type="button" onClick={() => { setChanged(new Set()); setUndo(null); }} className="btn-acc">Keep changes</button>
-              </div>
-            </div>
-          )}
-          {questions.length > 0 && changedNames.length > 0 && (
-            <p className="text-[13.5px] text-fg-2"><b className="text-fg">Worth adding:</b> {questions.join(" ")}</p>
-          )}
+        <section aria-label="Your details" className="grid grid-cols-2 content-start gap-2.5 md:grid-cols-4">
+          <div className="glass relative z-20 col-span-2 rounded-[16px]">
+            <CityCombo label="From" icon={Home} value={profile.home} placeholder="Start typing…"
+              onPick={(id) => id && set({ home: id, targetCity: id === profile.targetCity ? (id === "vienna" ? "budapest" : "vienna") : profile.targetCity })} />
+          </div>
+          <div className={`glass relative z-10 col-span-2 rounded-[16px] ${hot("targetCity") ? "ring-1 ring-acc" : ""}`}>
+            <CityCombo label="To" icon={Search} value={profile.targetCity} exclude={profile.home} placeholder="Start typing…"
+              onPick={(id) => { if (id) { set({ targetCity: id }); setCity(id); } }} />
+          </div>
 
-          <Group title="Your move">
-            <Card label="From" hot={false}>
-              <div className="glass relative z-20 rounded-[16px]">
-                <CityCombo label="From" icon={Home} value={profile.home} placeholder="Start typing…"
-                  onPick={(id) => id && set({ home: id, targetCity: id === profile.targetCity ? (id === "vienna" ? "budapest" : "vienna") : profile.targetCity })} />
-              </div>
-            </Card>
-            <Card label="To" hot={hot("targetCity")}>
-              <div className="glass relative z-10 rounded-[16px]">
-                <CityCombo label="To" icon={Search} value={profile.targetCity} exclude={profile.home} placeholder="Start typing…"
-                  onPick={(id) => { if (id) { set({ targetCity: id }); setCity(id); } }} />
-              </div>
-            </Card>
-          </Group>
-
-          <Group title="You">
-            <Card label="Age" hot={hot("age")}>
-              <NumInput value={profile.age} max={80} onChange={(v) => set({ age: v })} aria="Age" />
-            </Card>
-            <Card label="Citizenship" hot={hot("nationality")}>
-              <Select value={nat} onChange={(v) => set({ nationality: v === home.country ? "" : v })} aria="Citizenship"
-                options={NATIONALITIES.map((n) => [n, n])} />
-            </Card>
-            <Card label="Highest education" hot={hot("education")}>
-              <Select value={profile.education} onChange={(v) => set({ education: v as Profile["education"], hasMasters: isMastersOrUp(v as Profile["education"]) })} aria="Highest education"
-                options={EDUCATION} />
-            </Card>
-          </Group>
-
-          <Group title="Family">
-            <Card label="Children" hot={hot("children", "isMother")}>
-              <Select value={String(Math.min(profile.children, 4))} onChange={(v) => set({ children: Number(v), isMother: Number(v) ? profile.isMother : false })} aria="Children"
-                options={[["0", "None"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4 or more"]]} />
-              {profile.children > 0 && profile.home === "budapest" && (
-                <label className="mt-2 flex items-center gap-2 text-[13px] text-fg-2">
-                  <input type="checkbox" checked={profile.isMother} onChange={(e) => set({ isMother: e.target.checked })} className="h-4 w-4 accent-[var(--color-acc)]" />
-                  I’m their mother (Hungarian tax relief)
-                </label>
-              )}
-            </Card>
-            <Card label="Partner" hot={hot("partner")}>
-              <Select value={profile.partner ? "yes" : "no"} onChange={(v) => set({ partner: v === "yes" })} aria="Partner"
-                options={[["no", "Moving alone"], ["yes", "Moving with a partner"]]} />
-            </Card>
-            {profile.partner && (
-              <Card label={`Partner’s gross salary a month (${m.unit})`} hot={hot("partnerHufGross")}>
-                <NumInput value={profile.partnerHufGross > 0 ? m.show(profile.partnerHufGross) : null} aria="Partner’s gross salary a month"
-                  placeholder="0 (not working)" onChange={(v) => set({ partnerHufGross: m.store(v) })} />
-                <span className="text-[12px] text-dim">
-                  {profile.partnerHufGross > 0
-                    ? <>{LIVE_CITIES[profile.targetCity].inName} we assume the same job at local pay: about {m.fmt(partnerGrossFor(profile.targetCity, profile, SCENARIOS.real) / 12)} a month.</>
-                    : "Leave empty if your partner won’t work at first."}
-                </span>
-              </Card>
-            )}
-            <p className="text-[12.5px] leading-relaxed text-dim sm:col-span-2">
-              Living costs grow with the household: a partner adds half of one person’s basket, each child 30% (the OECD scale). Trips home are counted for everyone.
-            </p>
-          </Group>
-
-          <Group title="Work">
-            <Card label="Job" hot={hot("occupation", "occupationLabel")}>
-              <input value={profile.occupationLabel} aria-label="Job title" placeholder="e.g. nurse, teacher"
-                onChange={(e) => set({ occupationLabel: e.target.value })} className={INPUT} />
-              <label className="mt-2 flex items-center gap-2 text-[13px] text-fg-2">
-                <input type="checkbox" checked={profile.occupation === "dev"} className="h-4 w-4 accent-[var(--color-acc)]"
-                  onChange={(e) => set(e.target.checked ? { occupation: "dev", occupationLabel: devLabel(profile.level) } : { occupation: "other", occupationLabel: "average employee" })} />
-                Software developer (uses developer salary data)
+          <Card label="Age" hot={hot("age")}>
+            <NumInput value={profile.age} max={80} onChange={(v) => set({ age: v })} aria="Age" />
+          </Card>
+          <Card label="Citizenship" hot={hot("nationality")}>
+            <Select value={nat} onChange={(v) => set({ nationality: v === home.country ? "" : v })} aria="Citizenship" options={NATIONALITIES.map((n) => [n, n])} />
+          </Card>
+          <Card label="Highest education" hot={hot("education")}>
+            <Select value={profile.education} onChange={(v) => set({ education: v as Profile["education"], hasMasters: isMastersOrUp(v as Profile["education"]) })} aria="Highest education" options={EDUCATION} />
+          </Card>
+          <Card label="Children" hot={hot("children", "isMother")}
+            right={profile.children > 0 && profile.home === "budapest" ? (
+              <label className="flex items-center gap-1 text-[11px]" title="Hungarian tax relief for mothers">
+                <input type="checkbox" checked={profile.isMother} onChange={(e) => set({ isMother: e.target.checked })} className="h-3.5 w-3.5 accent-[var(--color-acc)]" />mum
               </label>
-            </Card>
-            <Card label="Experience" hot={hot("level")}>
-              <Select value={profile.level} aria="Experience"
-                onChange={(v) => { const level = v as Profile["level"]; set({ level, occupationLabel: profile.occupation === "dev" ? devLabel(level) : profile.occupationLabel }); }}
-                options={[["junior", "Junior · 0–2 yrs"], ["mid", "Mid · 3–5 yrs"], ["senior", "Senior · 6+ yrs"]]} />
-            </Card>
-            <Card label={`Gross salary a month (${m.unit})`} hot={hot("huGrossMonthly", "salaryAuto")}>
-              <NumInput value={profile.salaryAuto ? null : m.show(profile.huGrossMonthly)} aria="Gross salary a month"
-                placeholder={`${m.fromEur(avgMonthly).toLocaleString("en-GB")} (average)`}
-                onChange={(v) => set(v > 0 ? { salaryAuto: false, huGrossMonthly: m.store(v) } : { salaryAuto: true })} />
-              <AvgReset on={!profile.salaryAuto} onReset={() => set({ salaryAuto: true })} />
-            </Card>
-            <OfferCard id={profile.targetCity} hot={hot("offers")} />
-          </Group>
+            ) : null}>
+            <Select value={String(Math.min(profile.children, 4))} onChange={(v) => set({ children: Number(v), isMother: Number(v) ? profile.isMother : false })} aria="Children"
+              options={[["0", "None"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4 or more"]]} />
+          </Card>
 
-          <Group title="Money and home">
-            <Card label={`Savings (${m.unit})`} hot={hot("savingsHuf")}>
-              <NumInput value={m.show(profile.savingsHuf)} aria="Savings" onChange={(v) => set({ savingsHuf: m.store(v) })} />
+          <Card label="Partner" hot={hot("partner")}>
+            <Select value={profile.partner ? "yes" : "no"} onChange={(v) => set({ partner: v === "yes" })} aria="Partner"
+              options={[["no", "Moving alone"], ["yes", "With a partner"]]} />
+          </Card>
+          <Card label={`Partner’s gross / mo (${m.unit})`} hot={hot("partnerHufGross")} off={!profile.partner}
+            title={profile.partner && profile.partnerHufGross > 0 ? `${there.inName} we assume the same job at local pay: about ${m.fmt(partnerGrossFor(profile.targetCity, profile, SCENARIOS.real) / 12)} a month` : undefined}>
+            {profile.partner
+              ? <NumInput value={profile.partnerHufGross > 0 ? m.show(profile.partnerHufGross) : null} aria="Partner’s gross salary a month" placeholder="0 = not working" onChange={(v) => set({ partnerHufGross: m.store(v) })} />
+              : <span className="text-[15px] text-faint">no partner</span>}
+          </Card>
+          {(["english", "german"] as const).map((lang) => (
+            <Card key={lang} label={lang === "english" ? "English" : "German"} hot={hot(lang)}>
+              <Select value={profile[lang]} onChange={(v) => set({ [lang]: v } as Patch)} aria={lang === "english" ? "English level" : "German level"}
+                options={[["none", "None"], ["basic", "Basic (A2–B1)"], ["good", "Good (B2+)"]]} />
             </Card>
-            <Card label="Home" hot={hot("housing")}>
-              <Select value={profile.housing} onChange={(v) => set({ housing: v as Profile["housing"] })} aria="Home"
-                options={[["rent", "Renting"], ["own", "Own flat"]]} />
-            </Card>
-            <Card label="Flat size (m²)" hot={hot("flatM2")}>
-              <NumInput value={profile.flatM2} max={250} aria="Flat size in square metres" onChange={(v) => set({ flatM2: v })} />
-            </Card>
-            {profile.housing === "rent" && (
-              <Card label={`Rent a month (${m.unit})`} hot={hot("huRentMonthly")}>
-                <NumInput value={profile.huRentMonthly > 0 ? m.show(profile.huRentMonthly) : null} aria="Rent a month"
-                  placeholder={`${m.fromEur(avgRent).toLocaleString("en-GB")} (average)`}
-                  onChange={(v) => set({ huRentMonthly: v > 0 ? m.store(v) : 0 })} />
-                <AvgReset on={profile.huRentMonthly > 0} onReset={() => set({ huRentMonthly: 0 })} />
-              </Card>
-            )}
-          </Group>
+          ))}
 
-          <Group title="Languages and trips">
-            {(["english", "german"] as const).map((lang) => (
-              <Card key={lang} label={lang === "english" ? "English" : "German"} hot={hot(lang)}>
-                <Select value={profile[lang]} onChange={(v) => set({ [lang]: v } as Patch)} aria={lang === "english" ? "English level" : "German level"}
-                  options={[["none", "None"], ["basic", "Basic (A2–B1)"], ["good", "Good (B2+)"]]} />
-              </Card>
-            ))}
-            <Card label="Trips home a year" hot={hot("tripsPerYear")}>
-              <NumInput value={profile.tripsPerYear} max={52} aria="Trips home a year" onChange={(v) => set({ tripsPerYear: v })} />
-            </Card>
-          </Group>
+          <Card label="Job" hot={hot("occupation", "occupationLabel")}
+            right={<label className="flex items-center gap-1 text-[11px]" title="Use software developer salary data">
+              <input type="checkbox" checked={profile.occupation === "dev"} className="h-3.5 w-3.5 accent-[var(--color-acc)]"
+                onChange={(e) => set(e.target.checked ? { occupation: "dev", occupationLabel: devLabel(profile.level) } : { occupation: "other", occupationLabel: "average employee" })} />dev
+            </label>}>
+            <input value={profile.occupationLabel} aria-label="Job title" placeholder="e.g. nurse" onChange={(e) => set({ occupationLabel: e.target.value })} className={INPUT} />
+          </Card>
+          <Card label="Experience" hot={hot("level")}>
+            <Select value={profile.level} aria="Experience"
+              onChange={(v) => { const level = v as Profile["level"]; set({ level, occupationLabel: profile.occupation === "dev" ? devLabel(level) : profile.occupationLabel }); }}
+              options={[["junior", "Junior · 0–2 yrs"], ["mid", "Mid · 3–5 yrs"], ["senior", "Senior · 6+ yrs"]]} />
+          </Card>
+          <Card label={`Gross / mo (${m.unit})`} hot={hot("huGrossMonthly", "salaryAuto")} right={<AvgReset on={!profile.salaryAuto} onReset={() => set({ salaryAuto: true })} />}>
+            <NumInput value={profile.salaryAuto ? null : m.show(profile.huGrossMonthly)} aria="Gross salary a month"
+              placeholder={`${m.fromEur(avgMonthly).toLocaleString("en-GB")} avg`}
+              onChange={(v) => set(v > 0 ? { salaryAuto: false, huGrossMonthly: m.store(v) } : { salaryAuto: true })} />
+          </Card>
+          <OfferCard id={profile.targetCity} hot={hot("offers")} />
 
-          <div className={`flex items-start gap-3 rounded-[20px] border p-4 md:p-5 ${work.ok ? "border-acc/30 bg-acc/[0.04]" : "border-behind/40 bg-behind/[0.06]"} ${hot("hasWorkPermit") ? "ring-1 ring-acc" : ""}`}>
-            {work.ok ? <BadgeCheck size={22} className="mt-0.5 shrink-0 text-acc" aria-hidden /> : <CircleAlert size={22} className="mt-0.5 shrink-0 text-behind" aria-hidden />}
-            <div className="flex flex-col gap-2">
-              <span className="label">Right to work {LIVE_CITIES[profile.targetCity].inName}</span>
-              <p className="text-[15.5px] leading-relaxed">{work.text}</p>
+          <Card label={`Savings (${m.unit})`} hot={hot("savingsHuf")}>
+            <NumInput value={m.show(profile.savingsHuf)} aria="Savings" onChange={(v) => set({ savingsHuf: m.store(v) })} />
+          </Card>
+          <Card label="Home" hot={hot("housing")}>
+            <Select value={profile.housing} onChange={(v) => set({ housing: v as Profile["housing"] })} aria="Home" options={[["rent", "Renting"], ["own", "Own flat"]]} />
+          </Card>
+          <Card label="Flat size (m²)" hot={hot("flatM2")}>
+            <NumInput value={profile.flatM2} max={250} aria="Flat size in square metres" onChange={(v) => set({ flatM2: v })} />
+          </Card>
+          <Card label={`Rent / mo (${m.unit})`} hot={hot("huRentMonthly")} off={profile.housing !== "rent"}
+            right={<AvgReset on={profile.housing === "rent" && profile.huRentMonthly > 0} onReset={() => set({ huRentMonthly: 0 })} />}>
+            {profile.housing === "rent"
+              ? <NumInput value={profile.huRentMonthly > 0 ? m.show(profile.huRentMonthly) : null} aria="Rent a month"
+                  placeholder={`${m.fromEur(avgRent).toLocaleString("en-GB")} avg`} onChange={(v) => set({ huRentMonthly: v > 0 ? m.store(v) : 0 })} />
+              : <span className="text-[15px] text-faint">you own it</span>}
+          </Card>
+
+          <Card label="Trips home / year" hot={hot("tripsPerYear")}>
+            <NumInput value={profile.tripsPerYear} max={52} aria="Trips home a year" onChange={(v) => set({ tripsPerYear: v })} />
+          </Card>
+          <div className={`col-span-1 flex items-center gap-3 rounded-[14px] border px-3.5 py-2.5 md:col-span-3 ${work.ok ? "border-acc/30 bg-acc/[0.04]" : "border-behind/40 bg-behind/[0.06]"} ${hot("hasWorkPermit") ? "ring-1 ring-acc" : ""}`}>
+            {work.ok ? <BadgeCheck size={20} className="shrink-0 text-acc" aria-hidden /> : <CircleAlert size={20} className="shrink-0 text-behind" aria-hidden />}
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] leading-snug" title="A quick guide, not legal advice. Check the official immigration site before you move.">
+                <b>Right to work {there.inName}:</b> {work.text}
+              </p>
               {(work.kind === "visa" || work.kind === "permit") && (
-                <label className="flex items-center gap-2 text-[13px] text-fg-2">
-                  <input type="checkbox" checked={profile.hasWorkPermit} onChange={(e) => set({ hasWorkPermit: e.target.checked })} className="h-4 w-4 accent-[var(--color-acc)]" />
+                <label className="mt-1 flex items-center gap-1.5 text-[12px] text-fg-2">
+                  <input type="checkbox" checked={profile.hasWorkPermit} onChange={(e) => set({ hasWorkPermit: e.target.checked })} className="h-3.5 w-3.5 accent-[var(--color-acc)]" />
                   I already have a work permit there
                 </label>
               )}
-              <span className="text-[12px] text-dim">A quick guide, not legal advice. Check the official immigration site before you move.</span>
             </div>
           </div>
         </section>
       </div>
 
-      <details className="tile group p-5 md:p-7">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-semibold">
-          More details: spending and priorities
-          <span className="text-[13px] font-normal text-dim group-open:hidden">optional</span>
-        </summary>
-        <div className="mt-6 flex flex-col gap-10">
+      <Modal open={more} onClose={() => setMore(false)} title="Spending and priorities" width={900}>
+        <div className="flex flex-col gap-8">
           <div>
-            <p className="mb-5 text-[14px] text-fg-2">Leave these and we use the average basket {home.inName}. Elsewhere, the same lifestyle at local prices.</p>
+            <p className="mb-4 text-[14px] text-fg-2">Leave these and we use the average basket {home.inName}, grown for your household. Elsewhere, the same lifestyle at local prices.</p>
             <SpendFields />
           </div>
           <div>
-            <p className="mb-5 text-[14px] text-fg-2">What matters most to you? These weights build your overall life score.</p>
+            <p className="mb-4 text-[14px] text-fg-2">What matters most to you? These weights build your overall life score.</p>
             <WeightsEditor compact />
           </div>
         </div>
-      </details>
+      </Modal>
     </div>
   );
 }
@@ -255,7 +214,7 @@ export function ProfileView() {
 
 const MAX_MB = 5;
 
-function AiCard({ onResult }: { onResult: (r: AiResult) => void }) {
+function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; questions: string[] }) {
   const { sentence, setSentence } = useApp();
   const [busy, setBusy] = useState<null | "cv" | "text">(null);
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
@@ -295,65 +254,60 @@ function AiCard({ onResult }: { onResult: (r: AiResult) => void }) {
 
   return (
     <section aria-label="Fill in your profile with AI"
-      className="flex flex-col gap-5 rounded-[26px] border border-acc/40 bg-[linear-gradient(160deg,rgba(200,255,46,0.08),rgba(200,255,46,0.01)_55%)] p-5 md:p-7 lg:sticky lg:top-4">
-      <span className="flex items-center gap-2 text-[13.5px] font-semibold text-acc"><Sparkles size={17} aria-hidden />Fill it in with AI</span>
-      <h2 className="text-[24px] font-semibold leading-[1.12] tracking-[-0.02em] md:text-[28px]">Drop your CV. The AI fills in your profile in seconds.</h2>
+      className="flex flex-col gap-3 rounded-[22px] border border-acc/40 bg-[linear-gradient(160deg,rgba(200,255,46,0.08),rgba(200,255,46,0.01)_55%)] p-4 md:p-5">
+      <span className="flex items-center gap-2 text-[12.5px] font-semibold text-acc"><Sparkles size={15} aria-hidden />Fill it in with AI</span>
+      <h2 className="text-[19px] font-semibold leading-[1.15] tracking-[-0.02em]">Drop your CV. The AI fills in your profile in seconds.</h2>
 
       <label
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) readFile(f); }}
-        className={`flex min-h-[170px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[20px] border-[1.5px] border-dashed px-4 text-center transition-colors ${
+        className={`flex min-h-[92px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[16px] border-[1.5px] border-dashed px-4 text-center transition-colors ${
           over ? "border-acc bg-acc/[0.1]" : "border-acc/45 bg-acc/[0.03] hover:bg-acc/[0.06]"}`}>
-        <FileUp size={30} strokeWidth={1.7} className={`text-acc ${busy === "cv" ? "animate-pulse" : ""}`} aria-hidden />
-        <span className="text-[17px] font-semibold">{busy === "cv" ? "Reading your CV…" : "Drop your CV here"}</span>
-        <span className="text-[13px] text-fg-2">PDF or text, up to {MAX_MB} MB · or click to choose</span>
+        <FileUp size={24} strokeWidth={1.7} className={`text-acc ${busy === "cv" ? "animate-pulse" : ""}`} aria-hidden />
+        <span className="text-[15px] font-semibold">{busy === "cv" ? "Reading your CV…" : "Drop your CV here"}</span>
+        <span className="text-[11.5px] text-fg-2">PDF or text · up to {MAX_MB} MB · we don’t store it</span>
         <input ref={fileRef} type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" className="sr-only" disabled={busy !== null}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f); e.target.value = ""; }} />
       </label>
 
-      <div className="flex items-center gap-3 text-[12px] text-dim"><span className="h-px flex-1 bg-white/10" />or<span className="h-px flex-1 bg-white/10" /></div>
-
-      <form onSubmit={(e) => { e.preventDefault(); if (sentence.trim()) call({ text: sentence }, "text"); }} className="flex flex-col gap-3">
-        <label htmlFor="about" className="text-[13.5px] text-fg-2">Describe yourself in a sentence or two</label>
-        <textarea id="about" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
-          placeholder="e.g. 29, nurse, Hungarian, 2 kids, my husband earns 500k HUF, good English"
-          className="w-full resize-none rounded-[14px] border border-edge bg-bg/70 p-3 text-[15px] leading-relaxed outline-none placeholder:text-faint focus:border-acc" />
-        <div className="flex flex-wrap items-center gap-2">
+      <form onSubmit={(e) => { e.preventDefault(); if (sentence.trim()) call({ text: sentence }, "text"); }} className="flex flex-col gap-2">
+        <label htmlFor="about" className="text-[12.5px] text-fg-2">Or describe yourself in a sentence or two</label>
+        <div className="relative">
+          <textarea id="about" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
+            placeholder="e.g. 29, nurse, Hungarian, 2 kids, my husband earns 500k HUF, good English"
+            className="w-full resize-none rounded-[12px] border border-edge bg-bg/70 px-3 pb-11 pt-2 text-[13px] leading-snug outline-none placeholder:text-faint focus:border-acc" />
+          <button disabled={busy !== null} className="btn-acc absolute bottom-2 right-2 h-8 px-3.5 text-[13px]"><Sparkles size={14} aria-hidden />{busy === "text" ? "Reading…" : "Fill it in"}</button>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] text-dim">Try:</span>
           {EXAMPLES.map((ex) => (
             <button key={ex.label} type="button" onClick={() => { setSentence(ex.text); call({ text: ex.text }, "text"); }} disabled={busy !== null}
-              className="h-9 rounded-full border border-white/10 px-3 text-[12.5px] text-fg-2 transition-colors hover:border-white/25 hover:text-fg">{ex.label}</button>
+              className="h-7 rounded-full border border-white/10 px-2.5 text-[11px] text-fg-2 transition-colors hover:border-white/25 hover:text-fg">{ex.label}</button>
           ))}
-          <button disabled={busy !== null} className="btn-acc ml-auto"><Sparkles size={15} aria-hidden />{busy === "text" ? "Reading…" : "Fill it in"}</button>
         </div>
       </form>
 
-      <p role="status" aria-live="polite" className={`min-h-[20px] text-[13.5px] ${msg?.tone === "err" ? "text-behind" : "text-fg-2"}`}>{msg?.text}</p>
-      <p className="text-[12px] leading-relaxed text-dim">Your CV is only read to fill in these fields; we don’t store it. You see every change before you keep it.</p>
+      <p role="status" aria-live="polite" className={`min-h-[18px] text-[12.5px] leading-snug ${msg?.tone === "err" ? "text-behind" : "text-fg-2"}`}>
+        {msg?.text}{questions.length > 0 && <> <b className="text-fg">Worth adding:</b> {questions.join(" ")}</>}
+      </p>
     </section>
   );
 }
 
 /* ───────────── Fields ───────────── */
 
-const INPUT = "w-full bg-transparent text-[20px] font-semibold tracking-tight text-fg outline-none placeholder:text-[15px] placeholder:font-normal placeholder:text-faint";
+const INPUT = "w-full min-w-0 bg-transparent text-[16.5px] font-semibold tracking-tight text-fg outline-none placeholder:text-[13.5px] placeholder:font-normal placeholder:text-faint";
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Card({ label, hot, right, off = false, title, children }: {
+  label: string; hot: boolean; right?: ReactNode; off?: boolean; title?: string; children: ReactNode;
+}) {
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="label mb-3">{title}</legend>
-      <div className="grid gap-3 sm:grid-cols-2">{children}</div>
-    </fieldset>
-  );
-}
-
-function Card({ label, hot, children }: { label: string; hot: boolean; children: ReactNode }) {
-  return (
-    <div className={`relative flex flex-col gap-1.5 rounded-[18px] border px-4 py-3.5 transition-colors ${
-      hot ? "border-acc/60 bg-acc/[0.05]" : "border-white/[0.07] bg-white/[0.025] focus-within:border-white/20"}`}>
-      <span className="flex items-center justify-between text-[12.5px] text-fg-2">
-        {label}
-        {hot && <span className="flex items-center gap-1 text-[11px] text-acc"><span className="h-2 w-2 rounded-full bg-acc" />AI</span>}
+    <div title={title} className={`flex min-h-[62px] min-w-0 flex-col justify-center gap-0.5 rounded-[14px] border px-3 py-2 transition-colors ${
+      hot ? "border-acc/60 bg-acc/[0.06]" : off ? "border-white/[0.04] bg-transparent" : "border-white/[0.07] bg-white/[0.025] focus-within:border-white/20"}`}>
+      <span className="flex items-center justify-between gap-2 text-[11.5px] text-fg-2">
+        <span className="truncate">{label}</span>
+        <span className="flex shrink-0 items-center gap-2">{right}{hot && <span className="h-2 w-2 rounded-full bg-acc" aria-label="changed by the AI" />}</span>
       </span>
       {children}
     </div>
@@ -388,9 +342,9 @@ function OfferCard({ id, hot }: { id: LiveCityId; hot: boolean }) {
   const { profile, patchProfile, setProfileSource } = useApp();
   const est = grossFor(id, { ...profile, offers: {} }, SCENARIOS.real).gross;
   return (
-    <Card label={`Job offer ${LIVE_CITIES[id].inName} (€ a year, gross)`} hot={hot}>
+    <Card label={`Offer ${LIVE_CITIES[id].inName} (€/yr)`} hot={hot} title="A concrete job offer, annual gross">
       <NumInput value={profile.offers[id] ?? null} aria={`${LIVE_CITIES[id].name} annual gross offer`}
-        placeholder={`${Math.round(est).toLocaleString("en-GB")} (estimate)`}
+        placeholder={`${Math.round(est).toLocaleString("en-GB")} est.`}
         onChange={(v) => {
           const offers = { ...profile.offers };
           if (v > 0) offers[id] = v; else delete offers[id];
@@ -428,5 +382,5 @@ function SpendFields() {
 
 function AvgReset({ on, onReset }: { on: boolean; onReset: () => void }) {
   if (!on) return null;
-  return <button type="button" onClick={onReset} className="self-start font-mono text-[11px] text-acc hover:underline"><MapPin size={11} className="mr-1 inline" aria-hidden />back to average</button>;
+  return <button type="button" onClick={onReset} title="Back to the average" className="font-mono text-[10.5px] text-acc hover:underline">avg</button>;
 }

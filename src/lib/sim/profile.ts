@@ -90,13 +90,13 @@ export const DEFAULT_PROFILE: Profile = {
 };
 
 export const EXAMPLES: { label: string; text: string }[] = [
-  { label: "Junior dev, 24", text: DEMO_SENTENCE },
+  { label: "Junior dev", text: DEMO_SENTENCE },
   {
-    label: "Mid dev, owns a flat",
+    label: "Owns a flat",
     text: "I'm a 28-year-old mid-level developer, 1.2 million HUF gross, I own my flat in Budapest, 6 million savings, thinking about Munich.",
   },
   {
-    label: "Nurse, mum of 2",
+    label: "Nurse, 2 kids",
     text: "I'm a 34-year-old nurse and a mother of two kids, 520k HUF gross, rent is 250k, 800k savings, Vienna interests me.",
   },
 ];

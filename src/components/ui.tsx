@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ChevronDown, X } from "lucide-react";
 import { ALL_LIVE, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
 
 const ALL_SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
@@ -70,5 +71,25 @@ export function CitySelect({ value, onChange, label = "City", exclude }: { value
       </select>
       <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
     </label>
+  );
+}
+
+/** A centred pop-up over the current tab. Escape or a click outside closes it (and only it). */
+export function Modal({ open, onClose, title, children, width = 760 }: { open: boolean; onClose: () => void; title: string; children: ReactNode; width?: number }) {
+  if (!open || typeof document === "undefined") return null;
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6"
+      onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }}>
+      <div aria-hidden onClick={onClose} className="fade-in absolute inset-0 bg-bg/70 backdrop-blur-[3px]" />
+      <div role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth: width }}
+        className="pop-in thin-scroll relative max-h-[92dvh] w-full overflow-y-auto rounded-[26px] border border-edge bg-panel p-5 md:p-7">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <h2 className="text-[20px] font-semibold tracking-[-0.01em]">{title}</h2>
+          <button type="button" autoFocus onClick={onClose} aria-label="Close" className="glass flex h-10 w-10 items-center justify-center rounded-full text-fg-2 hover:text-fg"><X size={18} /></button>
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body,
   );
 }
