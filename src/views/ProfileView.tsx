@@ -1,15 +1,13 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
+import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
-import { COST_CATS, FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
-import { avgGross, BASE_M2, grossFor, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
+import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
+import { avgGross, BASE_M2, grossFor, householdScale, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
 import { eur, huf } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork } from "@/lib/visa";
-import { WeightsEditor } from "@/components/Weights";
-import { Modal } from "@/components/ui";
 
 /* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
@@ -59,7 +57,6 @@ export function ProfileView() {
   };
   const changedNames = FIELD_NAMES.filter(([k]) => changed.has(k)).map(([, n]) => n);
 
-  const [more, setMore] = useState(false);
   const avgMonthly = avgGross(profile.home, profile) / 12;
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
   const work = rightToWork(profile);
@@ -82,7 +79,6 @@ export function ProfileView() {
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setMore(true)} className="btn-ghost"><SlidersHorizontal size={15} aria-hidden />Spending &amp; priorities</button>
             <button type="button" onClick={() => { setProfile({ ...DEFAULT_PROFILE, home: profile.home, targetCity: profile.targetCity }); setChanged(new Set()); setUndo(null); setProfileSource("demo"); }}
               className="btn-ghost"><RotateCcw size={15} aria-hidden />Typical person</button>
           </div>
@@ -92,7 +88,7 @@ export function ProfileView() {
       <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-stretch">
         <AiCard onResult={applyAi} questions={changedNames.length > 0 ? questions : []} />
 
-        <section aria-label="Your details" className="grid grid-cols-2 content-start gap-2.5 md:grid-cols-4">
+        <section aria-label="Your details" className="grid grid-cols-2 content-start gap-2 md:grid-cols-4">
           <div className="glass relative z-20 col-span-2 rounded-[16px]">
             <CityCombo label="From" icon={Home} value={profile.home} placeholder="Start typing…"
               onPick={(id) => id && set({ home: id, targetCity: id === profile.targetCity ? (id === "vienna" ? "budapest" : "vienna") : profile.targetCity })} />
@@ -174,6 +170,8 @@ export function ProfileView() {
               : <span className="text-[15px] text-faint">you own it</span>}
           </Card>
 
+          <SpendFields />
+
           <Card label="Trips home / year" hot={hot("tripsPerYear")}>
             <NumInput value={profile.tripsPerYear} max={52} aria="Trips home a year" onChange={(v) => set({ tripsPerYear: v })} />
           </Card>
@@ -194,18 +192,6 @@ export function ProfileView() {
         </section>
       </div>
 
-      <Modal open={more} onClose={() => setMore(false)} title="Spending and priorities" width={900}>
-        <div className="flex flex-col gap-8">
-          <div>
-            <p className="mb-4 text-[14px] text-fg-2">Leave these and we use the average basket {home.inName}, grown for your household. Elsewhere, the same lifestyle at local prices.</p>
-            <SpendFields />
-          </div>
-          <div>
-            <p className="mb-4 text-[14px] text-fg-2">What matters most to you? These weights build your overall life score.</p>
-            <WeightsEditor compact />
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }
@@ -297,13 +283,13 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
 
 /* ───────────── Fields ───────────── */
 
-const INPUT = "w-full min-w-0 bg-transparent text-[16.5px] font-semibold tracking-tight text-fg outline-none placeholder:text-[13.5px] placeholder:font-normal placeholder:text-faint";
+const INPUT = "w-full min-w-0 bg-transparent text-[16px] font-semibold tracking-tight text-fg outline-none placeholder:text-[13.5px] placeholder:font-normal placeholder:text-faint";
 
 function Card({ label, hot, right, off = false, title, children }: {
   label: string; hot: boolean; right?: ReactNode; off?: boolean; title?: string; children: ReactNode;
 }) {
   return (
-    <div title={title} className={`flex min-h-[62px] min-w-0 flex-col justify-center gap-0.5 rounded-[14px] border px-3 py-2 transition-colors ${
+    <div title={title} className={`flex min-h-[54px] min-w-0 flex-col justify-center gap-0 rounded-[14px] border px-3 py-1.5 transition-colors ${
       hot ? "border-acc/60 bg-acc/[0.06]" : off ? "border-white/[0.04] bg-transparent" : "border-white/[0.07] bg-white/[0.025] focus-within:border-white/20"}`}>
       <span className="flex items-center justify-between gap-2 text-[11.5px] text-fg-2">
         <span className="truncate">{label}</span>
@@ -354,29 +340,33 @@ function OfferCard({ id, hot }: { id: LiveCityId; hot: boolean }) {
   );
 }
 
+const SPEND_LABEL: Record<SpendCat, string> = { food: "Groceries", transport: "Transport", fun: "Going out", other: "Other spending" };
+
+/** Monthly spending, one card per category. Empty = the average basket at home, grown for the household. */
 function SpendFields() {
   const { profile, patchProfile, setProfileSource } = useApp();
   const m = useMoney();
   const home = LIVE_CITIES[profile.home];
+  const scale = householdScale(profile);
   const setSpend = (cat: SpendCat, v: number | null) => {
     const sp = { ...profile.spend };
     if (v === null) delete sp[cat]; else sp[cat] = m.store(v);
     patchProfile({ spend: sp }); setProfileSource("manual");
   };
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <>
       {SPEND_CATS.map((cat) => {
         const own = profile.spend[cat];
         return (
-          <Card key={cat} label={`${COST_CATS.find((k) => k.id === cat)!.label} a month (${m.unit})`} hot={false}>
-            <NumInput value={own != null ? m.show(own) : null} aria={`${cat} a month`}
-              placeholder={`${m.fromEur(home.cost[cat]).toLocaleString("en-GB")} (average)`}
+          <Card key={cat} label={`${SPEND_LABEL[cat]} / mo (${m.unit})`} hot={false} right={<AvgReset on={own != null} onReset={() => setSpend(cat, null)} />}
+            title={`Leave it empty for the average ${home.inName}, sized for your household`}>
+            <NumInput value={own != null ? m.show(own) : null} aria={`${SPEND_LABEL[cat]} a month`}
+              placeholder={`${m.fromEur(home.cost[cat] * scale).toLocaleString("en-GB")} avg`}
               onChange={(v) => setSpend(cat, v > 0 ? v : null)} />
-            <AvgReset on={own != null} onReset={() => setSpend(cat, null)} />
           </Card>
         );
       })}
-    </div>
+    </>
   );
 }
 
