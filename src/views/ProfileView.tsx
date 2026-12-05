@@ -1,8 +1,8 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import {
-  ArrowLeft, ArrowRight, Baby, Briefcase, Code2, Globe2, Home, KeyRound, Languages, MapPin, PiggyBank, Plane, Search, ShoppingBasket,
-  Sparkles, UserRound, Wallet, type LucideIcon,
+  ArrowLeft, ArrowRight, Baby, Briefcase, Code2, Home, KeyRound, Languages, MapPin, PiggyBank, Plane, Search, ShoppingBasket,
+  SlidersHorizontal, Sparkles, UserRound, Wallet, type LucideIcon,
 } from "lucide-react";
 import { useApp, useResult } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
@@ -10,7 +10,9 @@ import { devLabel, EXAMPLES, parseProfileFallback, type Profile } from "@/lib/si
 import { COST_CATS, FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { CODE } from "@/lib/data/fun";
 import { avgGross, BASE_M2, flatPrice, grossFor, MORTGAGE, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
-import { eur, huf } from "@/lib/ui/format";
+import { eur, huf, plainEur } from "@/lib/ui/format";
+import { DEST_C, SectionHead, SegBar } from "@/components/viz";
+import { WeightsEditor } from "@/components/Weights";
 
 /* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
@@ -41,15 +43,13 @@ export function ProfileView() {
       <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
         <div>
           <span className="label">Profile</span>
-          <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
-            Your <em className="text-acc">passport</em>
-          </h1>
+          <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[40px]">Your profile</h1>
         </div>
-        <p className="max-w-[380px] text-[14px] leading-relaxed text-fg-2">Nothing is required. Whatever you skip, you travel with the numbers of an average local.</p>
+        <p className="max-w-[380px] text-[14px] leading-relaxed text-fg-2">Nothing is required. Anything you skip uses the numbers of an average local.</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start">
-        <div className="order-last lg:sticky lg:top-4 lg:order-none"><Passport /></div>
+        <div className="order-last lg:sticky lg:top-4 lg:order-none"><Summary /></div>
 
         <section className="tile flex min-h-[560px] flex-col overflow-hidden">
           {/* step indicator */}
@@ -65,8 +65,8 @@ export function ProfileView() {
 
           <div key={s.id} className="pop-in flex flex-1 flex-col gap-6 p-6 md:p-9">
             <div>
-              <div className="font-display text-[15px] italic text-dim">{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</div>
-              <h2 className="mt-2 font-display text-[30px] font-medium leading-[1.05] tracking-[-0.02em] md:text-[40px]">{s.title}</h2>
+              <div className="font-mono text-[12px] text-dim">{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</div>
+              <h2 className="mt-2 text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] md:text-[30px]">{s.title}</h2>
               {s.sub && <p className="mt-2 max-w-[560px] text-[14.5px] leading-relaxed text-fg-2">{s.sub}</p>}
             </div>
             <div className="flex-1">{s.body}</div>
@@ -87,9 +87,20 @@ export function ProfileView() {
   );
 }
 
-/* ───────────── Passport ───────────── */
+/* ───────────── Summary: your numbers, and where the money goes ───────────── */
 
-function Passport() {
+const BUDGET: { id: "rent" | "bills" | "food" | "transport" | "health" | "fun" | "flights" | "other"; name: string; c: string }[] = [
+  { id: "rent", name: "Housing", c: "#6cc7ff" },
+  { id: "bills", name: "Utilities", c: "#3f8fc2" },
+  { id: "food", name: "Groceries", c: "#ffa53b" },
+  { id: "transport", name: "Transport", c: "#b69cff" },
+  { id: "health", name: "Health", c: "#ff8fd0" },
+  { id: "fun", name: "Leisure", c: "#e06cb0" },
+  { id: "flights", name: "Trips home", c: "#8a94a6" },
+  { id: "other", name: "Other", c: "#5d6675" },
+];
+
+function Summary() {
   const { profile } = useApp();
   const res = useResult();
   const m = useMoney();
@@ -97,81 +108,58 @@ function Passport() {
   const hr = res.cities[profile.home], tr = res.cities[profile.targetCity];
   const grossM = (profile.salaryAuto ? avgGross(profile.home, profile) : (profile.huGrossMonthly * 12) / FX_EUR_HUF) / 12;
   const spendOwn = Object.keys(profile.spend).length > 0;
-  const offers = (Object.keys(profile.offers) as LiveCityId[]).filter((id) => id !== profile.targetCity && id in LIVE_CITIES).slice(0, 2);
-  const words = profile.occupationLabel.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z ]/g, "").split(" ").filter(Boolean);
-  const mrz1 = `P<${CODE[profile.home]}<${(words[1] ?? words[0] ?? "TRAVELLER")}<<${words[0] ?? ""}`.padEnd(44, "<").slice(0, 44);
-  const mrz2 = `${CODE[profile.targetCity]}${String(profile.age).padStart(2, "0")}<<${profile.flatM2}M2<<${profile.housing === "own" ? "OWN" : "RENT"}<<${profile.children}KIDS`.padEnd(44, "<").slice(0, 44);
-  const Photo = profile.occupation === "dev" ? Code2 : Briefcase;
-
+  const rowsData: [string, string, boolean?][] = [
+    ["Occupation", `${profile.occupationLabel} · ${profile.level === "mid" ? "mid-level" : profile.level}`],
+    ["Age · children", `${profile.age} · ${profile.children || "none"}`],
+    ["Gross / month", eur(grossM), profile.salaryAuto],
+    ["Home", `${profile.flatM2} m² · ${profile.housing === "own" ? "owned" : "rented"}`],
+    ["Spending / month", eur(hr.month1.spend), !spendOwn],
+    ["Savings", m.hu ? `${(profile.savingsHuf / 1e6).toFixed(1)}M HUF` : eur(profile.savingsHuf / FX_EUR_HUF)],
+    ["Languages", `German ${lvl(profile.german)} · English ${lvl(profile.english)}`],
+    ["Trips home", `${profile.tripsPerYear} a year`],
+  ];
+  const max = Math.max(hr.month1.net + hr.month1.benefit, tr.month1.net + tr.month1.benefit);
   return (
-    <article className="overflow-hidden rounded-[22px] shadow-[0_30px_70px_-30px_rgba(0,0,0,.9)]" aria-label="Passport: a summary of your profile">
-      <div className="flex items-center justify-between bg-[#5b1a26] px-5 py-3 text-[#f3d9a4]">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Passport</span>
-        <Globe2 size={18} aria-hidden />
-      </div>
-      <div className="guilloche relative px-5 pb-4 pt-5">
-        <div className="flex gap-4">
-          <div className="flex h-[124px] w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-md border border-ink/15 bg-[#e5dcc8] text-ink/70">
-            <Photo size={40} strokeWidth={1.4} aria-hidden />
-            <span className="font-mono text-[8.5px] uppercase tracking-widest">{profile.level}</span>
+    <aside className="tile flex flex-col gap-5 p-5 md:p-6" aria-label="Profile summary">
+      <SectionHead title="Your numbers" note="Marked “avg” where we use the local average." />
+      <dl className="grid grid-cols-1 gap-y-2.5">
+        {rowsData.map(([k, v, avg]) => (
+          <div key={k} className="flex items-baseline justify-between gap-3 border-b border-white/[0.04] pb-2.5 text-[13px]">
+            <dt className="text-fg-2">{k}</dt>
+            <dd className="flex min-w-0 items-center gap-1.5 text-right font-medium">
+              <span className="truncate">{v}</span>
+              {avg && <span className="shrink-0 rounded-full border border-white/15 px-1.5 text-[10px] font-normal text-dim">avg</span>}
+            </dd>
           </div>
-          <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2">
-            <PF k="Occupation" v={profile.occupationLabel} wide />
-            <PF k="Age" v={`${profile.age}`} />
-            <PF k="From" v={home.name} />
-            <PF k="Gross / mo" v={eur(grossM)} avg={profile.salaryAuto} />
-            <PF k="Children" v={profile.children ? String(profile.children) : "none"} />
-          </dl>
-        </div>
-        <dl className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 border-t border-ink/10 pt-3">
-          <PF k="Home" v={`${profile.flatM2} m², ${profile.housing === "own" ? "owned" : "rented"}`} wide />
-          <PF k="Savings" v={m.hu ? `${(profile.savingsHuf / 1e6).toFixed(1)}M HUF` : eur(profile.savingsHuf / FX_EUR_HUF)} />
-          <PF k="Spending / mo" v={eur(hr.month1.spend)} avg={!spendOwn} />
-          <PF k="Languages" v={`DE ${lvl(profile.german)} · EN ${lvl(profile.english)}`} />
-          <PF k="Trips home" v={`${profile.tripsPerYear}× / yr`} />
-        </dl>
+        ))}
+      </dl>
 
-        {/* stamps */}
-        <div className="pointer-events-none absolute bottom-3 right-4 flex gap-1">
-          <span className="stamp -rotate-[10deg] text-[#b3372f]" style={{ fontSize: 9 }}>
-            <span className="text-[8px]">Destination</span>
-            <span className="text-[20px] font-bold leading-none tracking-[0.06em]">{CODE[profile.targetCity]}</span>
-            <span className="text-[8px]">{target.name}</span>
-          </span>
-          {offers.map((id, i) => (
-            <span key={id} className={`stamp text-[#2b5c8a] ${i ? "rotate-[14deg]" : "rotate-[6deg]"}`} style={{ fontSize: 8 }}>
-              <span>Offer</span><span className="text-[15px] font-bold leading-none">{CODE[id]}</span>
-            </span>
+      <div className="flex flex-col gap-3">
+        <SectionHead title="Where a month’s pay goes" note="Bar length = net pay + benefits; same lifestyle in both cities." />
+        {([[home.name, hr], [target.name, tr]] as const).map(([name, c]) => {
+          const income = c.month1.net + c.month1.benefit;
+          return (
+            <div key={name} className="flex flex-col gap-1.5">
+              <div className="flex items-baseline justify-between text-[12.5px]">
+                <span className="font-medium">{name}</span>
+                <span className="font-mono text-fg-2">{eur(income)} → saves <span className={c.month1.savings >= 0 ? "text-fg" : "text-behind"}>{plainEur(c.month1.savings)}</span></span>
+              </div>
+              <div style={{ width: `${(income / max) * 100}%` }}>
+                <SegBar height={12} label={`${name}: monthly budget`} parts={[...BUDGET.map((b) => ({ v: c.month1.costs[b.id], c: b.c, name: b.name })), { v: Math.max(0, c.month1.savings), c: DEST_C, name: "Saved" }]} />
+              </div>
+            </div>
+          );
+        })}
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-fg-2">
+          {[...BUDGET, { name: "Saved", c: DEST_C }].map((b) => (
+            <span key={b.name} className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: b.c }} />{b.name}</span>
           ))}
         </div>
-
-        <div className="mt-4 rounded-xl bg-ink px-4 py-3 text-paper">
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/60">Monthly savings</div>
-          <div className="mt-1 flex items-baseline justify-between gap-2">
-            <span className="text-[13px]">{home.name} <b className="font-mono text-[15px]">{eur(hr.month1.savings)}</b></span>
-            <ArrowRight size={14} className="text-paper/50" aria-hidden />
-            <span className="text-[13px]">{target.name} <b className={`font-mono text-[15px] ${tr.month1.savings >= hr.month1.savings ? "text-acc" : "text-[#ff8f73]"}`}>{eur(tr.month1.savings)}</b></span>
-          </div>
-        </div>
-
-        <p aria-hidden className="mt-4 select-none overflow-hidden whitespace-nowrap font-mono text-[10px] leading-[1.6] tracking-[0.02em] text-ink/55 [font-stretch:75%]">{mrz1}<br />{mrz2}</p>
       </div>
-    </article>
+    </aside>
   );
 }
-const lvl = (l: Profile["german"]) => (l === "good" ? "B2+" : l === "basic" ? "A2" : "–");
-
-function PF({ k, v, avg = false, wide = false }: { k: string; v: string; avg?: boolean; wide?: boolean }) {
-  return (
-    <div className={`min-w-0 ${wide ? "col-span-2" : ""}`}>
-      <dt className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-ink-2">{k}</dt>
-      <dd className="flex items-center gap-1.5 truncate font-display text-[16px] italic leading-tight text-ink">
-        <span className="truncate">{v}</span>
-        {avg && <span className="shrink-0 rounded-full border border-ink/25 px-1.5 font-mono text-[8px] not-italic uppercase tracking-wider text-ink-2">avg</span>}
-      </dd>
-    </div>
-  );
-}
+const lvl = (l: Profile["german"]) => (l === "good" ? "B2+" : l === "basic" ? "A2" : "none");
 
 /* ───────────── Question cards ───────────── */
 
@@ -187,7 +175,7 @@ function useSteps(): Step[] {
   const avgMonthly = avgGross(profile.home, profile) / 12;
 
   return [
-    { id: "ai", short: "Tell us", icon: Sparkles, title: <>Tell us about yourself <em className="text-acc">in one sentence</em></>, sub: "The AI fills in your passport and you just check it. Or skip ahead and click through.", body: <AiStep /> },
+    { id: "ai", short: "Tell us", icon: Sparkles, title: "Describe yourself in one sentence", sub: "The AI fills in your profile and you check it. Or skip ahead and answer the questions.", body: <AiStep /> },
     {
       id: "home", short: "From", icon: Home, title: "Where do you live now?", sub: "Everything is measured against this city.",
       body: (
@@ -218,7 +206,7 @@ function useSteps(): Step[] {
             <div className="grid grid-cols-4 gap-2 sm:max-w-[420px]">
               {[0, 1, 2, 3].map((n) => (
                 <Tile key={n} active={Math.min(profile.children, 3) === n} onClick={() => set({ children: n, isMother: n ? profile.isMother : false })}>
-                  <span className="flex justify-center gap-0.5">{n === 0 ? <span className="font-display text-[22px] italic">–</span> : Array.from({ length: n }, (_, i) => <Baby key={i} size={18} />)}</span>
+                  <span className="flex justify-center gap-0.5">{n === 0 ? <span className="text-[18px]">–</span> : Array.from({ length: n }, (_, i) => <Baby key={i} size={18} />)}</span>
                   <span className="text-[12px]">{n === 0 ? "none" : n === 3 ? "3+" : n}</span>
                 </Tile>
               ))}
@@ -266,11 +254,11 @@ function useSteps(): Step[] {
           <div className="grid gap-3 sm:grid-cols-2">
             <Tile big active={profile.salaryAuto} onClick={() => set({ salaryAuto: true })}>
               <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Average</span>
-              <b className="font-display text-[28px] font-medium">{m.fmt(avgMonthly)}</b><span className="text-[12px] opacity-70">gross / mo</span>
+              <b className="text-[24px] font-semibold">{m.fmt(avgMonthly)}</b><span className="text-[12px] opacity-70">gross / mo</span>
             </Tile>
             <Tile big active={!profile.salaryAuto} onClick={() => set({ salaryAuto: false, huGrossMonthly: profile.salaryAuto ? avgMonthly * FX_EUR_HUF : profile.huGrossMonthly })}>
               <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Mine</span>
-              <b className="font-display text-[28px] font-medium">{profile.salaryAuto ? "enter it" : m.fmt(profile.huGrossMonthly / FX_EUR_HUF)}</b><span className="text-[12px] opacity-70">gross / mo</span>
+              <b className="text-[24px] font-semibold">{profile.salaryAuto ? "enter it" : m.fmt(profile.huGrossMonthly / FX_EUR_HUF)}</b><span className="text-[12px] opacity-70">gross / mo</span>
             </Tile>
           </div>
           {!profile.salaryAuto && (
@@ -293,8 +281,9 @@ function useSteps(): Step[] {
         </Field>
       ),
     },
+    { id: "weights", short: "Priorities", icon: SlidersHorizontal, title: "What matters most to you?", sub: "These weights build your overall life score. Change them any time here or on the Life swap tab.", body: <WeightsEditor compact /> },
     {
-      id: "go", short: "To", icon: Plane, title: <>And <em className="text-acc">where</em> would you go?</>,
+      id: "go", short: "To", icon: Plane, title: "Where would you go?",
       body: (
         <div className="flex flex-col gap-6">
           <div className="glass relative z-20 max-w-[460px] rounded-[20px]">
@@ -341,10 +330,9 @@ function AiStep() {
   };
   return (
     <form onSubmit={(e) => { e.preventDefault(); analyze(sentence); }} className="flex flex-col gap-4">
-      <div className="paper relative rounded-[18px] p-5 shadow-[0_20px_50px_-25px_rgba(0,0,0,.9)]">
-        <span className="absolute -top-3 left-5 rounded-full bg-acc px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-bg">Dear diary…</span>
+      <div className="rounded-[16px] border border-white/[0.1] bg-black/20 p-4 focus-within:border-acc/50">
         <textarea aria-label="Describe yourself" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
-          className="w-full resize-none bg-transparent font-display text-[20px] italic leading-snug text-ink outline-none placeholder:text-ink-2/60"
+          className="w-full resize-none bg-transparent text-[16px] leading-relaxed text-fg outline-none placeholder:text-faint"
           placeholder="e.g. I'm a 28-year-old nurse earning 650k HUF, renting a flat…" />
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -353,8 +341,8 @@ function AiStep() {
         ))}
         <button disabled={loading} className="btn-acc ml-auto"><Sparkles size={15} aria-hidden />{loading ? "Reading…" : "Fill it in"}</button>
       </div>
-      {profileSource === "ai" && <Hint>Filled in by the AI. Check your passport on the left.</Hint>}
-      {profileSource === "fallback" && <Hint>Filled in with rule-based parsing (no AI). Check your passport.</Hint>}
+      {profileSource === "ai" && <Hint>Filled in by the AI. Check the summary.</Hint>}
+      {profileSource === "fallback" && <Hint>Filled in with rule-based parsing (no AI). Check the summary.</Hint>}
       {questions.length > 0 && <div className="rounded-2xl border border-acc/25 bg-acc/[0.06] p-3 text-[13px] text-fg"><b>The AI would also ask:</b> {questions.join(" ")}</div>}
     </form>
   );
@@ -382,7 +370,7 @@ function FlatStep() {
           <div className="relative rounded-[6px] border-2 border-acc/70 bg-acc/[0.07] transition-all duration-300"
             style={{ width: side, height: side, backgroundImage: "linear-gradient(rgba(200,255,46,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,46,.14) 1px, transparent 1px)", backgroundSize: "18px 18px" }}>
             <span className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <b className="font-display text-[30px] font-medium leading-none">{profile.flatM2}<small className="text-[14px]"> m²</small></b>
+              <b className="text-[26px] font-semibold leading-none">{profile.flatM2}<small className="text-[14px]"> m²</small></b>
               <span className="mt-1 font-mono text-[10px] uppercase tracking-wider text-fg-2">{rooms(profile.flatM2)}</span>
             </span>
           </div>
@@ -456,7 +444,7 @@ function OfferField({ id }: { id: LiveCityId }) {
           }}
           aria-label={`${LIVE_CITIES[id].name} annual gross offer`} className="field w-[200px] font-mono text-[15px]" />
         <span className="text-[13px] text-dim">€ / yr</span>
-        {offer && <span className="stamp rotate-[-6deg] px-2 py-0.5 text-[9px] text-acc mix-blend-normal">offer</span>}
+        
       </div>
     </Field>
   );
@@ -469,7 +457,7 @@ function Field({ label, value, children }: { label: ReactNode; value?: ReactNode
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3">
         <span className="label">{label}</span>
-        {value && <span className="font-display text-[26px] font-medium leading-none tracking-tight [&_small]:text-[14px] [&_small]:text-dim">{value}</span>}
+        {value && <span className="text-[22px] font-semibold leading-none tracking-tight [&_small]:text-[13px] [&_small]:font-normal [&_small]:text-dim">{value}</span>}
       </div>
       {children}
     </div>
@@ -488,7 +476,7 @@ function Tile({ active, onClick, children, big = false }: { active: boolean; onC
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
       className={`flex flex-col items-center justify-center gap-1.5 rounded-[18px] border text-center transition-all ${big ? "min-h-[132px] p-5 text-[16px]" : "h-[76px] p-2"} ${
-        active ? "-translate-y-0.5 border-acc bg-acc text-bg shadow-[0_14px_30px_-14px_rgba(200,255,46,.7)]" : "border-white/[0.08] bg-white/[0.02] text-fg-2 hover:border-white/20 hover:text-fg"}`}>
+        active ? "border-acc/70 bg-acc/[0.07] text-fg" : "border-white/[0.08] bg-white/[0.02] text-fg-2 hover:border-white/20 hover:text-fg"}`}>
       {children}
     </button>
   );

@@ -56,9 +56,7 @@ export function MethodologyView() {
       <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
         <div>
           <span className="label">Method</span>
-          <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
-            How we <em className="text-acc">calculate</em>
-          </h1>
+          <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[40px]">How we calculate</h1>
         </div>
         <p className="max-w-[420px] text-[14px] leading-relaxed text-fg-2">The AI does no maths: it reads your profile and explains the result. Every number comes from a tested, deterministic engine, with an A–D quality grade.</p>
       </header>
@@ -75,10 +73,9 @@ export function MethodologyView() {
       <div key={tab} role="tabpanel" className="pop-in">
         {tab === "formula" && (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {FORMULAS.map((f, i) => (
-              <article key={f.k} className={`tile relative flex min-h-[210px] flex-col gap-3 overflow-hidden p-6 ${i % 3 === 1 ? "lg:translate-y-4" : ""}`}>
-                <span aria-hidden className="pointer-events-none absolute -right-2 -top-6 font-display text-[110px] font-semibold italic leading-none text-white/[0.04]">{f.n}</span>
-                <h2 className="font-display text-[23px] font-medium tracking-[-0.01em] text-acc">{f.k}</h2>
+            {FORMULAS.map((f) => (
+              <article key={f.k} className="tile flex flex-col gap-2 p-5">
+                <h2 className="flex items-baseline gap-2 text-[15px] font-semibold"><span className="font-mono text-[11px] text-dim">{f.n}</span>{f.k}</h2>
                 <p className="text-[14px] leading-relaxed text-fg-2 [&_b]:text-fg">{f.t}</p>
               </article>
             ))}
@@ -90,7 +87,7 @@ export function MethodologyView() {
           <div className="grid gap-3 sm:grid-cols-2">
             {NOT_MODELLED.map((t, i) => (
               <div key={t} className="tile flex items-start gap-4 p-6">
-                <span className="font-display text-[34px] italic leading-none text-behind">{i + 1}</span>
+                <span className="font-mono text-[12px] text-dim">{String(i + 1).padStart(2, "0")}</span>
                 <p className="text-[14.5px] leading-relaxed text-fg-2">{t}</p>
               </div>
             ))}
@@ -116,29 +113,26 @@ function Scenarios() {
     ["Return on savings", (s) => `${s.returnRate * 100}%/yr`],
     ["Hungarian reliefs", (s) => (s.huReliefsEndYear === null ? "stay" : `end after ${s.huReliefsEndYear} yrs`)],
   ];
-  const cards = [
-    { s: sc.opt, name: "Optimistic", face: "☀", c: "#c8ff2e", tilt: "-rotate-[1.5deg]" },
-    { s: sc.real, name: "Realistic", face: "◐", c: "#f3ecdd", tilt: "md:-translate-y-3" },
-    { s: sc.pess, name: "Pessimistic", face: "☂", c: "#ff6b4a", tilt: "rotate-[1.5deg]" },
-  ];
+  const cols = [["Optimistic", sc.opt], ["Realistic", sc.real], ["Pessimistic", sc.pess]] as const;
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {cards.map((k) => (
-        <article key={k.name} className={`tile p-6 transition-transform hover:rotate-0 ${k.tilt}`} style={{ borderColor: `${k.c}33` }}>
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[28px] font-medium italic" style={{ color: k.c }}>{k.name}</h2>
-            <span aria-hidden className="text-[30px]" style={{ color: k.c }}>{k.face}</span>
-          </div>
-          <dl className="mt-4 flex flex-col">
-            {rows.map(([l, f]) => (
-              <div key={l} className="flex items-baseline justify-between gap-3 border-t border-dashed border-white/[0.07] py-2 text-[13px]">
-                <dt className="text-fg-2">{l}</dt><dd className="font-mono text-fg">{f(k.s)}</dd>
-              </div>
-            ))}
-          </dl>
-        </article>
-      ))}
-      <p className="text-[12px] text-dim md:col-span-3">All assumptions (D). On the City page the band spans pessimistic to optimistic.</p>
+    <div className="tile thin-scroll overflow-x-auto p-5 md:p-6">
+      <table className="w-full min-w-[560px] text-[13px]">
+        <thead>
+          <tr className="text-left text-[12px] text-dim">
+            <th className="py-2 font-normal">Assumption</th>
+            {cols.map(([n]) => <th key={n} className={`py-2 text-right font-normal ${n === "Realistic" ? "font-semibold text-fg" : ""}`}>{n}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([l, f]) => (
+            <tr key={l} className="border-t border-white/[0.05]">
+              <td className="py-2.5 text-fg-2">{l}</td>
+              {cols.map(([n, v]) => <td key={n} className={`py-2.5 text-right font-mono ${n === "Realistic" ? "text-fg" : "text-fg-2"}`}>{f(v)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-[12px] text-dim">All assumptions (grade D). On the City page the band spans pessimistic to optimistic.</p>
     </div>
   );
 }
@@ -147,28 +141,24 @@ function Sources() {
   const count = { A: 0, B: 0, C: 0, D: 0 } as Record<"A" | "B" | "C" | "D", number>;
   for (const r of SRC) count[r[2]]++;
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
-      <div className="paper zigzag-b mx-auto w-full max-w-[760px] px-6 pb-10 pt-7 font-mono text-[12px] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] md:px-9">
-        <div className="text-center">
-          <div className="text-[15px] font-bold tracking-[0.3em]">EXPAT PLANNER</div>
-          <div className="mt-1 text-[10.5px] text-ink-2">DATA SOURCES · RECEIPT · 2026</div>
-          <div className="my-4 border-t border-dashed border-ink/30" />
-        </div>
-        <ul className="flex flex-col gap-3">
-          {SRC.map(([what, src, g, status]) => (
-            <li key={what} className="grid grid-cols-[1fr_auto] gap-x-4">
-              <span className="font-sans text-[13px] font-semibold text-ink">{what}</span>
-              <span className="row-span-2 self-start rounded-[7px] bg-ink p-[3px]"><GradeBadge g={g} /></span>
-              <span className="text-[10.5px] leading-snug text-ink-2">{src} · {status}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="my-4 border-t border-dashed border-ink/30" />
-        <div className="flex justify-between text-[12px] font-bold"><span>TOTAL</span><span>{SRC.length} ITEMS</span></div>
-        <div className="mt-1 text-center text-[10.5px] text-ink-2">THANKS FOR READING TO THE END ✶</div>
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start">
+      <div className="tile thin-scroll overflow-x-auto p-5 md:p-6">
+        <table className="w-full min-w-[640px] text-[13px]">
+          <thead><tr className="text-left text-[12px] text-dim"><th className="py-2 font-normal">What</th><th className="py-2 font-normal">Source</th><th className="py-2 font-normal">Grade</th><th className="py-2 font-normal">Status</th></tr></thead>
+          <tbody>
+            {SRC.map(([what, src, g, status]) => (
+              <tr key={what} className="border-t border-white/[0.05] align-top">
+                <td className="py-2.5 pr-4 font-medium">{what}</td>
+                <td className="py-2.5 pr-4 text-fg-2">{src}</td>
+                <td className="py-2.5 pr-4"><GradeBadge g={g} /></td>
+                <td className="py-2.5 text-dim">{status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <aside className="tile flex flex-col gap-3 p-5 lg:sticky lg:top-4">
-        <span className="label">Quality grades</span>
+        <span className="text-[13px] font-semibold">Quality grades</span>
         {([["A", "official rule or statistic"], ["B", "recognised index, market survey"], ["C", "crowdsourced, small sample"], ["D", "own estimate"]] as const).map(([g, l]) => (
           <div key={g} className="flex items-center gap-3 text-[13px] text-fg-2">
             <GradeBadge g={g} /><span className="flex-1">{l}</span><span className="font-mono text-dim">{count[g]}</span>

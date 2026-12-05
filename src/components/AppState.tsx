@@ -72,6 +72,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           if (!isLiveCity(p.home)) p.home = DEFAULT_PROFILE.home;
           if (!isLiveCity(p.targetCity) || p.targetCity === p.home) p.targetCity = p.home === "vienna" ? "budapest" : "vienna";
           p.spend = p.spend && typeof p.spend === "object" ? p.spend : {};
+          p.weights = p.weights && typeof p.weights === "object" ? p.weights : {};
           p.offers = Object.fromEntries(Object.entries(p.offers ?? {}).filter(([k]) => isLiveCity(k)));
           setProfile(p);
         }

@@ -7,6 +7,7 @@ import type { Topology } from "topojson-specification";
 import world110 from "world-atlas/countries-110m.json";
 import { ArrowRight, Globe2, Home, Locate, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
 import { useApp, useResult } from "./AppState";
+import { lifeScores } from "@/lib/life";
 import { ScenarioSwitch } from "./ScenarioSwitch";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { HAPPINESS, SUN, coffeePrice, distanceKm } from "@/lib/data/fun";
@@ -57,7 +58,7 @@ const SCENARIO_NAME = { opt: "optimistic", real: "realistic", pess: "pessimistic
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function MapView({ interactive }: { interactive: boolean }) {
-  const { setCity, scenario, go, patchProfile } = useApp();
+  const { setCity, scenario, go, patchProfile, profile } = useApp();
   const res = useResult();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -239,8 +240,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
 
   // Lenses: per-city value, normalised to 0..1
   const L = LENSES.find((l) => l.id === lens)!;
+  const life = lens === "life" ? lifeScores(res, profile) : ({} as Record<LiveCityId, number>);
   const lensRaw = (id: LiveCityId): number | null => {
     switch (lens) {
+      case "life": return life[id];
       case "happy": return HAPPINESS[LIVE_CITIES[id].iso] ?? null;
       case "save": return res.cities[id].month1.savings;
       case "flat": return res.m2[id][MONTHS];
@@ -257,6 +260,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     const v = lensRaw(id);
     if (v === null) return id === home ? "home" : "—";
     switch (lens) {
+      case "life": return `${Math.round(v)}/100`;
       case "happy": return `${v.toFixed(1)}/10`;
       case "save": return `${plainEur(v)}/mo`;
       case "flat": return `${Math.round(v)} m²`;

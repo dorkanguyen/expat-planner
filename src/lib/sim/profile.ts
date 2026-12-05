@@ -32,6 +32,8 @@ export interface Profile {
   english: "none" | "basic" | "good";
   /** trips home per year */
   tripsPerYear: number;
+  /** importance of each life dimension (relative, by dimension id); missing = default */
+  weights: Partial<Record<string, number>>;
 }
 
 export const DEMO_SENTENCE =
@@ -58,6 +60,7 @@ export const DEFAULT_PROFILE: Profile = {
   german: "basic",
   english: "basic",
   tripsPerYear: 4,
+  weights: {},
 };
 
 export const EXAMPLES: { label: string; text: string }[] = [
