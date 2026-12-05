@@ -8,7 +8,7 @@ import { art, plainEur, signedEur } from "@/lib/ui/format";
 const BP = "#64748B";
 const CITY = "#0F766E";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any, react/display-name
 const endLabel = (text: string, strong: boolean) => (p: any) =>
   p.index === MONTHS ? <text x={Number(p.x) + 8} y={Number(p.y) + 4} fontSize={11.5} fontWeight={strong ? 600 : 400} fill={strong ? "#0F172A" : "#334155"}>{text}</text> : <g />;
 

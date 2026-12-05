@@ -10,7 +10,7 @@ import { ABROAD, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { MONTHS } from "@/lib/sim/engine";
 import { art, eur, m2, ratio, signedEur } from "@/lib/ui/format";
 
-export default function CityPage() {
+export function CityView() {
   const { city, setCity, profile } = useApp();
   const id: LiveCityId = city === "budapest" ? "vienna" : city;
   const r = useResult();

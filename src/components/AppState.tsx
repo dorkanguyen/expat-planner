@@ -4,6 +4,9 @@ import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile"
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import type { LiveCityId } from "@/lib/data/cities";
 
+export type View = "terkep" | "profil" | "varos" | "osszevetes" | "modszertan" | "nyaralas";
+export const VIEWS: View[] = ["terkep", "profil", "varos", "osszevetes", "modszertan", "nyaralas"];
+
 export interface AiNote { text: string; source: "ai" | "fallback" }
 
 interface State {
@@ -25,6 +28,8 @@ interface State {
   profileSource: "demo" | "ai" | "fallback" | "kézi";
   setProfileSource: (s: "demo" | "ai" | "fallback" | "kézi") => void;
   hydrated: boolean;
+  view: View;
+  go: (v: View) => void;
 }
 
 const Ctx = createContext<State | null>(null);
@@ -39,7 +44,24 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [questions, setQuestions] = useState<string[]>([]);
   const [profileSource, setProfileSource] = useState<State["profileSource"]>("demo");
   const [hydrated, setHydrated] = useState(false);
+  const [view, setView] = useState<View>("terkep");
 
+  useEffect(() => {
+    const read = () => {
+      const h = window.location.hash.slice(1) as View;
+      setView(VIEWS.includes(h) ? h : "terkep");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  const go = (v: View) => {
+    setView(v);
+    try { window.location.hash = v === "terkep" ? "" : v; } catch {}
+    window.scrollTo({ top: 0 });
+  };
+
+  /* eslint-disable react-hooks/set-state-in-effect -- egyszeri visszatöltés a localStorage-ból */
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
@@ -55,10 +77,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     } catch {}
     setHydrated(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     if (!hydrated) return;
-    localStorage.setItem(KEY, JSON.stringify({ profile, sentence, toggles, scenario, city, profileSource }));
+    try { localStorage.setItem(KEY, JSON.stringify({ profile, sentence, toggles, scenario, city, profileSource })); } catch {}
   }, [hydrated, profile, sentence, toggles, scenario, city, profileSource]);
 
   const results = useMemo(() => simulateAll(profile, toggles), [profile, toggles]);
@@ -70,7 +93,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     toggles, setToggles,
     toggle: (id, on) => setToggles((t) => ({ ...t, [id]: on ?? t[id] === false })),
     scenario, setScenario, city, setCity, results, questions, setQuestions,
-    profileSource, setProfileSource, hydrated,
+    profileSource, setProfileSource, hydrated, view, go,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

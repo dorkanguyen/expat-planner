@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, CornerDownLeft } from "lucide-react";
 import { useApp, useResult } from "./AppState";
-import { summarize } from "@/lib/ai/summary";
-import type { WhatIfChange } from "@/lib/ai/whatif";
+import { fallbackExplanation, summarize } from "@/lib/ai/summary";
+import { whatIfFallback, type WhatIfChange } from "@/lib/ai/whatif";
 import type { LiveCityId } from "@/lib/data/cities";
 
 const SUGGESTIONS = ["És ha 26 éves koromig várok?", "És ha nem járok haza?", "München 65 ezer euróval?", "Mi van pesszimista esetben?"];
@@ -27,11 +27,13 @@ export function AiPanel({ id }: { id: LiveCityId }) {
       last.current = key;
       setLoading(true);
       try {
-        const r = await fetch("/api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: key.length ? JSON.stringify({ summary }) : "{}" });
+        const r = await fetch("api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ summary }) });
+        if (!r.ok) throw new Error(String(r.status));
         const j = await r.json();
         setText(j.text);
         setSource(j.source);
       } catch {
+        setText(fallbackExplanation(summary));
         setSource("fallback");
       } finally {
         setLoading(false);
@@ -46,9 +48,14 @@ export function AiPanel({ id }: { id: LiveCityId }) {
     setAsking(true);
     setNote("");
     try {
-      const r = await fetch("/api/whatif", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, profile, city: id }) });
-      const j = (await r.json()) as { change: WhatIfChange; source: string };
-      const c = j.change;
+      let c: WhatIfChange;
+      try {
+        const r = await fetch("api/whatif", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, profile, city: id }) });
+        if (!r.ok) throw new Error(String(r.status));
+        c = ((await r.json()) as { change: WhatIfChange }).change;
+      } catch {
+        c = whatIfFallback(question, profile);
+      }
       if (Object.keys(c.profilePatch).length) patchProfile(c.profilePatch);
       if (Object.keys(c.toggles).length) setToggles({ ...toggles, ...c.toggles });
       if (c.scenario) setScenario(c.scenario);

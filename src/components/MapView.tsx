@@ -1,7 +1,5 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { geoConicConformal, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
@@ -27,9 +25,8 @@ const EU_SOON = new Set(["london", "dublin", "paris", "berlin", "prague", "warsa
 const W_W = 960, W_H = 480, E_W = 600, E_H = 540;
 
 export function MapView() {
-  const { city, setCity, scenario } = useApp();
+  const { city, setCity, scenario, go } = useApp();
   const res = useResult();
-  const router = useRouter();
   const [view, setView] = useState<"world" | "europe">("world");
   const [step, setStep] = useState(-1); // -1 = bruttó (mítosz)
   const [playing, setPlaying] = useState(false);
@@ -39,7 +36,7 @@ export function MapView() {
 
   useEffect(() => {
     if (view !== "europe" || europe) return;
-    fetch("/countries-50m.json").then((r) => r.json()).then((t) => setEurope(toFeatures(t))).catch(() => setEurope(WORLD));
+    fetch("countries-50m.json").then((r) => r.json()).then((t) => setEurope(toFeatures(t))).catch(() => setEurope(WORLD));
   }, [view, europe]);
 
   useEffect(() => {
@@ -157,7 +154,7 @@ export function MapView() {
               ? `A bázis: ha itthon maradsz, 5 év múlva ${eur(res.cities.budapest.wealth[MONTHS])} vagyonod lenne.`
               : `Bruttóban ${ratio(res.grossRatio[city]!)}-szeres fizetés. 5 év múlva ${signedEur(d5(city))} Budapesthez képest. ${selBe !== null && selBe !== undefined ? (selBe === 0 ? "Az első naptól előrébb vagy." : `Megtérülés: ${selBe}. hónap.`) : "5 éven belül nem éri utol Budapestet."}`}
           </p>
-          <button onClick={() => router.push("/varos")} className="h-11 rounded-[10px] bg-ink text-sm font-semibold text-white hover:bg-ink-2">Városlap megnyitása →</button>
+          <button onClick={() => go("varos")} className="h-11 rounded-[10px] bg-ink text-sm font-semibold text-white hover:bg-ink-2">Városlap megnyitása →</button>
         </div>
         <div className="card p-5">
           <div className="mb-1.5 text-sm font-semibold">5 év múlva, Budapesthez képest</div>
@@ -171,7 +168,7 @@ export function MapView() {
               </span>
             </button>
           ))}
-          <Link href="/osszevetes" className="mt-2 flex h-9 items-center justify-center rounded-[9px] border border-line text-[13px] font-semibold hover:bg-line-2">Teljes összevetés</Link>
+          <button onClick={() => go("osszevetes")} className="mt-2 flex h-9 w-full items-center justify-center rounded-[9px] border border-line text-[13px] font-semibold hover:bg-line-2">Teljes összevetés</button>
         </div>
         <div className="card p-5">
           <div className="text-sm font-semibold">Mi alapján számolunk?</div>
@@ -259,7 +256,7 @@ function EuropeMap({ proj, features, diffAt, gross, city, onPick, soon, setSoon,
       .filter((p) => p.d && p.d.length > 0);
   }, [features, path]);
   return (
-    <div className="relative w-full overflow-hidden rounded-xl" style={{ aspectRatio: `${E_W}/${E_H}`, background: "#CFE3E6", maxHeight: 620 }}>
+    <div className="relative w-full overflow-hidden rounded-xl max-sm:[--lbl:0.55]" style={{ aspectRatio: `${E_W}/${E_H}`, background: "#CFE3E6", maxHeight: 620 }}>
       <svg viewBox={`0 0 ${E_W} ${E_H}`} className="absolute inset-0 h-full w-full" role="img" aria-label="Európa-térkép: a városok színe mutatja, előrébb vagy-e Budapesthez képest">
         <PaintDefs id="e" />
         <rect width={E_W} height={E_H} fill="url(#e-sea)" />
@@ -301,11 +298,11 @@ function EuropeMap({ proj, features, diffAt, gross, city, onPick, soon, setSoon,
               className="absolute h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white transition-colors duration-300"
               style={{ left, top, background: col, boxShadow: city === id ? `0 0 0 3px #fff, 0 0 0 4.5px ${col}` : "0 1px 3px rgba(15,23,42,.3)" }} />
             <button onClick={() => onPick(id)}
-              className={`absolute flex w-[136px] items-center gap-2 rounded-[9px] bg-white px-2 py-1.5 text-left shadow-md ${city === id ? "border-2 border-brand" : "border border-line"}`}
-              style={{ left: `calc(${left} + ${ox}px)`, top: `calc(${top} + ${oy}px)` }}>
+              className={`absolute flex items-center gap-2 rounded-[9px] bg-white px-2 py-1.5 text-left shadow-md max-sm:gap-1 max-sm:px-1 max-sm:py-1 sm:w-[136px] ${city === id ? "border-2 border-brand" : "border border-line"}`}
+              style={{ left: `calc(${left} + ${ox}px * var(--lbl, 1))`, top: `calc(${top} + ${oy}px * var(--lbl, 1))` }}>
               <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[7px] text-[10.5px] font-bold text-white transition-colors duration-300" style={{ background: col }}>{c.abbr}</span>
               <span className="flex min-w-0 flex-col">
-                <span className="text-[12.5px] font-semibold">{c.name}</span>
+                <span className="text-[12.5px] font-semibold max-sm:hidden">{c.name}</span>
                 <span className="text-[11.5px] font-semibold tabular-nums" style={{ color: col }}>{isBp ? "itthon" : gross ? `${ratio(ratioOf(id))}× bruttó` : signedEur(d)}</span>
               </span>
             </button>
@@ -320,6 +317,8 @@ function EuropeMap({ proj, features, diffAt, gross, city, onPick, soon, setSoon,
 function CityGrid({ onPick, onSoon, soon }: { onPick: (id: LiveCityId) => void; onSoon: (id: string) => void; soon: string | null }) {
   const res = useResult();
   const { city } = useApp();
+  const [all, setAll] = useState(false);
+  const soonList = all ? SOON_CITIES : SOON_CITIES.slice(0, 7);
   return (
     <div className="mt-4 flex flex-col gap-2.5 border-t border-line-2 pt-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -341,7 +340,7 @@ function CityGrid({ onPick, onSoon, soon }: { onPick: (id: LiveCityId) => void; 
             </button>
           );
         })}
-        {SOON_CITIES.map((c) => (
+        {soonList.map((c) => (
           <button key={c.id} onClick={() => onSoon(c.id)}
             className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-faint ${soon === c.id ? "border-faint bg-canvas" : "border-dashed border-line bg-white hover:bg-canvas"}`}>
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-line-2 text-[10px] font-bold">{c.name.slice(0, 2).toUpperCase()}</span>
@@ -351,6 +350,11 @@ function CityGrid({ onPick, onSoon, soon }: { onPick: (id: LiveCityId) => void; 
             </span>
           </button>
         ))}
+        {!all && (
+          <button onClick={() => setAll(true)} className="flex items-center justify-center rounded-lg border border-dashed border-line bg-white px-2 py-1.5 text-[12.5px] font-semibold text-muted hover:bg-canvas">
+            +{SOON_CITIES.length - soonList.length} további hamarosan
+          </button>
+        )}
       </div>
     </div>
   );
