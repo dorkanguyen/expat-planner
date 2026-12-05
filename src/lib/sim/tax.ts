@@ -206,3 +206,41 @@ export function nlNetAnnual(
   }
   return { gross: grossAnnual, tax, social, net: grossAnnual - total, reliefs };
 }
+
+// ---------- Közelítő modell a többi európai országra ----------
+/**
+ * Egyszerűsített bruttó → nettó: munkavállalói járulék sávosan, majd sávos adó a
+ * (bruttó − járulék − levonások) alapra, adójóváírással és pótlékkal.
+ * Hackathon-szintű közelítés (2025/26-os országos szabályok alapján), városi adó átlagolva.
+ */
+export interface ApproxTax {
+  /** munkavállalói járulék a bruttóra, sávosan: [felső határ EUR/év, kulcs] */
+  ssc: [number, number][];
+  /** levonható-e a járulék az adóalapból: true/false, vagy a levonható hányad (pl. PL 0,64) */
+  sscDeductible?: boolean | number;
+  /** fix levonás / adómentes rész az adóalapból, EUR/év */
+  deduction?: number;
+  /** a levonás csökken a jövedelemmel: alap > above esetén max(0, cap − alap / divisor) (SK) */
+  deductionPhaseOut?: { above: number; cap: number; divisor: number };
+  /** költséghányad az adóalapból (pl. FR 10%) */
+  deductionPct?: number;
+  /** adósávok: [felső határ EUR/év, kulcs] */
+  brackets: [number, number][];
+  /** adójóváírás, EUR/év */
+  credit?: number;
+  /** pótlék az adó arányában (pl. belga önkormányzati adó) */
+  surcharge?: number;
+}
+
+export function approxNetAnnual(grossAnnual: number, t: ApproxTax): NetResult {
+  const social = progressive(grossAnnual, t.ssc);
+  const share = t.sscDeductible === undefined || t.sscDeductible === true ? 1 : t.sscDeductible === false ? 0 : t.sscDeductible;
+  let base = (grossAnnual - social * share) * (1 - (t.deductionPct ?? 0));
+  let deduction = t.deduction ?? 0;
+  const po = t.deductionPhaseOut;
+  if (po && base > po.above) deduction = Math.max(0, po.cap - base / po.divisor);
+  base -= deduction;
+  let tax = Math.max(0, progressive(Math.max(0, base), t.brackets) - (t.credit ?? 0));
+  tax *= 1 + (t.surcharge ?? 0);
+  return { gross: grossAnnual, tax, social, net: grossAnnual - social - tax, reliefs: [] };
+}

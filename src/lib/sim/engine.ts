@@ -1,9 +1,10 @@
 import {
-  ABROAD, ALL_LIVE, COST_CATS, FX_EUR_HUF, LIVE_CITIES,
+  ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES,
   type CostCat, type Grade, type LiveCityId,
 } from "../data/cities";
 import type { Profile } from "./profile";
-import { atNetAnnual, deNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
+import { distanceKm, tripCostKm } from "../data/fun";
+import { approxNetAnnual, atNetAnnual, deNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
 
 export type Scenario = "opt" | "real" | "pess";
 export const MONTHS = 60;
@@ -29,7 +30,7 @@ export const SCENARIOS: Record<Scenario, ScenarioParams> = {
 };
 
 export type ItemId =
-  | "tax" | "huRelief" | "nl30" | "double" | "move" | "gap" | "lang" | "flat" | "benefit"
+  | "tax" | "huRelief" | "nl30" | "double" | "move" | "gap" | "lang" | "buy" | "benefit"
   | `cost_${CostCat}`;
 
 export interface CalcItem {
@@ -50,7 +51,7 @@ export const ITEMS: CalcItem[] = [
   { id: "move", label: "Költözés", kind: "egyszeri", src: "Saját becslés, 2 000 €", grade: "D", explain: "Fuvar, bútor, papírok." },
   { id: "gap", label: "Álláskeresési rés", kind: "egyszeri", src: "Saját becslés, forgatókönyv szerint 0–4 hónap", grade: "D", explain: "Kieső nettó a váltáskor." },
   { id: "lang", label: "Nyelvtanfolyam", kind: "egyszeri", src: "Saját becslés, 1 500 €", grade: "D", explain: "A2 → B1, egyszer." },
-  { id: "flat", label: "Budapesti lakás bérbeadása", kind: "havi", src: "Deloitte bérleti díj 14,10 €/m² alapján, 15% adóval, becsült", grade: "D", explain: "Csak ha saját lakásod van." },
+  { id: "buy", label: "Lakásvásárlás költségei", kind: "egyszeri", src: "Illeték és közvetítő, városonként (Deloitte Property Index módszertan), becsült", grade: "D", explain: "Csak saját lakásnál: az új lakás megvételekor." },
   ...COST_CATS.map((c) => ({ id: `cost_${c.id}` as ItemId, label: c.label, kind: "havi" as const, src: c.src, grade: c.grade, explain: "Havi költés." })),
 ];
 
@@ -72,7 +73,7 @@ export interface MonthlyBreakdown {
 export interface CityResult {
   id: LiveCityId;
   grossAnnual: number;
-  grossSource: "ajánlat" | "medián" | "becsült" | "profil";
+  grossSource: "ajánlat" | "medián" | "becsült" | "profil" | "átlag";
   month1: MonthlyBreakdown;
   oneOffs: { id: ItemId; label: string; amount: number }[];
   oneOffTotal: number;
@@ -84,28 +85,79 @@ export interface CityResult {
 
 export interface SimResult {
   scenario: Scenario;
+  /** honnan indulsz: ehhez mérünk mindent */
+  home: LiveCityId;
   cities: Record<LiveCityId, CityResult>;
   breakEven: Partial<Record<LiveCityId, number | null>>;
-  /** különbség Budapesthez képest hónaponként */
+  /** különbség az otthoni városhoz képest hónaponként */
   diff: Partial<Record<LiveCityId, number[]>>;
   grossRatio: Partial<Record<LiveCityId, number>>;
   m2: Record<LiveCityId, number[]>; // m² a 0..60 hónapban (önerő 20% + költség)
   startWealth: number;
 }
 
+/** a city.cost.rent egy kb. ekkora (1 hálószobás) lakásra vonatkozik */
+export const BASE_M2 = 45;
+/** a felhasználó által felülírható, életmódfüggő költések */
+export const SPEND_CATS = ["food", "transport", "fun", "other"] as const;
+export type SpendCat = (typeof SPEND_CATS)[number];
+/** saját lakás: 20% önerő, 25 éves annuitásos hitel, 1%/év fenntartás */
+export const MORTGAGE = { down: 0.2, rate: 0.045, years: 25, upkeep: 0.01 };
+
+const isHU = (id: LiveCityId) => id === "budapest";
+/** Ft → € a profil összegeinél (rögzített árfolyam) */
+export const hufToEur = (huf: number) => huf / FX_EUR_HUF;
+
+/** Az „átlagos” éves bruttó egy városban a profil foglalkozására, EUR */
+export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level">) {
+  const c = LIVE_CITIES[id];
+  if (p.occupation === "dev") return c.devSalary[p.level];
+  return ((HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF) * c.otherFactor;
+}
+
+/** A felhasználó itthoni havi költése egy kategóriában, EUR (saját szám vagy az itthoni átlag) */
+export function homeSpend(p: Profile, cat: SpendCat) {
+  const own = p.spend?.[cat];
+  return own !== undefined && own !== null ? hufToEur(own) : LIVE_CITIES[p.home].cost[cat];
+}
+
+export const flatPrice = (id: LiveCityId, m2: number) => LIVE_CITIES[id].pricePerM2 * m2;
+
+/** Havi lakhatási költség hitellel: a kamat + fenntartás (a tőketörlesztés vagyon marad) */
+function ownCostMonthly(price: number, month: number) {
+  const i = MORTGAGE.rate / 12, n = MORTGAGE.years * 12;
+  const L0 = price * (1 - MORTGAGE.down);
+  const A = (L0 * i) / (1 - Math.pow(1 + i, -n));
+  const g = Math.pow(1 + i, month);
+  const bal = Math.max(0, L0 * g - (A * (g - 1)) / i);
+  return bal * i + (price * MORTGAGE.upkeep) / 12;
+}
+
 export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gross: number; source: CityResult["grossSource"] } {
-  if (id === "budapest") return { gross: (p.huGrossMonthly * 12) / FX_EUR_HUF, source: "profil" };
+  const home = p.home;
+  const mine = p.salaryAuto ? avgGross(home, p) : hufToEur(p.huGrossMonthly * 12);
+  if (id === home) return { gross: mine, source: p.salaryAuto ? "átlag" : "profil" };
   const offer = p.offers[id];
   if (offer) return { gross: offer, source: "ajánlat" };
   const c = LIVE_CITIES[id];
   if (p.occupation === "dev") return { gross: c.devSalary[p.level] * sc.salaryFactor, source: "medián" };
-  return { gross: ((p.huGrossMonthly * 12) / FX_EUR_HUF) * c.otherFactor * sc.salaryFactor, source: "becsült" };
+  return { gross: mine * (c.otherFactor / LIVE_CITIES[home].otherFactor) * sc.salaryFactor, source: "becsült" };
 }
 
-function netAbroadAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: Toggles) {
+function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: Toggles, fx: number, reliefs: boolean) {
+  if (isHU(id)) {
+    const r = huNetMonthly((gross * fx) / 12, { age, children: p.children, isMother: p.isMother, reliefs });
+    return {
+      tax: (r.tax * 12) / fx, social: (r.social * 12) / fx, net: (r.net * 12) / fx,
+      reliefs: r.reliefs.map((x) => ({ id: x.id, label: x.label, value: (x.value * 12) / fx })),
+    };
+  }
   if (id === "vienna") return atNetAnnual(gross);
-  if (id === "munich") return deNetAnnual(gross, { age, children: p.children });
-  return nlNetAnnual(gross, { age, hasMasters: p.hasMasters, use30: isOn(t, "nl30") });
+  if (id === "munich" || id === "berlin") return deNetAnnual(gross, { age, children: p.children });
+  if (id === "amsterdam") return nlNetAnnual(gross, { age, hasMasters: p.hasMasters, use30: isOn(t, "nl30") });
+  const tax = LIVE_CITIES[id].tax;
+  if (!tax) throw new Error(`Nincs adómodell: ${id}`);
+  return approxNetAnnual(gross, tax);
 }
 
 function breakdown(
@@ -113,90 +165,69 @@ function breakdown(
 ): MonthlyBreakdown & { reliefs: CityResult["reliefs"]; nl30: boolean } {
   const year = Math.floor(month / 12);
   const age = p.age + month / 12;
-  const c = LIVE_CITIES[id];
+  const c = LIVE_CITIES[id], h = LIVE_CITIES[p.home];
+  const hu = isHU(id);
+  const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
+  // magyar bér forintban nő, euróban a forint gyengülésével kevésbé
+  const wageG = hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
+  const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
+  const rentG = Math.pow(1 + (hu ? 0.047 : sc.rentGrowthAbroad), month / 12);
+
+  const grossA = gross0 * Math.pow(1 + wageG, year);
+  const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
+  const r = netAnnual(id, grossA, p, age, t, fx, reliefsActive);
+  let gross = grossA / 12, tax = r.tax / 12, social = r.social / 12, net = r.net / 12;
+  const nl30 = r.reliefs.some((x) => x.id === "nl30");
+  const reliefs = r.reliefs.map((x) => ({ id: x.id, label: x.label, monthly: x.value / 12 }));
+  const benefit = !hu && isOn(t, "benefit") ? c.childBenefit * p.children : 0;
+
+  const m2 = p.flatM2;
   const costs = {} as Record<CostCat, number>;
-  let gross: number, tax: number, social: number, net: number;
-  let reliefs: CityResult["reliefs"] = [];
-  let nl30 = false;
-  let benefit = 0;
-  let flatIncome = 0;
-
-  if (id === "budapest") {
-    const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
-    const grossHuf = p.huGrossMonthly * Math.pow(1 + sc.wageGrowthHu, year);
-    const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
-    const r = huNetMonthly(grossHuf, { age, children: p.children, isMother: p.isMother, reliefs: reliefsActive });
-    gross = grossHuf / fx;
-    tax = r.tax / fx;
-    social = r.social / fx;
-    net = r.net / fx;
-    reliefs = r.reliefs.map((x) => ({ id: x.id, label: x.label, monthly: x.value / fx }));
-    const infl = Math.pow(1 + sc.inflationHuEur, month / 12);
-    for (const cat of COST_CATS) {
-      let v = c.cost[cat.id] * infl;
-      if (cat.id === "rent") {
-        v = p.housing === "own" ? 0 : (p.huRentMonthly > 0 ? p.huRentMonthly / fx : c.cost.rent) * Math.pow(1.047, month / 12);
-      }
-      costs[cat.id] = v;
-    }
-  } else {
-    const grossA = gross0 * Math.pow(1 + sc.wageGrowthAbroad, year);
-    const r = netAbroadAnnual(id, grossA, p, age, t);
-    gross = grossA / 12;
-    tax = r.tax / 12;
-    social = r.social / 12;
-    net = r.net / 12;
-    nl30 = r.reliefs.some((x) => x.id === "nl30");
-    reliefs = r.reliefs.map((x) => ({ id: x.id, label: x.label, monthly: x.value / 12 }));
-    if (isOn(t, "benefit")) benefit = c.childBenefit * p.children;
-    const infl = Math.pow(1 + sc.inflationAbroad, month / 12);
-    for (const cat of COST_CATS) {
-      costs[cat.id] = c.cost[cat.id] * (cat.id === "rent" ? Math.pow(1 + sc.rentGrowthAbroad, month / 12) : infl);
-    }
-    costs.flights = ((p.tripsPerYear ?? 6) * c.tripCost * infl) / 12;
-    if (p.housing === "own") {
-      if (p.flatPlan === "rent_out" && isOn(t, "flat")) {
-        const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
-        flatIncome = ((LIVE_CITIES.budapest.cost.rent * 0.85 * FX_EUR_HUF) / fx) * Math.pow(1.047, month / 12);
-      } else if (p.flatPlan === "keep") {
-        flatIncome = -LIVE_CITIES.budapest.cost.bills;
-      }
-    }
+  if (p.housing === "own") costs.rent = ownCostMonthly(flatPrice(id, m2), month);
+  else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / (isHU(p.home) ? fx : FX_EUR_HUF)) * rentG;
+  else costs.rent = (c.cost.rent / BASE_M2) * m2 * rentG;
+  costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
+  for (const cat of SPEND_CATS) {
+    const ratio = h.cost[cat] > 0 ? c.cost[cat] / h.cost[cat] : 1;
+    costs[cat] = homeSpend(p, cat) * ratio * infl;
   }
+  costs.health = c.cost.health * infl;
+  costs.flights = id === p.home ? 0 : ((p.tripsPerYear ?? 4) * tripCostKm(distanceKm(p.home, id)) * infl) / 12;
 
-  if (!isOn(t, "tax")) {
-    tax = 0;
-    social = 0;
-    net = gross;
-  }
+  if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
   const spend = Object.values(costs).reduce((a, b) => a + b, 0);
-  const savings = net + benefit + flatIncome - spend;
-  return { gross, tax, social, net, benefit, flatIncome, costs, spend, savings, reliefs, nl30 };
+  const savings = net + benefit - spend;
+  gross = grossA / 12;
+  return { gross, tax, social, net, benefit, flatIncome: 0, costs, spend, savings, reliefs, nl30 };
 }
 
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
   const sc = SCENARIOS[scenario];
+  const home = p.home;
   const startWealth = p.savingsHuf / FX_EUR_HUF;
   const r = sc.returnRate / 12;
   const cities = {} as Record<LiveCityId, CityResult>;
 
-  const bp1 = breakdown("budapest", p, t, sc, 0, 0);
+  const { gross: homeGross } = grossFor(home, p, sc);
+  const h1 = breakdown(home, p, t, sc, 0, homeGross);
 
   for (const id of ALL_LIVE) {
-    const { gross, source } = grossFor(id, p, sc);
-    const b1 = breakdown(id, p, t, sc, 0, gross);
+    const { gross, source } = id === home ? { gross: homeGross, source: grossFor(home, p, sc).source } : grossFor(id, p, sc);
+    const b1 = id === home ? h1 : breakdown(id, p, t, sc, 0, gross);
     const oneOffs: CityResult["oneOffs"] = [];
-    if (id !== "budapest") {
-      const c = LIVE_CITIES[id];
-      if (isOn(t, "double") && sc.doubleRentMonths > 0 && isOn(t, "cost_rent"))
-        oneOffs.push({ id: "double", label: `Dupla lakbér (${sc.doubleRentMonths} hó)`, amount: c.cost.rent * sc.doubleRentMonths });
-      if (isOn(t, "move")) oneOffs.push({ id: "move", label: "Költözés", amount: 2000 });
+    if (id !== home) {
+      const km = distanceKm(home, id);
+      if (p.housing === "rent" && isOn(t, "double") && sc.doubleRentMonths > 0 && isOn(t, "cost_rent"))
+        oneOffs.push({ id: "double", label: `Dupla lakbér (${sc.doubleRentMonths} hó)`, amount: b1.costs.rent * sc.doubleRentMonths });
+      if (p.housing === "own" && isOn(t, "buy"))
+        oneOffs.push({ id: "buy", label: "Lakásvásárlás költségei (illeték, közvetítő)", amount: flatPrice(id, p.flatM2) * LIVE_CITIES[id].buyCost });
+      if (isOn(t, "move")) oneOffs.push({ id: "move", label: "Költözés", amount: km > 2500 ? 4500 : 2000 });
       if (isOn(t, "gap") && sc.gapMonths > 0)
-        oneOffs.push({ id: "gap", label: `Álláskeresési rés (${sc.gapMonths} hó)`, amount: bp1.net * sc.gapMonths });
+        oneOffs.push({ id: "gap", label: `Álláskeresési rés (${sc.gapMonths} hó)`, amount: h1.net * sc.gapMonths });
       const lang = LIVE_CITIES[id].lang;
       const level = lang ? (p[lang] ?? "basic") : "good";
-      if (isOn(t, "lang") && level !== "good")
+      if (isOn(t, "lang") && level !== "good" && lang !== LIVE_CITIES[home].lang)
         oneOffs.push({ id: "lang", label: level === "none" ? "Nyelvtanfolyam (0 → B1)" : "Nyelvtanfolyam (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
@@ -209,25 +240,26 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     }
     cities[id] = {
       id, grossAnnual: gross, grossSource: source,
-      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: b1.flatIncome, costs: b1.costs, spend: b1.spend, savings: b1.savings },
+      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
-      deposit: id === "budapest" ? 0 : LIVE_CITIES[id].cost.rent * 3,
+      deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * 3,
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,
     };
   }
 
-  const bp = cities.budapest.wealth;
+  const hw = cities[home].wealth;
   const breakEven: SimResult["breakEven"] = {};
   const diff: SimResult["diff"] = {};
   const grossRatio: SimResult["grossRatio"] = {};
-  for (const id of ABROAD) {
+  for (const id of ALL_LIVE) {
+    if (id === home) continue;
     const a = cities[id].wealth;
-    diff[id] = a.map((v, i) => v - bp[i]);
-    grossRatio[id] = cities[id].grossAnnual / cities.budapest.grossAnnual;
+    diff[id] = a.map((v, i) => v - hw[i]);
+    grossRatio[id] = cities[id].grossAnnual / cities[home].grossAnnual;
     let found: number | null = null;
     for (let m = 0; m <= MONTHS; m++) {
       let ok = true;
-      for (let j = m; j <= MONTHS; j++) if (a[j] <= bp[j]) { ok = false; break; }
+      for (let j = m; j <= MONTHS; j++) if (a[j] <= hw[j]) { ok = false; break; }
       if (ok) { found = m; break; }
     }
     breakEven[id] = found;
@@ -237,7 +269,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     const c = LIVE_CITIES[id];
     m2[id] = cities[id].wealth.map((w) => Math.max(0, w) / (c.pricePerM2 * (0.2 + c.buyCost)));
   }
-  return { scenario, cities, breakEven, diff, grossRatio, m2, startWealth };
+  return { scenario, home, cities, breakEven, diff, grossRatio, m2, startWealth };
 }
 
 /** Az összes forgatókönyv egyszerre (sávhoz). */
@@ -248,7 +280,8 @@ export function simulateAll(p: Profile, t: Toggles = {}) {
 /** Az élő tételek listája egy városra (a pipálható listához). */
 export function itemsFor(id: LiveCityId, p: Profile, res: SimResult): (CalcItem & { amount: string; applicable: boolean })[] {
   const c = res.cities[id];
-  const bp = res.cities.budapest;
+  const bp = res.cities[res.home];
+  const hn = LIVE_CITIES[res.home].name;
   const eur = (n: number) => `${Math.round(n).toLocaleString("hu-HU")} €`;
   return ITEMS.map((it) => {
     let amount = "";
@@ -256,24 +289,36 @@ export function itemsFor(id: LiveCityId, p: Profile, res: SimResult): (CalcItem 
     switch (it.id) {
       case "tax": amount = `${eur(c.month1.gross)} bruttó → ${eur(c.month1.net)} nettó / hó`; break;
       case "huRelief": {
-        const v = bp.reliefs.reduce((a, b) => a + b.monthly, 0);
+        const hu = res.home === "budapest" ? bp : id === "budapest" ? c : null;
+        const v = hu ? hu.reliefs.reduce((a, b) => a + b.monthly, 0) : 0;
         applicable = v > 0;
-        amount = applicable ? `+${eur(v)}/hó itthon (${bp.reliefs.map((r) => r.label).join(", ")})` : "rád nem vonatkozik";
+        amount = applicable ? `+${eur(v)}/hó Magyarországon (${hu!.reliefs.map((r) => r.label).join(", ")})` : "rád nem vonatkozik";
         break;
       }
       case "nl30": applicable = id === "amsterdam"; amount = c.nl30 ? `+${eur(c.reliefs.find((r) => r.id === "nl30")?.monthly ?? 0)}/hó` : (id === "amsterdam" ? "a bér a küszöb alatt van" : "csak Amszterdam"); break;
       case "benefit": applicable = p.children > 0 && id !== "budapest"; amount = applicable ? `${eur(c.month1.benefit)}/hó` : "nincs gyerek"; break;
-      case "flat": applicable = p.housing === "own"; amount = applicable ? `${c.month1.flatIncome >= 0 ? "+" : ""}${eur(c.month1.flatIncome)}/hó` : "nincs saját lakás"; break;
-      case "double": case "move": case "gap": case "lang": {
+      case "double": case "move": case "gap": case "lang": case "buy": {
         const o = c.oneOffs.find((x) => x.id === it.id);
-        amount = o ? `${eur(o.amount)}, egyszer` : "0 € ebben a forgatókönyvben";
-        applicable = id !== "budapest";
+        amount = o ? `${eur(o.amount)}, egyszer` : it.id === "buy" && p.housing !== "own" ? "csak saját lakásnál" : "0 € ebben a forgatókönyvben";
+        applicable = id !== res.home && (it.id !== "buy" || p.housing === "own");
         break;
       }
       default: {
         const cat = it.id.replace("cost_", "") as CostCat;
-        amount = `${eur(c.month1.costs[cat])}/hó (Budapest: ${eur(bp.month1.costs[cat])})`;
+        amount = `${eur(c.month1.costs[cat])}/hó (${hn}: ${eur(bp.month1.costs[cat])})`;
       }
+    }
+    // nem pontos városoknál a forrás és a minőség városonként más
+    const lc = LIVE_CITIES[id];
+    if (lc.approx) {
+      const v = lc.verified;
+      if (it.id === "tax")
+        return { ...it, amount, applicable, ...(v ? v.tax : lc.mock
+          ? { grade: "D" as Grade, src: "Demó: kerekített effektív adókulcs, nem valós számítás" }
+          : { grade: "C" as Grade, src: "Közelítő adómodell: országos sávok 2025/26, ellenőrizendő" }) };
+      if (it.id === "cost_rent" && v) return { ...it, amount, applicable, ...v.rent };
+      if (it.id.startsWith("cost_"))
+        return { ...it, amount, applicable, grade: "D" as Grade, src: lc.mock ? "Demó: árszint-alapú becslés" : "Hackathon-becslés, ellenőrizendő" };
     }
     return { ...it, amount, applicable };
   });

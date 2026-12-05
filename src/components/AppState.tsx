@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile";
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
-import type { LiveCityId } from "@/lib/data/cities";
+import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
 export type View = "terkep" | "profil" | "varos" | "osszevetes" | "modszertan" | "nyaralas";
 export const VIEWS: View[] = ["terkep", "profil", "varos", "osszevetes", "modszertan", "nyaralas"];
@@ -33,7 +33,7 @@ interface State {
 }
 
 const Ctx = createContext<State | null>(null);
-const KEY = "expat-planner:v1";
+const KEY = "expat-planner:v2"; // v2: bármilyen kiinduló város, átlagos alapértékek
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
@@ -67,11 +67,18 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const s = JSON.parse(raw);
-        if (s.profile) setProfile({ ...DEFAULT_PROFILE, ...s.profile });
+        if (s.profile) {
+          const p = { ...DEFAULT_PROFILE, ...s.profile };
+          if (!isLiveCity(p.home)) p.home = DEFAULT_PROFILE.home;
+          if (!isLiveCity(p.targetCity) || p.targetCity === p.home) p.targetCity = p.home === "vienna" ? "budapest" : "vienna";
+          p.spend = p.spend && typeof p.spend === "object" ? p.spend : {};
+          p.offers = Object.fromEntries(Object.entries(p.offers ?? {}).filter(([k]) => isLiveCity(k)));
+          setProfile(p);
+        }
         if (s.sentence) setSentence(s.sentence);
         if (s.toggles) setToggles(s.toggles);
         if (s.scenario) setScenario(s.scenario);
-        if (s.city) setCity(s.city);
+        if (isLiveCity(s.city)) setCity(s.city);
         if (s.profileSource) setProfileSource(s.profileSource);
       }
     } catch {}

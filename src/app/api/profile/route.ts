@@ -2,6 +2,7 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { AI_MODEL, getClient } from "@/lib/ai/client";
 import { parseProfileFallback, type Profile } from "@/lib/sim/profile";
+import { ALL_LIVE, CITY_ID_LIST, type LiveCityId } from "@/lib/data/cities";
 
 const Extracted = z.object({
   age: z.number().nullable(),
@@ -12,11 +13,11 @@ const Extracted = z.object({
   savingsHuf: z.number().nullable(),
   housing: z.enum(["rent", "own"]).nullable(),
   huRentMonthlyHuf: z.number().nullable(),
-  flatPlan: z.enum(["rent_out", "keep"]).nullable(),
+  flatM2: z.number().nullable().describe("lakásméret m²-ben, ha mondja"),
   children: z.number().nullable(),
   isMother: z.boolean(),
   hasMasters: z.boolean(),
-  targetCity: z.enum(["vienna", "munich", "amsterdam"]).nullable(),
+  targetCity: z.enum(ALL_LIVE as [LiveCityId, ...LiveCityId[]]).nullable(),
   offerAnnualGrossEur: z.number().nullable(),
   german: z.enum(["none", "basic", "good"]).nullable(),
   english: z.enum(["none", "basic", "good"]).nullable(),
@@ -28,12 +29,12 @@ const SYSTEM = `Egy magyar "expat reality check" tervező profilkinyerője vagy.
 Olvasd ki a mezőket. Szabályok:
 - Összegek forintban, havi bruttó; "700 ezer" = 700000, "1,2 millió" = 1200000.
 - A külföldi ajánlat éves bruttó euróban; "45 ezer eurós" = 45000. Ha havi összeget mond, szorozd 12-vel (Bécsnél 14-gyel).
-- targetCity csak vienna, munich vagy amsterdam lehet; ha más várost említ, null.
+- targetCity csak ezek egyike lehet: ${CITY_ID_LIST}. Ha más várost említ, null.
 - Ha nem derül ki egy szám, null. Ne találj ki számot.
 - german/english: none (nem beszél), basic (alapfok, A2–B1), good (B2 felett). Ha nem derül ki, null.
 - tripsPerYear: hányszor jár haza évente, ha mondja.
 - level: junior (0–2 év), mid (medior, 3–5 év), senior.
-- questions: legfeljebb 2 rövid kérdés arról, ami hiányzik és sokat számít (pl. megtakarítás, van-e konkrét ajánlat, kiadná-e a lakást). Ha minden megvan, üres lista.`;
+- questions: legfeljebb 2 rövid kérdés arról, ami hiányzik és sokat számít (pl. megtakarítás, van-e konkrét ajánlat, mekkora a lakása). Ha minden megvan, üres lista.`;
 
 export async function POST(req: Request) {
   const { text } = (await req.json()) as { text: string };
@@ -57,10 +58,11 @@ export async function POST(req: Request) {
       occupationLabel: e.occupationLabel || fallback.occupationLabel,
       level: e.level,
       huGrossMonthly: e.huGrossMonthlyHuf ?? fallback.huGrossMonthly,
+      salaryAuto: e.huGrossMonthlyHuf === null ? fallback.salaryAuto : false,
       savingsHuf: e.savingsHuf ?? fallback.savingsHuf,
       housing: e.housing ?? fallback.housing,
       huRentMonthly: e.housing === "own" ? 0 : e.huRentMonthlyHuf ?? fallback.huRentMonthly,
-      flatPlan: e.flatPlan ?? fallback.flatPlan,
+      flatM2: e.flatM2 ?? fallback.flatM2,
       children: e.children ?? 0,
       isMother: e.isMother,
       hasMasters: e.hasMasters,

@@ -5,7 +5,13 @@ import { art } from "../ui/format";
 
 export interface CitySummary {
   city: string;
+  /** true: becsült adómodell és költések, a magyarázat jelezze */
+  approxData: boolean;
+  demoData: boolean;
   cityIn: string;
+  /** honnan indul (a „budapest” mezők valójában ezt a várost jelentik) */
+  home: string;
+  homeIn: string;
   scenario: string;
   grossRatio: number;
   netMonthly: { budapest: number; city: number };
@@ -18,18 +24,22 @@ export interface CitySummary {
   localBonuses: { label: string; amount: number }[];
   apartmentM2At60: { budapest: number; city: number };
   disabledItems: string[];
-  profile: { age: number; occupation: string; children: number; housing: string };
+  profile: { age: number; occupation: string; children: number; housing: string; flatM2: number };
 }
 
 const r0 = (n: number) => Math.round(n);
 
 export function summarize(id: LiveCityId, p: Profile, res: SimResult, t: Toggles): CitySummary {
-  const c = res.cities[id], b = res.cities.budapest;
+  const c = res.cities[id], b = res.cities[res.home];
   const gaps = COST_CATS.map((k) => ({ label: k.label, diffPerMonth: r0(c.month1.costs[k.id] - b.month1.costs[k.id]) }))
     .sort((x, y) => y.diffPerMonth - x.diffPerMonth).slice(0, 3);
   return {
     city: LIVE_CITIES[id].name,
+    approxData: !!LIVE_CITIES[id].approx && !LIVE_CITIES[id].verified,
+    demoData: !!LIVE_CITIES[id].mock,
     cityIn: LIVE_CITIES[id].inName,
+    home: LIVE_CITIES[res.home].name,
+    homeIn: LIVE_CITIES[res.home].inName,
     scenario: res.scenario === "real" ? "reális" : res.scenario === "opt" ? "optimista" : "pesszimista",
     grossRatio: Math.round((res.grossRatio[id] ?? 1) * 10) / 10,
     netMonthly: { budapest: r0(b.month1.net), city: r0(c.month1.net) },
@@ -40,9 +50,9 @@ export function summarize(id: LiveCityId, p: Profile, res: SimResult, t: Toggles
     oneOffs: c.oneOffs.map((o) => ({ label: o.label, amount: r0(o.amount) })),
     lostHungarianReliefsPerMonth: b.reliefs.map((x) => ({ label: x.label, amount: r0(x.monthly) })),
     localBonuses: c.reliefs.map((x) => ({ label: x.label, amount: r0(x.monthly) })),
-    apartmentM2At60: { budapest: Math.round(res.m2.budapest[MONTHS] * 10) / 10, city: Math.round(res.m2[id][MONTHS] * 10) / 10 },
+    apartmentM2At60: { budapest: Math.round(res.m2[res.home][MONTHS] * 10) / 10, city: Math.round(res.m2[id][MONTHS] * 10) / 10 },
     disabledItems: ITEMS.filter((i) => !isOn(t, i.id)).map((i) => i.label),
-    profile: { age: p.age, occupation: p.occupationLabel, children: p.children, housing: p.housing === "own" ? "saját lakás" : "albérlet" },
+    profile: { age: p.age, occupation: p.occupationLabel, children: p.children, housing: p.housing === "own" ? "saját lakás" : "albérlet", flatM2: p.flatM2 },
   };
 }
 
@@ -64,7 +74,7 @@ export function fallbackExplanation(s: CitySummary): string {
   parts.push(`A különbséget főleg ${why.join(", ")} viszi el.`);
   parts.push(s.breakEvenMonth !== null
     ? `${art(s.breakEvenMonth, true)} ${s.breakEvenMonth}. hónapban éred utol magad, 5 év múlva ${d60 >= 0 ? "+" : "−"}${fmt(d60)} a különbség.`
-    : `${s.scenario === "optimista" ? "Az" : "A"} ${s.scenario} forgatókönyvben 5 év alatt sem éred utol a budapesti utat (${d60 >= 0 ? "+" : "−"}${fmt(d60)}).`);
-  parts.push(`Lakásra váltva: 5 év múlva itthon kb. ${String(s.apartmentM2At60.budapest).replace(".", ",")} m², ${s.cityIn} ${String(s.apartmentM2At60.city).replace(".", ",")} m² önerőd lenne.`);
+    : `${s.scenario === "optimista" ? "Az" : "A"} ${s.scenario} forgatókönyvben 5 év alatt sem éred utol az otthoni utat (${d60 >= 0 ? "+" : "−"}${fmt(d60)}).`);
+  parts.push(`Lakásra váltva: 5 év múlva ${s.homeIn} kb. ${String(s.apartmentM2At60.budapest).replace(".", ",")} m², ${s.cityIn} ${String(s.apartmentM2At60.city).replace(".", ",")} m² önerőd lenne.`);
   return parts.join(" ");
 }

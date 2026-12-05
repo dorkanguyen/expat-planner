@@ -1,19 +1,25 @@
-import type { LiveCityId } from "../data/cities";
+import { findCity, type LiveCityId } from "../data/cities";
 
 export interface Profile {
+  /** honnan indulsz (ehhez mérünk) */
+  home: LiveCityId;
   age: number;
   occupation: "dev" | "other";
   occupationLabel: string;
   level: "junior" | "mid" | "senior";
-  /** jelenlegi magyar bruttó, havi Ft */
+  /** true: az otthoni város átlagbérével számolunk (nem adtál meg sajátot) */
+  salaryAuto: boolean;
+  /** saját havi bruttó, Ft-ban tárolva (nem magyar otthonnál euróból átváltva) */
   huGrossMonthly: number;
   /** megtakarítás, Ft */
   savingsHuf: number;
   housing: "rent" | "own";
-  /** havi albérleti díj Ft-ban, ha bérel (0 = városi átlag) */
+  /** havi albérleti díj Ft-ban, ha bérel (0 = m² × városi átlag) */
   huRentMonthly: number;
-  /** saját lakás sorsa költözéskor */
-  flatPlan: "rent_out" | "keep";
+  /** lakásméret m²-ben: ugyanekkora lakással számolunk mindenhol */
+  flatM2: number;
+  /** saját havi költések Ft-ban kategóriánként; ami hiányzik, ott az otthoni átlag */
+  spend: Partial<Record<"food" | "transport" | "fun" | "other", number>>;
   children: number;
   isMother: boolean;
   hasMasters: boolean;
@@ -32,23 +38,26 @@ export const DEMO_SENTENCE =
   "24 éves junior fejlesztő vagyok, 700 ezer bruttó, albérletben lakom, 1,5 millió megtakarításom van, Bécsben 45 ezer eurós ajánlatom van.";
 
 export const DEFAULT_PROFILE: Profile = {
-  age: 24,
-  occupation: "dev",
-  occupationLabel: "junior szoftverfejlesztő",
-  level: "junior",
-  huGrossMonthly: 700_000,
-  savingsHuf: 1_500_000,
+  home: "budapest",
+  age: 35,
+  occupation: "other",
+  occupationLabel: "átlagos munkavállaló",
+  level: "mid",
+  salaryAuto: true,
+  huGrossMonthly: 760_000,
+  savingsHuf: 2_000_000,
   housing: "rent",
-  huRentMonthly: 220_000,
-  flatPlan: "rent_out",
+  huRentMonthly: 0,
+  flatM2: 50,
+  spend: {},
   children: 0,
   isMother: false,
   hasMasters: false,
-  offers: { vienna: 45_000 },
+  offers: {},
   targetCity: "vienna",
   german: "basic",
-  english: "good",
-  tripsPerYear: 6,
+  english: "basic",
+  tripsPerYear: 4,
 };
 
 export const EXAMPLES: { label: string; text: string }[] = [
@@ -63,11 +72,6 @@ export const EXAMPLES: { label: string; text: string }[] = [
   },
 ];
 
-const CITY_WORDS: [RegExp, LiveCityId][] = [
-  [/b[ée]cs|vienna|wien/i, "vienna"],
-  [/m[üu]nchen|munich/i, "munich"],
-  [/amszterdam|amsterdam|hollandi/i, "amsterdam"],
-];
 
 function num(s: string): number {
   return parseFloat(s.replace(/\s/g, "").replace(",", "."));
@@ -98,18 +102,19 @@ export function parseProfileFallback(text: string): Profile {
     p.occupationLabel = occ ? occ[1] : "munkavállaló";
   }
   const gross = money(t.match(/(\d[\d.,]*(?:\s\d{3})*)\s*(ezer|millió|millio)?\s*(?:ft\s*)?(?:forint\s*)?bruttó/)) ?? money(t.match(/bruttó\S*\s*(\d[\d.,]*(?:\s\d{3})*)\s*(ezer|millió|millio)?/));
-  if (gross) p.huGrossMonthly = gross;
+  if (gross) { p.huGrossMonthly = gross; p.salaryAuto = false; }
   const sav = money(t.match(/(\d[\d.,]*)\s*(ezer|millió|millio)?\s*(?:ft\s*)?(?:forint\s*)?megtakarít/)) ?? money(t.match(/megtakarít\S*\s*(?:van\s*)?(\d[\d.,]*)\s*(ezer|millió|millio)?/));
   if (sav !== null) p.savingsHuf = sav;
   if (/saját lakás|saját lakásom/.test(t)) {
     p.housing = "own";
     p.huRentMonthly = 0;
-    p.flatPlan = /üresen|nem adnám ki/.test(t) ? "keep" : "rent_out";
   } else {
     p.housing = "rent";
     const rent = money(t.match(/albérlet\S*\s*(\d[\d.,]*)\s*(ezer|millió)?/));
-    p.huRentMonthly = rent ?? 220_000;
+    p.huRentMonthly = rent ?? 0;
   }
+  const m2 = t.match(/(\d{2,3})\s*(?:m2|m²|nm|négyzetméter)/);
+  if (m2) p.flatM2 = parseInt(m2[1]);
   const kids = t.match(/(egy|két|kettő|három|\d)\s*gyerek/);
   if (kids) {
     const map: Record<string, number> = { egy: 1, két: 2, kettő: 2, három: 3 };
@@ -122,7 +127,8 @@ export function parseProfileFallback(text: string): Profile {
   if (/nem beszélek angolul|nem tudok angolul/.test(t)) p.english = "none";
   const trips = t.match(/évente\s*(\d+)\s*(?:-szor|szor|alkalommal)?\s*(?:jár|megy|utaz)/) ?? t.match(/(\d+)\s*(?:-szor|szor)\s*(?:járok|megyek|utazom)\s*haza/);
   if (trips) p.tripsPerYear = parseInt(trips[1]);
-  for (const [re, id] of CITY_WORDS) if (re.test(t)) p.targetCity = id;
+  const city = findCity(t.replace(/\S+(?:ban|ben|on|en|ön)\s+(?:élek|lakom)/g, ""));
+  if (city && city !== p.home) p.targetCity = city;
   const offer = t.match(/(\d[\d.,]*)\s*(ezer|k)?\s*(?:eurós|euró|euro|€)/);
   if (offer) {
     const v = money(offer);

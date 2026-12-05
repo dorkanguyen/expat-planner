@@ -1,6 +1,6 @@
 import type { Profile } from "../sim/profile";
 import type { ItemId, Scenario } from "../sim/engine";
-import type { LiveCityId } from "../data/cities";
+import { findCity, type LiveCityId } from "../data/cities";
 
 export interface WhatIfChange {
   profilePatch: Partial<Profile>;
@@ -17,13 +17,15 @@ export function whatIfFallback(q: string, p: Profile): WhatIfChange {
   const notes: string[] = [];
   const age = t.match(/(\d{2})\s*éves/);
   if (age) { out.profilePatch.age = parseInt(age[1]); notes.push(`kor: ${age[1]} év`); }
-  if (/kiad/.test(t) && /lakás/.test(t)) { out.profilePatch.housing = "own"; out.profilePatch.flatPlan = "rent_out"; out.toggles.flat = true; notes.push("a budapesti lakást kiadod"); }
+  if (/(saját|megvesz|veszek|vennék|vásárol)/.test(t) && /lakás/.test(t)) { out.profilePatch.housing = "own"; notes.push("saját lakással"); }
+  else if (/albérlet|bérel/.test(t)) { out.profilePatch.housing = "rent"; notes.push("albérlettel"); }
+  const m2 = t.match(/(\d{2,3})\s*(?:m2|m²|nm|négyzetméter)/);
+  if (m2) { out.profilePatch.flatM2 = parseInt(m2[1]); notes.push(`${m2[1]} m²-es lakással`); }
   if (/(nem|ne)\s+(utazom|járok|megyek)\s+haza|hazaút.*nélkül/.test(t)) { out.toggles.cost_flights = false; notes.push("hazautak nélkül"); }
   if (/pesszim/.test(t)) { out.scenario = "pess"; notes.push("pesszimista forgatókönyv"); }
   if (/optim/.test(t)) { out.scenario = "opt"; notes.push("optimista forgatókönyv"); }
-  if (/m[üu]nchen/.test(t)) out.city = "munich";
-  else if (/amszterdam|amsterdam/.test(t)) out.city = "amsterdam";
-  else if (/b[ée]cs/.test(t)) out.city = "vienna";
+  const city = findCity(t);
+  if (city) out.city = city;
   const offer = t.match(/(\d[\d.,]*)\s*(ezer)?\s*(?:eurós|euró|euro|€)/);
   if (offer) {
     let v = parseFloat(offer[1].replace(",", "."));

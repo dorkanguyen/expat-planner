@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
+import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
 import { simulate } from "../engine";
 import { DEFAULT_PROFILE, EXAMPLES, parseProfileFallback } from "../profile";
+import { ABROAD, LIVE_CITIES, findCity } from "../../data/cities";
 
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
@@ -103,5 +104,45 @@ describe("tartalék profilolvasó", () => {
     expect(p.housing).toBe("own");
     expect(p.targetCity).toBe("munich");
     expect(p.huGrossMonthly).toBe(1_200_000);
+  });
+});
+
+describe("összes európai város", () => {
+  it("minden városra véges eredményt ad, életszerű nettóval", () => {
+    const r = simulate({ ...DEFAULT_PROFILE, offers: {}, level: "mid" });
+    expect(ABROAD.length).toBeGreaterThanOrEqual(35);
+    for (const id of ABROAD) {
+      const c = r.cities[id];
+      expect(Number.isFinite(c.wealth[60]), id).toBe(true);
+      const netShare = (c.month1.net * 12) / c.grossAnnual;
+      expect(netShare, id).toBeGreaterThan(0.5);
+      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : 0.92);
+    }
+  });
+  it("felismeri a városneveket ragozva is", () => {
+    expect(findCity("Prágában gondolkodom")).toBe("prague");
+    expect(findCity("london vagy dublin")).toBe("dublin");
+    expect(findCity("Varsóba mennék")).toBe("warsaw");
+    expect(findCity("irigy vagyok")).toBeUndefined();
+    expect(parseProfileFallback("30 éves fejlesztő, Lisszabonban 40 ezer eurós ajánlat").offers.lisbon).toBe(40_000);
+  });
+});
+
+describe("forrással ellenőrzött adómodellek (kézi referencia-számítás)", () => {
+  const net = (id: keyof typeof LIVE_CITIES, g: number) => approxNetAnnual(g, LIVE_CITIES[id].tax!).net;
+  it("London: £50 000 → £39 520 nettó (20% SZJA + 8% NI £12 570 felett)", () => {
+    expect(within(net("london", 50_000 * 1.16), 39_520 * 1.16, 0.005)).toBe(true);
+  });
+  it("Dublin: €60 000 → kb. €44 950 (adó 11 200, USC 1 333, PRSI 2 520)", () => {
+    expect(within(net("dublin", 60_000), 44_947, 0.005)).toBe(true);
+  });
+  it("Pozsony: €40 000 → csökkentett adómentes résszel kb. €28 350", () => {
+    expect(within(net("bratislava", 40_000), 28_351, 0.005)).toBe(true);
+  });
+  it("Koppenhága: €80 000 → kb. €52 100 (AM 8%, bund 12,01%, kommune 23,39%)", () => {
+    expect(within(net("copenhagen", 80_000), 52_095, 0.005)).toBe(true);
+  });
+  it("Zürich: 100 000 CHF → kb. 78% nettó (bérkalkulátor: 77 755 CHF)", () => {
+    expect(within(net("zurich", 107_000) / 107_000, 0.7776, 0.01)).toBe(true);
   });
 });

@@ -70,31 +70,31 @@ export function AiPanel({ id }: { id: LiveCityId }) {
   };
 
   return (
-    <div className="card flex flex-col gap-3 p-5">
+    <section className="tile flex flex-col gap-4 p-5 md:p-6">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[15px] font-semibold"><Sparkles size={16} className="text-brand" aria-hidden />AI-magyarázat</div>
-        <span className="text-[11px] text-muted">{source === "ai" ? "Claude · a számok a motorból" : source === "fallback" ? "sablon (AI nélkül) · a számok a motorból" : ""}</span>
+        <h2 className="flex items-center gap-2 font-display text-[19px] font-semibold tracking-[-0.01em]"><Sparkles size={17} className="text-acc" aria-hidden />Mit jelent ez neked?</h2>
+        <span className="font-mono text-[10.5px] text-dim">{source === "ai" ? "AI · a számok a motorból" : source === "fallback" ? "sablon · a számok a motorból" : ""}</span>
       </div>
-      <p className={`min-h-[96px] text-[14.5px] leading-relaxed text-ink-2 transition-opacity ${loading ? "opacity-50" : ""}`} aria-live="polite">
+      <p className={`min-h-[96px] text-[15px] leading-relaxed text-fg-2 transition-opacity ${loading ? "opacity-40" : ""}`} aria-live="polite">
         {text || "Magyarázat készül…"}
       </p>
-      <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="flex flex-col gap-2 border-t border-line-2 pt-3">
-        <label htmlFor="whatif" className="text-[13px] font-semibold">Mi lenne, ha…?</label>
+      <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="flex flex-col gap-2.5 border-t border-edge-2 pt-4">
+        <label htmlFor="whatif" className="label">Mi lenne, ha…?</label>
         <div className="flex gap-2">
           <input id="whatif" value={q} onChange={(e) => setQ(e.target.value)} placeholder="pl. És ha kiadom a budapesti lakást?"
-            className="h-11 min-w-0 flex-1 rounded-[10px] border border-[#CBD5E1] px-3 text-[14px] outline-none focus:border-brand" />
-          <button disabled={asking} className="flex h-11 items-center gap-1.5 rounded-[10px] bg-ink px-4 text-sm font-semibold text-white disabled:opacity-60" aria-label="Újraszámolás">
+            className="field min-w-0 flex-1 rounded-full px-4 text-[14px]" />
+          <button disabled={asking} className="btn-acc" aria-label="Újraszámolás">
             {asking ? "Számolok…" : <><CornerDownLeft size={15} aria-hidden />Futtatás</>}
           </button>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {SUGGESTIONS.map((s) => (
             <button type="button" key={s} onClick={() => ask(s)} disabled={asking}
-              className="rounded-full border border-line px-3 py-1 text-xs text-ink-2 hover:border-brand hover:text-brand">{s}</button>
+              className="rounded-full border border-edge px-3 py-1 text-[12px] text-fg-2 transition-colors hover:border-acc hover:text-acc">{s}</button>
           ))}
         </div>
-        {note && <p className="rounded-lg bg-brand-soft px-3 py-2 text-[13px] text-[#134E4A]" aria-live="polite">{note} {scenario !== "real" && "(forgatókönyv: " + (scenario === "opt" ? "optimista" : "pesszimista") + ")"}</p>}
+        {note && <p className="rounded-xl border border-acc/25 bg-acc/[0.06] px-3.5 py-2.5 text-[13px] text-fg" aria-live="polite">{note} {scenario !== "real" && "(forgatókönyv: " + (scenario === "opt" ? "optimista" : "pesszimista") + ")"}</p>}
       </form>
-    </div>
+    </section>
   );
 }

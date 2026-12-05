@@ -16,21 +16,19 @@ export function ItemChecklist({ cityId, compact = false }: { cityId: LiveCityId;
   return (
     <div className="flex flex-col">
       {items.map((it) => (
-        <label key={it.id} className={`flex items-start gap-2.5 border-t border-line-2 py-2 text-[13px] leading-snug first:border-t-0 ${it.applicable ? "cursor-pointer" : "opacity-55"}`}>
-          <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={isOn(toggles, it.id)} disabled={!it.applicable}
-            onChange={() => toggle(it.id)} />
+        <label key={it.id} className={`flex items-start gap-3 border-t border-edge-2 py-3 text-[13px] leading-snug first:border-t-0 ${it.applicable ? "cursor-pointer" : "opacity-45"}`}>
+          <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={isOn(toggles, it.id)} disabled={!it.applicable} onChange={() => toggle(it.id)} />
           <span className="min-w-0 flex-1">
-            <span className="font-semibold">{it.label}</span>
-            <span className="ml-1.5 text-[11px] text-faint">{it.kind}</span>
-            <br />
-            <span className="text-ink-2">{it.amount}</span>
-            {!compact && <><br /><span className="text-[11.5px] text-muted">Forrás: {it.src}</span></>}
+            <span className="font-medium text-fg">{it.label}</span>
+            <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-faint">{it.kind}</span>
+            <span className="mt-0.5 block font-mono text-[12px] text-fg-2">{it.amount}</span>
+            {!compact && <span className="mt-0.5 block text-[11.5px] text-dim">Forrás: {it.src}</span>}
           </span>
           <GradeBadge g={it.grade} />
         </label>
       ))}
       {off > 0 && (
-        <button onClick={() => setToggles({})} className="mt-2 self-start text-xs font-semibold text-brand hover:underline">
+        <button onClick={() => setToggles({})} className="mt-2 self-start font-mono text-[12px] text-acc hover:underline">
           Minden tétel vissza ({off} kikapcsolva)
         </button>
       )}
