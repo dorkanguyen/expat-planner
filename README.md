@@ -14,7 +14,7 @@ The numbers come from a deterministic engine with 2026 tax rules, salaries, rent
 | **Profile** | Everything about you on one screen: from/to city, age, family, job, salary, savings, home and monthly spending. Type a sentence or drop your CV and Claude fills the fields in; you can keep or undo the changes. |
 | **Community** | A post-it wall of practical tips per city (rent, paperwork, language, everyday life). Tips marked *Sample* are invented demo content. |
 | **Ranking** | *Where should I go?* Set five priorities (money, home, everyday costs, wellbeing, work) and see your top 5 European cities re-sort live. Click a city to compare it with your home city in 3D column charts, with details for every item. |
-| **Method** | How every number is calculated, with formulas and linked sources. |
+| **How we calculate** | A button on the map opens the formulas, scenarios and every linked source, graded A–D. |
 
 ## Getting started
 
@@ -73,7 +73,7 @@ src/
     page.tsx              the single page; views are switched by the URL hash (#profile, #ranking…)
     api/profile/          Claude: sentence or CV → profile fields
     api/hidden/           Claude: hidden costs for a city
-  views/                  Profile, Community, Ranking, Method tabs
+  views/                  Profile, Community, Ranking tabs; the method dialog
   components/
     Shell.tsx             map background, sheet and bottom navigation
     AppState.tsx          app state, saved in localStorage

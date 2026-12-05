@@ -437,7 +437,7 @@ export const TIER_GRADE: Record<Tier, Grade> = { precise: "A", verified: "B", ap
  * Cities shown in the app: only those whose rent has a source (rent:<city> in the database) and that are not
  * demo cities. The others stay in the data so they can be restored once sourced (docs/SOURCING.md).
  */
-export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => LIVE_CITIES[id].mock || !fact(`rent:${id}`)));
+export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !fact(`rent:${id}`)));
 export const ALL_LIVE = (Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !HIDDEN.has(id));
 export const ABROAD = ALL_LIVE.filter((id) => id !== "budapest");
 /** real (non-demo) cities abroad: Europe */

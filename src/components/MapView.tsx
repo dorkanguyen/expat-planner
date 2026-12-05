@@ -5,7 +5,7 @@ import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
 import type { Topology } from "topojson-specification";
 import world110 from "world-atlas/countries-110m.json";
-import { ArrowRight, Globe2, Home, Locate, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Calculator, Globe2, Home, Locate, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
 import { useApp, useResult } from "./AppState";
 import { lifeScores } from "@/lib/life";
 import { RankLegend, rankColor } from "./viz";
@@ -14,6 +14,8 @@ import { HiddenCosts } from "./HiddenCosts";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { HAPPINESS, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
+import { Modal } from "./ui";
+import { MethodPanel } from "@/views/MethodologyView";
 import { MONTHS } from "@/lib/sim/engine";
 import { eur, plainEur, ratio, signedEur } from "@/lib/ui/format";
 
@@ -71,6 +73,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<LiveCityId | null>(null);
   const [lens, setLens] = useState<LensId>("money");
+  const [methodOpen, setMethodOpen] = useState(false);
   const hdrRef = useRef<HTMLDivElement>(null);
   const [hdrH, setHdrH] = useState(300);
   useEffect(() => {
@@ -470,8 +473,16 @@ export function MapView({ interactive }: { interactive: boolean }) {
 
       {/* lens picker */}
       <div className={`absolute right-3 top-3 z-[12] transition-opacity md:right-5 md:top-5 ${ui}`}>
-        <LensPicker value={lens} onChange={setLens} />
+        <div className="flex items-start gap-2">
+          <button type="button" onClick={() => setMethodOpen(true)} className="glass hidden h-11 items-center gap-2 rounded-full px-4 text-[13.5px] text-fg-2 hover:text-fg sm:flex">
+            <Calculator size={15} aria-hidden />How we calculate
+          </button>
+          <LensPicker value={lens} onChange={setLens} />
+        </div>
       </div>
+      <Modal open={methodOpen} onClose={() => setMethodOpen(false)} title="How we calculate" width={1080}>
+        <MethodPanel />
+      </Modal>
 
       {/* legend */}
       <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden flex-col gap-2 transition-opacity ${lens === "money" ? "lg:flex" : ""} ${ui}`}>

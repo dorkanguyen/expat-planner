@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { BookOpen, Map as MapGlyph, StickyNote, Trophy, UserRound, X } from "lucide-react";
+import { Map as MapGlyph, StickyNote, Trophy, UserRound, X } from "lucide-react";
 import { useApp, type View } from "./AppState";
 import { MapView } from "./MapView";
 
@@ -9,7 +9,6 @@ const NAV: { v: View; label: string; icon: typeof MapGlyph; soon?: boolean }[] =
   { v: "profile", label: "Profile", icon: UserRound },
   { v: "community", label: "Community", icon: StickyNote },
   { v: "ranking", label: "Ranking", icon: Trophy },
-  { v: "method", label: "Method", icon: BookOpen },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {

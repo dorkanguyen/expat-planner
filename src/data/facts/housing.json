@@ -2543,6 +2543,367 @@
    "checked": "2026-12-05",
    "status": "unverified",
    "sourceUpdated": "December 2026"
+  },
+  {
+   "id": "rent:newyork",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of New York: about €3,969 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 3969,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/New-York",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in New York"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €3,969.39",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:sanfrancisco",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of San Francisco: about €3,578 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 3578,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/San-Francisco",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in San Francisco"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €3,578.43",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:seattle",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Seattle: about €2,367 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 2367,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Seattle",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Seattle"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €2,366.77",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:toronto",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Toronto: about €1,476 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 1476,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Toronto",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Toronto"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €1,476.48",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:vancouver",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Vancouver: about €1,525 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 1525,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Vancouver",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Vancouver"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €1,525.23",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:mexicocity",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Mexico City: about €973 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 973,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Mexico-City",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Mexico City"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €973.27",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:saopaulo",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of São Paulo: about €534 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 534,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Sao-Paulo",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in São Paulo"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €533.50",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:buenosaires",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Buenos Aires: about €643 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 643,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Buenos-Aires",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Buenos Aires"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €642.72",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:bogota",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Bogotá: about €614 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 614,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Bogota",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Bogotá"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €613.57",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:santiago",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Santiago: about €474 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 474,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Santiago",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Santiago"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €473.57",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:dubai",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Dubai: about €2,127 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 2127,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Dubai",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Dubai"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €2,126.67",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:telaviv",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Tel Aviv: about €2,099 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 2099,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Tel-Aviv-Yafo",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Tel Aviv"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €2,098.79",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:istanbul",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Istanbul: about €933 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 933,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Istanbul",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Istanbul"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €933.44",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:capetown",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Cape Town: about €915 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 915,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Cape-Town",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Cape Town"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €914.93",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:nairobi",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Nairobi: about €392 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 392,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Nairobi",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Nairobi"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €391.71",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:lagos",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Lagos: about €925 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 925,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Lagos",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Lagos"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €924.56",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:casablanca",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Casablanca: about €613 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 613,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Casablanca",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Casablanca"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €612.98",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:bangalore",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Bengaluru: about €290 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 290,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Bangalore",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Bengaluru"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €289.95",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:singapore",
+   "claim": "Average rent for a 1-bedroom flat in the city centre of Singapore: about €2,904 a month (Numbeo, crowd-sourced).",
+   "value": {
+    "perFlat": 2904,
+    "currency": "EUR",
+    "fxPerEur": 1,
+    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
+   },
+   "source": {
+    "url": "https://www.numbeo.com/cost-of-living/in/Singapore",
+    "publisher": "Numbeo",
+    "title": "Cost of Living in Singapore"
+   },
+   "quote": "1 Bedroom Apartment in City Centre €2,903.56",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "5 December 2026"
   }
  ]
 }

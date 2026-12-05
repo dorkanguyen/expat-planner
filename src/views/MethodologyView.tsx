@@ -96,57 +96,48 @@ const NOT_MODELLED = [
 ];
 
 type Tab = "formula" | "scen" | "src" | "not";
-const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
-  { id: "formula", label: "The formula", icon: Calculator },
-  { id: "scen", label: "Scenarios", icon: Dices },
-  { id: "src", label: "Sources", icon: Receipt },
-  { id: "not", label: "Not modelled", icon: ShieldOff },
+const TABS: { id: Tab; label: string; sub: string; icon: LucideIcon }[] = [
+  { id: "formula", label: "The formula", sub: "7 steps from pay to wealth", icon: Calculator },
+  { id: "scen", label: "Scenarios", sub: "optimistic to pessimistic", icon: Dices },
+  { id: "src", label: "Sources", sub: "every dataset, graded A–D", icon: Receipt },
+  { id: "not", label: "Not modelled", sub: "what we leave out", icon: ShieldOff },
 ];
 
-export function MethodologyView() {
+/** "How we calculate": opened from the map's button, in a dialog. */
+export function MethodPanel() {
   const [tab, setTab] = useState<Tab>("formula");
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
-        <div>
-          <span className="label">Method</span>
-          <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[40px]">How we calculate</h1>
-        </div>
-        <p className="max-w-[420px] text-[14px] leading-relaxed text-fg-2">The AI does no maths: it reads your profile and explains the result. Every number comes from a tested, deterministic engine, with an A–D quality grade.</p>
-      </header>
-
-      <nav role="tablist" aria-label="Method" className="no-scrollbar flex gap-2 overflow-x-auto">
-        {TABS.map((t) => (
-          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-            className={`flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[13.5px] transition-colors ${tab === t.id ? "border-fg bg-fg font-semibold text-bg" : "border-white/[0.1] text-fg-2 hover:text-fg"}`}>
-            <t.icon size={15} aria-hidden />{t.label}
-          </button>
-        ))}
-      </nav>
-
-      <div key={tab} role="tabpanel" className="pop-in">
-        {tab === "formula" && (
-          <div className="grid gap-3 lg:grid-cols-2">
-            {FORMULAS.map((f) => (
-              <article key={f.k} className="tile flex flex-col gap-3 p-5">
-                <h2 className="flex items-baseline gap-2 text-[15px] font-semibold"><span className="font-mono text-[11px] text-dim">{f.n}</span>{f.k}</h2>
-                <pre className="thin-scroll overflow-x-auto rounded-xl bg-white/[0.04] px-4 py-3 font-mono text-[12.5px] leading-relaxed text-fg">{f.f.join("\n")}</pre>
-                <p className="text-[12.5px] leading-relaxed text-dim">{f.note}</p>
-              </article>
-            ))}
-          </div>
-        )}
+    <div className="grid gap-5 md:grid-cols-[210px_minmax(0,1fr)]">
+      <div className="flex flex-col gap-4">
+        <p className="text-[13.5px] leading-relaxed text-fg-2">The AI does no maths. Every number comes from a tested, deterministic engine, and each source carries an A–D quality grade.</p>
+        <nav role="tablist" aria-label="Method" aria-orientation="vertical" className="flex gap-1.5 overflow-x-auto md:flex-col">
+          {TABS.map((t) => (
+            <button key={t.id} role="tab" type="button" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
+              className={`flex shrink-0 items-center gap-3 rounded-[14px] border px-3 py-2.5 text-left transition-colors ${tab === t.id ? "border-acc/40 bg-acc/[0.08]" : "border-transparent hover:bg-white/[0.04]"}`}>
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] ${tab === t.id ? "bg-acc text-bg" : "bg-white/[0.06] text-fg-2"}`}><t.icon size={16} aria-hidden /></span>
+              <span className="min-w-0">
+                <span className={`block text-[14px] ${tab === t.id ? "font-semibold text-fg" : "text-fg-2"}`}>{t.label}</span>
+                <span className="hidden text-[12px] text-dim md:block">{t.sub}</span>
+              </span>
+            </button>
+          ))}
+        </nav>
+      </div>
+      <div key={tab} role="tabpanel" aria-label={TABS.find((t) => t.id === tab)!.label} className="pop-in min-h-[min(520px,66dvh)] min-w-0">
+        {tab === "formula" && <Formula />}
         {tab === "scen" && <Scenarios />}
         {tab === "src" && <Sources />}
         {tab === "not" && (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {NOT_MODELLED.map((t, i) => (
-              <div key={t} className="tile flex items-start gap-4 p-6">
-                <span className="font-mono text-[12px] text-dim">{String(i + 1).padStart(2, "0")}</span>
-                <p className="text-[14.5px] leading-relaxed text-fg-2">{t}</p>
-              </div>
-            ))}
-            <p className="font-mono text-[11px] text-dim sm:col-span-2">For information only, not tax or financial advice. Engine tests: src/lib/sim/__tests__</p>
+          <div className="flex h-full flex-col gap-3">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {NOT_MODELLED.map((t, i) => (
+                <div key={t} className="flex items-start gap-4 rounded-[18px] border border-edge bg-panel-2 p-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-mono text-[12px] text-fg-2">{i + 1}</span>
+                  <p className="text-[14.5px] leading-relaxed text-fg-2">{t}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-auto text-[12px] text-dim">For information only, not tax or financial advice. Engine tests: src/lib/sim/__tests__</p>
           </div>
         )}
       </div>
@@ -154,6 +145,48 @@ export function MethodologyView() {
   );
 }
 
+/** A formula line: the name before "=" in lime, the rest plain. */
+function FLine({ l }: { l: string }) {
+  const i = l.indexOf("=");
+  if (i < 0) return <div>{l}</div>;
+  const lhs = l.slice(0, i), rhs = l.slice(i + 1);
+  return <div><span className={lhs.trim() === "" || lhs.trim() === "or" ? "text-dim" : "font-semibold text-acc"}>{lhs}</span><span className="text-dim">=</span>{rhs}</div>;
+}
+
+function Formula() {
+  const [i, setI] = useState(0);
+  const f = FORMULAS[i];
+  return (
+    <div className="grid h-full gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <ol aria-label="Steps" className="relative flex flex-col">
+        <span aria-hidden className="absolute bottom-4 left-[15px] top-4 w-px bg-edge" />
+        {FORMULAS.map((x, j) => (
+          <li key={x.k}>
+            <button type="button" aria-current={i === j ? "step" : undefined} onClick={() => setI(j)}
+              className={`relative flex w-full items-center gap-3 rounded-[12px] py-1.5 pr-2 text-left text-[14px] transition-colors ${i === j ? "font-semibold text-fg" : "text-fg-2 hover:text-fg"}`}>
+              <span className={`z-[1] flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-[11px] ${i === j ? "border-acc bg-acc text-bg" : j < i ? "border-acc/50 bg-panel text-acc" : "border-edge bg-panel text-dim"}`}>{x.n}</span>
+              {x.k}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <article key={f.k} className="pop-in flex flex-col gap-4 rounded-[20px] border border-edge bg-panel-2 p-5 md:p-6">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="text-[22px] font-semibold tracking-[-0.015em]">{f.k}</h3>
+          <span className="font-mono text-[12px] text-dim">step {f.n} of {String(FORMULAS.length).padStart(2, "0")}</span>
+        </div>
+        <pre className="thin-scroll overflow-x-auto rounded-[14px] border border-white/[0.06] bg-black/30 px-5 py-4 font-mono text-[14px] leading-[1.9] text-fg">
+          {f.f.map((l) => <FLine key={l} l={l} />)}
+        </pre>
+        <p className="text-[14px] leading-relaxed text-fg-2">{f.note}</p>
+        <div className="mt-auto flex gap-2">
+          <button type="button" className="btn-ghost" disabled={i === 0} onClick={() => setI(i - 1)}>Previous</button>
+          <button type="button" className="btn-ghost" disabled={i === FORMULAS.length - 1} onClick={() => setI(i + 1)}>Next step</button>
+        </div>
+      </article>
+    </div>
+  );
+}
 function Scenarios() {
   const sc = SCENARIOS;
   type S = typeof sc.real;
@@ -170,19 +203,19 @@ function Scenarios() {
   ];
   const cols = [["Optimistic", sc.opt], ["Realistic", sc.real], ["Pessimistic", sc.pess]] as const;
   return (
-    <div className="tile thin-scroll overflow-x-auto p-5 md:p-6">
+    <div className="thin-scroll overflow-x-auto rounded-[20px] border border-edge bg-panel-2 p-5 md:p-6">
       <table className="w-full min-w-[560px] text-[13px]">
         <thead>
           <tr className="text-left text-[12px] text-dim">
             <th className="py-2 font-normal">Assumption</th>
-            {cols.map(([n]) => <th key={n} className={`py-2 text-right font-normal ${n === "Realistic" ? "font-semibold text-fg" : ""}`}>{n}</th>)}
+            {cols.map(([n]) => <th key={n} className={`px-3 py-2 text-right font-normal ${n === "Realistic" ? "rounded-t-[10px] bg-acc/[0.08] font-semibold text-acc" : ""}`}>{n}</th>)}
           </tr>
         </thead>
         <tbody>
           {rows.map(([l, f]) => (
             <tr key={l} className="border-t border-white/[0.05]">
               <td className="py-2.5 text-fg-2">{l}</td>
-              {cols.map(([n, v]) => <td key={n} className={`py-2.5 text-right font-mono ${n === "Realistic" ? "text-fg" : "text-fg-2"}`}>{f(v)}</td>)}
+              {cols.map(([n, v]) => <td key={n} className={`px-3 py-2.5 text-right font-mono ${n === "Realistic" ? "bg-acc/[0.08] text-fg" : "text-fg-2"}`}>{f(v)}</td>)}
             </tr>
           ))}
         </tbody>
@@ -193,44 +226,44 @@ function Scenarios() {
 }
 
 function Sources() {
+  const [g, setG] = useState(0);
+  const groups = [...SOURCES.map((x) => x.group), "Our own estimates"];
+  const sec = SOURCES[g];
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start">
-      <div className="flex flex-col gap-3">
-        {SOURCES.map((sec) => (
-          <section key={sec.group} className="tile p-5 md:p-6">
-            <h2 className="mb-2 text-[14px] font-semibold">{sec.group}</h2>
-            <ul className="flex flex-col">
-              {sec.rows.map((r) => (
-                <li key={r.what} className="flex items-start gap-3 border-t border-white/[0.05] py-2.5 text-[13px] first:border-t-0">
-                  <span className="w-[38%] shrink-0 font-medium">{r.what}</span>
-                  <span className="flex-1 text-fg-2">
-                    {r.links.map(([name, url], i) => (
-                      <span key={name}>
-                        {i > 0 && <span className="text-dim"> · </span>}
-                        {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-2 hover:text-fg">{name}</a> : name}
-                      </span>
-                    ))}
-                  </span>
-                  <GradeBadge g={r.g} />
-                </li>
-              ))}
-            </ul>
-          </section>
+    <div className="flex h-full flex-col gap-3">
+      <div role="group" aria-label="Source groups" className="flex flex-wrap gap-1.5">
+        {groups.map((name, j) => (
+          <button key={name} type="button" aria-pressed={g === j} onClick={() => setG(j)}
+            className={`h-8 rounded-full px-3 text-[13px] transition-colors ${g === j ? "bg-fg font-semibold text-bg" : "border border-edge text-fg-2 hover:text-fg"}`}>{name}</button>
         ))}
-        <section className="tile p-5 md:p-6">
-          <h2 className="mb-2 flex items-center gap-2 text-[14px] font-semibold">Our own estimates <GradeBadge g="D" /></h2>
-          <p className="text-[13px] leading-relaxed text-fg-2">{OWN_ESTIMATES}</p>
-        </section>
       </div>
-      <aside className="tile flex flex-col gap-3 p-5 lg:sticky lg:top-4">
-        <span className="text-[13px] font-semibold">Quality grades</span>
-        {([["A", "official rule or statistic"], ["B", "recognised index, market survey"], ["C", "crowdsourced, small sample"], ["D", "own estimate"]] as const).map(([g, l]) => (
-          <div key={g} className="flex items-center gap-3 text-[13px] text-fg-2">
-            <GradeBadge g={g} /><span className="flex-1">{l}</span>
-          </div>
+      <section key={g} className="pop-in rounded-[20px] border border-edge bg-panel-2 px-5 py-3">
+        {sec ? (
+          <ul className="flex flex-col">
+            {sec.rows.map((r) => (
+              <li key={r.what} className="flex items-start gap-3 border-t border-white/[0.05] py-2.5 text-[13.5px] first:border-t-0">
+                <span className="w-[36%] shrink-0 font-medium">{r.what}</span>
+                <span className="flex-1 text-fg-2">
+                  {r.links.map(([name, url], i) => (
+                    <span key={name}>
+                      {i > 0 && <span className="text-dim"> · </span>}
+                      {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-2 hover:text-fg">{name}</a> : name}
+                    </span>
+                  ))}
+                </span>
+                <GradeBadge g={r.g} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="flex items-start gap-3 py-2.5 text-[13.5px] leading-relaxed text-fg-2"><GradeBadge g="D" />{OWN_ESTIMATES}</p>
+        )}
+      </section>
+      <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-[12.5px] text-fg-2">
+        {([["A", "official rule or statistic"], ["B", "recognised index, market survey"], ["C", "crowdsourced, small sample"], ["D", "own estimate"]] as const).map(([k, l]) => (
+          <span key={k} className="flex items-center gap-2"><GradeBadge g={k} />{l}</span>
         ))}
-        <p className="text-[12px] leading-relaxed text-dim">Each figure’s source is listed with it above.</p>
-      </aside>
+      </div>
     </div>
   );
 }
