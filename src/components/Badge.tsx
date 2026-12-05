@@ -2,10 +2,10 @@ import type { Grade } from "@/lib/data/cities";
 
 const COLORS: Record<Grade, string> = { A: "#c8ff2e", B: "#6cc7ff", C: "#ffc24a", D: "#8a94a6" };
 const TITLES: Record<Grade, string> = {
-  A: "A: hivatalos szabály vagy statisztika",
-  B: "B: elismert index vagy piaci felmérés",
-  C: "C: crowdsourced vagy kis minta",
-  D: "D: saját becslés vagy feltételezés",
+  A: "A: official rule or statistic",
+  B: "B: recognised index or market survey",
+  C: "C: crowdsourced or small sample",
+  D: "D: own estimate or assumption",
 };
 
 export function GradeBadge({ g }: { g: Grade }) {

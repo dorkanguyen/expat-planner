@@ -6,19 +6,19 @@ import {
 } from "lucide-react";
 import { useApp, useResult } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
-import { EXAMPLES, parseProfileFallback, type Profile } from "@/lib/sim/profile";
+import { devLabel, EXAMPLES, parseProfileFallback, type Profile } from "@/lib/sim/profile";
 import { COST_CATS, FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { CODE } from "@/lib/data/fun";
 import { avgGross, BASE_M2, flatPrice, grossFor, MORTGAGE, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
 import { eur, huf } from "@/lib/ui/format";
 
-/* ───── pénz a profilban: Ft-ban tárolva, nem magyar otthonnál euróban mutatva ───── */
+/* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
   const { profile } = useApp();
   const hu = profile.home === "budapest";
   return {
     hu,
-    unit: hu ? "Ft" : "€",
+    unit: hu ? "HUF" : "€",
     show: (hufV: number) => Math.round(hu ? hufV : hufV / FX_EUR_HUF),
     store: (v: number) => (hu ? v : v * FX_EUR_HUF),
     fromEur: (e: number) => Math.round(hu ? e * FX_EUR_HUF : e),
@@ -27,7 +27,7 @@ function useMoney() {
 }
 
 const SPEND_ICON: Record<SpendCat, LucideIcon> = { food: ShoppingBasket, transport: Plane, fun: Sparkles, other: Wallet };
-const rooms = (m2: number) => (m2 < 35 ? "garzon" : m2 < 55 ? "kétszobás" : m2 < 80 ? "háromszobás" : "tágas, 4+ szobás");
+const rooms = (m2: number) => (m2 < 35 ? "studio" : m2 < 55 ? "1-bedroom" : m2 < 80 ? "2-bedroom" : "roomy, 3+ bedrooms");
 
 export function ProfileView() {
   const [step, setStep] = useState(0);
@@ -40,20 +40,20 @@ export function ProfileView() {
     <div className="flex flex-col gap-7">
       <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
         <div>
-          <span className="label">Profil</span>
+          <span className="label">Profile</span>
           <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
-            Az <em className="text-acc">útleveled</em>
+            Your <em className="text-acc">passport</em>
           </h1>
         </div>
-        <p className="max-w-[380px] text-[14px] leading-relaxed text-fg-2">Semmit nem kötelező megadni. Amit átugrasz, ott egy átlagos helyi ember számaival utazol.</p>
+        <p className="max-w-[380px] text-[14px] leading-relaxed text-fg-2">Nothing is required. Whatever you skip, you travel with the numbers of an average local.</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start">
         <div className="order-last lg:sticky lg:top-4 lg:order-none"><Passport /></div>
 
         <section className="tile flex min-h-[560px] flex-col overflow-hidden">
-          {/* lépésjelző */}
-          <nav aria-label="Kérdések" className="no-scrollbar flex gap-1 overflow-x-auto border-b border-white/[0.06] p-2">
+          {/* step indicator */}
+          <nav aria-label="Questions" className="no-scrollbar flex gap-1 overflow-x-auto border-b border-white/[0.06] p-2">
             {steps.map((x, i) => (
               <button key={x.id} onClick={() => setStep(i)} aria-current={i === step ? "step" : undefined} title={x.short}
                 className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-3 text-[12.5px] transition-colors ${i === step ? "bg-fg font-semibold text-bg" : i < step ? "text-fg-2 hover:bg-white/[0.05]" : "text-dim hover:bg-white/[0.05]"}`}>
@@ -73,13 +73,13 @@ export function ProfileView() {
           </div>
 
           <footer className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-6 py-4 md:px-9">
-            <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="btn-ghost disabled:opacity-30"><ArrowLeft size={16} />Vissza</button>
+            <button onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0} className="btn-ghost disabled:opacity-30"><ArrowLeft size={16} />Back</button>
             <div className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06] sm:block">
               <div className="h-full rounded-full bg-acc transition-all duration-500" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
             </div>
             {last
-              ? <button onClick={() => go("terkep")} className="btn-acc">Indulás a térképre<ArrowRight size={16} /></button>
-              : <button onClick={() => setStep(step + 1)} className="btn-acc">Tovább<ArrowRight size={16} /></button>}
+              ? <button onClick={() => go("map")} className="btn-acc">Take off to the map<ArrowRight size={16} /></button>
+              : <button onClick={() => setStep(step + 1)} className="btn-acc">Next<ArrowRight size={16} /></button>}
           </footer>
         </section>
       </div>
@@ -87,7 +87,7 @@ export function ProfileView() {
   );
 }
 
-/* ───────────── Útlevél ───────────── */
+/* ───────────── Passport ───────────── */
 
 function Passport() {
   const { profile } = useApp();
@@ -99,14 +99,14 @@ function Passport() {
   const spendOwn = Object.keys(profile.spend).length > 0;
   const offers = (Object.keys(profile.offers) as LiveCityId[]).filter((id) => id !== profile.targetCity && id in LIVE_CITIES).slice(0, 2);
   const words = profile.occupationLabel.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Z ]/g, "").split(" ").filter(Boolean);
-  const mrz1 = `P<${CODE[profile.home]}<${(words[1] ?? words[0] ?? "UTAZO")}<<${words[0] ?? ""}`.padEnd(44, "<").slice(0, 44);
-  const mrz2 = `${CODE[profile.targetCity]}${String(profile.age).padStart(2, "0")}<<${profile.flatM2}M2<<${profile.housing === "own" ? "SAJAT" : "BERLET"}<<${profile.children}GY`.padEnd(44, "<").slice(0, 44);
+  const mrz1 = `P<${CODE[profile.home]}<${(words[1] ?? words[0] ?? "TRAVELLER")}<<${words[0] ?? ""}`.padEnd(44, "<").slice(0, 44);
+  const mrz2 = `${CODE[profile.targetCity]}${String(profile.age).padStart(2, "0")}<<${profile.flatM2}M2<<${profile.housing === "own" ? "OWN" : "RENT"}<<${profile.children}KIDS`.padEnd(44, "<").slice(0, 44);
   const Photo = profile.occupation === "dev" ? Code2 : Briefcase;
 
   return (
-    <article className="overflow-hidden rounded-[22px] shadow-[0_30px_70px_-30px_rgba(0,0,0,.9)]" aria-label="Útlevél: a profilod összefoglalója">
+    <article className="overflow-hidden rounded-[22px] shadow-[0_30px_70px_-30px_rgba(0,0,0,.9)]" aria-label="Passport: a summary of your profile">
       <div className="flex items-center justify-between bg-[#5b1a26] px-5 py-3 text-[#f3d9a4]">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Útlevél · Passport</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Passport</span>
         <Globe2 size={18} aria-hidden />
       </div>
       <div className="guilloche relative px-5 pb-4 pt-5">
@@ -116,37 +116,37 @@ function Passport() {
             <span className="font-mono text-[8.5px] uppercase tracking-widest">{profile.level}</span>
           </div>
           <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2">
-            <PF k="Foglalkozás" v={profile.occupationLabel} wide />
-            <PF k="Kor" v={`${profile.age} év`} />
-            <PF k="Honnan" v={home.name} />
-            <PF k="Bruttó / hó" v={eur(grossM)} avg={profile.salaryAuto} />
-            <PF k="Gyerek" v={profile.children ? String(profile.children) : "nincs"} />
+            <PF k="Occupation" v={profile.occupationLabel} wide />
+            <PF k="Age" v={`${profile.age}`} />
+            <PF k="From" v={home.name} />
+            <PF k="Gross / mo" v={eur(grossM)} avg={profile.salaryAuto} />
+            <PF k="Children" v={profile.children ? String(profile.children) : "none"} />
           </dl>
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 border-t border-ink/10 pt-3">
-          <PF k="Lakás" v={`${profile.flatM2} m², ${profile.housing === "own" ? "saját" : "albérlet"}`} wide />
-          <PF k="Megtakarítás" v={m.fmt(profile.savingsHuf / FX_EUR_HUF)} />
-          <PF k="Költés / hó" v={eur(hr.month1.spend)} avg={!spendOwn} />
-          <PF k="Nyelvek" v={`DE ${lvl(profile.german)} · EN ${lvl(profile.english)}`} />
-          <PF k="Hazaút" v={`${profile.tripsPerYear}× / év`} />
+          <PF k="Home" v={`${profile.flatM2} m², ${profile.housing === "own" ? "owned" : "rented"}`} wide />
+          <PF k="Savings" v={m.hu ? `${(profile.savingsHuf / 1e6).toFixed(1)}M HUF` : eur(profile.savingsHuf / FX_EUR_HUF)} />
+          <PF k="Spending / mo" v={eur(hr.month1.spend)} avg={!spendOwn} />
+          <PF k="Languages" v={`DE ${lvl(profile.german)} · EN ${lvl(profile.english)}`} />
+          <PF k="Trips home" v={`${profile.tripsPerYear}× / yr`} />
         </dl>
 
-        {/* pecsétek */}
+        {/* stamps */}
         <div className="pointer-events-none absolute bottom-3 right-4 flex gap-1">
           <span className="stamp -rotate-[10deg] text-[#b3372f]" style={{ fontSize: 9 }}>
-            <span className="text-[8px]">Úti cél</span>
+            <span className="text-[8px]">Destination</span>
             <span className="text-[20px] font-bold leading-none tracking-[0.06em]">{CODE[profile.targetCity]}</span>
             <span className="text-[8px]">{target.name}</span>
           </span>
           {offers.map((id, i) => (
             <span key={id} className={`stamp text-[#2b5c8a] ${i ? "rotate-[14deg]" : "rotate-[6deg]"}`} style={{ fontSize: 8 }}>
-              <span>Ajánlat</span><span className="text-[15px] font-bold leading-none">{CODE[id]}</span>
+              <span>Offer</span><span className="text-[15px] font-bold leading-none">{CODE[id]}</span>
             </span>
           ))}
         </div>
 
         <div className="mt-4 rounded-xl bg-ink px-4 py-3 text-paper">
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/60">Havi megtakarítás</div>
+          <div className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/60">Monthly savings</div>
           <div className="mt-1 flex items-baseline justify-between gap-2">
             <span className="text-[13px]">{home.name} <b className="font-mono text-[15px]">{eur(hr.month1.savings)}</b></span>
             <ArrowRight size={14} className="text-paper/50" aria-hidden />
@@ -167,13 +167,13 @@ function PF({ k, v, avg = false, wide = false }: { k: string; v: string; avg?: b
       <dt className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-ink-2">{k}</dt>
       <dd className="flex items-center gap-1.5 truncate font-display text-[16px] italic leading-tight text-ink">
         <span className="truncate">{v}</span>
-        {avg && <span className="shrink-0 rounded-full border border-ink/25 px-1.5 font-mono text-[8px] not-italic uppercase tracking-wider text-ink-2">átlag</span>}
+        {avg && <span className="shrink-0 rounded-full border border-ink/25 px-1.5 font-mono text-[8px] not-italic uppercase tracking-wider text-ink-2">avg</span>}
       </dd>
     </div>
   );
 }
 
-/* ───────────── Kérdéskártyák ───────────── */
+/* ───────────── Question cards ───────────── */
 
 interface Step { id: string; short: string; icon: LucideIcon; title: ReactNode; sub?: string; body: ReactNode; skippable?: boolean }
 
@@ -182,18 +182,18 @@ function useSteps(): Step[] {
   const { profile, patchProfile, setProfileSource, setCity } = app;
   const res = useResult();
   const m = useMoney();
-  const set = (p: Partial<Profile>) => { patchProfile(p); setProfileSource("kézi"); };
+  const set = (p: Partial<Profile>) => { patchProfile(p); setProfileSource("manual"); };
   const home = LIVE_CITIES[profile.home];
   const avgMonthly = avgGross(profile.home, profile) / 12;
 
   return [
-    { id: "ai", short: "Mesélj", icon: Sparkles, title: <>Mesélj magadról <em className="text-acc">egy mondatban</em></>, sub: "Az AI kitölti az útleveled, te csak átnézed. Vagy lépj tovább, és kattintgass.", body: <AiStep /> },
+    { id: "ai", short: "Tell us", icon: Sparkles, title: <>Tell us about yourself <em className="text-acc">in one sentence</em></>, sub: "The AI fills in your passport and you just check it. Or skip ahead and click through.", body: <AiStep /> },
     {
-      id: "home", short: "Honnan", icon: Home, title: "Hol élsz most?", sub: "Ehhez a városhoz mérünk mindent.",
+      id: "home", short: "From", icon: Home, title: "Where do you live now?", sub: "Everything is measured against this city.",
       body: (
         <div className="flex flex-col gap-4">
           <div className="glass relative z-20 max-w-[460px] rounded-[20px]">
-            <CityCombo label="Honnan" icon={Home} value={profile.home} placeholder="Kezdd el gépelni…"
+            <CityCombo label="From" icon={Home} value={profile.home} placeholder="Start typing…"
               onPick={(id) => id && set({ home: id, targetCity: id === profile.targetCity ? (id === "vienna" ? "budapest" : "vienna") : profile.targetCity })} />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -207,26 +207,26 @@ function useSteps(): Step[] {
       ),
     },
     {
-      id: "you", short: "Rólad", icon: UserRound, title: "Kicsoda utazik?",
+      id: "you", short: "You", icon: UserRound, title: "Who is travelling?",
       body: (
         <div className="flex flex-col gap-8">
-          <Field label="Életkor" value={<>{profile.age}<small> év</small></>}>
+          <Field label="Age" value={<>{profile.age}<small> yrs</small></>}>
             <Slide min={18} max={70} value={profile.age} onChange={(v) => set({ age: v })} />
-            {profile.home === "budapest" && profile.age < 25 && <Hint>25 év alatt Magyarországon SZJA-mentes a béred egy plafonig: ezt beszámoljuk.</Hint>}
+            {profile.home === "budapest" && profile.age < 25 && <Hint>Under 25, your pay in Hungary is income-tax-free up to a cap: we count that.</Hint>}
           </Field>
-          <Field label="Gyerekek">
+          <Field label="Children">
             <div className="grid grid-cols-4 gap-2 sm:max-w-[420px]">
               {[0, 1, 2, 3].map((n) => (
                 <Tile key={n} active={Math.min(profile.children, 3) === n} onClick={() => set({ children: n, isMother: n ? profile.isMother : false })}>
                   <span className="flex justify-center gap-0.5">{n === 0 ? <span className="font-display text-[22px] italic">–</span> : Array.from({ length: n }, (_, i) => <Baby key={i} size={18} />)}</span>
-                  <span className="text-[12px]">{n === 0 ? "nincs" : n === 3 ? "3+" : n}</span>
+                  <span className="text-[12px]">{n === 0 ? "none" : n === 3 ? "3+" : n}</span>
                 </Tile>
               ))}
             </div>
             {profile.children > 0 && profile.home === "budapest" && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-fg-2">Anya vagy?
-                <Pill active={profile.isMother} onClick={() => set({ isMother: true })}>Igen</Pill>
-                <Pill active={!profile.isMother} onClick={() => set({ isMother: false })}>Nem</Pill>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-fg-2">Are you their mother?
+                <Pill active={profile.isMother} onClick={() => set({ isMother: true })}>Yes</Pill>
+                <Pill active={!profile.isMother} onClick={() => set({ isMother: false })}>No</Pill>
               </div>
             )}
           </Field>
@@ -234,25 +234,25 @@ function useSteps(): Step[] {
       ),
     },
     {
-      id: "job", short: "Munka", icon: Briefcase, title: "Mivel foglalkozol?",
+      id: "job", short: "Work", icon: Briefcase, title: "What do you do?",
       body: (
         <div className="flex flex-col gap-6">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Tile big active={profile.occupation === "dev"} onClick={() => set({ occupation: "dev", occupationLabel: `${profile.level === "mid" ? "medior" : profile.level} szoftverfejlesztő` })}>
-              <Code2 size={28} strokeWidth={1.5} /><b>Szoftverfejlesztő</b><span className="text-[12px] opacity-70">városi bérmediánokkal</span>
+            <Tile big active={profile.occupation === "dev"} onClick={() => set({ occupation: "dev", occupationLabel: devLabel(profile.level) })}>
+              <Code2 size={28} strokeWidth={1.5} /><b>Software developer</b><span className="text-[12px] opacity-70">with city salary medians</span>
             </Tile>
-            <Tile big active={profile.occupation === "other"} onClick={() => set({ occupation: "other", occupationLabel: profile.occupationLabel.includes("fejleszt") ? "átlagos munkavállaló" : profile.occupationLabel })}>
-              <Briefcase size={28} strokeWidth={1.5} /><b>Bármi más</b><span className="text-[12px] opacity-70">átlagbérrel, városi szorzóval</span>
+            <Tile big active={profile.occupation === "other"} onClick={() => set({ occupation: "other", occupationLabel: profile.occupationLabel.includes("developer") ? "average employee" : profile.occupationLabel })}>
+              <Briefcase size={28} strokeWidth={1.5} /><b>Anything else</b><span className="text-[12px] opacity-70">average wage × city multiplier</span>
             </Tile>
           </div>
           {profile.occupation === "other" && (
-            <input value={profile.occupationLabel} onChange={(e) => set({ occupationLabel: e.target.value })} aria-label="Szakma" placeholder="pl. ápoló, tanár, grafikus"
+            <input value={profile.occupationLabel} onChange={(e) => set({ occupationLabel: e.target.value })} aria-label="Job title" placeholder="e.g. nurse, teacher, designer"
               className="field max-w-[360px] text-[16px]" />
           )}
-          <Field label="Tapasztalat">
+          <Field label="Experience">
             <div className="flex flex-wrap gap-2">
-              {([["junior", "Junior · 0–2 év"], ["mid", "Medior · 3–5 év"], ["senior", "Senior · 6+ év"]] as const).map(([v, l]) => (
-                <Pill key={v} active={profile.level === v} onClick={() => set({ level: v, occupationLabel: profile.occupation === "dev" ? `${v === "mid" ? "medior" : v} szoftverfejlesztő` : profile.occupationLabel })}>{l}</Pill>
+              {([["junior", "Junior · 0–2 yrs"], ["mid", "Mid · 3–5 yrs"], ["senior", "Senior · 6+ yrs"]] as const).map(([v, l]) => (
+                <Pill key={v} active={profile.level === v} onClick={() => set({ level: v, occupationLabel: profile.occupation === "dev" ? devLabel(v) : profile.occupationLabel })}>{l}</Pill>
               ))}
             </div>
           </Field>
@@ -260,61 +260,61 @@ function useSteps(): Step[] {
       ),
     },
     {
-      id: "pay", short: "Fizetés", icon: Wallet, skippable: true, title: "Mennyit keresel?", sub: `Ha nem mondod meg, egy átlagos ${home.inName} dolgozó bérével számolunk.`,
+      id: "pay", short: "Pay", icon: Wallet, skippable: true, title: "How much do you earn?", sub: `If you don't say, we use the pay of an average worker ${home.inName}.`,
       body: (
         <div className="flex flex-col gap-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <Tile big active={profile.salaryAuto} onClick={() => set({ salaryAuto: true })}>
-              <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Átlag</span>
-              <b className="font-display text-[28px] font-medium">{m.fmt(avgMonthly)}</b><span className="text-[12px] opacity-70">bruttó / hó</span>
+              <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Average</span>
+              <b className="font-display text-[28px] font-medium">{m.fmt(avgMonthly)}</b><span className="text-[12px] opacity-70">gross / mo</span>
             </Tile>
             <Tile big active={!profile.salaryAuto} onClick={() => set({ salaryAuto: false, huGrossMonthly: profile.salaryAuto ? avgMonthly * FX_EUR_HUF : profile.huGrossMonthly })}>
-              <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Sajátom</span>
-              <b className="font-display text-[28px] font-medium">{profile.salaryAuto ? "megadom" : m.fmt(profile.huGrossMonthly / FX_EUR_HUF)}</b><span className="text-[12px] opacity-70">bruttó / hó</span>
+              <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">Mine</span>
+              <b className="font-display text-[28px] font-medium">{profile.salaryAuto ? "enter it" : m.fmt(profile.huGrossMonthly / FX_EUR_HUF)}</b><span className="text-[12px] opacity-70">gross / mo</span>
             </Tile>
           </div>
           {!profile.salaryAuto && (
-            <Field label="Havi bruttó" value={<>{m.show(profile.huGrossMonthly).toLocaleString("hu-HU")}<small> {m.unit}</small></>}>
+            <Field label="Monthly gross" value={<>{m.show(profile.huGrossMonthly).toLocaleString("en-GB")}<small> {m.unit}</small></>}>
               <Slide min={m.fromEur(500)} max={m.fromEur(15000)} step={m.hu ? 10000 : 50} value={m.show(profile.huGrossMonthly)} onChange={(v) => set({ huGrossMonthly: m.store(v) })} />
             </Field>
           )}
-          <Hint>Ebből {home.inName} nettó <b className="font-mono text-fg">{m.fmt(res.cities[profile.home].month1.net)}</b> marad havonta.</Hint>
+          <Hint>That leaves <b className="font-mono text-fg">{m.fmt(res.cities[profile.home].month1.net)}</b> net a month {home.inName}.</Hint>
         </div>
       ),
     },
-    { id: "flat", short: "Lakás", icon: KeyRound, skippable: true, title: "Hogyan laksz?", sub: "Bárhova mész, ugyanekkora lakással és ugyanígy számolunk.", body: <FlatStep /> },
-    { id: "spend", short: "Költés", icon: ShoppingBasket, skippable: true, title: "Mire mennyit költesz?", sub: `Ha nem húzod el, ${home.inName} átlagos kosarával számolunk. Máshol ugyanezt az életmódot az ottani árakon.`, body: <SpendStep /> },
+    { id: "flat", short: "Home", icon: KeyRound, skippable: true, title: "How do you live?", sub: "Wherever you go, we use the same flat size and the same arrangement.", body: <FlatStep /> },
+    { id: "spend", short: "Spending", icon: ShoppingBasket, skippable: true, title: "What do you spend on?", sub: `Leave the sliders and we use the average basket ${home.inName}. Elsewhere, the same lifestyle at local prices.`, body: <SpendStep /> },
     {
-      id: "save", short: "Spórolt", icon: PiggyBank, title: "Mennyi pénzzel indulsz?",
+      id: "save", short: "Savings", icon: PiggyBank, title: "How much money do you start with?",
       body: (
-        <Field label="Megtakarítás most" value={<>{m.show(profile.savingsHuf).toLocaleString("hu-HU")}<small> {m.unit}</small></>}>
+        <Field label="Savings now" value={<>{m.show(profile.savingsHuf).toLocaleString("en-GB")}<small> {m.unit}</small></>}>
           <Slide min={0} max={m.fromEur(100000)} step={m.hu ? 100000 : 250} value={m.show(profile.savingsHuf)} onChange={(v) => set({ savingsHuf: m.store(v) })} c="#ff8fd0" />
-          <Hint>Ebből jön ki a kaució, a költözés és az állásrés, a maradék kamatozik.</Hint>
+          <Hint>This pays the deposit, the move and the job-search gap; the rest earns interest.</Hint>
         </Field>
       ),
     },
     {
-      id: "go", short: "Hova", icon: Plane, title: <>És <em className="text-acc">hova</em> mennél?</>,
+      id: "go", short: "To", icon: Plane, title: <>And <em className="text-acc">where</em> would you go?</>,
       body: (
         <div className="flex flex-col gap-6">
           <div className="glass relative z-20 max-w-[460px] rounded-[20px]">
-            <CityCombo label="Hova" icon={Search} value={profile.targetCity} exclude={profile.home} placeholder="Kezdd el gépelni…"
+            <CityCombo label="To" icon={Search} value={profile.targetCity} exclude={profile.home} placeholder="Start typing…"
               onPick={(id) => { if (id) { set({ targetCity: id }); setCity(id); } }} />
           </div>
           <OfferField id={profile.targetCity} />
-          <Field label="Nyelvtudás">
+          <Field label="Languages">
             <div className="flex flex-col gap-2">
               {(["german", "english"] as const).map((lang) => (
                 <div key={lang} className="flex flex-wrap items-center gap-2">
-                  <span className="flex w-[84px] items-center gap-1.5 text-[13px] text-fg-2"><Languages size={14} />{lang === "german" ? "Német" : "Angol"}</span>
-                  {([["none", "Nem megy"], ["basic", "Alapfok"], ["good", "Jól, B2+"]] as const).map(([v, l]) => (
+                  <span className="flex w-[84px] items-center gap-1.5 text-[13px] text-fg-2"><Languages size={14} />{lang === "german" ? "German" : "English"}</span>
+                  {([["none", "None"], ["basic", "Basic"], ["good", "Good, B2+"]] as const).map(([v, l]) => (
                     <Pill key={v} active={profile[lang] === v} onClick={() => set({ [lang]: v } as Partial<Profile>)}>{l}</Pill>
                   ))}
                 </div>
               ))}
             </div>
           </Field>
-          <Field label="Hazautak évente" value={<>{profile.tripsPerYear}<small>×</small></>}>
+          <Field label="Trips home per year" value={<>{profile.tripsPerYear}<small>×</small></>}>
             <Slide min={0} max={24} value={profile.tripsPerYear} onChange={(v) => set({ tripsPerYear: v })} c="#b69cff" />
           </Field>
         </div>
@@ -342,20 +342,20 @@ function AiStep() {
   return (
     <form onSubmit={(e) => { e.preventDefault(); analyze(sentence); }} className="flex flex-col gap-4">
       <div className="paper relative rounded-[18px] p-5 shadow-[0_20px_50px_-25px_rgba(0,0,0,.9)]">
-        <span className="absolute -top-3 left-5 rounded-full bg-acc px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-bg">Kedves napló…</span>
-        <textarea aria-label="Leírás magadról" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
+        <span className="absolute -top-3 left-5 rounded-full bg-acc px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-bg">Dear diary…</span>
+        <textarea aria-label="Describe yourself" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
           className="w-full resize-none bg-transparent font-display text-[20px] italic leading-snug text-ink outline-none placeholder:text-ink-2/60"
-          placeholder="pl. 28 éves ápoló vagyok, 650 ezret keresek, albérletben lakom…" />
+          placeholder="e.g. I'm a 28-year-old nurse earning 650k HUF, renting a flat…" />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {EXAMPLES.map((ex) => (
           <Pill key={ex.label} active={false} onClick={() => { setSentence(ex.text); analyze(ex.text); }}>{ex.label}</Pill>
         ))}
-        <button disabled={loading} className="btn-acc ml-auto"><Sparkles size={15} aria-hidden />{loading ? "Olvasom…" : "Töltsd ki"}</button>
+        <button disabled={loading} className="btn-acc ml-auto"><Sparkles size={15} aria-hidden />{loading ? "Reading…" : "Fill it in"}</button>
       </div>
-      {profileSource === "ai" && <Hint>Kitöltve az AI-val. Nézd meg az útleveled bal oldalt.</Hint>}
-      {profileSource === "fallback" && <Hint>Kitöltve szabályalapú olvasással (AI nélkül). Nézd meg az útleveled.</Hint>}
-      {questions.length > 0 && <div className="rounded-2xl border border-acc/25 bg-acc/[0.06] p-3 text-[13px] text-fg"><b>Az AI még kérdezne:</b> {questions.join(" ")}</div>}
+      {profileSource === "ai" && <Hint>Filled in by the AI. Check your passport on the left.</Hint>}
+      {profileSource === "fallback" && <Hint>Filled in with rule-based parsing (no AI). Check your passport.</Hint>}
+      {questions.length > 0 && <div className="rounded-2xl border border-acc/25 bg-acc/[0.06] p-3 text-[13px] text-fg"><b>The AI would also ask:</b> {questions.join(" ")}</div>}
     </form>
   );
 }
@@ -363,7 +363,7 @@ function AiStep() {
 function FlatStep() {
   const { profile, patchProfile, setProfileSource } = useApp();
   const m = useMoney();
-  const set = (p: Partial<Profile>) => { patchProfile(p); setProfileSource("kézi"); };
+  const set = (p: Partial<Profile>) => { patchProfile(p); setProfileSource("manual"); };
   const home = LIVE_CITIES[profile.home];
   const side = Math.round(70 + Math.sqrt(profile.flatM2 / 150) * 110);
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
@@ -371,10 +371,10 @@ function FlatStep() {
     <div className="flex flex-col gap-7">
       <div className="grid gap-3 sm:grid-cols-2">
         <Tile big active={profile.housing === "rent"} onClick={() => set({ housing: "rent" })}>
-          <KeyRound size={28} strokeWidth={1.5} /><b>Albérlet</b><span className="text-[12px] opacity-70">kint is bérelsz, kaucióval</span>
+          <KeyRound size={28} strokeWidth={1.5} /><b>Renting</b><span className="text-[12px] opacity-70">you rent abroad too, with a deposit</span>
         </Tile>
         <Tile big active={profile.housing === "own"} onClick={() => set({ housing: "own" })}>
-          <Home size={28} strokeWidth={1.5} /><b>Saját lakás</b><span className="text-[12px] opacity-70">kint is veszel, hitellel</span>
+          <Home size={28} strokeWidth={1.5} /><b>Owning</b><span className="text-[12px] opacity-70">you buy abroad too, with a mortgage</span>
         </Tile>
       </div>
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
@@ -388,18 +388,18 @@ function FlatStep() {
           </div>
         </div>
         <div className="flex w-full flex-col gap-5">
-          <Field label="Lakásméret">
+          <Field label="Flat size">
             <Slide min={20} max={150} step={5} value={profile.flatM2} onChange={(v) => set({ flatM2: v })} />
           </Field>
           {profile.housing === "rent" ? (
-            <Field label="Havi albérlet" value={<>{(profile.huRentMonthly > 0 ? m.show(profile.huRentMonthly) : m.fromEur(avgRent)).toLocaleString("hu-HU")}<small> {m.unit}</small></>}>
+            <Field label="Monthly rent" value={<>{(profile.huRentMonthly > 0 ? m.show(profile.huRentMonthly) : m.fromEur(avgRent)).toLocaleString("en-GB")}<small> {m.unit}</small></>}>
               <Slide min={m.fromEur(150)} max={m.fromEur(5000)} step={m.hu ? 5000 : 25} value={profile.huRentMonthly > 0 ? m.show(profile.huRentMonthly) : m.fromEur(avgRent)} onChange={(v) => set({ huRentMonthly: m.store(v) })} c="#6cc7ff" />
               <AvgReset on={profile.huRentMonthly > 0} onReset={() => set({ huRentMonthly: 0 })} />
             </Field>
           ) : (
             <Hint>
-              {home.inName} ez kb. <b className="font-mono text-fg">{m.fmt(flatPrice(profile.home, profile.flatM2))}</b>. {Math.round(MORTGAGE.down * 100)}% önerő, {MORTGAGE.years} éves, {String(MORTGAGE.rate * 100).replace(".", ",")}%-os hitel:
-              havonta a kamat és {MORTGAGE.upkeep * 100}% fenntartás a költség, a tőketörlesztés a tiéd marad.
+              {home.inName} this costs about <b className="font-mono text-fg">{m.fmt(flatPrice(profile.home, profile.flatM2))}</b>. {Math.round(MORTGAGE.down * 100)}% down, {MORTGAGE.years}-year mortgage at {MORTGAGE.rate * 100}%:
+              the monthly cost is interest plus {MORTGAGE.upkeep * 100}% upkeep; principal repayments stay yours.
             </Hint>
           )}
         </div>
@@ -415,7 +415,7 @@ function SpendStep() {
   const setSpend = (cat: SpendCat, v: number | null) => {
     const sp = { ...profile.spend };
     if (v === null) delete sp[cat]; else sp[cat] = m.store(v);
-    patchProfile({ spend: sp }); setProfileSource("kézi");
+    patchProfile({ spend: sp }); setProfileSource("manual");
   };
   return (
     <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
@@ -427,10 +427,10 @@ function SpendStep() {
         const Icon = SPEND_ICON[cat];
         return (
           <Field key={cat} label={<span className="flex items-center gap-1.5"><Icon size={13} />{COST_CATS.find((k) => k.id === cat)!.label}</span>}
-            value={<>{v.toLocaleString("hu-HU")}<small> {m.unit}</small></>}>
+            value={<>{v.toLocaleString("en-GB")}<small> {m.unit}</small></>}>
             <Slide min={0} max={Math.max(avg * 3, m.fromEur(50))} step={m.hu ? 1000 : 5} value={v} onChange={(x) => setSpend(cat, x)} c="#ffa53b" />
             <div className="flex items-center justify-between text-[12px] text-dim">
-              <span>{own == null ? "átlag" : pct === 0 ? "pont átlag" : `${pct > 0 ? "+" : ""}${pct}% az átlaghoz képest`}</span>
+              <span>{own == null ? "average" : pct === 0 ? "exactly average" : `${pct > 0 ? "+" : ""}${pct}% vs. average`}</span>
               <AvgReset on={own != null} onReset={() => setSpend(cat, null)} />
             </div>
           </Field>
@@ -445,24 +445,24 @@ function OfferField({ id }: { id: LiveCityId }) {
   const est = grossFor(id, { ...profile, offers: {} }, SCENARIOS.real).gross;
   const offer = profile.offers[id];
   return (
-    <Field label={`Van ajánlatod ${LIVE_CITIES[id].inName}? (éves bruttó)`}>
+    <Field label={`Got an offer ${LIVE_CITIES[id].inName}? (annual gross)`}>
       <div className="flex items-center gap-2">
-        <input type="number" inputMode="numeric" step={1000} min={0} value={offer ?? ""} placeholder={`becsült: ${Math.round(est).toLocaleString("hu-HU")}`}
+        <input type="number" inputMode="numeric" step={1000} min={0} value={offer ?? ""} placeholder={`estimate: ${Math.round(est).toLocaleString("en-GB")}`}
           onChange={(e) => {
             const v = Number(e.target.value);
             const offers = { ...profile.offers };
             if (v > 0) offers[id] = v; else delete offers[id];
-            patchProfile({ offers }); setProfileSource("kézi");
+            patchProfile({ offers }); setProfileSource("manual");
           }}
-          aria-label={`${LIVE_CITIES[id].name} éves bruttó ajánlat`} className="field w-[200px] font-mono text-[15px]" />
-        <span className="text-[13px] text-dim">€ / év</span>
-        {offer && <span className="stamp rotate-[-6deg] px-2 py-0.5 text-[9px] text-acc mix-blend-normal">ajánlat</span>}
+          aria-label={`${LIVE_CITIES[id].name} annual gross offer`} className="field w-[200px] font-mono text-[15px]" />
+        <span className="text-[13px] text-dim">€ / yr</span>
+        {offer && <span className="stamp rotate-[-6deg] px-2 py-0.5 text-[9px] text-acc mix-blend-normal">offer</span>}
       </div>
     </Field>
   );
 }
 
-/* ───────────── apró építőkockák ───────────── */
+/* ───────────── small building blocks ───────────── */
 
 function Field({ label, value, children }: { label: ReactNode; value?: ReactNode; children: ReactNode }) {
   return (
@@ -505,7 +505,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function AvgReset({ on, onReset }: { on: boolean; onReset: () => void }) {
   if (!on) return null;
-  return <button type="button" onClick={onReset} className="self-start font-mono text-[11px] text-acc hover:underline"><MapPin size={11} className="mr-1 inline" />vissza az átlagra</button>;
+  return <button type="button" onClick={onReset} className="self-start font-mono text-[11px] text-acc hover:underline"><MapPin size={11} className="mr-1 inline" />back to average</button>;
 }
 
 function Hint({ children }: { children: ReactNode }) {

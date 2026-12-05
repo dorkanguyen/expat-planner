@@ -22,14 +22,14 @@ export function ItemChecklist({ cityId, compact = false }: { cityId: LiveCityId;
             <span className="font-medium text-fg">{it.label}</span>
             <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-faint">{it.kind}</span>
             <span className="mt-0.5 block font-mono text-[12px] text-fg-2">{it.amount}</span>
-            {!compact && <span className="mt-0.5 block text-[11.5px] text-dim">Forrás: {it.src}</span>}
+            {!compact && <span className="mt-0.5 block text-[11.5px] text-dim">Source: {it.src}</span>}
           </span>
           <GradeBadge g={it.grade} />
         </label>
       ))}
       {off > 0 && (
         <button onClick={() => setToggles({})} className="mt-2 self-start font-mono text-[12px] text-acc hover:underline">
-          Minden tétel vissza ({off} kikapcsolva)
+          Reset all items ({off} off)
         </button>
       )}
     </div>

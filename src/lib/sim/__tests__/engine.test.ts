@@ -7,108 +7,130 @@ import { ABROAD, LIVE_CITIES, findCity } from "../../data/cities";
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
 describe("HU 2026", () => {
-  it("24 éves: 700 000 Ft bruttó SZJA-mentes, nettó 570 500 Ft", () => {
+  it("age 24: HUF 700,000 gross is income-tax-free, net HUF 570,500", () => {
     const r = huNetMonthly(700_000, { age: 24, children: 0, isMother: false, reliefs: true });
     expect(r.net).toBeCloseTo(570_500, 0);
   });
-  it("25 év felett 15% SZJA + 18,5% TB", () => {
+  it("over 25: 15% income tax + 18.5% social security", () => {
     const r = huNetMonthly(700_000, { age: 25, children: 0, isMother: false, reliefs: true });
     expect(r.net).toBeCloseTo(465_500, 0);
   });
-  it("25 alatti mentesség csak a plafonig", () => {
+  it("under-25 exemption only up to the cap", () => {
     const r = huNetMonthly(1_000_000, { age: 22, children: 0, isMother: false, reliefs: true });
     expect(r.tax).toBeCloseTo((1_000_000 - 715_765) * 0.15, 0);
   });
-  it("kétgyermekes 40 alatti anya SZJA-mentes", () => {
+  it("mother of two under 40 is income-tax-free", () => {
     const r = huNetMonthly(600_000, { age: 34, children: 2, isMother: true, reliefs: true });
     expect(r.tax).toBe(0);
   });
-  it("családi kedvezmény 1 gyerek: 20 000 Ft", () => {
+  it("family allowance, 1 child: HUF 20,000", () => {
     const r = huNetMonthly(600_000, { age: 40, children: 1, isMother: false, reliefs: true });
     expect(r.tax).toBeCloseTo(600_000 * 0.15 - 20_000, 0);
   });
 });
 
 describe("AT 2026", () => {
-  it("73 000 € bruttó ≈ 47 500–48 000 € nettó (Euro Top Tech bécsi medián: 46 339 €)", () => {
+  it("€73,000 gross ≈ €47,500–48,000 net (Euro Top Tech Vienna median: €46,339)", () => {
     expect(within(atNetAnnual(73_000).net, 47_750, 0.015)).toBe(true);
   });
-  it("45 000 € bruttó ≈ 2 700 €/hó nettó", () => {
+  it("€45,000 gross ≈ €2,700/month net", () => {
     expect(within(atNetAnnual(45_000).net / 12, 2_700, 0.02)).toBe(true);
   });
-  it("az adómentes sáv alatt nincs adó", () => {
+  it("no tax below the tax-free band", () => {
     expect(atNetAnnual(14_000).tax).toBe(0);
   });
 });
 
 describe("DE 2026 §32a", () => {
   it("Grundfreibetrag alatt 0", () => expect(deIncomeTax(12_348)).toBe(0));
-  it("a zónahatárokon folytonos", () => {
+  it("continuous at zone boundaries", () => {
     expect(Math.abs(deIncomeTax(17_799) - deIncomeTax(17_800))).toBeLessThan(2);
     expect(Math.abs(deIncomeTax(69_878) - deIncomeTax(69_879))).toBeLessThan(2);
   });
-  it("52 000 € bruttó, I. adóosztály, gyermektelen ≈ 2 780 €/hó", () => {
+  it("€52,000 gross, tax class I, childless ≈ €2,780/month", () => {
     expect(within(deNetAnnual(52_000, { age: 24, children: 0 }).net / 12, 2_780, 0.02)).toBe(true);
   });
 });
 
 describe("NL 2026", () => {
-  it("85 000 € ≈ 56 000 € nettó", () => {
+  it("€85,000 ≈ €56,000 net", () => {
     expect(within(nlNetAnnual(85_000, { age: 30, hasMasters: false, use30: false }).net, 56_000, 0.015)).toBe(true);
   });
-  it("85 000 € 30%-os szabállyal ≈ 69 000 €", () => {
+  it("€85,000 with the 30% ruling ≈ €69,000", () => {
     expect(within(nlNetAnnual(85_000, { age: 30, hasMasters: false, use30: true }).net, 69_000, 0.015)).toBe(true);
   });
-  it("50 000 € junior nem éri el a 30%-os küszöböt", () => {
+  it("€50,000 junior misses the 30% ruling threshold", () => {
     const a = nlNetAnnual(50_000, { age: 24, hasMasters: false, use30: true });
     expect(a.reliefs.length).toBe(0);
   });
 });
 
-describe("szimuláció", () => {
+describe("simulation", () => {
   const r = simulate(DEFAULT_PROFILE);
-  it("a demó-junior Bécsben 1 év után még hátrébb van", () => {
+  it("the demo junior in Vienna is still behind after 1 year", () => {
     expect(r.cities.vienna.wealth[12]).toBeLessThan(r.cities.budapest.wealth[12]);
   });
-  it("Bécs 2 éven belül megelőzi Budapestet", () => {
+  it("Vienna overtakes Budapest within 2 years", () => {
     expect(r.breakEven.vienna).not.toBeNull();
     expect(r.breakEven.vienna!).toBeLessThanOrEqual(24);
   });
-  it("adó kikapcsolva = bruttó mítosz: minden város előrébb", () => {
+  it("tax off = gross myth: every city ahead", () => {
     const g = simulate(DEFAULT_PROFILE, { tax: false });
     expect(g.diff.munich![60]).toBeGreaterThan(0);
   });
-  it("minden pipa kikapcsolva sem dob hibát", () => {
+  it("all items off does not throw", () => {
     const all = Object.fromEntries(
       ["tax", "huRelief", "nl30", "double", "move", "gap", "lang", "flat", "benefit", "cost_rent", "cost_bills", "cost_food", "cost_transport", "cost_health", "cost_fun", "cost_flights", "cost_other"].map((k) => [k, false]),
     );
     const x = simulate(DEFAULT_PROFILE, all);
     expect(Number.isFinite(x.cities.vienna.wealth[60])).toBe(true);
   });
-  it("0 Ft bér, negatív vagyon esetén is véges m²", () => {
+  it("zero pay and negative wealth still give finite m²", () => {
     const x = simulate({ ...DEFAULT_PROFILE, huGrossMonthly: 0, savingsHuf: 0 });
     expect(x.m2.budapest.every((v) => Number.isFinite(v) && v >= 0)).toBe(true);
   });
 });
 
-describe("tartalék profilolvasó", () => {
-  it("a demómondatot helyesen olvassa", () => {
+describe("fallback profile parser", () => {
+  it("reads the English demo sentence", () => {
     const p = parseProfileFallback(EXAMPLES[0].text);
     expect(p.age).toBe(24);
     expect(p.huGrossMonthly).toBe(700_000);
     expect(p.savingsHuf).toBe(1_500_000);
     expect(p.offers.vienna).toBe(45_000);
   });
-  it("saját lakás és München", () => {
+  it("owned flat and Munich", () => {
     const p = parseProfileFallback(EXAMPLES[1].text);
     expect(p.housing).toBe("own");
     expect(p.targetCity).toBe("munich");
     expect(p.huGrossMonthly).toBe(1_200_000);
   });
+  it("nurse example: children, mother, rent", () => {
+    const p = parseProfileFallback(EXAMPLES[2].text);
+    expect(p.age).toBe(34);
+    expect(p.children).toBe(2);
+    expect(p.isMother).toBe(true);
+    expect(p.huGrossMonthly).toBe(520_000);
+    expect(p.huRentMonthly).toBe(250_000);
+    expect(p.targetCity).toBe("vienna");
+  });
+  it("English salary in euros becomes HUF monthly", () => {
+    const p = parseProfileFallback("I'm a 30-year-old teacher earning €3,000 gross a month, I live in Budapest and want to move to Lisbon");
+    expect(p.huGrossMonthly).toBe(3000 * 390);
+    expect(p.occupationLabel).toBe("teacher");
+    expect(p.targetCity).toBe("lisbon");
+  });
+  it("still understands the Hungarian demo sentence", () => {
+    const p = parseProfileFallback("24 éves junior fejlesztő vagyok, 700 ezer bruttó, albérletben lakom, 1,5 millió megtakarításom van, Bécsben 45 ezer eurós ajánlatom van.");
+    expect(p.age).toBe(24);
+    expect(p.huGrossMonthly).toBe(700_000);
+    expect(p.savingsHuf).toBe(1_500_000);
+    expect(p.offers.vienna).toBe(45_000);
+  });
 });
 
-describe("összes európai város", () => {
-  it("minden városra véges eredményt ad, életszerű nettóval", () => {
+describe("all European cities", () => {
+  it("gives finite results with realistic net pay for every city", () => {
     const r = simulate({ ...DEFAULT_PROFILE, offers: {}, level: "mid" });
     expect(ABROAD.length).toBeGreaterThanOrEqual(35);
     for (const id of ABROAD) {
@@ -119,7 +141,7 @@ describe("összes európai város", () => {
       expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : 0.92);
     }
   });
-  it("felismeri a városneveket ragozva is", () => {
+  it("recognises city names, including inflected Hungarian ones", () => {
     expect(findCity("Prágában gondolkodom")).toBe("prague");
     expect(findCity("london vagy dublin")).toBe("dublin");
     expect(findCity("Varsóba mennék")).toBe("warsaw");
@@ -128,34 +150,34 @@ describe("összes európai város", () => {
   });
 });
 
-describe("forrással ellenőrzött adómodellek (kézi referencia-számítás)", () => {
+describe("source-checked tax models (manual reference calculations)", () => {
   const net = (id: keyof typeof LIVE_CITIES, g: number) => approxNetAnnual(g, LIVE_CITIES[id].tax!).net;
-  it("London: £50 000 → £39 520 nettó (20% SZJA + 8% NI £12 570 felett)", () => {
+  it("London: £50,000 → £39,520 net (20% income tax + 8% NI above £12,570)", () => {
     expect(within(net("london", 50_000 * 1.16), 39_520 * 1.16, 0.005)).toBe(true);
   });
-  it("Dublin: €60 000 → kb. €44 950 (adó 11 200, USC 1 333, PRSI 2 520)", () => {
+  it("Dublin: €60,000 → approx. €44,950 (tax 11,200, USC 1,333, PRSI 2,520)", () => {
     expect(within(net("dublin", 60_000), 44_947, 0.005)).toBe(true);
   });
-  it("Pozsony: €40 000 → csökkentett adómentes résszel kb. €28 350", () => {
+  it("Bratislava: €40,000 → approx. €28,350 with the reduced allowance", () => {
     expect(within(net("bratislava", 40_000), 28_351, 0.005)).toBe(true);
   });
-  it("Koppenhága: €80 000 → kb. €52 100 (AM 8%, bund 12,01%, kommune 23,39%)", () => {
+  it("Copenhagen: €80,000 → approx. €52,100 (AM 8%, bund 12.01%, kommune 23.39%)", () => {
     expect(within(net("copenhagen", 80_000), 52_095, 0.005)).toBe(true);
   });
-  it("Zürich: 100 000 CHF → kb. 78% nettó (bérkalkulátor: 77 755 CHF)", () => {
+  it("Zurich: CHF 100,000 → approx. 78% net (salary calculator: CHF 77,755)", () => {
     expect(within(net("zurich", 107_000) / 107_000, 0.7776, 0.01)).toBe(true);
   });
 });
 
-describe("bármilyen kiinduló város, átlagos alapértékek", () => {
-  it("alapból egy átlagos budapesti munkavállalóval számol (KSH átlagbér)", () => {
+describe("any home city, average defaults", () => {
+  it("defaults to an average Budapest employee (KSH average wage)", () => {
     const r = simulate(DEFAULT_PROFILE);
     expect(r.home).toBe("budapest");
     expect(within(r.cities.budapest.grossAnnual, (760_000 * 12) / 390, 0.001)).toBe(true);
     expect(r.diff.budapest).toBeUndefined();
     expect(r.diff.vienna).toBeDefined();
   });
-  it("Bécsből indulva Bécs a bázis, Budapest a célpontok között van", () => {
+  it("starting from Vienna, Vienna is the base and Budapest a destination", () => {
     const r = simulate({ ...DEFAULT_PROFILE, home: "vienna" });
     expect(r.home).toBe("vienna");
     expect(r.diff.vienna).toBeUndefined();
@@ -163,12 +185,12 @@ describe("bármilyen kiinduló város, átlagos alapértékek", () => {
     expect(r.cities.vienna.month1.costs.flights).toBe(0);
     expect(r.cities.budapest.month1.costs.flights).toBeGreaterThan(0);
   });
-  it("nagyobb lakás drágább lakhatás, mindenhol", () => {
+  it("a bigger flat costs more everywhere", () => {
     const small = simulate({ ...DEFAULT_PROFILE, flatM2: 40 }), big = simulate({ ...DEFAULT_PROFILE, flatM2: 80 });
     for (const id of ["budapest", "vienna", "london"] as const)
       expect(big.cities[id].month1.costs.rent).toBeGreaterThan(small.cities[id].month1.costs.rent * 1.9);
   });
-  it("saját lakásnál hitelkamat + fenntartás, és egyszeri vásárlási költség", () => {
+  it("owning: mortgage interest + upkeep, and a one-off purchase cost", () => {
     const r = simulate({ ...DEFAULT_PROFILE, housing: "own", flatM2: 50 });
     const price = LIVE_CITIES.vienna.pricePerM2 * 50;
     const exp = (price * 0.8 * 0.045) / 12 + (price * 0.01) / 12;
@@ -176,7 +198,7 @@ describe("bármilyen kiinduló város, átlagos alapértékek", () => {
     expect(r.cities.vienna.oneOffs.some((o) => o.id === "buy")).toBe(true);
     expect(r.cities.vienna.deposit).toBe(0);
   });
-  it("a saját költés ugyanazzal az életmóddal, az ottani árszinten jelenik meg", () => {
+  it("own spending carries over as the same lifestyle at local prices", () => {
     const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * 390 } });
     expect(within(r.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
     const ratio = LIVE_CITIES.zurich.cost.food / LIVE_CITIES.budapest.cost.food;

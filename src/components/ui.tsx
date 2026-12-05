@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { ALL_LIVE, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
 
-const ALL_SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "hu"));
+const ALL_SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
 
 export function PageHead({ label, title, sub, right }: { label: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
   return (
@@ -54,13 +54,13 @@ export function TileHead({ title, note }: { title: string; note?: ReactNode }) {
   );
 }
 
-export function CitySelect({ value, onChange, label = "Város", exclude }: { value: LiveCityId; onChange: (id: LiveCityId) => void; label?: string; exclude?: LiveCityId }) {
+export function CitySelect({ value, onChange, label = "City", exclude }: { value: LiveCityId; onChange: (id: LiveCityId) => void; label?: string; exclude?: LiveCityId }) {
   return (
     <label className="relative inline-flex">
       <span className="sr-only">{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value as LiveCityId)}
         className="field h-10 cursor-pointer appearance-none rounded-full pl-4 pr-10 text-[13.5px] font-medium">
-        {([["Európa", false], ["Világ · demó adat", true]] as const).map(([g, mock]) => (
+        {([["Europe", false], ["World · demo data", true]] as const).map(([g, mock]) => (
           <optgroup key={g} label={g}>
             {ALL_SORTED.filter((id) => id !== exclude && !!LIVE_CITIES[id].mock === mock).map((id) => (
               <option key={id} value={id}>{LIVE_CITIES[id].name} · {LIVE_CITIES[id].country}{tierOf(id) === "approx" ? " (≈)" : ""}</option>

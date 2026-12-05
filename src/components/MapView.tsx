@@ -21,17 +21,17 @@ const toFeatures = (t: unknown) => feature(t as Topology, (t as Topology).object
 const WORLD = toFeatures(world110);
 const SPHERE = { type: "Sphere" } as const;
 const GRATICULE = geoGraticule10();
-/** ország ISO-kód → az ott elérhető városok */
+/** country ISO code → cities available there */
 const CITIES_BY_ISO = new Map<string, LiveCityId[]>();
 for (const id of ALL_LIVE) CITIES_BY_ISO.set(LIVE_CITIES[id].iso, [...(CITIES_BY_ISO.get(LIVE_CITIES[id].iso) ?? []), id]);
-/** Az induló keret: Lisszabontól Kijevig, Máltától Helsinkiig */
+/** Initial frame: Lisbon to Kyiv, Malta to Helsinki */
 const EUROPE_FRAME: [number, number][] = [[-9.5, 35.5], [31, 35.5], [-9.5, 60.5], [31, 60.5]];
-/** Keskeny kijelzőn szorosabban Közép-Európára */
+/** On narrow screens, tighter on Central Europe */
 const EUROPE_FRAME_NARROW: [number, number][] = [[2, 41], [24, 41], [2, 55], [24, 55]];
 
 const COL = { ahead: "#c8ff2e", behind: "#ff6b4a", home: "#8fa3bf" };
 
-/** Címkék elhelyezése ütközésfigyeléssel: a fontosabbak kapnak helyet először, a többi csak pontként látszik. */
+/** Label placement with collision checks: important ones first, the rest show as dots only. */
 type Rect = { x: number; y: number; w: number; h: number };
 const LABEL_H = 24;
 const hit = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -53,7 +53,7 @@ function layoutLabels(items: { id: LiveCityId; x: number; y: number; w: number }
   }
   return out;
 }
-const SCENARIO_HU = { opt: "optimista", real: "reális", pess: "pesszimista" } as const;
+const SCENARIO_NAME = { opt: "optimistic", real: "realistic", pess: "pessimistic" } as const;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function MapView({ interactive }: { interactive: boolean }) {
@@ -64,7 +64,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [world, setWorld] = useState<Feat>(WORLD);
   const [tfState, setTfState] = useState<{ key: string; tf: Tf } | null>(null);
-  const [step, setStep] = useState(MONTHS); // -1 = bruttó (mítosz), 0..60 hónap
+  const [step, setStep] = useState(MONTHS); // -1 = gross (the myth), months 0..60
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<LiveCityId | null>(null);
   const [lens, setLens] = useState<LensId>("money");
@@ -80,7 +80,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const anim = useRef<number | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
 
-  // Méret
+  // Size
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
@@ -89,12 +89,12 @@ export function MapView({ interactive }: { interactive: boolean }) {
     return () => ro.disconnect();
   }, []);
 
-  // Részletesebb határok utólag
+  // Detailed borders, loaded later
   useEffect(() => {
     fetch("countries-50m.json").then((r) => r.json()).then((t) => setWorld(toFeatures(t))).catch(() => {});
   }, []);
 
-  // Időgép lejátszás
+  // Time machine playback
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(() => {
@@ -164,7 +164,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   };
   const worldTf = (): Tf => ({ k: europe ? Math.min(1, europe.k) : 1, x: 0, y: 0 });
 
-  // Görgős nagyítás (natív, nem passzív figyelő, hogy a böngésző ne nagyítsa az oldalt)
+  // Wheel zoom (native non-passive listener so the browser does not zoom the page)
   const tRef = useRef(t);
   useEffect(() => { tRef.current = t; });
   useEffect(() => {
@@ -206,7 +206,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   };
   const onUp = (e: RPointerEvent<SVGSVGElement>) => { pointers.current.delete(e.pointerId); };
 
-  // Számok
+  // Numbers
   const gross = step < 0;
   const month = Math.max(0, step);
   const home = res.home;
@@ -215,29 +215,29 @@ export function MapView({ interactive }: { interactive: boolean }) {
     id === home ? 0 : gross ? res.cities[id].grossAnnual - res.cities[home].grossAnnual : res.diff[id]![month];
   const colorOf = (id: LiveCityId) => (id === home ? COL.home : diffAt(id) >= 0 ? COL.ahead : COL.behind);
   const d5 = (id: LiveCityId) => res.diff[id]![MONTHS];
-  // a főcím csak a valós (európai) városokról szól, a demóvárosok nem számítanak bele
+  // the summary is about real (European) cities only; demo cities don't count
   const ABROAD = [...EUROPE_ABROAD, "budapest" as LiveCityId].filter((id) => id !== home);
   const best = [...ABROAD].sort((a, b) => d5(b) - d5(a))[0];
   const passed = ABROAD.filter((id) => res.breakEven[id] !== null && res.breakEven[id]! <= month);
   const aheadAt5 = ABROAD.filter((id) => d5(id) > 0).length;
 
-  const headline = gross ? "Bruttóban mindenhol nyersz." : month === 0 ? "Költözés napja." : month === MONTHS ? "5 év múlva." : `${month}. hónap.`;
+  const headline = gross ? "On gross pay you win everywhere." : month === 0 ? "Moving day." : month === MONTHS ? "5 years later." : `Month ${month}.`;
   let event: string;
-  if (gross) event = "Csak a bruttó fizetést nézve ez a mítosz. Indítsd el az időgépet, és nézd, mi marad belőle.";
-  else if (month === 0) event = "Kaució, költözés, állásrés: az első napon mindenki mínuszból indul.";
+  if (gross) event = "Looking only at gross pay, this is the myth. Start the time machine and see what is left.";
+  else if (month === 0) event = "Deposit, moving, job-search gap: everyone starts in the red on day one.";
   else if (month === MONTHS) event = d5(best) > 0
-    ? `${ABROAD.length} városból ${aheadAt5}-ban lennél előrébb. ${LIVE_CITIES[best].name} vezet: ${signedEur(d5(best))} ahhoz képest, ha ${homeC.inName} maradsz.`
-    : `5 év alatt egyik város sem előzi meg azt, ha ${homeC.inName} maradsz.`;
+    ? `You would be ahead in ${aheadAt5} of ${ABROAD.length} cities. ${LIVE_CITIES[best].name} leads: ${signedEur(d5(best))} compared with staying ${homeC.inName}.`
+    : `Within 5 years no city beats staying ${homeC.inName}.`;
   else {
     const just = ABROAD.find((id) => res.breakEven[id] === month);
     event = just
-      ? `${LIVE_CITIES[just].name} most előzte meg az otthoni utat. Már ${passed.length} városban előrébb jársz.`
+      ? `${LIVE_CITIES[just].name} just overtook staying home. You are now ahead in ${passed.length} cities.`
       : passed.length
-        ? `Már ${passed.length} városban előrébb jársz, mint itthon.`
-        : `Még egyik város sem előzte meg azt, ha ${homeC.inName} maradsz.`;
+        ? `You are ahead of home in ${passed.length} cities.`
+        : `No city has overtaken staying ${homeC.inName} yet.`;
   }
 
-  // Nézetek (lencsék): városonkénti érték, 0..1 normálva
+  // Lenses: per-city value, normalised to 0..1
   const L = LENSES.find((l) => l.id === lens)!;
   const lensRaw = (id: LiveCityId): number | null => {
     switch (lens) {
@@ -255,29 +255,29 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const lensNorm = (id: LiveCityId) => { const v = lensRaw(id); return v === null ? 0 : clamp((v - lo) / (hi - lo || 1), 0, 1); };
   const lensText = (id: LiveCityId) => {
     const v = lensRaw(id);
-    if (v === null) return id === home ? "otthon" : "—";
+    if (v === null) return id === home ? "home" : "—";
     switch (lens) {
-      case "happy": return `${v.toFixed(1).replace(".", ",")}/10`;
-      case "save": return `${plainEur(v)}/hó`;
+      case "happy": return `${v.toFixed(1)}/10`;
+      case "save": return `${plainEur(v)}/mo`;
       case "flat": return `${Math.round(v)} m²`;
-      case "sun": return `${v.toLocaleString("hu-HU")} óra`;
-      case "coffee": return `${Math.round(v).toLocaleString("hu-HU")} kávé`;
-      case "far": return `${Math.round(v).toLocaleString("hu-HU")} km`;
+      case "sun": return `${v.toLocaleString("en-GB")} h`;
+      case "coffee": return `${Math.round(v).toLocaleString("en-GB")} coffees`;
+      case "far": return `${Math.round(v).toLocaleString("en-GB")} km`;
       default: return "";
     }
   };
-  /** országos adatnál (boldogság) országonként egy ikon */
+  /** national data (happiness): one icon per country */
   const lensShow = (id: LiveCityId) => lens !== "happy" || CITIES_BY_ISO.get(LIVE_CITIES[id].iso)![0] === id || id === home;
   if (lens !== "money") {
     const ranked = ALL_LIVE.filter((id) => lensRaw(id) !== null && lensShow(id)).sort((a, b) => lensRaw(b)! - lensRaw(a)!);
     const top = ranked.slice(0, 3).map((id) => `${lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name} (${lensText(id)})`);
     event = lens === "far"
-      ? `A legmesszebb: ${top.join(", ")}. Minél nagyobb az ikon, annál messzebb lennél ${homeC.inName.replace(/(ban|ben|on|en|ön)$/, "")}-tól.`
-      : `Az élen: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Minél nagyobb az ikon, annál inkább.`;
+      ? `Farthest: ${top.join(", ")}. The bigger the icon, the farther from ${homeC.name}.`
+      : `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. The bigger the icon, the more so.`;
   }
   const headlineL = lens === "money" ? headline : L.q;
 
-  // Térképrétegek (a háttér csak méretváltáskor és adatcserekor rajzolódik újra)
+  // Map layers (the background only redraws on resize and data change)
   const land = useMemo(() => {
     if (!path) return [];
     return world.features
@@ -305,7 +305,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   }, [path, land]);
 
   const liveLand = land.filter((p) => CITIES_BY_ISO.has(p.id));
-  /** országszín: az ottani legjobb város */
+  /** country tint: its best city */
   const countryDiff = (iso: string) => Math.max(...CITIES_BY_ISO.get(iso)!.map(diffAt));
   const sp = (lon: number, lat: number): [number, number] => {
     const p = proj ? proj([lon, lat]) : null;
@@ -314,12 +314,12 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const showLabels = europe ? t.k >= europe.k * 0.55 : true;
   const [hover, setHover] = useState<LiveCityId | null>(null);
   const valueText = (id: LiveCityId) => lens !== "money" ? lensText(id) :
-    id === home ? "bázis" : gross ? `${ratio(res.grossRatio[id] ?? 1)}×` : signedEur(diffAt(id));
+    id === home ? "base" : gross ? `${ratio(res.grossRatio[id] ?? 1)}×` : signedEur(diffAt(id));
   const pts = ALL_LIVE.map((id) => {
     const [x, y] = sp(LIVE_CITIES[id].lon, LIVE_CITIES[id].lat);
     return { id, x, y, w: 22 + LIVE_CITIES[id].name.length * 7.4 + valueText(id).length * 7 };
   }).filter((p) => p.x > -40 && p.y > -40 && p.x < w + 40 && p.y < h + 40)
-    // a fejléc szövege alatt ne legyen pont (húzással elérhető)
+    // keep dots out from under the header (reachable by dragging)
     .filter((p) => !(wide && p.x < 430 && p.y < hdrH + 30) || p.id === picked)
     .filter((p) => lensShow(p.id));
   const prio = (id: LiveCityId) =>
@@ -332,7 +332,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     : new Map<LiveCityId, { x: number; y: number }>();
 
   const pickCity = (id: LiveCityId) => { setPicked(id); setCity(id); };
-  /** Hova: kiválasztja és odarepül */
+  /** To: select it and fly there */
   const onDest = (id: LiveCityId | null) => {
     if (!id) { setPicked(null); if (europe) flyTo(europe); return; }
     pickCity(id);
@@ -358,7 +358,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       <svg ref={svgRef} width={w} height={h} className={`absolute inset-0 touch-none ${interactive ? "cursor-grab active:cursor-grabbing" : ""}`}
         onPointerDown={interactive ? onDown : undefined} onPointerMove={interactive ? onMove : undefined}
         onPointerUp={onUp} onPointerCancel={onUp}
-        role="img" aria-label="Világtérkép. Az élő városok színe mutatja, előrébb vagy-e ott az otthoni városodhoz képest.">
+        role="img" aria-label="World map. Each city's colour shows whether you would be ahead there compared with your home city.">
         <defs>
           <radialGradient id="ocean" cx="50%" cy="45%" r="70%">
             <stop offset="0" stopColor="#0d131c" />
@@ -383,10 +383,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
         </g>
       </svg>
 
-      {/* széleken sötétedés */}
+      {/* edge vignette */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 75% 70% at 55% 50%, transparent 55%, rgba(7,9,13,.88) 100%)" }} />
 
-      {/* nézet-ikonok */}
+      {/* lens icons */}
       {lens !== "money" && pts.map(({ id, x, y }) => {
         const v = lensRaw(id);
         const n = lensNorm(id);
@@ -407,7 +407,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         );
       })}
 
-      {/* élő városok: pontok */}
+      {/* cities: dots */}
       {lens === "money" && pts.map(({ id, x, y }) => {
         const col = colorOf(id);
         const d = diffAt(id);
@@ -434,7 +434,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         );
       })}
 
-      {/* élő városok: címkék */}
+      {/* cities: labels */}
       {pts.map(({ id }) => {
         const pos = labels.get(id);
         if (!pos) return null;
@@ -446,64 +446,64 @@ export function MapView({ interactive }: { interactive: boolean }) {
             className={`glass absolute z-[3] flex items-center gap-2 whitespace-nowrap rounded-lg px-2 text-left transition-opacity ${ui} ${sel ? "ring-1" : ""}`}
             style={{ left: pos.x, top: pos.y, height: LABEL_H, ["--tw-ring-color" as string]: col }}>
             <span className={`text-[12px] font-semibold ${tierOf(id) === "approx" || tierOf(id) === "mock" ? "text-fg-2" : "text-fg"}`}>{lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name}</span>
-            {tierOf(id) === "mock" && <span className="font-mono text-[9.5px] uppercase tracking-wider text-faint">demó</span>}
+            {tierOf(id) === "mock" && <span className="font-mono text-[9.5px] uppercase tracking-wider text-faint">demo</span>}
             <span className="font-mono text-[11.5px]" style={{ color: col }}>{valueText(id)}</span>
           </button>
         );
       })}
 
-      {/* fejléc */}
+      {/* header */}
       <div ref={hdrRef} className={`pointer-events-none absolute left-3 right-[68px] top-3 z-[11] transition-opacity sm:right-[180px] md:left-9 md:top-7 lg:right-auto lg:w-[390px] ${ui}`}>
         <div className="label mb-3 hidden items-center gap-2 md:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-acc shadow-[0_0_10px_#c8ff2e]" />
-          Expat planner · {SCENARIO_HU[scenario]} forgatókönyv
+          Expat planner · {SCENARIO_NAME[scenario]} scenario
         </div>
         <RouteSearch dest={picked && picked !== home ? picked : null} onDest={onDest} />
         <p className="sr-only" aria-live="polite">{headlineL} {event}</p>
       </div>
 
-      {/* nézetválasztó */}
+      {/* lens picker */}
       <div className={`absolute right-3 top-3 z-[12] transition-opacity md:right-5 md:top-5 ${ui}`}>
         <LensPicker value={lens} onChange={setLens} />
       </div>
 
-      {/* jelmagyarázat */}
+      {/* legend */}
       <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden flex-col gap-2 transition-opacity ${lens === "money" ? "lg:flex" : ""} ${ui}`}>
-        <Key color={COL.ahead} label="előrébb, mint itthon" />
-        <Key color={COL.behind} label="hátrébb, mint itthon" />
-        <Key color={COL.home} label={`${homeC.name}, a bázis`} />
-        <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-1.5 w-1.5 rounded-full bg-fg-2" />kis pont: közelítő adat</span>
-        <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-2 w-2 rounded-full border-2 border-fg-2" />üres pont: demó adat (Európán kívül)</span>
-        <span className="mt-1 font-mono text-[10.5px] text-faint">húzd · görgess · kattints egy városra</span>
+        <Key color={COL.ahead} label="ahead of home" />
+        <Key color={COL.behind} label="behind home" />
+        <Key color={COL.home} label={`${homeC.name}, the base`} />
+        <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-1.5 w-1.5 rounded-full bg-fg-2" />small dot: approximate data</span>
+        <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-2 w-2 rounded-full border-2 border-fg-2" />hollow dot: demo data (outside Europe)</span>
+        <span className="mt-1 font-mono text-[10.5px] text-faint">drag · scroll · click a city</span>
       </div>
 
-      {/* nagyítás */}
+      {/* zoom */}
       <div className={`absolute bottom-[172px] right-5 hidden flex-col gap-1.5 transition-opacity md:flex ${ui}`}>
-        <MapBtn label="Nagyítás" onClick={() => flyTo(zoomAt(t, 1.6, w / 2, h / 2), 300)}><Plus size={16} /></MapBtn>
-        <MapBtn label="Kicsinyítés" onClick={() => flyTo(zoomAt(t, 1 / 1.6, w / 2, h / 2), 300)}><Minus size={16} /></MapBtn>
-        <MapBtn label="Európa" onClick={() => europe && flyTo(europe)}><Locate size={16} /></MapBtn>
-        <MapBtn label="Egész világ" onClick={() => flyTo(worldTf())}><Globe2 size={16} /></MapBtn>
+        <MapBtn label="Zoom in" onClick={() => flyTo(zoomAt(t, 1.6, w / 2, h / 2), 300)}><Plus size={16} /></MapBtn>
+        <MapBtn label="Zoom out" onClick={() => flyTo(zoomAt(t, 1 / 1.6, w / 2, h / 2), 300)}><Minus size={16} /></MapBtn>
+        <MapBtn label="Europe" onClick={() => europe && flyTo(europe)}><Locate size={16} /></MapBtn>
+        <MapBtn label="Whole world" onClick={() => flyTo(worldTf())}><Globe2 size={16} /></MapBtn>
       </div>
 
-      {/* városkártya */}
-      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => go("varos")} onProfile={() => go("profil")} />}
+      {/* city card */}
+      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => go("city")} onProfile={() => go("profile")} />}
 
-      {/* időgép */}
+      {/* time machine */}
       <div style={{ width: "min(780px, calc(100% - 24px))" }} className={`glass absolute bottom-[84px] left-1/2 flex -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-1 rounded-[22px] py-2.5 pl-2.5 pr-4 transition-opacity md:bottom-[96px] ${ui}`}>
-        <button onClick={play} aria-label={playing ? "Szünet" : "Lejátszás"}
+        <button onClick={play} aria-label={playing ? "Pause" : "Play"}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-acc text-bg transition-shadow hover:shadow-[0_0_0_5px_rgba(200,255,46,.16)]">
           {playing ? <Pause size={18} fill="currentColor" /> : step >= MONTHS ? <RotateCcw size={18} /> : <Play size={18} fill="currentColor" className="translate-x-px" />}
         </button>
         <div className="w-[92px] shrink-0 font-mono">
-          <div className="text-[10px] uppercase tracking-[0.08em] text-dim">időgép</div>
-          <div className="text-[14px] text-fg">{gross ? "bruttó" : month === 0 ? "költözés" : `${month}. hó`}</div>
+          <div className="text-[10px] uppercase tracking-[0.08em] text-dim">time machine</div>
+          <div className="text-[14px] text-fg">{gross ? "gross" : month === 0 ? "move" : `month ${month}`}</div>
         </div>
         <div className="min-w-[160px] flex-1">
-          <input type="range" min={-1} max={MONTHS} step={1} value={step} aria-label="Időgép: hónap"
+          <input type="range" min={-1} max={MONTHS} step={1} value={step} aria-label="Time machine: month"
             onChange={(e) => { setPlaying(false); setStep(parseInt(e.target.value)); }}
             className="scrub" style={{ ["--p" as string]: `${pct}%` }} />
           <div className="relative h-3 font-mono text-[9.5px] text-faint">
-            {[[-1, "brt"], [12, "1 év"], [24, "2"], [36, "3"], [48, "4"], [60, "5 év"]].map(([v, l]) => (
+            {[[-1, "gross"], [12, "1 yr"], [24, "2"], [36, "3"], [48, "4"], [60, "5 yrs"]].map(([v, l]) => (
               <button key={v} onClick={() => { setPlaying(false); setStep(v as number); }}
                 className="absolute -translate-x-1/2 whitespace-nowrap hover:text-fg" style={{ left: `calc(8px + (100% - 16px) * ${((v as number) + 1) / (MONTHS + 1)})` }}>{l}</button>
             ))}
@@ -542,14 +542,14 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
     const bp = res.cities[id];
     return (
       <div className={`glass pop-in ${cardPos} rounded-[24px] p-5 transition-opacity ${ui}`}>
-        <CardTop label={`A bázis · ${c.country}`} onClose={onClose} />
+        <CardTop label={`Your base · ${c.country}`} onClose={onClose} />
         <div className="mt-1 font-display text-[32px] font-semibold tracking-[-0.03em]">{c.name}</div>
-        <p className="mt-2 text-[14px] leading-relaxed text-fg-2">Ha itt maradsz: ehhez mérünk minden várost, ugyanazzal a motorral és ugyanazokkal az igényekkel.</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-fg-2">If you stay here: every city is measured against this, with the same engine and the same lifestyle.</p>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <Mini k="Vagyon 5 év múlva" v={eur(bp.wealth[MONTHS])} />
-          <Mini k="Havi megtakarítás" v={plainEur(bp.month1.savings)} />
+          <Mini k="Wealth in 5 years" v={eur(bp.wealth[MONTHS])} />
+          <Mini k="Monthly savings" v={plainEur(bp.month1.savings)} />
         </div>
-        <button onClick={onProfile} className="btn-ghost mt-4 w-full">Profil szerkesztése</button>
+        <button onClick={onProfile} className="btn-ghost mt-4 w-full">Edit profile</button>
       </div>
     );
   }
@@ -563,23 +563,23 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
       <div className="mt-1 font-display text-[32px] font-semibold tracking-[-0.03em]">{c.name}</div>
       {c.approx && (
         <p className="mt-1 text-[12px] leading-snug text-dim">
-          {{ precise: "", verified: "Adó, lakbér és bér forrásból (Városlapon). A többi költség becsült.", approx: "Becsült adómodell és költések, hackathon-szintű közelítés.", mock: "Illusztratív demóadat, hogy a világtérkép teljes legyen. Nem valós számítás." }[tierOf(id)]}
+          {{ precise: "", verified: "Tax, rent and salary from sources (see the City page). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
           {c.note && <span className="mt-1 block text-behind/90">{c.note}</span>}
         </p>
       )}
       <div className="mt-3 flex items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[30px] leading-none tracking-tight" style={{ color: col(now ?? diff[MONTHS]) }}>{signedEur(now ?? diff[MONTHS])}</div>
-          <div className="mt-1.5 text-[12px] text-dim">{now === null ? "5 év múlva" : month === 0 ? "a költözés napján" : `a ${month}. hónapban`}, ahhoz képest, ha {LIVE_CITIES[res.home].inName} maradsz</div>
+          <div className="mt-1.5 text-[12px] text-dim">{now === null ? "after 5 years" : month === 0 ? "on moving day" : `in month ${month}`}, compared with staying {LIVE_CITIES[res.home].inName}</div>
         </div>
       </div>
       <Spark values={diff} at={step < 0 ? MONTHS : month} be={be} />
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <Mini k="Bruttó" v={`${ratio(res.grossRatio[id]!)}×`} />
-        <Mini k="Megtérül" v={be === null || be === undefined ? "5 év alatt nem" : be === 0 ? "azonnal" : `${be}. hó`} tone={be === null || be === undefined ? "behind" : undefined} />
-        <Mini k="5 év múlva" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
+        <Mini k="Gross" v={`${ratio(res.grossRatio[id]!)}×`} />
+        <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
+        <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
-      <button onClick={onOpen} className="btn-acc mt-4 w-full">Városlap megnyitása <ArrowRight size={16} /></button>
+      <button onClick={onOpen} className="btn-acc mt-4 w-full">Open city page <ArrowRight size={16} /></button>
     </div>
   );
 }
@@ -588,7 +588,7 @@ function CardTop({ label, onClose }: { label: string; onClose: () => void }) {
   return (
     <div className="flex items-center justify-between">
       <span className="label">{label}</span>
-      <button onClick={onClose} aria-label="Bezárás" className="-mr-1.5 flex h-8 w-8 items-center justify-center rounded-full text-dim hover:bg-white/5 hover:text-fg"><X size={16} /></button>
+      <button onClick={onClose} aria-label="Close" className="-mr-1.5 flex h-8 w-8 items-center justify-center rounded-full text-dim hover:bg-white/5 hover:text-fg"><X size={16} /></button>
     </div>
   );
 }

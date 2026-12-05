@@ -1,7 +1,7 @@
 import { LIVE_CITIES, type LiveCityId } from "./cities";
 
-/** World Happiness Report 2026, életértékelés 0–10 (2023–25 átlaga), ország ISO-kód szerint.
- *  Forrás: Happier Lives Institute összesítő, 2026. 03. 19. */
+/** World Happiness Report 2026, life evaluation 0–10 (2023–25 average), by country ISO code.
+ *  Source: Happier Lives Institute summary, 19 Mar 2026. */
 export const HAPPINESS: Record<string, number> = {
   "348": 5.937, "040": 6.845, "276": 6.882, "528": 7.223, "056": 6.926, "100": 5.703, "191": 6.009, "196": 6.126,
   "203": 6.821, "208": 7.539, "233": 6.41, "246": 7.764, "250": 6.586, "300": 5.697, "372": 6.928, "380": 6.574,
@@ -14,7 +14,7 @@ export const HAPPINESS: Record<string, number> = {
   "036": 6.916, "554": 6.995,
 };
 
-/** Éves napsütéses órák, kerekített klímanormálok (közelítő, városonként). */
+/** Annual sunshine hours, rounded climate normals (approximate, per city). */
 export const SUN: Record<LiveCityId, number> = {
   budapest: 2000, vienna: 1900, munich: 1800, amsterdam: 1650, berlin: 1650, brussels: 1550, sofia: 2200, zagreb: 1900,
   nicosia: 3300, prague: 1650, copenhagen: 1650, tallinn: 1750, helsinki: 1850, paris: 1660, athens: 2800, dublin: 1450,
@@ -28,7 +28,7 @@ export const SUN: Record<LiveCityId, number> = {
   melbourne: 2200, auckland: 2000,
 };
 
-/** Légvonalbeli távolság km-ben */
+/** Straight-line distance in km */
 export function distanceKm(a: LiveCityId, b: LiveCityId) {
   const A = LIVE_CITIES[a], B = LIVE_CITIES[b];
   const r = Math.PI / 180;
@@ -37,13 +37,13 @@ export function distanceKm(a: LiveCityId, b: LiveCityId) {
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
-/** Egy hazaút (oda-vissza) becsült ára a távolságból, EUR */
+/** Estimated price of a return trip home from the distance, EUR */
 export const tripCostKm = (km: number) => Math.round(50 + 0.07 * km);
 
-/** Cappuccino becsült ára a bevásárlási árszintből (Budapest ≈ 2,2 €), EUR */
+/** Estimated cappuccino price from the grocery price level (Budapest ≈ €2.2), EUR */
 export const coffeePrice = (id: LiveCityId) => Math.max(0.8, 2.2 * (LIVE_CITIES[id].cost.food / LIVE_CITIES.budapest.cost.food));
 
-/** Reptéri/városkód a jegyekhez és az indulási táblához */
+/** Airport/city code for the tickets and the departures board */
 export const CODE: Record<LiveCityId, string> = {
   budapest: "BUD", vienna: "VIE", munich: "MUC", amsterdam: "AMS", berlin: "BER", brussels: "BRU", sofia: "SOF", zagreb: "ZAG",
   nicosia: "NIC", prague: "PRG", copenhagen: "CPH", tallinn: "TLL", helsinki: "HEL", paris: "PAR", athens: "ATH", dublin: "DUB",

@@ -4,8 +4,8 @@ import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile"
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
-export type View = "terkep" | "profil" | "varos" | "osszevetes" | "modszertan" | "nyaralas";
-export const VIEWS: View[] = ["terkep", "profil", "varos", "osszevetes", "modszertan", "nyaralas"];
+export type View = "map" | "profile" | "city" | "compare" | "method" | "vacation";
+export const VIEWS: View[] = ["map", "profile", "city", "compare", "method", "vacation"];
 
 export interface AiNote { text: string; source: "ai" | "fallback" }
 
@@ -25,15 +25,15 @@ interface State {
   results: ReturnType<typeof simulateAll>;
   questions: string[];
   setQuestions: (q: string[]) => void;
-  profileSource: "demo" | "ai" | "fallback" | "kézi";
-  setProfileSource: (s: "demo" | "ai" | "fallback" | "kézi") => void;
+  profileSource: "demo" | "ai" | "fallback" | "manual";
+  setProfileSource: (s: "demo" | "ai" | "fallback" | "manual") => void;
   hydrated: boolean;
   view: View;
   go: (v: View) => void;
 }
 
 const Ctx = createContext<State | null>(null);
-const KEY = "expat-planner:v2"; // v2: bármilyen kiinduló város, átlagos alapértékek
+const KEY = "expat-planner:v3"; // v3: English labels, any home city, average defaults
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
@@ -44,12 +44,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [questions, setQuestions] = useState<string[]>([]);
   const [profileSource, setProfileSource] = useState<State["profileSource"]>("demo");
   const [hydrated, setHydrated] = useState(false);
-  const [view, setView] = useState<View>("terkep");
+  const [view, setView] = useState<View>("map");
 
   useEffect(() => {
     const read = () => {
       const h = window.location.hash.slice(1) as View;
-      setView(VIEWS.includes(h) ? h : "terkep");
+      setView(VIEWS.includes(h) ? h : "map");
     };
     read();
     window.addEventListener("hashchange", read);
@@ -57,11 +57,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
   const go = (v: View) => {
     setView(v);
-    try { window.location.hash = v === "terkep" ? "" : v; } catch {}
+    try { window.location.hash = v === "map" ? "" : v; } catch {}
     window.scrollTo({ top: 0 });
   };
 
-  /* eslint-disable react-hooks/set-state-in-effect -- egyszeri visszatöltés a localStorage-ból */
+  /* eslint-disable react-hooks/set-state-in-effect -- one-off restore from localStorage */
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
@@ -107,7 +107,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
 export function useApp() {
   const c = useContext(Ctx);
-  if (!c) throw new Error("AppStateProvider hiányzik");
+  if (!c) throw new Error("AppStateProvider missing");
   return c;
 }
 

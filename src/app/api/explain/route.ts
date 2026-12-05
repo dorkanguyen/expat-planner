@@ -1,13 +1,14 @@
 import { AI_MODEL, getClient } from "@/lib/ai/client";
 import { fallbackExplanation, type CitySummary } from "@/lib/ai/summary";
 
-const SYSTEM = `Egy magyar pénzügyi tervező app magyarázója vagy. Kapsz egy JSON-t egy determinisztikus szimuláció eredményéről (EUR, havi és 5 éves számok).
-Írj 4–5 rövid magyar mondatot, tegező hangnemben, tárgyilagosan:
-1. a bruttó szorzó és hogy 1 év múlva előrébb vagy hátrébb lenne-e, mint otthon (a "home" város; a "budapest" kulcsú mezők az otthoni várost jelentik);
-2. a 2–3 legnagyobb tétel, ami elviszi a különbséget, számokkal;
-3. a megtérülési hónap és az 5 éves különbség;
-4. egy konkrét, a számokból következő tipp (pl. 26 éves korig várni, kisebb lakás, albérlet helyett vásárlás vagy fordítva, 30%-os szabály).
-CSAK a JSON-ban szereplő számokat használd, ne számolj új adót, ne találj ki adatot. Nincs felsorolás, nincs címsor, nincs markdown.`;
+const SYSTEM = `You explain results in an expat money-planning app. You get JSON with the output of a deterministic simulation (EUR, monthly and 5-year figures).
+Write 4–5 short English sentences, second person, plain and matter-of-fact:
+1. the gross pay multiple and whether after 1 year the user would be ahead of or behind staying at home (the "home" city);
+2. the 2–3 biggest items eating the difference, with numbers;
+3. the break-even month and the 5-year difference;
+4. one concrete tip that follows from the numbers (e.g. wait until 26, a smaller flat, buying instead of renting or the reverse, the Dutch 30% ruling).
+If approxData or demoData is true, say briefly that the city's data is estimated.
+Use ONLY numbers from the JSON; do not compute new taxes or invent data. No lists, no headings, no markdown.`;
 
 export async function POST(req: Request) {
   const { summary } = (await req.json()) as { summary: CitySummary };

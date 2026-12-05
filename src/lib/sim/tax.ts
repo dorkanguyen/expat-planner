@@ -1,7 +1,7 @@
 /**
- * Bruttó → nettó motor, 2026-os szabályok. Minden függvény éves EUR-ban (HU: havi HUF) számol.
- * Források a src/lib/data/sources.ts-ben. Egyszerűsítések: egyedülálló adózó, nincs
- * egyéni költségelszámolás, nincs egyházi adó, a német tarifa a §32a EStG képletével.
+ * Gross → net engine, 2026 rules. Every function works in annual EUR (HU: monthly HUF).
+ * Sources are in the Methodology view. Simplifications: single taxpayer, no
+ * itemised expenses, no church tax, German tariff via the §32a EStG formula.
  */
 
 export interface NetResult {
@@ -9,17 +9,17 @@ export interface NetResult {
   tax: number;
   social: number;
   net: number;
-  /** pl. 25 alatti mentesség, 30%-os szabály – mennyit ér havonta/évente */
+  /** e.g. under-25 exemption, 30% ruling: what it is worth per month/year */
   reliefs: { id: string; label: string; value: number }[];
 }
 
-// ---------- Magyarország (havi, HUF) ----------
+// ---------- Hungary (monthly, HUF) ----------
 export const HU = {
   tbRate: 0.185,
   szjaRate: 0.15,
-  /** 25 év alattiak mentességének havi plafonja 2026-ban (NAV) */
+  /** monthly cap of the under-25 exemption in 2026 (NAV) */
   under25Cap: 715_765,
-  /** családi kedvezmény havi adómegtakarítása gyerekenként, 2026 */
+  /** monthly tax saving of the family allowance per child, 2026 */
   familyTaxSaving: { 1: 20_000, 2: 40_000, 3: 66_000 } as Record<number, number>,
 };
 
@@ -27,7 +27,7 @@ export interface HuOptions {
   age: number;
   children: number;
   isMother: boolean;
-  /** false = a magyar kedvezményeket (25 alatti, anyák, családi) nem számoljuk */
+  /** false = Hungarian reliefs (under-25, mothers, family) are ignored */
   reliefs: boolean;
 }
 
@@ -39,11 +39,11 @@ export function huNetMonthly(grossHuf: number, o: HuOptions): NetResult {
     const motherFull =
       o.isMother && (o.age < 30 || (o.children >= 2 && o.age < 40) || o.children >= 3);
     if (motherFull) {
-      reliefs.push({ id: "mother", label: "Anyák SZJA-mentessége", value: grossHuf * HU.szjaRate });
+      reliefs.push({ id: "mother", label: "Mothers' income-tax exemption", value: grossHuf * HU.szjaRate });
       taxable = 0;
     } else if (o.age < 25) {
       const exempt = Math.min(grossHuf, HU.under25Cap);
-      reliefs.push({ id: "u25", label: "25 év alatti SZJA-mentesség", value: exempt * HU.szjaRate });
+      reliefs.push({ id: "u25", label: "Under-25 income-tax exemption", value: exempt * HU.szjaRate });
       taxable = grossHuf - exempt;
     }
   }
@@ -51,13 +51,13 @@ export function huNetMonthly(grossHuf: number, o: HuOptions): NetResult {
   if (o.reliefs && o.children > 0) {
     const per = HU.familyTaxSaving[Math.min(3, o.children)] ?? 0;
     const saving = Math.min(tax, per * o.children);
-    if (saving > 0) reliefs.push({ id: "family", label: "Családi adókedvezmény", value: saving });
+    if (saving > 0) reliefs.push({ id: "family", label: "Family tax allowance", value: saving });
     tax -= saving;
   }
   return { gross: grossHuf, tax, social, net: grossHuf - social - tax, reliefs };
 }
 
-// ---------- Ausztria (éves, EUR, 14 havi fizetés) ----------
+// ---------- Austria (annual, EUR, 14 salary payments) ----------
 export const AT = {
   brackets: [
     [13_539, 0],
@@ -96,14 +96,14 @@ export function atNetAnnual(grossAnnual: number): NetResult {
   const special = 2 * monthly;
   const svSpecial = Math.min(special, 2 * AT.svCapMonthly) * AT.svRateSpecial;
   const specialBase = special - svSpecial;
-  // Freigrenze: 2 100 € alatt a 13./14. havi adómentes
+  // Freigrenze: below €2,100 the 13th/14th salaries are tax-free
   const specialTax = specialBase <= 2_100 ? 0 : Math.max(0, specialBase - AT.specialFree) * AT.specialRate;
   const social = 12 * svMonthly + svSpecial;
   const tax = regularTax + specialTax;
   return { gross: grossAnnual, tax, social, net: grossAnnual - social - tax, reliefs: [] };
 }
 
-// ---------- Németország (éves, EUR) ----------
+// ---------- Germany (annual, EUR) ----------
 export const DE = {
   grundfreibetrag: 12_348,
   rv: 0.093,
@@ -150,7 +150,7 @@ export function deNetAnnual(grossAnnual: number, o: { age: number; children: num
   return { gross: grossAnnual, tax, social, net: grossAnnual - social - tax, reliefs: [] };
 }
 
-// ---------- Hollandia (éves, EUR) ----------
+// ---------- Netherlands (annual, EUR) ----------
 export const NL = {
   brackets: [
     [38_883, 0.3575],
@@ -179,7 +179,7 @@ function nlAhk(income: number): number {
   return Math.max(0, NL.ahkMax - (income - NL.ahkStart) * NL.ahkRate);
 }
 
-/** A 30%-os szabály akkor jár, ha az adóköteles bér (a 30% levonása után) eléri a küszöböt. */
+/** The 30% ruling applies if taxable salary (after the 30% deduction) reaches the threshold. */
 export function nl30Eligible(grossAnnual: number, o: { age: number; hasMasters: boolean }): boolean {
   const threshold =
     o.age < 30 && o.hasMasters ? NL.ruling30ThresholdYoungMasters : NL.ruling30Threshold;
@@ -195,40 +195,40 @@ export function nlNetAnnual(
   const raw = progressive(taxable, NL.brackets);
   const credits = nlAhk(taxable) + nlArbeidskorting(taxable);
   const total = Math.max(0, raw - credits);
-  // A box 1 első sávja tartalmazza a társadalombiztosítást (AOW, Anw, Wlz): 27,65 pont a 35,75%-ból.
+  // Box 1's first band includes social insurance (AOW, Anw, Wlz): 27.65 points of the 35.75%.
   const socialShare = Math.min(taxable, 38_883) * 0.2765;
   const social = Math.min(total, socialShare);
   const tax = total - social;
   const reliefs: NetResult["reliefs"] = [];
   if (ruling) {
     const without = nlNetAnnual(grossAnnual, { ...o, use30: false });
-    reliefs.push({ id: "nl30", label: "30%-os szabály", value: grossAnnual - total - without.net });
+    reliefs.push({ id: "nl30", label: "30% ruling", value: grossAnnual - total - without.net });
   }
   return { gross: grossAnnual, tax, social, net: grossAnnual - total, reliefs };
 }
 
-// ---------- Közelítő modell a többi európai országra ----------
+// ---------- Approximate model for the other countries ----------
 /**
- * Egyszerűsített bruttó → nettó: munkavállalói járulék sávosan, majd sávos adó a
- * (bruttó − járulék − levonások) alapra, adójóváírással és pótlékkal.
- * Hackathon-szintű közelítés (2025/26-os országos szabályok alapján), városi adó átlagolva.
+ * Simplified gross → net: banded employee contributions, then banded tax on
+ * (gross − contributions − deductions), with a tax credit and surcharge.
+ * Hackathon-level approximation (national 2025/26 rules), local tax averaged.
  */
 export interface ApproxTax {
-  /** munkavállalói járulék a bruttóra, sávosan: [felső határ EUR/év, kulcs] */
+  /** employee contributions on gross, banded: [upper limit EUR/year, rate] */
   ssc: [number, number][];
-  /** levonható-e a járulék az adóalapból: true/false, vagy a levonható hányad (pl. PL 0,64) */
+  /** whether contributions are deductible: true/false, or the deductible share (e.g. PL 0.64) */
   sscDeductible?: boolean | number;
-  /** fix levonás / adómentes rész az adóalapból, EUR/év */
+  /** fixed deduction / tax-free allowance, EUR/year */
   deduction?: number;
-  /** a levonás csökken a jövedelemmel: alap > above esetén max(0, cap − alap / divisor) (SK) */
+  /** the deduction tapers with income: if base > above, max(0, cap − base / divisor) (SK) */
   deductionPhaseOut?: { above: number; cap: number; divisor: number };
-  /** költséghányad az adóalapból (pl. FR 10%) */
+  /** expense allowance from the base (e.g. FR 10%) */
   deductionPct?: number;
-  /** adósávok: [felső határ EUR/év, kulcs] */
+  /** tax bands: [upper limit EUR/year, rate] */
   brackets: [number, number][];
-  /** adójóváírás, EUR/év */
+  /** tax credit, EUR/year */
   credit?: number;
-  /** pótlék az adó arányában (pl. belga önkormányzati adó) */
+  /** surcharge proportional to tax (e.g. Belgian municipal tax) */
   surcharge?: number;
 }
 

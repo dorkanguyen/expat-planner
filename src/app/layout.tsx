@@ -9,14 +9,14 @@ const body = Hanken_Grotesk({ variable: "--font-body", subsets: ["latin", "latin
 const mono = Martian_Mono({ variable: "--font-num", subsets: ["latin", "latin-ext"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
-  title: "Expat planner – meggazdagodsz külföldön?",
-  description: "Valós 2026-os adó-, bér- és lakbéradatokból: mennyi pénzed lenne 5 év múlva külföldön ahhoz képest, ha itthon maradsz.",
+  title: "Expat planner: would you get richer abroad?",
+  description: "From real 2026 tax, salary and rent data: how much money you would have after 5 years abroad compared with staying at home.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07090d" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hu" className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}>
       <body className="font-sans">
         <AppStateProvider>
           <Shell>{children}</Shell>

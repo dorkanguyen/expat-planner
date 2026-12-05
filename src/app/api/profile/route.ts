@@ -13,7 +13,7 @@ const Extracted = z.object({
   savingsHuf: z.number().nullable(),
   housing: z.enum(["rent", "own"]).nullable(),
   huRentMonthlyHuf: z.number().nullable(),
-  flatM2: z.number().nullable().describe("lakásméret m²-ben, ha mondja"),
+  flatM2: z.number().nullable().describe("flat size in m², if stated"),
   children: z.number().nullable(),
   isMother: z.boolean(),
   hasMasters: z.boolean(),
@@ -22,19 +22,20 @@ const Extracted = z.object({
   german: z.enum(["none", "basic", "good"]).nullable(),
   english: z.enum(["none", "basic", "good"]).nullable(),
   tripsPerYear: z.number().nullable(),
-  questions: z.array(z.string()).describe("legfeljebb 2 rövid, magyar pontosító kérdés a hiányzó, eredményt erősen befolyásoló adatokról"),
+  questions: z.array(z.string()).describe("at most 2 short English follow-up questions about missing data that strongly affects the result"),
 });
 
-const SYSTEM = `Egy magyar "expat reality check" tervező profilkinyerője vagy. A felhasználó egy-két mondatban leírja magát magyarul.
-Olvasd ki a mezőket. Szabályok:
-- Összegek forintban, havi bruttó; "700 ezer" = 700000, "1,2 millió" = 1200000.
-- A külföldi ajánlat éves bruttó euróban; "45 ezer eurós" = 45000. Ha havi összeget mond, szorozd 12-vel (Bécsnél 14-gyel).
-- targetCity csak ezek egyike lehet: ${CITY_ID_LIST}. Ha más várost említ, null.
-- Ha nem derül ki egy szám, null. Ne találj ki számot.
-- german/english: none (nem beszél), basic (alapfok, A2–B1), good (B2 felett). Ha nem derül ki, null.
-- tripsPerYear: hányszor jár haza évente, ha mondja.
-- level: junior (0–2 év), mid (medior, 3–5 év), senior.
-- questions: legfeljebb 2 rövid kérdés arról, ami hiányzik és sokat számít (pl. megtakarítás, van-e konkrét ajánlat, mekkora a lakása). Ha minden megvan, üres lista.`;
+const SYSTEM = `You extract a profile for an "expat reality check" planner. The user describes themselves in a sentence or two, in English or Hungarian.
+Read out the fields. Rules:
+- Store money in HUF: monthly gross salary, savings and monthly rent. "700k" or "700 ezer" = 700000, "1.2 million" = 1200000. If the user gives euros, convert at 1 EUR = 390 HUF (an annual euro salary: divide by 12 first).
+- The job offer abroad is annual gross EUR; "€45k" = 45000. If they give a monthly figure, multiply by 12 (by 14 for Austria).
+- targetCity must be one of: ${CITY_ID_LIST}. If they mention another city, null. The city they live in now is not the target.
+- If a number is not stated, null. Never invent numbers.
+- german/english: none, basic (A2–B1), good (B2 or above). If unclear, null.
+- tripsPerYear: how many times a year they go home, if stated.
+- level: junior (0–2 years), mid (3–5 years), senior.
+- occupationLabel: a short English job title, e.g. "nurse", "mid-level software developer".
+- questions: at most 2 short questions about what is missing and matters a lot (savings, a concrete offer, flat size). Empty list if nothing is missing.`;
 
 export async function POST(req: Request) {
   const { text } = (await req.json()) as { text: string };

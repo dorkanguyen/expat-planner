@@ -6,47 +6,47 @@ import { FX_EUR_HUF } from "@/lib/data/cities";
 import { SCENARIOS } from "@/lib/sim/engine";
 
 const SRC = [
-  ["Magyar SZJA, TB, 25 alatti és anyák mentessége, családi kedvezmény", "NAV, PwC Tax Summaries HU 2026", "A", "Valós, kódolt szabály"],
-  ["Osztrák adósávok, 13–14. havi, társadalombiztosítás", "PwC AT, WKO Beitragswesen 2026", "A", "Valós"],
-  ["Német §32a EStG tarifa, járulékok, Kindergeld", "BMF, TK Rechengrößen 2026, Haufe", "A", "Valós, a Vorsorgepauschale közelítve"],
-  ["Holland Box 1, adójóváírások, 30%-os szabály", "KVK, Belastingdienst, Baker Tilly 2026", "A", "Valós, a jóváírás-kivezetés közelítve"],
-  ["Fejlesztői bérek városonként", "Euro Top Tech (crowdsourced medián)", "C", "Kis minta, felülírható ajánlattal"],
-  ["Lakbér", "Eurostat, Pararius 2026 Q3, München Mietspiegel, KSH", "B", "1 szobásra átszámolva"],
-  ["Új lakás ára €/m²", "Deloitte Property Index 2026", "B", "Kérárak, újépítésű"],
-  ["Megélhetés, szórakozás, hazautak, egyéb", "Saját becslés (Numbeo nem: fizetős API, scrapelés tilos)", "D", "Becsült, jelölve"],
-  ["Egyszeri költségek, forgatókönyvek", "Saját becslés", "D", "Feltételezés, jelölve"],
-  ["10 forrással ellenőrzött város (London, Berlin, Dublin, Prága, Varsó, Pozsony, Zürich, Koppenhága, Stockholm, Párizs): adó és járulék", "GOV.UK/LITRG, gov.ie Budget 2026, PwC Tax Summaries, Finančná správa, Skattestyrelsen + kk.dk, Skatteverket, service-public.gouv.fr", "B", "Sávok és jóváírások 2026; Zürich és Stockholm kalibrált közelítés"],
-  ["A 10 város lakbére és fejlesztői bére", "ONS, Daft.ie, IBB, Bolighub, Investropa, Otodom, Studapart, Global Property Guide; Euro Top Tech (2026. dec.)", "C", "Városonként a Városlapon, tételesen"],
-  ["További 26 európai város: adó, bér, lakbér, megélhetés, lakásár", "Közelítő modell: országos járulék- és adósávok 2025/26, saját becslés", "D", "Hackathon-szint, városonként pontosítandó"],
-  ["30 Európán kívüli város (Amerika, Ázsia, Afrika, Óceánia)", "Demó: kerekített effektív adókulcs és árszint-becslés", "D", "Csak a világtérképhez, nem valós számítás"],
-  ["Átlagbér", "KSH 2026. jan–aug. bruttó átlagkereset (≈760 000 Ft), × városi bérszorzó", "B", "Más városoknál a szorzó becsült"],
-  ["Boldogság-nézet", "World Happiness Report 2026 (Happier Lives Institute összesítő)", "A", "Országos 0–10 életértékelés"],
-  ["Napsütés-nézet, kávéár, távolság", "Kerekített klímanormálok; kávé az élelmiszer-árszintből; légvonal", "D", "Szórakoztató nézetek, közelítő"],
-  [`Árfolyam (${FX_EUR_HUF} Ft/€)`, "Rögzített, az EKB-referencia közelítése", "D", "A demóban fix, élesben Frankfurter API"],
+  ["Hungarian income tax, social security, under-25 and mothers' exemptions, family allowance", "NAV, PwC Tax Summaries HU 2026", "A", "Real, coded rules"],
+  ["Austrian tax bands, 13th–14th salaries, social insurance", "PwC AT, WKO Beitragswesen 2026", "A", "Real"],
+  ["German §32a EStG tariff, contributions, Kindergeld", "BMF, TK Rechengrößen 2026, Haufe", "A", "Real; Vorsorgepauschale approximated"],
+  ["Dutch Box 1, tax credits, 30% ruling", "KVK, Belastingdienst, Baker Tilly 2026", "A", "Real; credit phase-out approximated"],
+  ["Developer salaries by city", "Euro Top Tech (crowdsourced median)", "C", "Small sample; can be overridden with an offer"],
+  ["Rent", "Eurostat, Pararius 2026 Q3, München Mietspiegel, KSH", "B", "Converted to a 1-bedroom flat"],
+  ["New-build price €/m²", "Deloitte Property Index 2026", "B", "Asking prices, new builds"],
+  ["Living costs, leisure, trips home, other", "Own estimate (not Numbeo: paid API, scraping not allowed)", "D", "Estimated, flagged"],
+  ["One-off costs, scenarios", "Own estimate", "D", "Assumption, flagged"],
+  ["10 source-checked cities (London, Berlin, Dublin, Prague, Warsaw, Bratislava, Zurich, Copenhagen, Stockholm, Paris): tax and contributions", "GOV.UK/LITRG, gov.ie Budget 2026, PwC Tax Summaries, Finančná správa, Skattestyrelsen + kk.dk, Skatteverket, service-public.gouv.fr", "B", "2026 bands and credits; Zurich and Stockholm calibrated approximations"],
+  ["Rent and developer salary in those 10 cities", "ONS, Daft.ie, IBB, Bolighub, Investropa, Otodom, Studapart, Global Property Guide; Euro Top Tech (Dec 2026)", "C", "Itemised per city on the City page"],
+  ["26 more European cities: tax, salary, rent, living costs, flat prices", "Approximate model: national contribution and tax bands 2025/26, own estimates", "D", "Hackathon level, to be refined per city"],
+  ["30 cities outside Europe (Americas, Asia, Africa, Oceania)", "Demo: rounded effective tax rate and price-level estimate", "D", "Only for the world map, not a real calculation"],
+  ["Average wage", "KSH 2026 Jan–Aug average gross earnings (≈ HUF 760,000) × city wage multiplier", "B", "Multiplier estimated for other cities"],
+  ["Happiness lens", "World Happiness Report 2026 (Happier Lives Institute summary)", "A", "National 0–10 life evaluation"],
+  ["Sunshine lens, coffee price, distance", "Rounded climate normals; coffee from the food price level; straight-line distance", "D", "Fun lenses, approximate"],
+  [`Exchange rate (${FX_EUR_HUF} HUF/€)`, "Fixed, approximating the ECB reference rate", "D", "Fixed in the demo; live via the Frankfurter API later"],
 ] as const;
 
 const FORMULAS: { k: string; n: string; t: ReactNode }[] = [
-  { k: "Kiindulás", n: "01", t: <>Bármelyik városból indulhatsz. Amit nem adsz meg, ott egy <b>átlagos ottani ember</b> számaival számolunk: bruttó = KSH 2026 átlagkereset (760 000 Ft) × a város bérszorzója; költés = a város átlagos havi kosara.</> },
-  { k: "Ugyanaz az életmód", n: "02", t: <>Ugyanakkora lakás és ugyanaz a fogyasztás mindenhol. Lakbér = 1 hálószobás átlag ÷ 45 m² × a te m²-ed; rezsi m² szerint; a többi = otthoni költésed × (célváros árszintje ÷ otthoni).</> },
-  { k: "Saját lakás", n: "03", t: <>Ár = m² × új lakás €/m². 20% önerő, 25 éves 4,5%-os hitel. Havi költség a kamat + 1%/év fenntartás; a tőketörlesztés vagyon marad. A vásárlás illetéke egyszeri.</> },
-  { k: "Havi megtakarítás", n: "04", t: <>Nettó + helyi juttatás − (lakhatás + rezsi + bevásárlás + közlekedés + egészség + szórakozás + hazautak + egyéb). Hazaút: 50 € + 0,07 €/km.</> },
-  { k: "Vagyon", n: "05", t: <>Előző hónap × (1 + hozam/12) + havi megtakarítás. A 0. hónapban levonjuk az egyszeri költségeket (dupla lakbér, költözés, állásrés, nyelvtanfolyam); a kaució visszajár.</> },
-  { k: "Megtérülés", n: "06", t: <>Az első hónap, amelytől a célvárosbeli vagyon <b>végig</b> nagyobb, mint az otthoni. Az otthon is ugyanezzel a motorral fut, hónapra pontosan.</> },
+  { k: "Starting point", n: "01", t: <>Start from any city. Whatever you leave out uses the numbers of an <b>average local</b>: gross = KSH 2026 average earnings (HUF 760,000) × the city wage multiplier; spending = the average monthly basket of the city.</> },
+  { k: "Same lifestyle", n: "02", t: <>The same flat size and the same consumption everywhere. Rent = 1-bedroom average ÷ 45 m² × your m²; utilities scale with m²; everything else = your home spending × (destination price level ÷ home price level).</> },
+  { k: "Owning a flat", n: "03", t: <>Price = m² × new-build €/m². 20% down, 25-year mortgage at 4.5%. The monthly cost is interest + 1%/year upkeep; principal repayment stays as wealth. Purchase taxes are a one-off.</> },
+  { k: "Monthly savings", n: "04", t: <>Net + local benefits − (housing + utilities + groceries + transport + health + leisure + trips home + other). A trip home: €50 + €0.07/km.</> },
+  { k: "Wealth", n: "05", t: <>Previous month × (1 + return/12) + monthly savings. In month 0 we subtract the one-off costs (double rent, moving, job-search gap, language course); the deposit comes back.</> },
+  { k: "Break-even", n: "06", t: <>The first month from which wealth in the destination stays <b>permanently</b> above wealth at home. Home runs through the same engine, month by month.</> },
 ];
 
 const NOT_MODELLED = [
-  "Egyedülálló adózó vagy egyszerű család; nincs egyházi adó, magánnyugdíj, költségelszámolás.",
-  "Nyugdíjjogosultság, kettős adóztatás részletei, babaváró és CSOK Plusz büntetése.",
-  "Karrierugrás, érzelmi költségek, gyermekfelügyelet.",
-  "Az életminőség-mutatók országosak, nem városiak.",
+  "Single taxpayer or a simple family; no church tax, private pension or itemised expenses.",
+  "Pension rights, double-taxation details, clawback of Hungarian family loans (babaváró, CSOK Plusz).",
+  "Career jumps, emotional costs, childcare.",
+  "Quality-of-life indicators are national, not per city.",
 ];
 
 type Tab = "formula" | "scen" | "src" | "not";
 const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
-  { id: "formula", label: "A képlet", icon: Calculator },
-  { id: "scen", label: "Forgatókönyvek", icon: Dices },
-  { id: "src", label: "Források", icon: Receipt },
-  { id: "not", label: "Amit nem számolunk", icon: ShieldOff },
+  { id: "formula", label: "The formula", icon: Calculator },
+  { id: "scen", label: "Scenarios", icon: Dices },
+  { id: "src", label: "Sources", icon: Receipt },
+  { id: "not", label: "Not modelled", icon: ShieldOff },
 ];
 
 export function MethodologyView() {
@@ -55,15 +55,15 @@ export function MethodologyView() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
         <div>
-          <span className="label">Módszertan</span>
+          <span className="label">Method</span>
           <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
-            Hogyan <em className="text-acc">számolunk</em>
+            How we <em className="text-acc">calculate</em>
           </h1>
         </div>
-        <p className="max-w-[420px] text-[14px] leading-relaxed text-fg-2">Az AI nem számol: kiolvassa a profilod és elmagyarázza az eredményt. Minden szám egy tesztelt, determinisztikus motorból jön, A–D minőségi címkével.</p>
+        <p className="max-w-[420px] text-[14px] leading-relaxed text-fg-2">The AI does no maths: it reads your profile and explains the result. Every number comes from a tested, deterministic engine, with an A–D quality grade.</p>
       </header>
 
-      <nav role="tablist" aria-label="Módszertan" className="no-scrollbar flex gap-2 overflow-x-auto">
+      <nav role="tablist" aria-label="Method" className="no-scrollbar flex gap-2 overflow-x-auto">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
             className={`flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[13.5px] transition-colors ${tab === t.id ? "border-fg bg-fg font-semibold text-bg" : "border-white/[0.1] text-fg-2 hover:text-fg"}`}>
@@ -94,7 +94,7 @@ export function MethodologyView() {
                 <p className="text-[14.5px] leading-relaxed text-fg-2">{t}</p>
               </div>
             ))}
-            <p className="font-mono text-[11px] text-dim sm:col-span-2">Tájékoztató eszköz, nem adó- vagy pénzügyi tanácsadás. A motor tesztjei: src/lib/sim/__tests__</p>
+            <p className="font-mono text-[11px] text-dim sm:col-span-2">For information only, not tax or financial advice. Engine tests: src/lib/sim/__tests__</p>
           </div>
         )}
       </div>
@@ -106,20 +106,20 @@ function Scenarios() {
   const sc = SCENARIOS;
   type S = typeof sc.real;
   const rows: [string, (s: S) => string][] = [
-    ["Álláskeresés", (s) => `${s.gapMonths} hó`],
-    ["Kezdő bér a mediánhoz", (s) => `${Math.round(s.salaryFactor * 100)}%`],
-    ["Dupla lakbér", (s) => `${s.doubleRentMonths} hó`],
-    ["Lakbér-növekedés kint", (s) => `${s.rentGrowthAbroad * 100}%/év`],
-    ["Bérnövekedés itthon", (s) => `${s.wageGrowthHu * 100}%/év`],
-    ["Bérnövekedés kint", (s) => `${s.wageGrowthAbroad * 100}%/év`],
-    ["Forint gyengülése", (s) => `${s.fxDrift * 100}%/év`],
-    ["Hozam", (s) => `${s.returnRate * 100}%/év`],
-    ["Magyar kedvezmények", (s) => (s.huReliefsEndYear === null ? "maradnak" : `${s.huReliefsEndYear} év után vége`)],
+    ["Job search", (s) => `${s.gapMonths} mo`],
+    ["Starting pay vs. median", (s) => `${Math.round(s.salaryFactor * 100)}%`],
+    ["Double rent", (s) => `${s.doubleRentMonths} mo`],
+    ["Rent growth abroad", (s) => `${s.rentGrowthAbroad * 100}%/yr`],
+    ["Wage growth in Hungary", (s) => `${s.wageGrowthHu * 100}%/yr`],
+    ["Wage growth abroad", (s) => `${s.wageGrowthAbroad * 100}%/yr`],
+    ["Forint depreciation", (s) => `${s.fxDrift * 100}%/yr`],
+    ["Return on savings", (s) => `${s.returnRate * 100}%/yr`],
+    ["Hungarian reliefs", (s) => (s.huReliefsEndYear === null ? "stay" : `end after ${s.huReliefsEndYear} yrs`)],
   ];
   const cards = [
-    { s: sc.opt, name: "Optimista", face: "☀", c: "#c8ff2e", tilt: "-rotate-[1.5deg]" },
-    { s: sc.real, name: "Reális", face: "◐", c: "#f3ecdd", tilt: "md:-translate-y-3" },
-    { s: sc.pess, name: "Pesszimista", face: "☂", c: "#ff6b4a", tilt: "rotate-[1.5deg]" },
+    { s: sc.opt, name: "Optimistic", face: "☀", c: "#c8ff2e", tilt: "-rotate-[1.5deg]" },
+    { s: sc.real, name: "Realistic", face: "◐", c: "#f3ecdd", tilt: "md:-translate-y-3" },
+    { s: sc.pess, name: "Pessimistic", face: "☂", c: "#ff6b4a", tilt: "rotate-[1.5deg]" },
   ];
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -138,7 +138,7 @@ function Scenarios() {
           </dl>
         </article>
       ))}
-      <p className="text-[12px] text-dim md:col-span-3">Mind feltételezés (D). A városlapon a sáv a pesszimista és optimista közötti tartomány.</p>
+      <p className="text-[12px] text-dim md:col-span-3">All assumptions (D). On the City page the band spans pessimistic to optimistic.</p>
     </div>
   );
 }
@@ -151,7 +151,7 @@ function Sources() {
       <div className="paper zigzag-b mx-auto w-full max-w-[760px] px-6 pb-10 pt-7 font-mono text-[12px] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] md:px-9">
         <div className="text-center">
           <div className="text-[15px] font-bold tracking-[0.3em]">EXPAT PLANNER</div>
-          <div className="mt-1 text-[10.5px] text-ink-2">ADATFORRÁSOK · NYUGTA · 2026</div>
+          <div className="mt-1 text-[10.5px] text-ink-2">DATA SOURCES · RECEIPT · 2026</div>
           <div className="my-4 border-t border-dashed border-ink/30" />
         </div>
         <ul className="flex flex-col gap-3">
@@ -164,12 +164,12 @@ function Sources() {
           ))}
         </ul>
         <div className="my-4 border-t border-dashed border-ink/30" />
-        <div className="flex justify-between text-[12px] font-bold"><span>ÖSSZESEN</span><span>{SRC.length} TÉTEL</span></div>
-        <div className="mt-1 text-center text-[10.5px] text-ink-2">KÖSZÖNJÜK, HOGY VÉGIGOLVASTAD ✶</div>
+        <div className="flex justify-between text-[12px] font-bold"><span>TOTAL</span><span>{SRC.length} ITEMS</span></div>
+        <div className="mt-1 text-center text-[10.5px] text-ink-2">THANKS FOR READING TO THE END ✶</div>
       </div>
       <aside className="tile flex flex-col gap-3 p-5 lg:sticky lg:top-4">
-        <span className="label">Minőségi címkék</span>
-        {([["A", "hivatalos szabály vagy statisztika"], ["B", "elismert index, piaci felmérés"], ["C", "crowdsourced, kis minta"], ["D", "saját becslés"]] as const).map(([g, l]) => (
+        <span className="label">Quality grades</span>
+        {([["A", "official rule or statistic"], ["B", "recognised index, market survey"], ["C", "crowdsourced, small sample"], ["D", "own estimate"]] as const).map(([g, l]) => (
           <div key={g} className="flex items-center gap-3 text-[13px] text-fg-2">
             <GradeBadge g={g} /><span className="flex-1">{l}</span><span className="font-mono text-dim">{count[g]}</span>
           </div>

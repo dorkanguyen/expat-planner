@@ -6,15 +6,15 @@ import { CompareView } from "@/views/CompareView";
 import { MethodologyView } from "@/views/MethodologyView";
 import { VacationView } from "@/views/VacationView";
 
-/** A térkép mindig a háttérben él (Shell); a többi nézet panelként csúszik fölé. */
+/** The map always lives in the background (Shell); the other views slide over it as panels. */
 export default function Page() {
   const { view } = useApp();
   switch (view) {
-    case "profil": return <ProfileView />;
-    case "varos": return <CityView />;
-    case "osszevetes": return <CompareView />;
-    case "modszertan": return <MethodologyView />;
-    case "nyaralas": return <VacationView />;
+    case "profile": return <ProfileView />;
+    case "city": return <CityView />;
+    case "compare": return <CompareView />;
+    case "method": return <MethodologyView />;
+    case "vacation": return <VacationView />;
     default: return null;
   }
 }

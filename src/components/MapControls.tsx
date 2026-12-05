@@ -8,10 +8,10 @@ import { useApp } from "./AppState";
 import { ALL_LIVE, FX_EUR_HUF, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { avgGross } from "@/lib/sim/engine";
 
-/* ───────────── Honnan → hova kereső (Skyscanner-szerű) ───────────── */
+/* ───────────── From → to search ───────────── */
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-const SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "hu"));
+const SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
 
 function matches(q: string, exclude?: LiveCityId) {
   const n = norm(q.trim());
@@ -71,7 +71,7 @@ export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Ic
           {label === "Hova" && !q && (
             <li role="option" aria-selected={false}>
               <button type="button" onClick={() => pick(null)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[13.5px] text-fg-2 hover:bg-white/[0.06]">
-                <MapPin size={14} aria-hidden />Bárhová: mutasd az egész térképet
+                <MapPin size={14} aria-hidden />Anywhere: show the whole map
               </button>
             </li>
           )}
@@ -82,13 +82,13 @@ export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Ic
                 <span className="text-[13.5px] font-medium text-fg">{LIVE_CITIES[id].name}</span>
                 <span className="flex items-center gap-2 font-mono text-[10.5px] text-dim">
                   {LIVE_CITIES[id].country}
-                  {tierOf(id) === "mock" && <span className="rounded bg-white/[0.06] px-1 text-faint">demó</span>}
+                  {tierOf(id) === "mock" && <span className="rounded bg-white/[0.06] px-1 text-faint">demo</span>}
                   {id === value && <Check size={12} className="text-acc" />}
                 </span>
               </button>
             </li>
           ))}
-          {items.length === 0 && <li className="px-3 py-2 text-[13px] text-dim">Nincs ilyen város (még).</li>}
+          {items.length === 0 && <li className="px-3 py-2 text-[13px] text-dim">No such city (yet).</li>}
         </ul>
       )}
     </div>
@@ -109,53 +109,53 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
   return (
     <div className="pointer-events-auto flex flex-col gap-2">
       <div className="glass relative z-20 rounded-[22px] focus-within:border-acc/40">
-        <CityCombo label="Honnan" icon={Home} value={home} placeholder="Hol élsz most?" onPick={(id) => id && setHome(id)} />
+        <CityCombo label="From" icon={Home} value={home} placeholder="Where do you live now?" onPick={(id) => id && setHome(id)} />
         <div className="mx-4 border-t border-white/[0.07]" />
-        <CityCombo label="Hova" icon={Search} value={dest} placeholder="Bárhová" exclude={home} onPick={onDest} />
-        <button type="button" onClick={swap} disabled={!dest} aria-label="Honnan és hova felcserélése" title="Csere"
+        <CityCombo label="To" icon={Search} value={dest} placeholder="Anywhere" exclude={home} onPick={onDest} />
+        <button type="button" onClick={swap} disabled={!dest} aria-label="Swap from and to" title="Swap"
           className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-edge bg-panel-2 text-fg-2 transition-colors hover:border-acc hover:text-acc disabled:opacity-30">
           <ArrowDownUp size={14} />
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <div role="radiogroup" aria-label="Lakhatás" className="glass inline-flex gap-0.5 rounded-full p-[3px]">
-          {([["rent", "Albérlet"], ["own", "Saját lakás"]] as const).map(([v, l]) => (
+        <div role="radiogroup" aria-label="Housing" className="glass inline-flex gap-0.5 rounded-full p-[3px]">
+          {([["rent", "Renting"], ["own", "Owning"]] as const).map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={profile.housing === v} onClick={() => patchProfile({ housing: v })}
               className={`h-7 rounded-full px-3 text-[12px] transition-colors ${profile.housing === v ? "bg-fg font-semibold text-bg" : "text-fg-2 hover:text-fg"}`}>{l}</button>
           ))}
         </div>
         <div className="glass inline-flex h-[34px] items-center gap-1 rounded-full px-1.5">
-          <button type="button" aria-label="Kisebb lakás" onClick={() => patchProfile({ flatM2: Math.max(20, profile.flatM2 - 5) })} className="h-6 w-6 rounded-full text-fg-2 hover:bg-white/10 hover:text-fg">−</button>
+          <button type="button" aria-label="Smaller flat" onClick={() => patchProfile({ flatM2: Math.max(20, profile.flatM2 - 5) })} className="h-6 w-6 rounded-full text-fg-2 hover:bg-white/10 hover:text-fg">−</button>
           <span className="min-w-[46px] text-center font-mono text-[12px] text-fg">{profile.flatM2} m²</span>
-          <button type="button" aria-label="Nagyobb lakás" onClick={() => patchProfile({ flatM2: Math.min(200, profile.flatM2 + 5) })} className="h-6 w-6 rounded-full text-fg-2 hover:bg-white/10 hover:text-fg">+</button>
+          <button type="button" aria-label="Bigger flat" onClick={() => patchProfile({ flatM2: Math.min(200, profile.flatM2 + 5) })} className="h-6 w-6 rounded-full text-fg-2 hover:bg-white/10 hover:text-fg">+</button>
         </div>
-        <button type="button" onClick={() => go("profil")}
+        <button type="button" onClick={() => go("profile")}
           className="glass inline-flex h-[34px] items-center gap-1.5 rounded-full px-3 text-[12px] text-fg-2 hover:text-fg">
           <Wallet size={13} aria-hidden />
-          {avg ? `átlagember, ${Math.round(grossM).toLocaleString("hu-HU")} € bruttó/hó` : `${profile.occupationLabel}, ${profile.age} év`}
-          <span className="text-acc">· szerkesztés</span>
+          {avg ? `average person, €${Math.round(grossM).toLocaleString("en-GB")} gross/mo` : `${profile.occupationLabel}, ${profile.age}`}
+          <span className="text-acc">· edit</span>
         </button>
       </div>
     </div>
   );
 }
 
-/* ───────────── Nézetek (lencsék): ikonok a térképen ───────────── */
+/* ───────────── Lenses: icons on the map ───────────── */
 
 export type LensId = "money" | "happy" | "save" | "flat" | "sun" | "coffee" | "far";
 export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string }
 
 export const LENSES: Lens[] = [
-  { id: "money", label: "Pénz", q: "Hol lennél előrébb?", icon: Wallet, color: "#c8ff2e", src: "Saját motor, 5 éves vagyonkülönbség" },
-  { id: "happy", label: "Boldogság", q: "Hol lennél a legboldogabb?", icon: Smile, color: "#ffd23f", src: "World Happiness Report 2026, országos 0–10" },
-  { id: "save", label: "Megtakarítás", q: "Hol tennél félre a legtöbbet?", icon: PiggyBank, color: "#ff8fd0", src: "Saját motor, első havi megtakarítás az igényeiddel" },
-  { id: "flat", label: "Lakás", q: "Hol lenne a legnagyobb lakásod?", icon: Home, color: "#6cc7ff", src: "5 év megtakarításból megvehető m² (20% önerő + költség)" },
-  { id: "sun", label: "Napsütés", q: "Hol sütne legtöbbet a nap?", icon: Sun, color: "#ffa53b", src: "Éves napsütéses órák, kerekített klímanormálok" },
-  { id: "coffee", label: "Kávé", q: "Hány kávé jönne ki a havi megtakarításodból?", icon: Coffee, color: "#d6a77a", src: "Havi megtakarítás ÷ becsült cappuccinoár (árszint alapján)" },
-  { id: "far", label: "Távolság", q: "Milyen messze lennél otthonról?", icon: Plane, color: "#b69cff", src: "Légvonalbeli távolság az otthoni várostól" },
+  { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference" },
+  { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#ffd23f", src: "World Happiness Report 2026, national 0–10" },
+  { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#ff8fd0", src: "Own engine, first-month savings with your lifestyle" },
+  { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#6cc7ff", src: "m² you could buy from 5 years of savings (20% down + costs)" },
+  { id: "sun", label: "Sunshine", q: "Where would you get the most sun?", icon: Sun, color: "#ffa53b", src: "Annual sunshine hours, rounded climate normals" },
+  { id: "coffee", label: "Coffee", q: "How many coffees would your monthly savings buy?", icon: Coffee, color: "#d6a77a", src: "Monthly savings ÷ estimated cappuccino price (from price level)" },
+  { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#b69cff", src: "Straight-line distance from your home city" },
 ];
 
-/** Boldogság-ikon a pontszám szerint */
+/** Happiness face by score */
 export const faceFor = (score: number): LucideIcon => (score >= 7 ? Laugh : score >= 6.3 ? Smile : score >= 5.5 ? Meh : Frown);
 
 export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: LensId) => void }) {
@@ -175,11 +175,11 @@ export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: L
       <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open}
         className="glass flex h-11 items-center gap-2.5 rounded-full pl-2 pr-3.5 text-[13px] font-medium text-fg">
         <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: `${cur.color}22`, color: cur.color }}><cur.icon size={16} /></span>
-        <span className="hidden sm:inline"><span className="text-dim">Nézet:</span> {cur.label}</span>
+        <span className="hidden sm:inline"><span className="text-dim">Lens:</span> {cur.label}</span>
         <ChevronDown size={15} className={`text-dim transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <ul role="listbox" aria-label="Térképnézet" className="pop-in absolute right-0 top-full z-50 mt-2 w-[270px] rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
+        <ul role="listbox" aria-label="Map lens" className="pop-in absolute right-0 top-full z-50 mt-2 w-[270px] rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
           {LENSES.map((l) => (
             <li key={l.id} role="option" aria-selected={l.id === value}>
               <button type="button" onClick={() => { onChange(l.id); setOpen(false); }}

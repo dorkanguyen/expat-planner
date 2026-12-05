@@ -13,18 +13,18 @@ type ColId = "d5" | "save" | "net" | "gross" | "be" | "m2";
 interface Col { id: ColId; label: string; get: (r: SimResult, id: LiveCityId) => number; fmt: (v: number) => string; asc?: boolean }
 
 const COLS: Col[] = [
-  { id: "d5", label: "5 év múlva", get: (r, id) => (id === r.home ? 0 : r.diff[id]![MONTHS]), fmt: (v) => (v === 0 ? "bázis" : signedEur(v)) },
-  { id: "save", label: "Félretesz / hó", get: (r, id) => r.cities[id].month1.savings, fmt: plainEur },
-  { id: "net", label: "Nettó / hó", get: (r, id) => r.cities[id].month1.net, fmt: eur },
-  { id: "gross", label: "Bruttó ×", get: (r, id) => (id === r.home ? 1 : r.grossRatio[id]!), fmt: (v) => `${ratio(v)}×` },
-  { id: "be", label: "Megtérül", get: (r, id) => (id === r.home ? -1 : r.breakEven[id] ?? 999), fmt: (v) => (v < 0 ? "—" : v === 999 ? "soha" : v === 0 ? "azonnal" : `${v}. hó`), asc: true },
-  { id: "m2", label: "Lakás 5 év", get: (r, id) => r.m2[id][MONTHS], fmt: (v) => `${Math.round(v)} m²` },
+  { id: "d5", label: "After 5 yrs", get: (r, id) => (id === r.home ? 0 : r.diff[id]![MONTHS]), fmt: (v) => (v === 0 ? "base" : signedEur(v)) },
+  { id: "save", label: "Saves / mo", get: (r, id) => r.cities[id].month1.savings, fmt: plainEur },
+  { id: "net", label: "Net / mo", get: (r, id) => r.cities[id].month1.net, fmt: eur },
+  { id: "gross", label: "Gross ×", get: (r, id) => (id === r.home ? 1 : r.grossRatio[id]!), fmt: (v) => `${ratio(v)}×` },
+  { id: "be", label: "Break-even", get: (r, id) => (id === r.home ? -1 : r.breakEven[id] ?? 999), fmt: (v) => (v < 0 ? "—" : v === 999 ? "never" : v === 0 ? "now" : `mo ${v}`), asc: true },
+  { id: "m2", label: "Flat in 5 yrs", get: (r, id) => r.m2[id][MONTHS], fmt: (v) => `${Math.round(v)} m²` },
 ];
 
 function useClock() {
   const [t, setT] = useState("--:--");
   useEffect(() => {
-    const f = () => setT(new Date().toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }));
+    const f = () => setT(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
     f();
     const i = setInterval(f, 15000);
     return () => clearInterval(i);
@@ -32,7 +32,7 @@ function useClock() {
   return t;
 }
 
-/** lapozó betűk: a key változásakor újra „pörögnek” */
+/** split-flap letters: they spin again when the key changes */
 function Flaps({ text, len, delay = 0 }: { text: string; len: number; delay?: number }) {
   const chars = text.toUpperCase().padEnd(len, " ").slice(0, len).split("");
   return (
@@ -58,39 +58,39 @@ export function CompareView() {
     .filter((id) => !needle || `${LIVE_CITIES[id].name} ${LIVE_CITIES[id].country} ${CODE[id]}`.toLowerCase().includes(needle))
     .sort((a, b) => (col.get(r, a) - col.get(r, b)) * (sort.desc ? -1 : 1));
   const ahead = euPool.filter((id) => r.diff[id]![MONTHS] > 0).length;
-  const open = (id: LiveCityId) => { setCity(id); go("varos"); };
+  const open = (id: LiveCityId) => { setCity(id); go("city"); };
   const spin = `${sort.col}${sort.desc}${region}${r.scenario}`;
 
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
         <div>
-          <span className="label">Összevetés</span>
+          <span className="label">Compare</span>
           <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
-            Indulások <em className="text-amber">{H.name}</em> felől
+            Departures from <em className="text-amber">{H.name}</em>
           </h1>
-          <p className="mt-3 max-w-[560px] text-[14.5px] text-fg-2">{euPool.length} európai célpontból <b className="text-acc">{ahead}</b> visz előre 5 év alatt. Kattints egy oszlopra a rendezéshez, egy járatra a részletekért.</p>
+          <p className="mt-3 max-w-[560px] text-[14.5px] text-fg-2"><b className="text-acc">{ahead}</b> of {euPool.length} European destinations put you ahead within 5 years. Click a column to sort, a flight for details.</p>
         </div>
         <ScenarioSwitch />
       </header>
 
       <section className="overflow-hidden rounded-[22px] border border-white/[0.06] bg-[#0b0c0f] shadow-[0_30px_70px_-30px_rgba(0,0,0,.95)]">
-        {/* tábla fejléc */}
+        {/* board header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] bg-[#111317] px-5 py-3.5">
           <div className="flex items-center gap-3">
             <span className="rounded-md bg-amber px-2 py-1 font-mono text-[11px] font-bold tracking-[0.18em] text-[#111]">DEPARTURES</span>
             <span className="font-mono text-[22px] font-semibold tracking-[0.1em] text-amber [font-stretch:75%]">{clock}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div role="radiogroup" aria-label="Régió" className="inline-flex rounded-full bg-white/[0.04] p-[3px]">
-              {([["eu", `Európa ${euPool.length}`], ["world", `+ világ demó ${ALL_LIVE.length - 1}`]] as const).map(([v, l]) => (
+            <div role="radiogroup" aria-label="Region" className="inline-flex rounded-full bg-white/[0.04] p-[3px]">
+              {([["eu", `Europe ${euPool.length}`], ["world", `+ world demo ${ALL_LIVE.length - 1}`]] as const).map(([v, l]) => (
                 <button key={v} role="radio" aria-checked={region === v} onClick={() => setRegion(v)}
                   className={`h-8 rounded-full px-3.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${region === v ? "bg-amber font-bold text-[#111]" : "text-dim hover:text-fg"}`}>{l}</button>
               ))}
             </div>
             <label className="relative">
               <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" aria-hidden />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Város, ország, kód…" aria-label="Keresés"
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="City, country, code…" aria-label="Search"
                 className="h-9 w-[200px] rounded-full border border-white/[0.08] bg-black/40 pl-8 pr-3 font-mono text-[12px] text-amber outline-none placeholder:text-faint focus:border-amber/60" />
             </label>
           </div>
@@ -100,8 +100,8 @@ export function CompareView() {
           <table className="w-full min-w-[980px] text-[13px]">
             <thead>
               <tr className="text-left">
-                <th className="px-5 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Járat</th>
-                <th className="px-3 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Úti cél</th>
+                <th className="px-5 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Flight</th>
+                <th className="px-3 py-3 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Destination</th>
                 {COLS.map((c) => {
                   const on = sort.col === c.id;
                   return (
@@ -113,7 +113,7 @@ export function CompareView() {
                     </th>
                   );
                 })}
-                <th className="px-5 py-3 text-right font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Státusz</th>
+                <th className="px-5 py-3 text-right font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-dim">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -121,7 +121,7 @@ export function CompareView() {
               {rows.map((id, i) => <BoardRow key={id} id={id} r={r} spin={spin} i={i + 1} selected={id === city} onOpen={() => open(id)} />)}
             </tbody>
           </table>
-          {rows.length === 0 && <p className="px-5 pb-6 font-mono text-[12px] text-dim">NINCS ILYEN JÁRAT.</p>}
+          {rows.length === 0 && <p className="px-5 pb-6 font-mono text-[12px] text-dim">NO SUCH FLIGHT.</p>}
         </div>
       </section>
 
@@ -134,7 +134,7 @@ function BoardRow({ id, r, base = false, selected = false, onOpen, spin, i }: { 
   const c = LIVE_CITIES[id];
   const tier = tierOf(id);
   const d5 = base ? 0 : r.diff[id]![MONTHS];
-  const status = base ? ["BÁZIS", "#8fa3bf"] : d5 > 0 ? ["ELŐRÉBB", "#c8ff2e"] : ["HÁTRÉBB", "#ff6b4a"];
+  const status = base ? ["BASE", "#8fa3bf"] : d5 > 0 ? ["AHEAD", "#c8ff2e"] : ["BEHIND", "#ff6b4a"];
   const delay = Math.min(i, 14) * 35;
   return (
     <tr onClick={onOpen} onKeyDown={(e) => { if (e.key === "Enter" && onOpen) onOpen(); }} tabIndex={onOpen ? 0 : -1}
@@ -143,7 +143,7 @@ function BoardRow({ id, r, base = false, selected = false, onOpen, spin, i }: { 
       <td className="px-3 py-2">
         <span className="sr-only">{c.name}</span>
         <span className="flex items-center gap-2"><Flaps key={`n${spin}`} text={c.name} len={11} delay={delay + 60} />
-          {tier === "mock" && <span className="font-mono text-[9px] uppercase tracking-wider text-faint">demó</span>}</span>
+          {tier === "mock" && <span className="font-mono text-[9px] uppercase tracking-wider text-faint">demo</span>}</span>
       </td>
       {COLS.map((col) => {
         const v = col.get(r, id);
@@ -155,7 +155,7 @@ function BoardRow({ id, r, base = false, selected = false, onOpen, spin, i }: { 
           <span className="whitespace-nowrap font-mono text-[10.5px] font-bold tracking-[0.14em]" style={{ color: status[1] }}>
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: status[1], boxShadow: `0 0 8px ${status[1]}` }} />{status[0]}
           </span>
-          <span title={c.verified ? `Adó: ${c.verified.tax.src}\nLakbér: ${c.verified.rent.src}\nBér: ${c.verified.salary.src}` : undefined}><GradeBadge g={TIER_GRADE[tier]} /></span>
+          <span title={c.verified ? `Tax: ${c.verified.tax.src}\nRent: ${c.verified.rent.src}\nSalary: ${c.verified.salary.src}` : undefined}><GradeBadge g={TIER_GRADE[tier]} /></span>
         </span>
       </td>
     </tr>
@@ -165,10 +165,10 @@ function BoardRow({ id, r, base = false, selected = false, onOpen, spin, i }: { 
 function LifeTable() {
   const ids = ALL_LIVE.filter((id) => LIVE_CITIES[id].quality);
   const rows: { label: string; note: string; get: (id: LiveCityId) => number | null; fmt: (v: number) => string; better: "high" | "low" }[] = [
-    { label: "Demokrácia", note: "EIU 2025", get: (id) => LIVE_CITIES[id].quality!.democracy, fmt: (v) => v.toFixed(2).replace(".", ","), better: "high" },
-    { label: "Béke (GPI hely)", note: "GPI 2026", get: (id) => LIVE_CITIES[id].quality!.gpiRank, fmt: (v) => `${v}.`, better: "low" },
-    { label: "Angoltudás", note: "EF EPI 2025", get: (id) => LIVE_CITIES[id].quality!.efEpi, fmt: (v) => String(v), better: "high" },
-    { label: "Áramár €/kWh", note: "Eurostat 2026 H1", get: (id) => LIVE_CITIES[id].quality!.electricity, fmt: (v) => v.toFixed(3).replace(".", ","), better: "low" },
+    { label: "Democracy", note: "EIU 2025", get: (id) => LIVE_CITIES[id].quality!.democracy, fmt: (v) => v.toFixed(2), better: "high" },
+    { label: "Peace (GPI rank)", note: "GPI 2026", get: (id) => LIVE_CITIES[id].quality!.gpiRank, fmt: (v) => `${v}.`, better: "low" },
+    { label: "English skills", note: "EF EPI 2025", get: (id) => LIVE_CITIES[id].quality!.efEpi, fmt: (v) => String(v), better: "high" },
+    { label: "Electricity €/kWh", note: "Eurostat 2026 H1", get: (id) => LIVE_CITIES[id].quality!.electricity, fmt: (v) => v.toFixed(3), better: "low" },
   ];
   return (
     <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
