@@ -18,6 +18,8 @@ export interface Note {
   source?: { label: string; url: string };
   /** notes pinned by people in the app */
   member?: { name: string; from: string; date: string };
+  /** invented demo note (see demoNotes.ts), shown with a "Sample" tag */
+  demo?: boolean;
 }
 
 /**

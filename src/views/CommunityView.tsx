@@ -5,6 +5,7 @@ import { useApp } from "@/components/AppState";
 import { CitySelect, Modal } from "@/components/ui";
 import { LIVE_CITIES } from "@/lib/data/cities";
 import { SEED_NOTES, TOPICS, type Note, type Topic } from "@/lib/data/community";
+import { DEMO_NOTES } from "@/lib/data/demoNotes";
 
 const KEY = "expat-planner:notes";
 const MAX = 280;
@@ -36,7 +37,7 @@ export function CommunityView() {
   const PAGE = usePageSize();
   const target = LIVE_CITIES[city];
 
-  const notes = [...own.filter((n) => n.city === city), ...SEED_NOTES.filter((n) => n.city === city)]
+  const notes = [...own.filter((n) => n.city === city), ...SEED_NOTES.filter((n) => n.city === city), ...DEMO_NOTES.filter((n) => n.city === city)]
     .filter((n) => topic === "all" || n.topic === topic);
   const pages = Math.max(1, Math.ceil(notes.length / PAGE));
   const at = Math.min(page, pages - 1);
@@ -55,7 +56,7 @@ export function CommunityView() {
         <div className="min-w-0">
           <span className="label">Community · {LIVE_CITIES[profile.home].name} → {target.name}</span>
           <h1 className="mt-1.5 text-[26px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[30px] xl:text-[34px]">Notes from people who moved to {target.name}.</h1>
-          <p className="mt-1.5 text-[13.5px] text-fg-2">Seeded with summaries of public guides and expat forums, each linked to its source.</p>
+          <p className="mt-1.5 text-[13.5px] text-fg-2">Notes with a source link summarise public guides and forums. Notes marked “Sample” are made up for the demo.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <CitySelect value={city} onChange={(c) => { setCity(c); setPage(0); }} label="City" exclude={profile.home} />
@@ -104,14 +105,14 @@ export function CommunityView() {
 }
 
 function PostIt({ note, i }: { note: Note; i: number }) {
-  const paper = note.member ? "bg-acc text-[#1d2a10]" : PAPER[i % PAPER.length];
+  const paper = note.member && !note.demo ? "bg-acc text-[#1d2a10]" : PAPER[i % PAPER.length];
   const topic = TOPICS.find(([t]) => t === note.topic)?.[1];
   return (
     <li className={`relative flex min-h-[172px] flex-col gap-2 px-4 pb-3 pt-6 shadow-[0_14px_24px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:z-10 hover:rotate-0 hover:scale-[1.03] ${paper}`}
       style={{ transform: `rotate(${TILT[i % TILT.length]}deg) translateY(${LIFT[i % LIFT.length]}px)` }}>
       <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full shadow-[0_2px_3px_rgba(0,0,0,0.5)]" style={{ background: PIN[i % PIN.length] }} />
       <span className="flex justify-between gap-2 text-[10.5px] font-bold uppercase tracking-[0.06em] opacity-75">
-        {topic}{note.member && <span>Member</span>}
+        {topic}{note.demo ? <span>Sample</span> : note.member && <span>Member</span>}
       </span>
       <p className="font-hand text-[16.5px] leading-[1.28]">{note.text}</p>
       <span className="mt-auto text-[10.5px] leading-snug opacity-80">
