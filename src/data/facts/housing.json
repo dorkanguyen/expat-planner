@@ -2235,6 +2235,314 @@
    "checked": "2026-12-05",
    "status": "verified",
    "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "rent:tallinn",
+   "claim": "Average monthly rent of a 1-bedroom flat in Tallinn: €720 (2025).",
+   "value": {
+    "perFlat": 720,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo EE_CAP, 2025: 720",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:riga",
+   "claim": "Average monthly rent of a 1-bedroom flat in Riga: €870 (2025).",
+   "value": {
+    "perFlat": 870,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo LV_CAP, 2025: 870",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:vilnius",
+   "claim": "Average monthly rent of a 1-bedroom flat in Vilnius: €830 (2025).",
+   "value": {
+    "perFlat": 830,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo LT_CAP, 2025: 830",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:ljubljana",
+   "claim": "Average monthly rent of a 1-bedroom flat in Ljubljana: €950 (2025).",
+   "value": {
+    "perFlat": 950,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo SI_CAP, 2025: 950",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:nicosia",
+   "claim": "Average monthly rent of a 1-bedroom flat in Nicosia: €750 (2025).",
+   "value": {
+    "perFlat": 750,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo CY_CAP, 2025: 750",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:valletta",
+   "claim": "Average monthly rent of a 1-bedroom flat in Valletta: €1050 (2025).",
+   "value": {
+    "perFlat": 1050,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo MT_CAP, 2025: 1050",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:reykjavik",
+   "claim": "Average monthly rent of a 1-bedroom flat in Reykjavík: €1900 (2025).",
+   "value": {
+    "perFlat": 1900,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo IS_CAP, 2025: 1900",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:belgrade",
+   "claim": "Average monthly rent of a 1-bedroom flat in Belgrade: €810 (2025).",
+   "value": {
+    "perFlat": 810,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo RS_CAP, 2025: 810",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:sarajevo",
+   "claim": "Average monthly rent of a 1-bedroom flat in Sarajevo: €770 (2025).",
+   "value": {
+    "perFlat": 770,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo BA_CAP, 2025: 770",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:podgorica",
+   "claim": "Average monthly rent of a 1-bedroom flat in Podgorica: €560 (2025).",
+   "value": {
+    "perFlat": 560,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo ME_CAP, 2025: 560",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:skopje",
+   "claim": "Average monthly rent of a 1-bedroom flat in Skopje: €330 (2025).",
+   "value": {
+    "perFlat": 330,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo MK_CAP, 2025: 330",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:pristina",
+   "claim": "Average monthly rent of a 1-bedroom flat in Pristina: €370 (2025).",
+   "value": {
+    "perFlat": 370,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo XK_CAP, 2025: 370",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:athens",
+   "claim": "Average monthly rent of a 1-bedroom flat in Athens: €1150 (2025).",
+   "value": {
+    "perFlat": 1150,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo EL_CAP, 2025: 1150",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:zagreb",
+   "claim": "Average monthly rent of a 1-bedroom flat in Zagreb: €1050 (2025).",
+   "value": {
+    "perFlat": 1050,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo HR_CAP, 2025: 1050",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:tirana",
+   "claim": "Average monthly rent of a 1-bedroom flat in Tirana: €610 (2025).",
+   "value": {
+    "perFlat": 610,
+    "currency": "EUR",
+    "basis": "average rent of a good-quality 1-bedroom flat (Eurostat survey used for EU staff housing; tends to be above typical market rents)"
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table",
+    "publisher": "Eurostat",
+    "title": "Average rent per month in cities by type of dwelling (prc_colc_rents)"
+   },
+   "quote": "prc_colc_rents, building FLAT1, currency EUR, geo AL_CAP, 2025: 610",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "6 January 2026"
+  },
+  {
+   "id": "rent:kyiv",
+   "claim": "Average asking rent for a one-room flat in Kyiv: about 17,000 UAH a month (October 2026).",
+   "value": {
+    "perFlat": 17000,
+    "currency": "UAH",
+    "fxPerEur": 47.1087,
+    "fxSource": "World Bank official rate 2025 × ECB USD rate",
+    "basis": "average asking rent, one-room flat (LUN)"
+   },
+   "source": {
+    "url": "https://glavcom.ua/economics/personal-money/tsiny-na-orendu-kvartyr-u-kyievi-v-zhovtni-2026-roku-1147448.html",
+    "publisher": "Glavcom (LUN data)",
+    "title": "Оренда квартир у Києві: ціни у жовтні 2026 року"
+   },
+   "quote": "За даними ЛУН, середня ціна оренди однокімнатної квартири в Києві зараз становить близько 17 тис. грн на місяць",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "October 2026"
+  },
+  {
+   "id": "rent:chisinau",
+   "claim": "Median asking rent for flats in Chișinău: €650 a month (active listings, all sizes).",
+   "value": {
+    "perFlat": 650,
+    "currency": "EUR",
+    "basis": "median asking rent of active listings, all flat sizes (real-imobil.md); the page may refer to one district"
+   },
+   "source": {
+    "url": "https://www.real-imobil.md/chisinau/chirie/apartament",
+    "publisher": "real-imobil.md",
+    "title": "Chirie apartament în municipiul Chișinău – Piața în cifre"
+   },
+   "quote": "Preț median 650 €/lună – Din 3.148 de anunțuri",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "December 2026"
   }
  ]
 }
