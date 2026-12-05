@@ -22,6 +22,10 @@ export interface Profile {
   spend: Partial<Record<"food" | "transport" | "fun" | "other", number>>;
   children: number;
   isMother: boolean;
+  /** moving together with a partner */
+  partner: boolean;
+  /** partner's monthly gross at home, HUF (0 = not working) */
+  partnerHufGross: number;
   /** derived from education: master's degree or higher (used by the Dutch 30% ruling) */
   hasMasters: boolean;
   /** highest finished education */
@@ -71,6 +75,8 @@ export const DEFAULT_PROFILE: Profile = {
   spend: {},
   children: 0,
   isMother: false,
+  partner: false,
+  partnerHufGross: 0,
   hasMasters: false,
   education: "secondary",
   nationality: "",
@@ -162,6 +168,7 @@ export function parseProfileFallback(text: string): Profile {
   const kids = t.match(/(one|two|three|four|egy|két|kettő|három|\d)\s*(?:kids?|child(?:ren)?|gyerek)/);
   if (kids) p.children = WORDNUM[kids[1]] ?? parseInt(kids[1]);
   if (/\b(?:mother|mom|mum)\b|anya|anyuka|édesanya/.test(t)) p.isMother = p.children > 0;
+  if (/\b(?:partner|wife|husband|girlfriend|boyfriend|spouse|married)\b|feleség|férj|barátnő|barátom|párom|házas/.test(t)) p.partner = true;
   if (/\bphd\b|doctorate|doktor/.test(t)) p.education = "phd";
   else if (/master|msc|\bma\b|mester/.test(t)) p.education = "master";
   else if (/bachelor|\bbsc\b|\bba\b|degree|university|egyetem|főiskola|diploma/.test(t)) p.education = "bachelor";

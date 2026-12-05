@@ -205,3 +205,32 @@ describe("any home city, average defaults", () => {
     expect(within(r.cities.zurich.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
   });
 });
+
+describe("household: partner and children", () => {
+  it("a working partner adds their own net pay, taxed separately", () => {
+    const solo = simulate(DEFAULT_PROFILE);
+    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerHufGross: 600_000 });
+    const partnerNetHu = huNetMonthly(600_000, { age: 35, children: 0, isMother: false, reliefs: true }).net / 390;
+    const extra = duo.cities.budapest.month1.net - solo.cities.budapest.month1.net;
+    expect(within(extra, partnerNetHu, 0.01)).toBe(true);
+    // abroad the partner earns local pay levels too
+    expect(duo.cities.vienna.month1.net).toBeGreaterThan(solo.cities.vienna.month1.net);
+  });
+  it("a partner without income only adds costs", () => {
+    const solo = simulate(DEFAULT_PROFILE);
+    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerHufGross: 0 });
+    expect(duo.cities.vienna.month1.net).toBeCloseTo(solo.cities.vienna.month1.net, 6);
+    expect(within(duo.cities.vienna.month1.costs.food, solo.cities.vienna.month1.costs.food * 1.5, 0.001)).toBe(true);
+  });
+  it("children raise the average basket (OECD scale), but not an own figure", () => {
+    const kids = simulate({ ...DEFAULT_PROFILE, children: 2 });
+    const solo = simulate(DEFAULT_PROFILE);
+    expect(within(kids.cities.vienna.month1.costs.fun, solo.cities.vienna.month1.costs.fun * 1.6, 0.001)).toBe(true);
+    const own = simulate({ ...DEFAULT_PROFILE, children: 2, spend: { food: 400 * 390 } });
+    expect(within(own.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
+  });
+  it("the sentence parser spots a partner", () => {
+    expect(parseProfileFallback("I'm 30, moving with my wife").partner).toBe(true);
+    expect(parseProfileFallback("I'm 30, a nurse").partner).toBe(false);
+  });
+});

@@ -5,7 +5,7 @@ import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
 import { COST_CATS, FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
-import { avgGross, BASE_M2, grossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
+import { avgGross, BASE_M2, grossFor, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
 import { eur, huf } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork } from "@/lib/visa";
 import { WeightsEditor } from "@/components/Weights";
@@ -27,6 +27,7 @@ function useMoney() {
 /** Field names shown in the "AI changed …" bar, keyed by the profile fields they cover. */
 const FIELD_NAMES: [keyof Profile, string][] = [
   ["age", "Age"], ["nationality", "Citizenship"], ["education", "Education"], ["children", "Children"],
+  ["partner", "Partner"], ["partnerHufGross", "Partner’s salary"],
   ["occupationLabel", "Job"], ["level", "Experience"], ["huGrossMonthly", "Salary"], ["savingsHuf", "Savings"],
   ["housing", "Home"], ["flatM2", "Flat size"], ["huRentMonthly", "Rent"], ["english", "English"], ["german", "German"],
   ["tripsPerYear", "Trips home"], ["targetCity", "Destination"], ["offers", "Job offer"], ["hasWorkPermit", "Work permit"],
@@ -123,6 +124,9 @@ export function ProfileView() {
               <Select value={profile.education} onChange={(v) => set({ education: v as Profile["education"], hasMasters: isMastersOrUp(v as Profile["education"]) })} aria="Highest education"
                 options={EDUCATION} />
             </Card>
+          </Group>
+
+          <Group title="Family">
             <Card label="Children" hot={hot("children", "isMother")}>
               <Select value={String(Math.min(profile.children, 4))} onChange={(v) => set({ children: Number(v), isMother: Number(v) ? profile.isMother : false })} aria="Children"
                 options={[["0", "None"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4 or more"]]} />
@@ -133,6 +137,24 @@ export function ProfileView() {
                 </label>
               )}
             </Card>
+            <Card label="Partner" hot={hot("partner")}>
+              <Select value={profile.partner ? "yes" : "no"} onChange={(v) => set({ partner: v === "yes" })} aria="Partner"
+                options={[["no", "Moving alone"], ["yes", "Moving with a partner"]]} />
+            </Card>
+            {profile.partner && (
+              <Card label={`Partner’s gross salary a month (${m.unit})`} hot={hot("partnerHufGross")}>
+                <NumInput value={profile.partnerHufGross > 0 ? m.show(profile.partnerHufGross) : null} aria="Partner’s gross salary a month"
+                  placeholder="0 (not working)" onChange={(v) => set({ partnerHufGross: m.store(v) })} />
+                <span className="text-[12px] text-dim">
+                  {profile.partnerHufGross > 0
+                    ? <>{LIVE_CITIES[profile.targetCity].inName} we assume the same job at local pay: about {m.fmt(partnerGrossFor(profile.targetCity, profile, SCENARIOS.real) / 12)} a month.</>
+                    : "Leave empty if your partner won’t work at first."}
+                </span>
+              </Card>
+            )}
+            <p className="text-[12.5px] leading-relaxed text-dim sm:col-span-2">
+              Living costs grow with the household: a partner adds half of one person’s basket, each child 30% (the OECD scale). Trips home are counted for everyone.
+            </p>
           </Group>
 
           <Group title="Work">
@@ -295,7 +317,7 @@ function AiCard({ onResult }: { onResult: (r: AiResult) => void }) {
       <form onSubmit={(e) => { e.preventDefault(); if (sentence.trim()) call({ text: sentence }, "text"); }} className="flex flex-col gap-3">
         <label htmlFor="about" className="text-[13.5px] text-fg-2">Describe yourself in a sentence or two</label>
         <textarea id="about" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
-          placeholder="e.g. 29, nurse, Hungarian, 2 kids, good English, 400k HUF savings"
+          placeholder="e.g. 29, nurse, Hungarian, 2 kids, my husband earns 500k HUF, good English"
           className="w-full resize-none rounded-[14px] border border-edge bg-bg/70 p-3 text-[15px] leading-relaxed outline-none placeholder:text-faint focus:border-acc" />
         <div className="flex flex-wrap items-center gap-2">
           {EXAMPLES.map((ex) => (

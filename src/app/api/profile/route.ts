@@ -21,6 +21,8 @@ const Extracted = z.object({
   flatM2: z.number().nullable().describe("flat size in m², if stated"),
   children: z.number().nullable(),
   isMother: z.boolean().nullable(),
+  partner: z.boolean().nullable().describe("moving together with a partner/spouse"),
+  partnerGrossMonthlyHuf: z.number().nullable().describe("partner's monthly gross salary in HUF; 0 if they don't work"),
   targetCity: z.enum(ALL_LIVE as [LiveCityId, ...LiveCityId[]]).nullable(),
   offerAnnualGrossEur: z.number().nullable(),
   german: z.enum(["none", "basic", "good"]).nullable(),
@@ -41,8 +43,10 @@ Read out the fields. Rules:
 - nationality: citizenship as an English country name (e.g. "Hungary"). A CV's address or birthplace alone is not citizenship; use it only if the CV states nationality/citizenship.
 - hasWorkPermit: true only if they say they already hold a work permit/visa for the target country.
 - german/english: none, basic (A2–B1), good (B2 or above, native, fluent). If unclear, null.
+- partner: true if they mention a partner, spouse, wife, husband or being married; false only if they say they move alone. partnerGrossMonthlyHuf: the partner's monthly gross in HUF (same conversion rules), 0 if the partner doesn't work, null if not stated.
+- children: the number of children, if stated (a CV may list it under personal details).
 - tripsPerYear: how many times a year they go home, if stated.
-- questions: at most 2 short questions about what is missing and matters a lot (salary, savings, a concrete offer, citizenship). Empty list if nothing is missing.`;
+- questions: at most 2 short questions about what is missing and matters a lot (salary, savings, a concrete offer, citizenship, a partner's income, children). Empty list if nothing is missing.`;
 
 export const maxDuration = 60;
 
@@ -71,6 +75,8 @@ function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   if (e.flatM2 !== null) p.flatM2 = e.flatM2;
   if (e.children !== null) p.children = e.children;
   if (e.isMother !== null) p.isMother = e.isMother;
+  if (e.partner !== null) p.partner = e.partner;
+  if (e.partnerGrossMonthlyHuf !== null) { p.partner = true; p.partnerHufGross = e.partnerGrossMonthlyHuf; }
   if (e.targetCity !== null) p.targetCity = e.targetCity;
   if (e.offerAnnualGrossEur !== null && e.targetCity) p.offers = { [e.targetCity]: e.offerAnnualGrossEur };
   if (e.german !== null) p.german = e.german;
@@ -82,6 +88,8 @@ function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
 /** Rule-based patch: whatever the parser read that differs from the defaults. */
 function fallbackPatch(text: string): Partial<Profile> {
   const f = parseProfileFallback(text);
+  // "employee" is the parser's placeholder when no job was named
+  if (f.occupation === "other" && f.occupationLabel === "employee") f.occupationLabel = DEFAULT_PROFILE.occupationLabel;
   return Object.fromEntries(
     (Object.keys(f) as (keyof Profile)[]).filter((k) => JSON.stringify(f[k]) !== JSON.stringify(DEFAULT_PROFILE[k])).map((k) => [k, f[k]]),
   ) as Partial<Profile>;

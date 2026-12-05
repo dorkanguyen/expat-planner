@@ -144,6 +144,20 @@ export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gros
   return { gross: mine * (c.otherFactor / LIVE_CITIES[home].otherFactor) * sc.salaryFactor, source: "estimated" };
 }
 
+/** Partner's annual gross, EUR: their own pay at home; abroad the same job at local pay levels. 0 = no partner income. */
+export function partnerGrossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): number {
+  if (!p.partner || !(p.partnerHufGross > 0)) return 0;
+  const atHome = hufToEur(p.partnerHufGross * 12);
+  if (id === p.home) return atHome;
+  return atHome * (LIVE_CITIES[id].otherFactor / LIVE_CITIES[p.home].otherFactor) * sc.salaryFactor;
+}
+
+/**
+ * How much a household spends compared with one adult (modified OECD scale):
+ * first adult 1, a partner +0.5, each child +0.3.
+ */
+export const householdScale = (p: Pick<Profile, "partner" | "children">) => 1 + (p.partner ? 0.5 : 0) + 0.3 * (p.children || 0);
+
 function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: Toggles, fx: number, reliefs: boolean) {
   if (isHU(id)) {
     const r = huNetMonthly((gross * fx) / 12, { age, children: p.children, isMother: p.isMother, reliefs });
@@ -177,6 +191,12 @@ function breakdown(
   const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
   const r = netAnnual(id, grossA, p, age, t, fx, reliefsActive);
   let gross = grossA / 12, tax = r.tax / 12, social = r.social / 12, net = r.net / 12;
+  // partner's pay, taxed on its own (family reliefs stay with the main earner)
+  const pgA = partnerGrossFor(id, p, sc) * Math.pow(1 + wageG, year);
+  if (pgA > 0) {
+    const pr = netAnnual(id, pgA, { ...p, children: 0, isMother: false, hasMasters: false }, age, t, fx, reliefsActive);
+    gross += pgA / 12; tax += pr.tax / 12; social += pr.social / 12; net += pr.net / 12;
+  }
   const nl30 = r.reliefs.some((x) => x.id === "nl30");
   const reliefs = r.reliefs.map((x) => ({ id: x.id, label: x.label, monthly: x.value / 12 }));
   const benefit = !hu && isOn(t, "benefit") ? c.childBenefit * p.children : 0;
@@ -187,18 +207,20 @@ function breakdown(
   else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / (isHU(p.home) ? fx : FX_EUR_HUF)) * rentG;
   else costs.rent = (c.cost.rent / BASE_M2) * m2 * rentG;
   costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
+  // averages are for one adult; an own figure is already the household's
+  const scale = householdScale(p);
   for (const cat of SPEND_CATS) {
     const ratio = h.cost[cat] > 0 ? c.cost[cat] / h.cost[cat] : 1;
-    costs[cat] = homeSpend(p, cat) * ratio * infl;
+    costs[cat] = homeSpend(p, cat) * ratio * infl * (p.spend?.[cat] != null ? 1 : scale);
   }
-  costs.health = c.cost.health * infl;
-  costs.flights = id === p.home ? 0 : ((p.tripsPerYear ?? 4) * tripCostKm(distanceKm(p.home, id)) * infl) / 12;
+  const adults = p.partner ? 2 : 1;
+  costs.health = c.cost.health * adults * infl;
+  costs.flights = id === p.home ? 0 : ((p.tripsPerYear ?? 4) * (adults + (p.children || 0)) * tripCostKm(distanceKm(p.home, id)) * infl) / 12;
 
   if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
   const spend = Object.values(costs).reduce((a, b) => a + b, 0);
   const savings = net + benefit - spend;
-  gross = grossA / 12;
   return { gross, tax, social, net, benefit, flatIncome: 0, costs, spend, savings, reliefs, nl30 };
 }
 

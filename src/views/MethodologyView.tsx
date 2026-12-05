@@ -27,7 +27,7 @@ const SRC = [
 
 const FORMULAS: { k: string; n: string; t: ReactNode }[] = [
   { k: "Starting point", n: "01", t: <>Start from any city. Whatever you leave out uses the numbers of an <b>average local</b>: gross = KSH 2026 average earnings (HUF 760,000) × the city wage multiplier; spending = the average monthly basket of the city.</> },
-  { k: "Same lifestyle", n: "02", t: <>The same flat size and the same consumption everywhere. Rent = 1-bedroom average ÷ 45 m² × your m²; utilities scale with m²; everything else = your home spending × (destination price level ÷ home price level).</> },
+  { k: "Same lifestyle", n: "02", t: <>The same flat size and the same consumption everywhere. Rent = 1-bedroom average ÷ 45 m² × your m²; utilities scale with m²; everything else = your home spending × (destination price level ÷ home price level). The average basket is for one adult: a partner adds 0.5 and each child 0.3 (modified OECD scale). A working partner’s pay is taxed separately, at local pay levels abroad.</> },
   { k: "Owning a flat", n: "03", t: <>Price = m² × new-build €/m². 20% down, 25-year mortgage at 4.5%. The monthly cost is interest + 1%/year upkeep; principal repayment stays as wealth. Purchase taxes are a one-off.</> },
   { k: "Monthly savings", n: "04", t: <>Net + local benefits − (housing + utilities + groceries + transport + health + leisure + trips home + other). A trip home: €50 + €0.07/km.</> },
   { k: "Wealth", n: "05", t: <>Previous month × (1 + return/12) + monthly savings. In month 0 we subtract the one-off costs (double rent, moving, job-search gap, language course); the deposit comes back.</> },
