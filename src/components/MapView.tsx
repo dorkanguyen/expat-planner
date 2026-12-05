@@ -59,7 +59,7 @@ const SCENARIO_NAME = { opt: "optimistic", real: "realistic", pess: "pessimistic
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function MapView({ interactive }: { interactive: boolean }) {
-  const { setCity, scenario, go, patchProfile, profile } = useApp();
+  const { setCity, scenario, go, patchProfile, profile, openDuel } = useApp();
   const res = useResult();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -499,7 +499,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* city card */}
-      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => { patchProfile({ targetCity: picked }); setCity(picked); go("profile"); }} onProfile={() => go("profile")} />}
+      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => { patchProfile({ targetCity: picked }); setCity(picked); openDuel(picked); }} onProfile={() => go("profile")} />}
 
       {/* time machine */}
       <div style={{ width: "min(780px, calc(100% - 24px))" }} className={`glass absolute bottom-[84px] left-1/2 flex -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-1 rounded-[22px] py-2.5 pl-2.5 pr-4 transition-opacity md:bottom-[96px] ${ui}`}>
@@ -592,7 +592,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
-      <button onClick={onOpen} className="btn-acc mt-4 w-full">Set as my destination <ArrowRight size={16} /></button>
+      <button onClick={onOpen} className="btn-acc mt-4 w-full">Compare with {LIVE_CITIES[res.home].name} <ArrowRight size={16} /></button>
     </div>
   );
 }

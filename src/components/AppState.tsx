@@ -4,8 +4,8 @@ import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile"
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
-export type View = "map" | "profile" | "community" | "method";
-export const VIEWS: View[] = ["map", "profile", "community", "method"];
+export type View = "map" | "profile" | "community" | "ranking" | "method";
+export const VIEWS: View[] = ["map", "profile", "community", "ranking", "method"];
 
 export interface AiNote { text: string; source: "ai" | "fallback" }
 
@@ -30,6 +30,11 @@ interface State {
   hydrated: boolean;
   view: View;
   go: (v: View) => void;
+  /** the city opened next to your home on the Ranking tab (null = the ranking itself) */
+  duel: LiveCityId | null;
+  setDuel: (c: LiveCityId | null) => void;
+  /** open the Ranking tab straight on one city */
+  openDuel: (c: LiveCityId) => void;
 }
 
 const Ctx = createContext<State | null>(null);
@@ -45,6 +50,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [profileSource, setProfileSource] = useState<State["profileSource"]>("demo");
   const [hydrated, setHydrated] = useState(false);
   const [view, setView] = useState<View>("map");
+  const [duel, setDuel] = useState<LiveCityId | null>(null);
 
   useEffect(() => {
     const read = () => {
@@ -56,6 +62,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("hashchange", read);
   }, []);
   const go = (v: View) => {
+    setDuel(null);
     setView(v);
     try { window.location.hash = v === "map" ? "" : v; } catch {}
     window.scrollTo({ top: 0 });
@@ -103,6 +110,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     toggle: (id, on) => setToggles((t) => ({ ...t, [id]: on ?? t[id] === false })),
     scenario, setScenario, city, setCity, results, questions, setQuestions,
     profileSource, setProfileSource, hydrated, view, go,
+    duel, setDuel, openDuel: (c) => { go("ranking"); setDuel(c); },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
