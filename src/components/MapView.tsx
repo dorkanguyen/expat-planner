@@ -8,6 +8,7 @@ import world110 from "world-atlas/countries-110m.json";
 import { ArrowRight, Globe2, Home, Locate, Minus, Pause, Play, Plus, RotateCcw, X } from "lucide-react";
 import { useApp, useResult } from "./AppState";
 import { lifeScores } from "@/lib/life";
+import { RankLegend, rankColor } from "./viz";
 import { ScenarioSwitch } from "./ScenarioSwitch";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { HAPPINESS, SUN, coffeePrice, distanceKm } from "@/lib/data/fun";
@@ -256,6 +257,8 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const lensVals = ALL_LIVE.map(lensRaw).filter((v): v is number => v !== null);
   const [lo, hi] = lens === "happy" ? [3.5, 7.8] : [Math.max(0, Math.min(...lensVals)), Math.max(...lensVals)];
   const lensNorm = (id: LiveCityId) => { const v = lensRaw(id); return v === null ? 0 : clamp((v - lo) / (hi - lo || 1), 0, 1); };
+  /** 0..1 where 1 = best for you (closer is better for distance); drives the shared rank colour and size */
+  const lensGood = (id: LiveCityId) => (lens === "far" ? 1 - lensNorm(id) : lensNorm(id));
   const lensText = (id: LiveCityId) => {
     const v = lensRaw(id);
     if (v === null) return id === home ? "home" : "—";
@@ -276,8 +279,8 @@ export function MapView({ interactive }: { interactive: boolean }) {
     const ranked = ALL_LIVE.filter((id) => lensRaw(id) !== null && lensShow(id)).sort((a, b) => lensRaw(b)! - lensRaw(a)!);
     const top = ranked.slice(0, 3).map((id) => `${lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name} (${lensText(id)})`);
     event = lens === "far"
-      ? `Farthest: ${top.join(", ")}. The bigger the icon, the farther from ${homeC.name}.`
-      : `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. The bigger the icon, the more so.`;
+      ? `Farthest: ${top.join(", ")}. Bigger and brighter = closer to ${homeC.name}.`
+      : `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Bigger and brighter = better for you.`;
   }
   const headlineL = lens === "money" ? headline : L.q;
 
@@ -374,10 +377,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
           {liveLand.map((p, i) => {
             const isHome = p.id === homeC.iso;
             const d = isHome ? 0 : countryDiff(p.id);
-            const lc = lens === "money" ? null : LENSES.find((l) => l.id === lens)!.color;
-            const c = lc ?? (isHome ? COL.home : d >= 0 ? COL.ahead : COL.behind);
+            const lc = lens !== "money";
+            const lv = lc ? lensGood(CITIES_BY_ISO.get(p.id)![0]) : 0;
+            const c = lc ? rankColor(lv) : isHome ? COL.home : d >= 0 ? COL.ahead : COL.behind;
             const mock = !isHome && CITIES_BY_ISO.get(p.id)!.every((id) => LIVE_CITIES[id].mock);
-            const lv = lc ? lensNorm(CITIES_BY_ISO.get(p.id)![0]) : 0;
             const strength = lc ? 0.04 + 0.16 * lv : (isHome ? 0.16 : 0.05 + 0.17 * Math.min(1, Math.abs(gross ? 15000 : d) / 30000)) * (mock ? 0.55 : 1);
             return (
               <path key={`${p.id}-${i}`} d={p.d} fill={c} fillOpacity={strength} stroke={c} strokeOpacity={isHome && !lc ? 0.55 : 0.18 + strength}
@@ -393,12 +396,12 @@ export function MapView({ interactive }: { interactive: boolean }) {
       {/* lens icons */}
       {lens !== "money" && pts.map(({ id, x, y }) => {
         const v = lensRaw(id);
-        const n = lensNorm(id);
+        const n = lensGood(id);
         const isHome = id === home;
         const Icon = isHome && lens === "far" ? Home : lens === "happy" && v !== null ? faceFor(v) : L.icon;
         const size = Math.round(16 + 34 * Math.sqrt(n));
         const neg = lens === "save" && v !== null && v < 0;
-        const col = neg ? COL.behind : isHome ? COL.home : L.color;
+        const col = neg ? COL.behind : isHome && lens === "far" ? COL.home : rankColor(n);
         const sel = picked === id;
         return (
           <button key={id} onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
@@ -442,7 +445,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       {pts.map(({ id }) => {
         const pos = labels.get(id);
         if (!pos) return null;
-        const col = lens === "money" ? colorOf(id) : lens === "save" && (lensRaw(id) ?? 0) < 0 ? COL.behind : L.color;
+        const col = lens === "money" ? colorOf(id) : lens === "save" && (lensRaw(id) ?? 0) < 0 ? COL.behind : rankColor(lensGood(id));
         const sel = picked === id;
         return (
           <button key={id} onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
@@ -479,6 +482,9 @@ export function MapView({ interactive }: { interactive: boolean }) {
         <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-1.5 w-1.5 rounded-full bg-fg-2" />small dot: approximate data</span>
         <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-2 w-2 rounded-full border-2 border-fg-2" />hollow dot: demo data (outside Europe)</span>
         <span className="mt-1 font-mono text-[10.5px] text-faint">drag · scroll · click a city</span>
+      </div>
+      <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden rounded-xl bg-bg/60 px-3 py-2 transition-opacity ${lens !== "money" ? "lg:flex" : ""} ${ui}`}>
+        <RankLegend label={L.label} />
       </div>
 
       {/* zoom */}

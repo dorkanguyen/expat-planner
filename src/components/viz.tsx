@@ -7,6 +7,32 @@ export const DEST_C = "#c8ff2e";
 export const WORSE_C = "#ff6b4a";
 export const GRID_C = "rgba(255,255,255,0.07)";
 
+/**
+ * Rank code shared by every symbol: one sequential hue, dim slate (worst) → accent lime (best).
+ * t = percentile rank 0..1 (null = no data). Size grows with the same t.
+ */
+const RANK_FROM = [74, 82, 98], RANK_TO = [200, 255, 46];
+export function rankColor(t: number | null): string {
+  if (t === null) return "#3a404a";
+  const k = Math.max(0, Math.min(1, t));
+  return "#" + RANK_FROM.map((a, i) => Math.round(a + (RANK_TO[i] - a) * k).toString(16).padStart(2, "0")).join("");
+}
+export const rankSize = (t: number | null, min: number, max: number) => Math.round(min + (max - min) * Math.max(0, Math.min(1, t ?? 0)));
+
+/** Legend for the rank code: gradient plus growing dots. */
+export function RankLegend({ label = "Rank among all cities" }: { label?: string }) {
+  return (
+    <div className="flex items-center gap-2.5 text-[11.5px] text-fg-2">
+      <span>{label}</span>
+      <span className="text-dim">worst</span>
+      <span className="flex items-center gap-1">
+        {[0, 0.25, 0.5, 0.75, 1].map((t) => <span key={t} className="rounded-full" style={{ width: rankSize(t, 5, 12), height: rankSize(t, 5, 12), background: rankColor(t) }} />)}
+      </span>
+      <span className="text-dim">best</span>
+    </div>
+  );
+}
+
 /** Stat tile: label, one value, optional signed delta and context line. */
 export function StatTile({ label, value, delta, tone, sub, hero = false }: {
   label: string; value: ReactNode; delta?: string; tone?: "good" | "bad" | "neutral"; sub?: ReactNode; hero?: boolean;

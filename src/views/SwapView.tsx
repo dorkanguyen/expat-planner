@@ -8,7 +8,7 @@ import { MONTHS } from "@/lib/sim/engine";
 import { eur, signedEur } from "@/lib/ui/format";
 import { buildDims, destOf, lifeScores, score, type Dim, type Group } from "@/lib/life";
 import { WeightsEditor } from "@/components/Weights";
-import { DEST_C, Dumbbell, HOME_C, PairLegend, SectionHead, ViewHead, WORSE_C } from "@/components/viz";
+import { DEST_C, Dumbbell, HOME_C, PairLegend, RankLegend, SectionHead, ViewHead, WORSE_C, rankColor, rankSize } from "@/components/viz";
 
 export function SwapView() {
   const { profile, patchProfile, setCity } = useApp();
@@ -71,11 +71,11 @@ export function SwapView() {
           <div className="flex items-center justify-center">
             <Radar key={`${home}-${dest}`} rows={rows.map((x) => ({ label: x.d.label, icon: x.d.icon, a: x.sh, b: x.st }))} />
           </div>
-          <PairLegend home={H.name} dest={D.name} />
+          <div className="flex flex-col gap-2"><PairLegend home={H.name} dest={D.name} /><RankLegend label={`Symbols: ${D.name}’s rank`} /></div>
         </div>
 
         <div className="tile p-5 md:p-6">
-          <SectionHead title="Every dimension" note="Dots show each city’s rank among all cities (left = worst, right = best)." right={<PairLegend home={H.name} dest={D.name} />} />
+          <SectionHead title="Every dimension" note={`Dots show each city’s rank among all cities (left = worst, right = best). Symbol size and colour = ${D.name}’s rank.`} right={<PairLegend home={H.name} dest={D.name} />} />
           <div className="mt-4 flex flex-col">
             {(["Work", "Money", "Home", "Everyday", "Wellbeing"] as Group[]).map((g) => (
               <div key={g} className="flex flex-col">
@@ -155,7 +155,7 @@ function DimRow({ d, h, t, better, sh, st, homeName, destName }: { d: Dim; h: nu
   return (
     <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.3fr)_minmax(0,1.2fr)] items-center gap-3 border-b border-white/[0.04] py-2.5" title={title}>
       <div className="flex min-w-0 items-center gap-2">
-        <d.icon size={15} className="shrink-0 text-dim" aria-hidden />
+        <span className="flex w-[22px] shrink-0 items-center justify-center"><d.icon size={rankSize(st, 12, 20)} color={rankColor(st)} strokeWidth={1.9} aria-hidden /></span>
         <span className="truncate text-[13.5px]">{d.label}</span>
       </div>
       <Dumbbell a={sh} b={st} better={better} title={title} />
@@ -187,10 +187,11 @@ function Radar({ rows }: { rows: { label: string; icon: LucideIcon; a: number | 
       {rows.map((r, i) => {
         const [x, y] = pt(i, 1.17);
         const Icon = r.icon;
+        const sz = rankSize(r.b, 13, 25);
         return (
-          <g key={r.label} transform={`translate(${x - 9} ${y - 9})`}>
-            <title>{r.label}</title>
-            <Icon width={18} height={18} color={(r.b ?? 0) >= (r.a ?? 0) ? "#c8ff2e" : "#ff6b4a"} strokeWidth={1.7} />
+          <g key={r.label} transform={`translate(${x - sz / 2} ${y - sz / 2})`}>
+            <title>{`${r.label}: ${r.b === null ? "no data" : `better than ${Math.round(r.b * 100)}% of cities`}`}</title>
+            <Icon width={sz} height={sz} color={rankColor(r.b)} strokeWidth={1.8} />
           </g>
         );
       })}
