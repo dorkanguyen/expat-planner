@@ -4,6 +4,7 @@ import {
 } from "../data/cities";
 import type { Profile } from "./profile";
 import { distanceKm, tripCostKm } from "../data/fun";
+import { HIDDEN_ITEMS, hiddenAmount, itemApplies, type HiddenAmount, type HiddenItem } from "../data/hidden";
 import { approxNetAnnual, atNetAnnual, deNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
 
 export type Scenario = "opt" | "real" | "pess";
@@ -31,7 +32,8 @@ export const SCENARIOS: Record<Scenario, ScenarioParams> = {
 
 export type ItemId =
   | "tax" | "huRelief" | "nl30" | "double" | "move" | "gap" | "lang" | "buy" | "benefit"
-  | `cost_${CostCat}`;
+  | `cost_${CostCat}`
+  | `hid_${string}`;
 
 export interface CalcItem {
   id: ItemId;
@@ -66,6 +68,8 @@ export interface MonthlyBreakdown {
   benefit: number;
   flatIncome: number;
   costs: Record<CostCat, number>;
+  /** hidden costs (licence fee, dog tax, church tax…), monthly */
+  hidden: number;
   spend: number;
   savings: number;
 }
@@ -219,9 +223,10 @@ function breakdown(
 
   if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
-  const spend = Object.values(costs).reduce((a, b) => a + b, 0);
+  const hidden = hiddenLines(id, p, t, r.tax / 12).reduce((a, l) => a + l.monthly, 0) * infl;
+  const spend = Object.values(costs).reduce((a, b) => a + b, 0) + hidden;
   const savings = net + benefit - spend;
-  return { gross, tax, social, net, benefit, flatIncome: 0, costs, spend, savings, reliefs, nl30 };
+  return { gross, tax, social, net, benefit, flatIncome: 0, costs, hidden, spend, savings, reliefs, nl30 };
 }
 
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
@@ -251,6 +256,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       const level = lang ? (p[lang] ?? "basic") : "good";
       if (isOn(t, "lang") && level !== "good" && lang !== LIVE_CITIES[home].lang)
         oneOffs.push({ id: "lang", label: level === "none" ? "Language course (0 → B1)" : "Language course (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
+      for (const l of hiddenLines(id, p, t, b1.tax)) if (l.once > 0) oneOffs.push({ id: `hid_${l.item.id}`, label: l.item.label, amount: l.once });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
     const wealth: number[] = [startWealth - oneOffTotal];
@@ -262,7 +268,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     }
     cities[id] = {
       id, grossAnnual: gross, grossSource: source,
-      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, spend: b1.spend, savings: b1.savings },
+      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
       deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * 3,
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,
@@ -292,6 +298,25 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     m2[id] = cities[id].wealth.map((w) => Math.max(0, w) / (c.pricePerM2 * (0.2 + c.buyCost)));
   }
   return { scenario, home, cities, breakEven, diff, grossRatio, m2, startWealth };
+}
+
+export interface HiddenLine { item: HiddenItem; amount: HiddenAmount | null; monthly: number; once: number; on: boolean }
+
+/**
+ * Hidden-cost lines for a city, in month 1 money. Amounts come only from data/hidden.ts;
+ * church tax is a share of the income tax the engine computed. Toggled-off lines count 0.
+ */
+export function hiddenLines(id: LiveCityId, p: Profile, t: Toggles, incomeTaxMonthly: number): HiddenLine[] {
+  const out: HiddenLine[] = [];
+  for (const item of HIDDEN_ITEMS) {
+    if (!itemApplies(item, p.life ?? {})) continue;
+    const amount = hiddenAmount(item, id);
+    const on = isOn(t, `hid_${item.id}`);
+    const monthly = !on || !amount ? 0 : (amount.monthly ?? 0) + (amount.taxShare ?? 0) * incomeTaxMonthly;
+    const once = !on || !amount ? 0 : amount.once ?? 0;
+    out.push({ item, amount, monthly, once, on });
+  }
+  return out;
 }
 
 /** All scenarios at once (for the range band). */
