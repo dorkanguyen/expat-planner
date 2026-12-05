@@ -11,6 +11,7 @@ export function ItemChecklist({ cityId, compact = false }: { cityId: LiveCityId;
   const res = useResult();
   let items = itemsFor(cityId, profile, res);
   if (compact) items = items.filter((i) => COMPACT.includes(i.id) && i.applicable);
+  else items = items.filter((i) => !i.id.startsWith("cost_"));
   const off = Object.values(toggles).filter((v) => v === false).length;
   return (
     <div className="flex flex-col">
