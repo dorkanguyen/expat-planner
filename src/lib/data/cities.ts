@@ -1,5 +1,6 @@
 import type { ApproxTax } from "../sim/tax";
 import { PLI, PLI_YEAR } from "./eurostat";
+import { fact } from "../facts";
 
 export type Grade = "A" | "B" | "C" | "D";
 type PreciseCityId = "budapest" | "vienna" | "munich" | "amsterdam";
@@ -73,7 +74,7 @@ export type ApproxCityId =
 export type LiveCityId = PreciseCityId | ApproxCityId;
 export type CostCat = "rent" | "bills" | "food" | "transport" | "health" | "fun" | "flights" | "other";
 
-export const FX_EUR_HUF = 390; // fixed demo exchange rate (approximates the ECB reference), flagged in the UI
+export const FX_EUR_HUF = 370; // fixed rate: ECB reference 369.65 HUF/€ on 4 Dec 2026, rounded; flagged in the UI
 /** KSH 2026 Jan–Aug average gross earnings (full-time), rounded; other cities' average wage = this × otherFactor */
 export const HU_AVG_GROSS_HUF = 760_000;
 
@@ -324,11 +325,18 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.016]], sscDeductible: false, brackets: [[10000, 0.105], [45000, 0.175], [I, 0.33]] } },
 ];
 
+/** Budapest basket per person in HUF a month (Eurostat, basket:Hungary) and the BKK monthly pass (transport:Budapest). */
+const BASKET = (fact<{ monthly2025: Record<"food" | "fun" | "other" | "bills", number> }>("basket:Hungary")!).value.monthly2025;
+const BUDAPEST_PASS = fact<{ monthly: number }>("transport:Budapest")!.value.monthly;
+/** Budapest costs are set in HUF (the source currency) and converted at the app's rate. */
+const hufCosts = (huf: Record<CostCat, number>) =>
+  Object.fromEntries(Object.entries(huf).map(([k, v]) => [k, Math.round(v / FX_EUR_HUF)])) as Record<CostCat, number>;
+
 const PRECISE: Record<PreciseCityId, LiveCity> = {
   budapest: {
     id: "budapest", en: "budapest", tripCost: 0, lang: null, name: "Budapest", inName: "in Budapest", country: "Hungary", iso: "348", abbr: "BP", lon: 19.04, lat: 47.5,
     pricePerM2: 4291, buyCost: 0.04,
-    cost: { rent: 564, bills: 60, food: 250, transport: 23, health: 0, fun: 120, flights: 0, other: 137 },
+    cost: hufCosts({ rent: 220_000, bills: BASKET.bills, food: BASKET.food, transport: BUDAPEST_PASS, health: 0, fun: BASKET.fun, flights: 0, other: BASKET.other }),
     devSalary: { junior: 21500, mid: 33800, senior: 46000 }, otherFactor: 1,
     childBenefit: 0, childBenefitLabel: "Family tax allowance (included in net)",
     quality: { democracy: 6.58, gpiRank: 15, efEpi: 585, electricity: 0.114, liveability: "36." },
@@ -377,6 +385,45 @@ export const PLI_CATS = ["food", "fun", "other"] as const;
 }
 export const PLI_SRC = `Eurostat price level ${PLI_YEAR}, national: Budapest × country ÷ Hungary`;
 
+/** Sourced housing facts (src/data/facts/housing.json) replace the built-in rent, flat price and transfer tax. */
+const RENT_BASE_M2 = 45; // same as engine BASE_M2: city rent refers to a 45 m² flat
+for (const c of Object.values(LIVE_CITIES)) {
+  const rent = fact<{ perM2?: number; perFlat?: number; currency: string; fxPerEur?: number }>(`rent:${c.id}`);
+  if (rent) {
+    const v = rent.value, fx = v.currency === "HUF" ? FX_EUR_HUF : v.fxPerEur ?? 1;
+    c.cost.rent = Math.round((v.perM2 !== undefined ? v.perM2 * RENT_BASE_M2 : v.perFlat!) / fx);
+  }
+  const price = fact<{ perM2: number }>(`price:${c.id}`);
+  if (price) c.pricePerM2 = price.value.perM2;
+  const tt = fact<{ rate: number }>(`transfer-tax:${c.country}`);
+  if (tt) c.buyCost = tt.value.rate;
+}
+
+/** Quality-of-life indexes for the four main cities come from the database (index:*). */
+for (const id of ["budapest", "vienna", "munich", "amsterdam"] as const) {
+  const q = LIVE_CITIES[id].quality;
+  const v = (k: string) => fact<Record<string, number | null>>(`index:${k}`)?.value[id];
+  if (q) Object.assign(q, { democracy: v("democracy") ?? q.democracy, gpiRank: v("peace") ?? q.gpiRank, efEpi: v("english") ?? null, electricity: v("electricity") ?? null });
+}
+
+/** Sourced living costs (src/data/facts/living.json): utilities, transport, health insurance, child benefit. */
+{
+  const bp = LIVE_CITIES.budapest;
+  const tpli = fact<{ pli: Record<string, number> }>("transport-pli")!.value.pli;
+  for (const c of Object.values(LIVE_CITIES)) {
+    if (c === bp) continue;
+    const util = fact<{ monthly2025: number }>(`utilities:${c.country}`);
+    if (util) c.cost.bills = Math.round(util.value.monthly2025);
+    const geo = PLI[c.iso]?.country;
+    if (geo && tpli[geo] && tpli.HU) c.cost.transport = Math.round((bp.cost.transport * tpli[geo]) / tpli.HU);
+    const health = fact<{ monthly: number }>(`health:${c.country}`);
+    if (health) c.cost.health = health.value.monthly;
+    const cb = fact<{ monthly: number }>(`child-benefit:${c.country}`);
+    c.childBenefit = cb ? cb.value.monthly : 0;
+    c.childBenefitLabel = cb ? `Child benefit (${cb.source.publisher})` : "No sourced child benefit";
+  }
+}
+
 /** Data tier: exact engine + verified costs / source-checked / approximate / demo */
 export type Tier = "precise" | "verified" | "approx" | "mock";
 export const tierOf = (id: LiveCityId): Tier => {
@@ -386,13 +433,18 @@ export const tierOf = (id: LiveCityId): Tier => {
 export const TIER_LABEL: Record<Tier, string> = { precise: "Verified data", verified: "Source-checked", approx: "Approximate data", mock: "Demo data" };
 export const TIER_GRADE: Record<Tier, Grade> = { precise: "A", verified: "B", approx: "D", mock: "D" };
 
-export const ALL_LIVE = Object.keys(LIVE_CITIES) as LiveCityId[];
+/**
+ * Cities shown in the app: only those whose rent has a source (rent:<city> in the database) and that are not
+ * demo cities. The others stay in the data so they can be restored once sourced (docs/SOURCING.md).
+ */
+export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => LIVE_CITIES[id].mock || !fact(`rent:${id}`)));
+export const ALL_LIVE = (Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !HIDDEN.has(id));
 export const ABROAD = ALL_LIVE.filter((id) => id !== "budapest");
 /** real (non-demo) cities abroad: Europe */
 export const EUROPE_ABROAD = ABROAD.filter((id) => !LIVE_CITIES[id].mock);
 /** alphabetical, for pickers */
 export const ABROAD_SORTED = [...ABROAD].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
-export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string" && s in LIVE_CITIES;
+export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string" && s in LIVE_CITIES && !HIDDEN.has(s as LiveCityId);
 
 export const COST_CATS: { id: CostCat; label: string; src: string; grade: Grade }[] = [
   { id: "rent", label: "Housing", src: "Rent: 1-bedroom average scaled per m² (Eurostat, Pararius, KSH); owned: 4.5% mortgage interest + 1% upkeep", grade: "B" },

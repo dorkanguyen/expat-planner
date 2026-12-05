@@ -47,3 +47,43 @@ export const PLI: Record<string, { food: number; fun: number; other: number; cou
   "807": { food: 74.8, fun: 50.2, other: 49.7, country: "MK" },
   "008": { food: 103.8, fun: 58.9, other: 65.7, country: "AL" },
 };
+
+/**
+ * Average gross annual wage, EUR: Eurostat earn_nt_net, "gross earning" of a single person
+ * without children at 100% of the average wage (P1_NCH_AW100), updated 10 Nov 2026.
+ * 2025, except CH, NO, IS (2023, the latest published). UK: no data.
+ * Keyed by the world-atlas numeric ISO code used in cities.ts.
+ */
+export const AVG_WAGE_URL = "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table";
+export const AVG_WAGE: Record<string, { eur: number; year: number }> = {
+  "348": { eur: 23206, year: 2025 }, // HU
+  "040": { eur: 62628, year: 2025 }, // AT
+  "276": { eur: 58008, year: 2025 }, // DE
+  "528": { eur: 60636, year: 2025 }, // NL
+  "056": { eur: 59544, year: 2025 }, // BE
+  "100": { eur: 18622, year: 2025 }, // BG
+  "191": { eur: 24612, year: 2025 }, // HR
+  "196": { eur: 34692, year: 2025 }, // CY
+  "203": { eur: 26773, year: 2025 }, // CZ
+  "208": { eur: 71610, year: 2025 }, // DK
+  "233": { eur: 29364, year: 2025 }, // EE
+  "246": { eur: 54528, year: 2025 }, // FI
+  "250": { eur: 44400, year: 2025 }, // FR
+  "300": { eur: 29652, year: 2025 }, // EL
+  "372": { eur: 61716, year: 2025 }, // IE
+  "380": { eur: 40056, year: 2025 }, // IT
+  "428": { eur: 26208, year: 2025 }, // LV
+  "440": { eur: 31380, year: 2025 }, // LT
+  "442": { eur: 83760, year: 2025 }, // LU
+  "470": { eur: 32868, year: 2025 }, // MT
+  "616": { eur: 26628, year: 2025 }, // PL
+  "620": { eur: 27768, year: 2025 }, // PT
+  "642": { eur: 23722, year: 2025 }, // RO
+  "703": { eur: 24240, year: 2025 }, // SK
+  "705": { eur: 38964, year: 2025 }, // SI
+  "724": { eur: 35076, year: 2025 }, // ES
+  "752": { eur: 50560, year: 2025 }, // SE
+  "756": { eur: 100189, year: 2023 }, // CH
+  "578": { eur: 63688, year: 2023 }, // NO
+  "352": { eur: 75236, year: 2023 }, // IS
+};

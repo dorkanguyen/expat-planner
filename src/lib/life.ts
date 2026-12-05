@@ -1,9 +1,9 @@
 import {
-  Briefcase, Building2, Coffee, Coins, KeyRound, Languages, PartyPopper, PiggyBank, Plane, Ruler, ShoppingBasket, Smile,
-  Sun, Timer, TrainFront, TrendingUp, type LucideIcon,
+  Briefcase, Building2, Coins, KeyRound, Languages, PartyPopper, PiggyBank, Plane, Ruler, ShoppingBasket, Smile,
+  TrainFront, TrendingUp, type LucideIcon,
 } from "lucide-react";
 import { ALL_LIVE, LIVE_CITIES, type LiveCityId } from "./data/cities";
-import { HAPPINESS, SUN, coffeePrice, distanceKm, tripCostKm } from "./data/fun";
+import { HAPPINESS, distanceKm } from "./data/fun";
 import { BASE_M2, MONTHS, type SimResult } from "./sim/engine";
 import type { Profile } from "./sim/profile";
 import { eur, num, plainEur } from "./ui/format";
@@ -28,7 +28,6 @@ export interface Dim {
 }
 
 const LEVEL_SCORE = { none: 0, basic: 0.5, good: 1 } as const;
-const flightHours = (km: number) => (km < 50 ? 0 : km / 750 + 0.75);
 
 export function buildDims(r: SimResult, p: Profile): Dim[] {
   const home = r.home;
@@ -37,8 +36,6 @@ export function buildDims(r: SimResult, p: Profile): Dim[] {
   return [
     { id: "gross", group: "Work", label: "Gross salary", icon: Briefcase, get: (id) => c(id).grossAnnual, fmt: (v) => `${eur(v)}/yr`, unit: 6000, better: "high",
       note: (h, d) => `${(d / h).toFixed(1)}× your current gross (${c(destOf(r, p)).grossSource})` },
-    { id: "coffeework", group: "Work", label: "Work time for one coffee", icon: Timer, get: (id) => (coffeePrice(id) / (c(id).month1.net / 160)) * 60, fmt: (v) => `${v.toFixed(1)} min`, unit: 1, better: "low",
-      note: () => "Cappuccino price ÷ net hourly pay (160 h/month)" },
     { id: "pay", group: "Money", label: "Take-home pay", icon: Coins, get: (id) => c(id).month1.net, fmt: (v) => `${eur(v)}/mo`, unit: 300, better: "high" },
     { id: "save", group: "Money", label: "Left over each month", icon: PiggyBank, get: (id) => c(id).month1.savings, fmt: (v) => `${plainEur(v)}/mo`, unit: 100, better: "high" },
     { id: "wealth", group: "Money", label: "Wealth after 5 years", icon: TrendingUp, get: (id) => c(id).wealth[MONTHS], fmt: plainEur, unit: 5000, better: "high" },
@@ -47,15 +44,11 @@ export function buildDims(r: SimResult, p: Profile): Dim[] {
       note: (h, d) => (d < h ? `Your ${Math.round(h)} m² shrinks to ${Math.round(d)} m² for the same money` : `Your ${Math.round(h)} m² grows to ${Math.round(d)} m² for the same money`) },
     { id: "flat", group: "Home", label: "Flat you could buy in 5 years", icon: Building2, get: (id) => r.m2[id][MONTHS], fmt: (v) => `${Math.max(0, Math.round(v))} m²`, unit: 5, better: "high" },
     { id: "food", group: "Everyday", label: "Groceries", icon: ShoppingBasket, get: (id) => c(id).month1.costs.food, fmt: (v) => `${eur(v)}/mo`, unit: 40, better: "low" },
-    { id: "coffee", group: "Everyday", label: "A cappuccino", icon: Coffee, get: (id) => coffeePrice(id), fmt: (v) => `€${v.toFixed(2)}`, unit: 0.5, better: "low",
-      note: (_h, d) => `Your monthly savings there = ${num(Math.max(0, c(destOf(r, p)).month1.savings) / d)} coffees` },
     { id: "transport", group: "Everyday", label: "Getting around", icon: TrainFront, get: (id) => c(id).month1.costs.transport, fmt: (v) => `${eur(v)}/mo`, unit: 10, better: "low" },
     { id: "fun", group: "Everyday", label: "Going out", icon: PartyPopper, get: (id) => c(id).month1.costs.fun, fmt: (v) => `${eur(v)}/mo`, unit: 30, better: "low" },
     { id: "happy", group: "Wellbeing", label: "Happiness", icon: Smile, get: (id) => HAPPINESS[LIVE_CITIES[id].iso] ?? null, fmt: (v) => `${v.toFixed(1)}/10`, unit: 1, better: "high",
       note: () => "National life evaluation, World Happiness Report 2026" },
-    { id: "sun", group: "Wellbeing", label: "Sunshine", icon: Sun, get: (id) => SUN[id], fmt: (v) => `${num(v)} h/yr`, unit: 250, better: "high",
-      note: (h, d) => `${d >= h ? "+" : "−"}${Math.round(Math.abs(d - h) / 8)} full sunny days a year` },
-    { id: "trip", group: "Wellbeing", label: "Trip back home", icon: Plane, get: (id) => distanceKm(home, id), fmt: (v) => (v < 50 ? "you are home" : `${flightHours(v).toFixed(1)} h · €${tripCostKm(v)}`), unit: 400, better: "low",
+    { id: "trip", group: "Wellbeing", label: "Trip back home", icon: Plane, get: (id) => distanceKm(home, id), fmt: (v) => (v < 50 ? "you are home" : `${num(v)} km`), unit: 400, better: "low",
       note: (_h, d) => (d < 50 ? "" : `${num(d)} km as the crow flies`) },
     { id: "lang", group: "Work", label: "Work language", icon: Languages, get: (id) => { const l = LIVE_CITIES[id].lang; return l ? LEVEL_SCORE[p[l]] : 1; }, fmt: (v) => (v >= 1 ? "you’re fluent" : v >= 0.5 ? "basic, need to improve" : "you don’t speak it"), unit: 0.25, better: "high",
       note: () => { const l = LIVE_CITIES[destOf(r, p)].lang; return l ? `At work: ${l === "german" ? "German" : "English"}` : "At work: the local language"; } },
@@ -76,11 +69,11 @@ export function score(d: Dim, id: LiveCityId): number | null {
 
 /** Default importance of each dimension (relative; shown to the user as % of the total). */
 export const DEFAULT_WEIGHTS: Record<string, number> = {
-  gross: 4, coffeework: 2, lang: 6,
+  gross: 4, lang: 6,
   pay: 8, save: 8, wealth: 8,
   rent: 7, space: 6, flat: 4,
-  food: 5, coffee: 2, transport: 3, fun: 4,
-  happy: 12, sun: 7, trip: 8,
+  food: 5, transport: 3, fun: 4,
+  happy: 12, trip: 8,
 };
 export const weightOf = (p: Profile, id: string) => p.weights[id] ?? DEFAULT_WEIGHTS[id] ?? 0;
 

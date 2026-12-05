@@ -1,0 +1,1006 @@
+{
+ "about": "Living costs, transport, health insurance, child benefit, scenario parameters. See docs/SOURCING.md.",
+ "facts": [
+  {
+   "id": "utilities:Albania",
+   "claim": "Average household spending on electricity, gas and other fuels in Albania: €210 per person a year (2024), about €18 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 210,
+    "year": 2024,
+    "uprate2025": 1.023,
+    "monthly2025": 17.9
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, AL, 2024: 210",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Austria",
+   "claim": "Average household spending on electricity, gas and other fuels in Austria: €1180 per person a year (2022), about €113 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1180,
+    "year": 2022,
+    "uprate2025": 1.1481,
+    "monthly2025": 112.9
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, AT, 2022: 1180",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Belgium",
+   "claim": "Average household spending on electricity, gas and other fuels in Belgium: €1730 per person a year (2022), about €158 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1730,
+    "year": 2022,
+    "uprate2025": 1.099,
+    "monthly2025": 158.44
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, BE, 2022: 1730",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Bulgaria",
+   "claim": "Average household spending on electricity, gas and other fuels in Bulgaria: €470 per person a year (2022), about €45 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 470,
+    "year": 2022,
+    "uprate2025": 1.1532,
+    "monthly2025": 45.17
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, BG, 2022: 470",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Cyprus",
+   "claim": "Average household spending on electricity, gas and other fuels in Cyprus: €750 per person a year (2022), about €67 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 750,
+    "year": 2022,
+    "uprate2025": 1.0714,
+    "monthly2025": 66.96
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, CY, 2022: 750",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Czechia",
+   "claim": "Average household spending on electricity, gas and other fuels in Czechia: €730 per person a year (2022), about €72 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 730,
+    "year": 2022,
+    "uprate2025": 1.1767,
+    "monthly2025": 71.58
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, CZ, 2022: 730",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Germany",
+   "claim": "Average household spending on electricity, gas and other fuels in Germany: €1110 per person a year (2022), about €103 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1110,
+    "year": 2022,
+    "uprate2025": 1.1115,
+    "monthly2025": 102.81
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, DE, 2022: 1110",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Denmark",
+   "claim": "Average household spending on electricity, gas and other fuels in Denmark: €1730 per person a year (2022), about €154 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1730,
+    "year": 2022,
+    "uprate2025": 1.0663,
+    "monthly2025": 153.72
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, DK, 2022: 1730",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Estonia",
+   "claim": "Average household spending on electricity, gas and other fuels in Estonia: €960 per person a year (2022), about €95 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 960,
+    "year": 2022,
+    "uprate2025": 1.1857,
+    "monthly2025": 94.85
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, EE, 2022: 960",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Greece",
+   "claim": "Average household spending on electricity, gas and other fuels in Greece: €630 per person a year (2023), about €56 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 630,
+    "year": 2023,
+    "uprate2025": 1.0599,
+    "monthly2025": 55.64
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, EL, 2023: 630",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Spain",
+   "claim": "Average household spending on electricity, gas and other fuels in Spain: €690 per person a year (2022), about €63 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 690,
+    "year": 2022,
+    "uprate2025": 1.0927,
+    "monthly2025": 62.83
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, ES, 2022: 690",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Finland",
+   "claim": "Average household spending on electricity, gas and other fuels in Finland: €1230 per person a year (2024), about €104 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1230,
+    "year": 2024,
+    "uprate2025": 1.018,
+    "monthly2025": 104.35
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, FI, 2024: 1230",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:France",
+   "claim": "Average household spending on electricity, gas and other fuels in France: €910 per person a year (2022), about €83 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 910,
+    "year": 2022,
+    "uprate2025": 1.091,
+    "monthly2025": 82.74
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, FR, 2022: 910",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Croatia",
+   "claim": "Average household spending on electricity, gas and other fuels in Croatia: €710 per person a year (2023), about €64 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 710,
+    "year": 2023,
+    "uprate2025": 1.0858,
+    "monthly2025": 64.24
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, HR, 2023: 710",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Ireland",
+   "claim": "Average household spending on electricity, gas and other fuels in Ireland: €1390 per person a year (2023), about €120 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1390,
+    "year": 2023,
+    "uprate2025": 1.0343,
+    "monthly2025": 119.8
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, IE, 2023: 1390",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Iceland",
+   "claim": "Average household spending on electricity, gas and other fuels in Iceland: €840 per person a year (2025), about €70 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 840,
+    "year": 2025,
+    "uprate2025": 1.0,
+    "monthly2025": 70.0
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, IS, 2025: 840",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Italy",
+   "claim": "Average household spending on electricity, gas and other fuels in Italy: €1110 per person a year (2022), about €101 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1110,
+    "year": 2022,
+    "uprate2025": 1.0889,
+    "monthly2025": 100.72
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, IT, 2022: 1110",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Lithuania",
+   "claim": "Average household spending on electricity, gas and other fuels in Lithuania: €590 per person a year (2023), about €51 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 590,
+    "year": 2023,
+    "uprate2025": 1.0433,
+    "monthly2025": 51.3
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LT, 2023: 590",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Luxembourg",
+   "claim": "Average household spending on electricity, gas and other fuels in Luxembourg: €930 per person a year (2024), about €79 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 930,
+    "year": 2024,
+    "uprate2025": 1.025,
+    "monthly2025": 79.44
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LU, 2024: 930",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Latvia",
+   "claim": "Average household spending on electricity, gas and other fuels in Latvia: €800 per person a year (2022), about €76 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 800,
+    "year": 2022,
+    "uprate2025": 1.1472,
+    "monthly2025": 76.48
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LV, 2022: 800",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:North Macedonia",
+   "claim": "Average household spending on electricity, gas and other fuels in North Macedonia: €260 per person a year (2023), about €24 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 260,
+    "year": 2023,
+    "uprate2025": 1.0868,
+    "monthly2025": 23.55
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, MK, 2023: 260",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Malta",
+   "claim": "Average household spending on electricity, gas and other fuels in Malta: €310 per person a year (2023), about €27 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 310,
+    "year": 2023,
+    "uprate2025": 1.0486,
+    "monthly2025": 27.09
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, MT, 2023: 310",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Netherlands",
+   "claim": "Average household spending on electricity, gas and other fuels in Netherlands: €730 per person a year (2022), about €67 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 730,
+    "year": 2022,
+    "uprate2025": 1.1065,
+    "monthly2025": 67.31
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, NL, 2022: 730",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Norway",
+   "claim": "Average household spending on electricity, gas and other fuels in Norway: €1250 per person a year (2021), about €124 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1250,
+    "year": 2021,
+    "uprate2025": 1.1874,
+    "monthly2025": 123.69
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, NO, 2021: 1250",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Poland",
+   "claim": "Average household spending on electricity, gas and other fuels in Poland: €870 per person a year (2023), about €78 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 870,
+    "year": 2023,
+    "uprate2025": 1.0712,
+    "monthly2025": 77.66
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, PL, 2023: 870",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Portugal",
+   "claim": "Average household spending on electricity, gas and other fuels in Portugal: €470 per person a year (2022), about €43 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 470,
+    "year": 2022,
+    "uprate2025": 1.1052,
+    "monthly2025": 43.29
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, PT, 2022: 470",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Romania",
+   "claim": "Average household spending on electricity, gas and other fuels in Romania: €310 per person a year (2022), about €32 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 310,
+    "year": 2022,
+    "uprate2025": 1.2395,
+    "monthly2025": 32.02
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, RO, 2022: 310",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Serbia",
+   "claim": "Average household spending on electricity, gas and other fuels in Serbia: €420 per person a year (2023), about €38 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 420,
+    "year": 2023,
+    "uprate2025": 1.091,
+    "monthly2025": 38.18
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, RS, 2023: 420",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Sweden",
+   "claim": "Average household spending on electricity, gas and other fuels in Sweden: €1490 per person a year (2022), about €138 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 1490,
+    "year": 2022,
+    "uprate2025": 1.1083,
+    "monthly2025": 137.61
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SE, 2022: 1490",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Slovenia",
+   "claim": "Average household spending on electricity, gas and other fuels in Slovenia: €830 per person a year (2022), about €78 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 830,
+    "year": 2022,
+    "uprate2025": 1.1208,
+    "monthly2025": 77.52
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SI, 2022: 830",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "utilities:Slovakia",
+   "claim": "Average household spending on electricity, gas and other fuels in Slovakia: €990 per person a year (2024), about €86 a month in 2025 prices.",
+   "value": {
+    "perCapitaYear": 990,
+    "year": 2024,
+    "uprate2025": 1.042,
+    "monthly2025": 85.96
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
+   },
+   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SK, 2024: 990",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "basket:Hungary",
+   "claim": "Average spending per person in Hungary (2022, uprated to 2025 with HICP): groceries, leisure (recreation + restaurants), other (clothing, furnishings, communication, miscellaneous), energy.",
+   "value": {
+    "currency": "HUF",
+    "monthly2025": {
+     "food": 60003,
+     "fun": 60298,
+     "other": 71324,
+     "bills": 13598
+    },
+    "annual2022": {
+     "food": 568450,
+     "fun": 571240,
+     "other": 675700,
+     "bills": 128820
+    },
+    "uprate2025": 1.2667
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
+    "publisher": "Eurostat",
+    "title": "nama_10_co3_p3 (CP_NAC_HAB), Hungary, 2022"
+   },
+   "quote": "HU 2022, HUF per capita: CP01 568450; CP09 254690; CP11 316550; CP03 102730; CP05 169590; CP08 77100; CP12 326280; CP045 128820",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "1 December 2026"
+  },
+  {
+   "id": "transport:Budapest",
+   "claim": "Monthly Budapest public transport pass (Havi Budapest-bérlet): 8,950 Ft.",
+   "value": {
+    "monthly": 8950,
+    "currency": "HUF"
+   },
+   "source": {
+    "url": "https://bkk.hu/jegyek-es-berletek/arak/",
+    "publisher": "BKK (Budapesti Közlekedési Központ)",
+    "title": "Jegyek és bérletek – árak"
+   },
+   "quote": "Havi Budapest-bérlet 8 950 Ft",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "transport-pli",
+   "claim": "Eurostat price level of passenger transport services by country (2025, EU27 = 100).",
+   "value": {
+    "pli": {
+     "EU27_2020": 100.0,
+     "EA21": 102.8,
+     "EA20": 104.1,
+     "EA19": 104.2,
+     "BE": 121.0,
+     "BG": 55.6,
+     "CZ": 77.6,
+     "DK": 158.5,
+     "DE": 117.0,
+     "EE": 98.4,
+     "IE": 115.3,
+     "EL": 98.8,
+     "ES": 82.5,
+     "FR": 112.8,
+     "HR": 84.5,
+     "IT": 84.0,
+     "CY": 97.7,
+     "LV": 72.9,
+     "LT": 81.8,
+     "LU": 98.9,
+     "HU": 60.5,
+     "MT": 105.1,
+     "NL": 122.5,
+     "AT": 124.7,
+     "PL": 69.2,
+     "PT": 80.0,
+     "RO": 75.7,
+     "SI": 100.3,
+     "SK": 93.7,
+     "FI": 147.3,
+     "SE": 144.8,
+     "IS": 177.1,
+     "NO": 167.4,
+     "CH": 147.1,
+     "CPC1": 72.4,
+     "BA": 91.5,
+     "ME": 71.8,
+     "MK": 55.0,
+     "AL": 60.8,
+     "RS": 80.3,
+     "TR": 68.3
+    },
+    "year": 2025
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table",
+    "publisher": "Eurostat",
+    "title": "prc_ppp_ind_1, A010703 passenger transport services"
+   },
+   "quote": "PLI_EU27_2020, A010703, 2025: HU 60.5, AT 124.7, DE 117.0, NL 122.5",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "9 July 2026"
+  },
+  {
+   "id": "health:Netherlands",
+   "claim": "Average Dutch basic health insurance premium in 2026: €1,884 a year, €157 a month.",
+   "value": {
+    "monthly": 157
+   },
+   "source": {
+    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering",
+    "publisher": "Rijksoverheid (Government of the Netherlands)",
+    "title": "Premie zorgverzekering"
+   },
+   "quote": "De gemiddelde premie die mensen aan hun zorgverzekeraar moeten betalen in 2026 is € 1.884. Dit is gemiddeld € 157 per maand.",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "child-benefit:Austria",
+   "claim": "Austria per child (age 3+): Familienbeihilfe €148 + Kinderabsetzbetrag €70.90 a month.",
+   "value": {
+    "monthly": 218.9
+   },
+   "source": {
+    "url": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/familienbeihilfe/Seite.080714.html",
+    "publisher": "oesterreich.gv.at",
+    "title": "Höhe der Familienbeihilfe"
+   },
+   "quote": "148 Euro (ab 3 Jahren) … Der Kinderabsetzbetrag … beträgt 70,90 Euro",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "child-benefit:Germany",
+   "claim": "German Kindergeld 2026: €259 per child a month.",
+   "value": {
+    "monthly": 259
+   },
+   "source": {
+    "url": "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/kindergeld",
+    "publisher": "Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend",
+    "title": "Kindergeld"
+   },
+   "quote": "monatlich 259 Euro pro Kind",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "child-benefit:Netherlands",
+   "claim": "Dutch kinderbijslag from July 2026, child aged 0–5: €298.40 a quarter (≈ €99.47 a month).",
+   "value": {
+    "monthly": 99.47
+   },
+   "source": {
+    "url": "https://inburgering.org/nl/guides/kinderbijslag-child-benefit-netherlands",
+    "publisher": "Inburgering.org (SVB amounts; svb.nl refuses automated readers)",
+    "title": "Kinderbijslag (child benefit) Netherlands"
+   },
+   "quote": "vanaf juli 2026 … €298,40 per kwartaal voor kinderen van 0 tot 5 jaar",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "scenarios",
+   "claim": "Scenario parameters from 10 years of data (2016–2025): realistic = average, optimistic/pessimistic = average ± one standard deviation in the direction that helps/hurts a move abroad.",
+   "value": {
+    "P": {
+     "wageGrowthHu": [
+      0.058576137962691864,
+      0.10344995345072872,
+      0.14832376893876556
+     ],
+     "wageGrowthAbroad": [
+      0.052972179616025974,
+      0.033453965380879816,
+      0.013935751145733654
+     ],
+     "fxDrift": [
+      0.06017362596285121,
+      0.025812125884492564,
+      -0.008549374193866085
+     ],
+     "rentGrowthAbroad": [
+      0.010752640184507717,
+      0.0188,
+      0.026847359815492286
+     ],
+     "inflationAbroad": [
+      0.0029445451566473616,
+      0.0293,
+      0.05565545484335264
+     ],
+     "inflationHuEur": [
+      0.09375008950435884,
+      0.03249968389701759,
+      -0.028750721710323668
+     ],
+     "returnRate": [
+      0.02203518499893617,
+      0.019808333333333334,
+      0.0003081483343971639
+     ]
+    },
+    "huRentGrowth": 0.0754,
+    "order": [
+     "opt",
+     "real",
+     "pess"
+    ]
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table",
+    "publisher": "Eurostat (HICP, nama_10_fte) and ECB (EXR, MIR)",
+    "title": "HICP annual rates, average full-time salaries, EUR/HUF reference rates, household deposit rates"
+   },
+   "quote": "HU HICP 2016–2025: 0.4 … 4.4; EU27 HICP: 0.2 … 2.5; HU CP041: 5.2 … 9.8; EU27 CP041: 1.1 … 3.1; EUR/HUF 310.00 (2015) … 397.77 (2025); ECB MIR household deposits ≤1y (euro area), last 12 months average",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "index:happiness",
+   "claim": "National life evaluation (0–10), World Happiness Report 2026, average 2023–2025, by country.",
+   "value": {
+    "byIso": {
+     "348": 5.937,
+     "040": 6.845,
+     "276": 6.882,
+     "528": 7.223,
+     "056": 6.926,
+     "100": 5.703,
+     "191": 6.009,
+     "196": 6.126,
+     "203": 6.821,
+     "208": 7.539,
+     "233": 6.41,
+     "246": 7.764,
+     "250": 6.586,
+     "300": 5.697,
+     "372": 6.928,
+     "380": 6.574,
+     "428": 6.365,
+     "440": 6.704,
+     "442": 7.063,
+     "470": 6.436,
+     "616": 6.768,
+     "620": 6.029,
+     "642": 6.629,
+     "703": 6.255,
+     "705": 6.868,
+     "724": 6.54,
+     "752": 7.255,
+     "826": 6.694,
+     "756": 7.018,
+     "578": 7.242,
+     "352": 7.54,
+     "688": 6.691,
+     "070": 6.381,
+     "499": 6.139,
+     "807": 5.719,
+     "008": 5.662,
+     "XK": 6.91,
+     "498": 5.851,
+     "804": 4.658,
+     "840": 6.816,
+     "124": 6.741,
+     "484": 6.972,
+     "076": 6.634,
+     "032": 6.43,
+     "170": 6.04,
+     "152": 6.302,
+     "784": 6.821,
+     "376": 7.187,
+     "792": 5.3,
+     "710": 5.009,
+     "404": 4.674,
+     "566": 4.788,
+     "818": 3.862,
+     "504": 4.646,
+     "356": 4.536,
+     "702": 6.585,
+     "344": 5.569,
+     "156": 6.074,
+     "392": 6.13,
+     "410": 6.04,
+     "764": 6.296,
+     "704": 6.428,
+     "458": 6.005,
+     "036": 6.916,
+     "554": 6.995
+    }
+   },
+   "source": {
+    "url": "https://worldhappiness.report",
+    "publisher": "World Happiness Report (via Happier Lives Institute summary)",
+    "title": "World Happiness Report 2026"
+   },
+   "quote": "(not re-checked in this session; values carried over from the app)",
+   "checked": "2026-12-05",
+   "status": "unverified"
+  },
+  {
+   "id": "index:democracy",
+   "claim": "EIU Democracy Index 2025 score (0–10), by country of the four main cities.",
+   "value": {
+    "budapest": 6.58,
+    "vienna": 8.42,
+    "munich": 8.73,
+    "amsterdam": 8.93
+   },
+   "source": {
+    "url": "https://www.eiu.com",
+    "publisher": "Economist Intelligence Unit",
+    "title": "Democracy Index 2025"
+   },
+   "quote": "(not re-checked in this session; values carried over from the app)",
+   "checked": "2026-12-05",
+   "status": "unverified"
+  },
+  {
+   "id": "index:peace",
+   "claim": "Global Peace Index 2026 rank (lower is more peaceful).",
+   "value": {
+    "budapest": 15,
+    "vienna": 6,
+    "munich": 28,
+    "amsterdam": 17
+   },
+   "source": {
+    "url": "https://www.visionofhumanity.org",
+    "publisher": "Institute for Economics & Peace",
+    "title": "Global Peace Index 2026"
+   },
+   "quote": "(not re-checked in this session; values carried over from the app)",
+   "checked": "2026-12-05",
+   "status": "unverified"
+  },
+  {
+   "id": "index:english",
+   "claim": "EF English Proficiency Index 2025 score.",
+   "value": {
+    "budapest": 585,
+    "vienna": 600,
+    "munich": 598,
+    "amsterdam": 636
+   },
+   "source": {
+    "url": "https://www.ef.com/wwen/epi/",
+    "publisher": "EF Education First",
+    "title": "EF EPI 2025"
+   },
+   "quote": "(not re-checked in this session; values carried over from the app)",
+   "checked": "2026-12-05",
+   "status": "unverified"
+  },
+  {
+   "id": "index:electricity",
+   "claim": "Household electricity price, €/kWh, 2026 H1.",
+   "value": {
+    "budapest": 0.114,
+    "vienna": 0.326,
+    "munich": 0.362,
+    "amsterdam": null
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
+    "publisher": "Eurostat",
+    "title": "nrg_pc_204 – Electricity prices for household consumers"
+   },
+   "quote": "(not re-checked in this session; values carried over from the app)",
+   "checked": "2026-12-05",
+   "status": "unverified"
+  },
+  {
+   "id": "one-off:moving",
+   "claim": "A road move within Europe from Hungary costs about EUR 2,500 to 6,500 for a 2–3 bedroom home; the lower end is used for a small flat.",
+   "value": {
+    "amount": 2500,
+    "range": [
+     2500,
+     6500
+    ]
+   },
+   "source": {
+    "url": "https://moveabroadindex.pages.dev/moving-costs-from-hungary/",
+    "publisher": "Move Abroad Index (removal price guide, not an official statistic)",
+    "title": "Moving costs from Hungary"
+   },
+   "quote": "EUR 2,500 to 6,500 – 2 to 3 bed, within Europe",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "trip-home",
+   "claim": "Return flights within Europe in summer 2026 averaged about €228.50 per person (€914 for a family of four, from Amsterdam to ten European cities).",
+   "value": {
+    "perPersonReturn": 228.5
+   },
+   "source": {
+    "url": "https://nltimes.nl/2026/05/22/european-flight-costs-13-year-trains-remain-cheaper-many-routes",
+    "publisher": "NL Times (Raisin study)",
+    "title": "European flight costs up 13% in a year, trains remain cheaper on many routes"
+   },
+   "quote": "On average, flight prices (excluding baggage) increased by 13.1%, rising from 808 euros in 2025 to 914 euros in 2026.",
+   "checked": "2026-12-05",
+   "status": "unverified",
+   "sourceUpdated": "22 May 2026"
+  }
+ ]
+}

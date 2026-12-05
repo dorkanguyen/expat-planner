@@ -10,7 +10,7 @@ import { GradeBadge } from "@/components/Badge";
 import { ScenarioSwitch } from "@/components/ScenarioSwitch";
 import { CitySelect, TileHead } from "@/components/ui";
 import { LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
-import { MONTHS } from "@/lib/sim/engine";
+import { depositMonths, MONTHS } from "@/lib/sim/engine";
 import { eur, m2, ratio, signedEur } from "@/lib/ui/format";
 
 export function CityView() {
@@ -85,7 +85,7 @@ export function CityView() {
           <TileHead title="Every item in the calculation" />
           <p className="-mt-1 mb-3 text-[12px] text-dim">Everything is ticked by default. Each item shows its source and A–D data grade.</p>
           <ItemChecklist cityId={id} />
-          {c.deposit > 0 && <p className="mt-3 border-t border-edge-2 pt-3 text-[12px] text-dim">Deposit: about {eur(c.deposit)} (3 months’ rent). You get it back, so it doesn’t reduce wealth, but you need the cash to start.</p>}
+          {c.deposit > 0 && <p className="mt-3 border-t border-edge-2 pt-3 text-[12px] text-dim">Deposit: up to {eur(c.deposit)} ({depositMonths(id)} months’ rent, the legal maximum). You get it back, so it doesn’t reduce wealth, but you need the cash to start.</p>}
         </section>
       </div>
     </div>

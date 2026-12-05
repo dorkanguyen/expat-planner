@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
-import { simulate } from "../engine";
+import { grossFor, mortgageRate, SCENARIOS, simulate, upkeepMonthly } from "../engine";
+import { AVG_WAGE } from "../../data/eurostat";
 import { DEFAULT_PROFILE, EXAMPLES, parseProfileFallback } from "../profile";
-import { ABROAD, LIVE_CITIES, findCity } from "../../data/cities";
+import { ABROAD, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, findCity } from "../../data/cities";
 
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
@@ -67,8 +68,17 @@ describe("NL 2026", () => {
 
 describe("simulation", () => {
   const r = simulate(DEFAULT_PROFILE);
-  it("the demo junior in Vienna is still behind after 1 year", () => {
-    expect(r.cities.vienna.wealth[12]).toBeLessThan(r.cities.budapest.wealth[12]);
+  it("moving is counted (unverified source); language course, job-search gap and double rent are not", () => {
+    const ids = r.cities.vienna.oneOffs.map((o) => o.id);
+    expect(ids).toContain("move");
+    for (const x of ["lang", "gap", "double"]) expect(ids).not.toContain(x);
+  });
+  it("non-developer pay abroad is the Eurostat average, independent of the forint rate", () => {
+    const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: HU_AVG_GROSS_HUF };
+    const s = SCENARIOS.real.salaryFactor;
+    expect(within(grossFor("vienna", avg, SCENARIOS.real).gross, AVG_WAGE["040"].eur * s, 0.001)).toBe(true);
+    const double = { ...avg, huGrossMonthly: HU_AVG_GROSS_HUF * 2 };
+    expect(within(grossFor("vienna", double, SCENARIOS.real).gross, AVG_WAGE["040"].eur * 2 * s, 0.001)).toBe(true);
   });
   it("Vienna overtakes Budapest within 2 years", () => {
     expect(r.breakEven.vienna).not.toBeNull();
@@ -116,7 +126,7 @@ describe("fallback profile parser", () => {
   });
   it("English salary in euros becomes HUF monthly", () => {
     const p = parseProfileFallback("I'm a 30-year-old teacher earning €3,000 gross a month, I live in Budapest and want to move to Lisbon");
-    expect(p.huGrossMonthly).toBe(3000 * 390);
+    expect(p.huGrossMonthly).toBe(3000 * FX_EUR_HUF);
     expect(p.occupationLabel).toBe("teacher");
     expect(p.targetCity).toBe("lisbon");
   });
@@ -132,7 +142,7 @@ describe("fallback profile parser", () => {
 describe("all European cities", () => {
   it("gives finite results with realistic net pay for every city", () => {
     const r = simulate({ ...DEFAULT_PROFILE, offers: {}, level: "mid" });
-    expect(ABROAD.length).toBeGreaterThanOrEqual(35);
+    expect(ABROAD.length).toBeGreaterThanOrEqual(20); // only cities with a sourced rent are shown
     for (const id of ABROAD) {
       const c = r.cities[id];
       expect(Number.isFinite(c.wealth[60]), id).toBe(true);
@@ -173,7 +183,7 @@ describe("any home city, average defaults", () => {
   it("defaults to an average Budapest employee (KSH average wage)", () => {
     const r = simulate(DEFAULT_PROFILE);
     expect(r.home).toBe("budapest");
-    expect(within(r.cities.budapest.grossAnnual, (760_000 * 12) / 390, 0.001)).toBe(true);
+    expect(within(r.cities.budapest.grossAnnual, (760_000 * 12) / FX_EUR_HUF, 0.001)).toBe(true);
     expect(r.diff.budapest).toBeUndefined();
     expect(r.diff.vienna).toBeDefined();
   });
@@ -193,13 +203,13 @@ describe("any home city, average defaults", () => {
   it("owning: mortgage interest + upkeep, and a one-off purchase cost", () => {
     const r = simulate({ ...DEFAULT_PROFILE, housing: "own", flatM2: 50 });
     const price = LIVE_CITIES.vienna.pricePerM2 * 50;
-    const exp = (price * 0.8 * 0.045) / 12 + (price * 0.01) / 12;
+    const exp = (price * 0.8 * mortgageRate("vienna")) / 12 + upkeepMonthly("vienna", price);
     expect(within(r.cities.vienna.month1.costs.rent, exp, 0.01)).toBe(true);
     expect(r.cities.vienna.oneOffs.some((o) => o.id === "buy")).toBe(true);
     expect(r.cities.vienna.deposit).toBe(0);
   });
   it("own spending carries over as the same lifestyle at local prices", () => {
-    const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * 390 } });
+    const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * FX_EUR_HUF } });
     expect(within(r.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
     const ratio = LIVE_CITIES.zurich.cost.food / LIVE_CITIES.budapest.cost.food;
     expect(within(r.cities.zurich.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
@@ -210,7 +220,7 @@ describe("household: partner and children", () => {
   it("a working partner adds their own net pay, taxed separately", () => {
     const solo = simulate(DEFAULT_PROFILE);
     const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerHufGross: 600_000 });
-    const partnerNetHu = huNetMonthly(600_000, { age: 35, children: 0, isMother: false, reliefs: true }).net / 390;
+    const partnerNetHu = huNetMonthly(600_000, { age: 35, children: 0, isMother: false, reliefs: true }).net / FX_EUR_HUF;
     const extra = duo.cities.budapest.month1.net - solo.cities.budapest.month1.net;
     expect(within(extra, partnerNetHu, 0.01)).toBe(true);
     // abroad the partner earns local pay levels too
@@ -226,7 +236,7 @@ describe("household: partner and children", () => {
     const kids = simulate({ ...DEFAULT_PROFILE, children: 2 });
     const solo = simulate(DEFAULT_PROFILE);
     expect(within(kids.cities.vienna.month1.costs.fun, solo.cities.vienna.month1.costs.fun * 1.6, 0.001)).toBe(true);
-    const own = simulate({ ...DEFAULT_PROFILE, children: 2, spend: { food: 400 * 390 } });
+    const own = simulate({ ...DEFAULT_PROFILE, children: 2, spend: { food: 400 * FX_EUR_HUF } });
     expect(within(own.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
   });
   it("the sentence parser spots a partner", () => {

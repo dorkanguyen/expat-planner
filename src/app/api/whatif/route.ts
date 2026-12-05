@@ -3,7 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { AI_MODEL, getClient } from "@/lib/ai/client";
 import { whatIfFallback, type WhatIfChange } from "@/lib/ai/whatif";
 import type { Profile } from "@/lib/sim/profile";
-import { ALL_LIVE, CITY_ID_LIST, type LiveCityId } from "@/lib/data/cities";
+import { ALL_LIVE, CITY_ID_LIST, FX_EUR_HUF, type LiveCityId } from "@/lib/data/cities";
 
 const Change = z.object({
   age: z.number().nullable(),
@@ -23,7 +23,7 @@ const Change = z.object({
 
 const SYSTEM = `You are the "what if" interpreter of an expat planner. Turn the user's question into changes to the simulation parameters.
 Fill only the fields that follow from the question; everything else is null and the lists are empty. You do not calculate; the engine does.
-The user may write in English or Hungarian. Money in the profile is stored in HUF (1 EUR = 390 HUF).
+The user may write in English or Hungarian. Money in the profile is stored in HUF (1 EUR = ${FX_EUR_HUF} HUF).
 Examples: "what if I wait until I'm 26?" → age: 26. "what if I buy the flat?" → housing: own. "with a 70 m² flat?" → flatM2: 70. "I don't go home" → turnOff: [cost_flights].
 "Munich with 60k?" → offerCity: munich, offerAnnualGrossEur: 60000, switchCity: munich. "worst case?" → scenario: pess.
 Cities (id): ${CITY_ID_LIST}.

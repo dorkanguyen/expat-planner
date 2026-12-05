@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  ArrowDownUp, Check, ChevronDown, Coffee, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Sun, Wallet,
+  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Wallet,
   HeartPulse, type LucideIcon,
 } from "lucide-react";
 import { useApp } from "./AppState";
@@ -142,17 +142,15 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
 
 /* ───────────── Lenses: icons on the map ───────────── */
 
-export type LensId = "money" | "life" | "happy" | "save" | "flat" | "sun" | "coffee" | "far";
+export type LensId = "money" | "life" | "happy" | "save" | "flat" | "far";
 export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string }
 
 export const LENSES: Lens[] = [
   { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference" },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 16 dimensions, your weights (Life swap tab)" },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 dimensions, your weights (Life swap tab)" },
   { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10" },
   { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle" },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)" },
-  { id: "sun", label: "Sunshine", q: "Where would you get the most sun?", icon: Sun, color: "#c8ff2e", src: "Annual sunshine hours, rounded climate normals" },
-  { id: "coffee", label: "Coffee", q: "How many coffees would your monthly savings buy?", icon: Coffee, color: "#c8ff2e", src: "Monthly savings ÷ estimated cappuccino price (from price level)" },
   { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city" },
 ];
 

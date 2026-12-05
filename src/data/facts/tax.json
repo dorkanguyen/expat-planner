@@ -1,0 +1,3978 @@
+{
+ "about": "Tax and employee social contributions by country: Eurostat (EU/EFTA), OECD Taxing Wages (other OECD countries), PwC Worldwide Tax Summaries (the rest). Amounts in local currency; fxPerEur converts. See docs/SOURCING.md.",
+ "facts": [
+  {
+   "id": "tax:Hungary",
+   "claim": "Income tax and employee social contributions in Hungary for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "348",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      11603.0,
+      1740.45,
+      2146.56
+     ],
+     [
+      15548.02,
+      2332.2,
+      2876.38
+     ],
+     [
+      18564.8,
+      2784.72,
+      3434.49
+     ],
+     [
+      23206.0,
+      3480.9,
+      4293.11
+     ],
+     [
+      29007.5,
+      4351.13,
+      5366.39
+     ],
+     [
+      38754.03,
+      5813.1,
+      7169.49
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Hungary, 2025, single person without children earning 100% of the average earning: gross earning 23,206.00, taxes 3,480.90, social security 4,293.11, net earning 15,431.99 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Austria",
+   "claim": "Income tax and employee social contributions in Austria for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "040",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      31314.0,
+      1031.33,
+      5003.08
+     ],
+     [
+      41960.76,
+      3720.13,
+      7522.37
+     ],
+     [
+      50102.4,
+      5524.47,
+      8981.93
+     ],
+     [
+      62628.0,
+      9053.66,
+      11227.41
+     ],
+     [
+      78285.0,
+      13563.05,
+      14034.26
+     ],
+     [
+      104588.76,
+      22554.05,
+      16188.21
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Austria, 2025, single person without children earning 100% of the average earning: gross earning 62,628.00, taxes 9,053.66, social security 11,227.41, net earning 42,346.93 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Germany",
+   "claim": "Income tax and employee social contributions in Germany for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "276",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      29004.0,
+      2118.74,
+      6250.36
+     ],
+     [
+      38865.36,
+      4236.94,
+      8375.49
+     ],
+     [
+      46406.4,
+      6004.18,
+      10000.58
+     ],
+     [
+      58008.0,
+      8972.5,
+      12500.72
+     ],
+     [
+      72510.0,
+      13372.31,
+      14929.49
+     ],
+     [
+      96873.36,
+      22739.51,
+      17483.03
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Germany, 2025, single person without children earning 100% of the average earning: gross earning 58,008.00, taxes 8,972.50, social security 12,500.72, net earning 36,534.77 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Netherlands",
+   "claim": "Income tax and employee social contributions in Netherlands for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "528",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      30318.0,
+      520.56,
+      4468.42
+     ],
+     [
+      40626.12,
+      1619.04,
+      7878.64
+     ],
+     [
+      48508.8,
+      4529.55,
+      8836.87
+     ],
+     [
+      60636.0,
+      9126.83,
+      10715.73
+     ],
+     [
+      75795.0,
+      14873.43,
+      13064.31
+     ],
+     [
+      101262.12,
+      26563.59,
+      16068.33
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Netherlands, 2025, single person without children earning 100% of the average earning: gross earning 60,636.00, taxes 9,126.83, social security 10,715.73, net earning 40,793.43 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Belgium",
+   "claim": "Income tax and employee social contributions in Belgium for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "056",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      29772.0,
+      2802.16,
+      646.25
+     ],
+     [
+      39894.48,
+      6827.43,
+      4264.68
+     ],
+     [
+      47635.2,
+      9880.27,
+      6537.18
+     ],
+     [
+      59544.0,
+      14802.92,
+      8326.64
+     ],
+     [
+      74430.0,
+      21428.15,
+      10440.42
+     ],
+     [
+      99438.48,
+      32914.33,
+      13740.47
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Belgium, 2025, single person without children earning 100% of the average earning: gross earning 59,544.00, taxes 14,802.92, social security 8,326.64, net earning 36,414.44 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Bulgaria",
+   "claim": "Income tax and employee social contributions in Bulgaria for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "100",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      9310.77,
+      802.77,
+      1283.02
+     ],
+     [
+      12476.43,
+      1075.72,
+      1719.25
+     ],
+     [
+      14897.23,
+      1284.44,
+      2052.84
+     ],
+     [
+      18621.54,
+      1605.55,
+      2566.05
+     ],
+     [
+      23276.92,
+      2006.94,
+      3207.56
+     ],
+     [
+      31097.97,
+      2760.61,
+      3491.85
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Bulgaria, 2025, single person without children earning 100% of the average earning: gross earning 18,621.54, taxes 1,605.55, social security 2,566.05, net earning 14,449.94 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Croatia",
+   "claim": "Income tax and employee social contributions in Croatia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "191",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      12306.0,
+      647.77,
+      2214.15
+     ],
+     [
+      16490.04,
+      1342.22,
+      3298.01
+     ],
+     [
+      19689.6,
+      1915.58,
+      3937.92
+     ],
+     [
+      24612.0,
+      2797.67,
+      4922.4
+     ],
+     [
+      30765.0,
+      3900.29,
+      6153.0
+     ],
+     [
+      41102.04,
+      5752.69,
+      8220.41
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Croatia, 2025, single person without children earning 100% of the average earning: gross earning 24,612.00, taxes 2,797.67, social security 4,922.40, net earning 16,891.93 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Cyprus",
+   "claim": "Income tax and employee social contributions in Cyprus for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "196",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      17346.0,
+      0.0,
+      1986.12
+     ],
+     [
+      23243.64,
+      216.45,
+      2661.4
+     ],
+     [
+      27753.6,
+      1015.16,
+      3177.79
+     ],
+     [
+      34692.0,
+      2379.94,
+      3972.23
+     ],
+     [
+      43365.0,
+      4404.91,
+      4965.29
+     ],
+     [
+      57935.64,
+      8275.6,
+      6633.63
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Cyprus, 2025, single person without children earning 100% of the average earning: gross earning 34,692.00, taxes 2,379.94, social security 3,972.23, net earning 28,339.82 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Czechia",
+   "claim": "Income tax and employee social contributions in Czechia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "203",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      13386.75,
+      758.82,
+      1552.86
+     ],
+     [
+      17938.24,
+      1441.55,
+      2080.84
+     ],
+     [
+      21418.79,
+      1963.63,
+      2484.58
+     ],
+     [
+      26773.49,
+      2766.83,
+      3105.73
+     ],
+     [
+      33466.87,
+      3770.84,
+      3882.16
+     ],
+     [
+      44711.73,
+      5457.57,
+      5186.56
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Czechia, 2025, single person without children earning 100% of the average earning: gross earning 26,773.49, taxes 2,766.83, social security 3,105.73, net earning 20,900.93 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Denmark",
+   "claim": "Income tax and employee social contributions in Denmark for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "208",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      35805.13,
+      11471.12,
+      159.18
+     ],
+     [
+      47978.87,
+      16275.84,
+      159.18
+     ],
+     [
+      57288.21,
+      19976.05,
+      159.18
+     ],
+     [
+      71610.26,
+      26021.45,
+      159.18
+     ],
+     [
+      89512.82,
+      33738.92,
+      159.18
+     ],
+     [
+      119589.13,
+      50777.03,
+      159.18
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Denmark, 2025, single person without children earning 100% of the average earning: gross earning 71,610.26, taxes 26,021.45, social security 159.18, net earning 45,429.63 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Estonia",
+   "claim": "Income tax and employee social contributions in Estonia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "233",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      14682.0,
+      1496.88,
+      234.91
+     ],
+     [
+      19673.88,
+      3375.56,
+      314.78
+     ],
+     [
+      23491.2,
+      4812.19,
+      375.86
+     ],
+     [
+      29364.0,
+      6356.72,
+      469.82
+     ],
+     [
+      36705.0,
+      7945.9,
+      587.28
+     ],
+     [
+      49037.88,
+      10615.72,
+      784.61
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Estonia, 2025, single person without children earning 100% of the average earning: gross earning 29,364.00, taxes 6,356.72, social security 469.82, net earning 22,537.46 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Finland",
+   "claim": "Income tax and employee social contributions in Finland for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "246",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      27264.0,
+      2173.57,
+      2339.25
+     ],
+     [
+      36533.76,
+      4983.18,
+      3134.6
+     ],
+     [
+      43622.4,
+      7669.29,
+      3742.8
+     ],
+     [
+      54528.0,
+      12159.85,
+      4678.5
+     ],
+     [
+      68160.0,
+      18127.87,
+      5848.13
+     ],
+     [
+      91061.76,
+      28343.19,
+      7813.1
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Finland, 2025, single person without children earning 100% of the average earning: gross earning 54,528.00, taxes 12,159.85, social security 4,678.50, net earning 37,689.65 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:France",
+   "claim": "Income tax and employee social contributions in France for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "250",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      22200.0,
+      2115.72,
+      2541.9
+     ],
+     [
+      29748.0,
+      3345.55,
+      3406.15
+     ],
+     [
+      35520.0,
+      4651.86,
+      4067.04
+     ],
+     [
+      44400.0,
+      6970.16,
+      5083.8
+     ],
+     [
+      55500.0,
+      10451.25,
+      6254.79
+     ],
+     [
+      74148.0,
+      16315.66,
+      8168.07
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "France, 2025, single person without children earning 100% of the average earning: gross earning 44,400.00, taxes 6,970.16, social security 5,083.80, net earning 32,346.04 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Greece",
+   "claim": "Income tax and employee social contributions in Greece for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "300",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      14826.0,
+      765.5,
+      1982.24
+     ],
+     [
+      19866.84,
+      1813.55,
+      2656.2
+     ],
+     [
+      23721.6,
+      2648.01,
+      3171.58
+     ],
+     [
+      29652.0,
+      4189.26,
+      3964.47
+     ],
+     [
+      37065.0,
+      6284.58,
+      4955.59
+     ],
+     [
+      49518.84,
+      10616.16,
+      6620.67
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Greece, 2025, single person without children earning 100% of the average earning: gross earning 29,652.00, taxes 4,189.26, social security 3,964.47, net earning 21,498.27 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Ireland",
+   "claim": "Income tax and employee social contributions in Ireland for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "372",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      30858.0,
+      1643.33,
+      1265.18
+     ],
+     [
+      41349.72,
+      4056.43,
+      1695.34
+     ],
+     [
+      49372.8,
+      6976.29,
+      2024.28
+     ],
+     [
+      61716.0,
+      12283.87,
+      2530.36
+     ],
+     [
+      77145.0,
+      19273.39,
+      3162.95
+     ],
+     [
+      103065.72,
+      31715.34,
+      4225.69
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Ireland, 2025, single person without children earning 100% of the average earning: gross earning 61,716.00, taxes 12,283.87, social security 2,530.36, net earning 47,026.77 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Italy",
+   "claim": "Income tax and employee social contributions in Italy for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "380",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      20028.0,
+      1669.16,
+      1900.66
+     ],
+     [
+      26837.52,
+      2757.53,
+      2546.88
+     ],
+     [
+      32044.8,
+      4629.28,
+      3041.05
+     ],
+     [
+      40056.0,
+      8634.91,
+      3801.31
+     ],
+     [
+      50070.0,
+      13364.07,
+      4751.64
+     ],
+     [
+      66893.52,
+      20397.62,
+      6462.65
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Italy, 2025, single person without children earning 100% of the average earning: gross earning 40,056.00, taxes 8,634.91, social security 3,801.31, net earning 27,787.67 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Latvia",
+   "claim": "Income tax and employee social contributions in Latvia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "428",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      13104.0,
+      1430.06,
+      1375.92
+     ],
+     [
+      17559.36,
+      2446.88,
+      1843.73
+     ],
+     [
+      20966.4,
+      3224.46,
+      2201.47
+     ],
+     [
+      26208.0,
+      4420.72,
+      2751.84
+     ],
+     [
+      32760.0,
+      5916.05,
+      3439.8
+     ],
+     [
+      43767.36,
+      8428.21,
+      4595.57
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Latvia, 2025, single person without children earning 100% of the average earning: gross earning 26,208.00, taxes 4,420.72, social security 2,751.84, net earning 19,035.44 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Lithuania",
+   "claim": "Income tax and employee social contributions in Lithuania for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "440",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      15690.0,
+      1662.13,
+      3059.55
+     ],
+     [
+      21024.6,
+      3251.84,
+      4099.8
+     ],
+     [
+      25104.0,
+      4467.5,
+      4895.28
+     ],
+     [
+      31380.0,
+      6168.34,
+      6119.1
+     ],
+     [
+      39225.0,
+      7845.0,
+      7648.88
+     ],
+     [
+      52404.6,
+      10480.92,
+      10218.9
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Lithuania, 2025, single person without children earning 100% of the average earning: gross earning 31,380.00, taxes 6,168.34, social security 6,119.10, net earning 19,092.56 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Luxembourg",
+   "claim": "Income tax and employee social contributions in Luxembourg for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "442",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      41880.0,
+      2584.65,
+      5100.5
+     ],
+     [
+      56119.2,
+      6962.06,
+      6873.28
+     ],
+     [
+      67008.0,
+      11093.85,
+      8228.94
+     ],
+     [
+      83760.0,
+      17568.87,
+      10314.56
+     ],
+     [
+      104700.0,
+      25351.51,
+      12921.59
+     ],
+     [
+      139879.2,
+      38476.67,
+      17301.4
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Luxembourg, 2025, single person without children earning 100% of the average earning: gross earning 83,760.00, taxes 17,568.87, social security 10,314.56, net earning 55,876.57 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Malta",
+   "claim": "Income tax and employee social contributions in Malta for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "470",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      16434.0,
+      613.5,
+      1643.4
+     ],
+     [
+      22021.56,
+      2010.39,
+      2202.16
+     ],
+     [
+      26294.4,
+      3078.6,
+      2629.44
+     ],
+     [
+      32868.0,
+      4757.0,
+      2838.14
+     ],
+     [
+      41085.0,
+      6811.25,
+      2838.14
+     ],
+     [
+      54889.56,
+      10262.39,
+      2838.14
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Malta, 2025, single person without children earning 100% of the average earning: gross earning 32,868.00, taxes 4,757.00, social security 2,838.14, net earning 25,272.86 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Poland",
+   "claim": "Income tax and employee social contributions in Poland for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "616",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      13314.15,
+      1478.62,
+      1825.37
+     ],
+     [
+      17840.96,
+      2298.91,
+      2446.0
+     ],
+     [
+      21302.64,
+      2926.2,
+      2920.59
+     ],
+     [
+      26628.3,
+      3891.26,
+      3650.74
+     ],
+     [
+      33285.37,
+      5097.58,
+      4563.42
+     ],
+     [
+      44469.26,
+      8996.41,
+      6096.74
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Poland, 2025, single person without children earning 100% of the average earning: gross earning 26,628.30, taxes 3,891.26, social security 3,650.74, net earning 19,086.30 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Portugal",
+   "claim": "Income tax and employee social contributions in Portugal for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "620",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      13884.0,
+      0.0,
+      1527.24
+     ],
+     [
+      18604.56,
+      1006.71,
+      2046.5
+     ],
+     [
+      22214.4,
+      1797.89,
+      2443.58
+     ],
+     [
+      27768.0,
+      3264.47,
+      3054.48
+     ],
+     [
+      34710.0,
+      5600.46,
+      3818.1
+     ],
+     [
+      46372.56,
+      9447.74,
+      5100.98
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Portugal, 2025, single person without children earning 100% of the average earning: gross earning 27,768.00, taxes 3,264.47, social security 3,054.48, net earning 21,449.05 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Romania",
+   "claim": "Income tax and employee social contributions in Romania for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "642",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      11861.02,
+      668.22,
+      4151.36
+     ],
+     [
+      15893.76,
+      1033.09,
+      5562.82
+     ],
+     [
+      18977.63,
+      1233.55,
+      6642.17
+     ],
+     [
+      23722.04,
+      1541.93,
+      8302.71
+     ],
+     [
+      29652.55,
+      1927.42,
+      10378.39
+     ],
+     [
+      39615.8,
+      2575.03,
+      13865.53
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Romania, 2025, single person without children earning 100% of the average earning: gross earning 23,722.04, taxes 1,541.93, social security 8,302.71, net earning 13,877.39 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Slovakia",
+   "claim": "Income tax and employee social contributions in Slovakia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "703",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      12120.0,
+      901.0,
+      1624.08
+     ],
+     [
+      16240.8,
+      1579.04,
+      2176.27
+     ],
+     [
+      19392.0,
+      2097.54,
+      2598.53
+     ],
+     [
+      24240.0,
+      2895.23,
+      3248.16
+     ],
+     [
+      30300.0,
+      3930.98,
+      4060.2
+     ],
+     [
+      40480.8,
+      6024.92,
+      5424.43
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Slovakia, 2025, single person without children earning 100% of the average earning: gross earning 24,240.00, taxes 2,895.23, social security 3,248.16, net earning 18,096.61 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Slovenia",
+   "claim": "Income tax and employee social contributions in Slovenia for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "705",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      19482.0,
+      1517.08,
+      4844.65
+     ],
+     [
+      26105.88,
+      2850.07,
+      6341.65
+     ],
+     [
+      31171.2,
+      3869.42,
+      7486.41
+     ],
+     [
+      38964.0,
+      5437.64,
+      9247.58
+     ],
+     [
+      48705.0,
+      7741.41,
+      11449.05
+     ],
+     [
+      65069.88,
+      11921.33,
+      15147.51
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Slovenia, 2025, single person without children earning 100% of the average earning: gross earning 38,964.00, taxes 5,437.64, social security 9,247.58, net earning 24,278.77 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Spain",
+   "claim": "Income tax and employee social contributions in Spain for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "724",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      17538.0,
+      472.04,
+      1113.66
+     ],
+     [
+      23500.92,
+      2800.15,
+      1492.31
+     ],
+     [
+      28060.8,
+      3981.56,
+      1781.86
+     ],
+     [
+      35076.0,
+      5807.95,
+      2227.33
+     ],
+     [
+      43845.0,
+      8393.28,
+      2784.16
+     ],
+     [
+      58576.92,
+      13346.2,
+      3719.63
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Spain, 2025, single person without children earning 100% of the average earning: gross earning 35,076.00, taxes 5,807.95, social security 2,227.33, net earning 27,040.72 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Sweden",
+   "claim": "Income tax and employee social contributions in Sweden for a single person without children, at 50–167% of the average wage (2025).",
+   "value": {
+    "iso": "752",
+    "year": 2025,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      25279.99,
+      2707.54,
+      1771.14
+     ],
+     [
+      33875.19,
+      4369.5,
+      2367.55
+     ],
+     [
+      40447.99,
+      5635.62,
+      2828.41
+     ],
+     [
+      50559.99,
+      8068.16,
+      3542.29
+     ],
+     [
+      63199.99,
+      12655.29,
+      4111.58
+     ],
+     [
+      84435.18,
+      23844.76,
+      4111.58
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Sweden, 2025, single person without children earning 100% of the average earning: gross earning 50,559.99, taxes 8,068.16, social security 3,542.29, net earning 38,949.55 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Switzerland",
+   "claim": "Income tax and employee social contributions in Switzerland for a single person without children, at 50–167% of the average wage (2023).",
+   "value": {
+    "iso": "756",
+    "year": 2023,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      50094.58,
+      3305.56,
+      3206.05
+     ],
+     [
+      67126.73,
+      5776.27,
+      4296.11
+     ],
+     [
+      80151.33,
+      7953.57,
+      5129.69
+     ],
+     [
+      100189.15,
+      11716.97,
+      6412.1
+     ],
+     [
+      125236.45,
+      17167.1,
+      8015.14
+     ],
+     [
+      167315.89,
+      27845.68,
+      10545.25
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Switzerland, 2023, single person without children earning 100% of the average earning: gross earning 100,189.15, taxes 11,716.97, social security 6,412.10, net earning 82,060.07 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Norway",
+   "claim": "Income tax and employee social contributions in Norway for a single person without children, at 50–167% of the average wage (2023).",
+   "value": {
+    "iso": "578",
+    "year": 2023,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      31844.13,
+      3878.23,
+      2515.69
+     ],
+     [
+      42671.14,
+      6693.25,
+      3371.02
+     ],
+     [
+      50950.62,
+      8845.91,
+      4025.1
+     ],
+     [
+      63688.27,
+      12861.8,
+      5031.37
+     ],
+     [
+      79610.34,
+      18514.13,
+      6289.22
+     ],
+     [
+      106359.41,
+      28767.18,
+      8402.39
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Norway, 2023, single person without children earning 100% of the average earning: gross earning 63,688.27, taxes 12,861.80, social security 5,031.37, net earning 45,795.10 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:Iceland",
+   "claim": "Income tax and employee social contributions in Iceland for a single person without children, at 50–167% of the average wage (2023).",
+   "value": {
+    "iso": "352",
+    "year": 2023,
+    "pctOfAverage": [
+     50,
+     67,
+     80,
+     100,
+     125,
+     167
+    ],
+    "points": [
+     [
+      37618.19,
+      6899.79,
+      92.19
+     ],
+     [
+      50408.37,
+      11559.51,
+      92.19
+     ],
+     [
+      60189.1,
+      15122.82,
+      92.19
+     ],
+     [
+      75236.37,
+      20604.84,
+      92.19
+     ],
+     [
+      94045.46,
+      27457.37,
+      92.19
+     ],
+     [
+      125644.74,
+      41293.69,
+      92.19
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "kind": "points",
+    "currency": "EUR",
+    "fxPerEur": 1
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table",
+    "publisher": "Eurostat",
+    "title": "Annual net earnings (earn_nt_net)"
+   },
+   "quote": "Iceland, 2023, single person without children earning 100% of the average earning: gross earning 75,236.37, taxes 20,604.84, social security 92.19, net earning 54,539.33 (EUR).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "10 November 2026"
+  },
+  {
+   "id": "tax:United Kingdom",
+   "claim": "Income tax (central, state and local) and employee social contributions in United Kingdom for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "826",
+    "year": 2025,
+    "currency": "GBP",
+    "fxPerEur": 0.856792,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      37508.33,
+      4987.67,
+      1995.07
+     ],
+     [
+      55982.59,
+      9825.03,
+      3130.25
+     ],
+     [
+      93490.92,
+      24828.37,
+      3880.42
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "United Kingdom, 2025, single person no children at 100% of average wage: gross earnings 55,983, central income tax 9,825, state and local taxes 0, employee social security 3,130, take-home pay 43,027 (GBP).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:USA",
+   "claim": "Income tax (central, state and local) and employee social contributions in USA for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "840",
+    "year": 2025,
+    "currency": "USD",
+    "fxPerEur": 1.129983,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      49258.46,
+      6797.3,
+      3768.27
+     ],
+     [
+      73520.08,
+      12251.6,
+      5624.29
+     ],
+     [
+      122778.54,
+      26437.72,
+      9392.56
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "USA, 2025, single person no children at 100% of average wage: gross earnings 73,520, central income tax 7,623, state and local taxes 4,628, employee social security 5,624, take-home pay 55,644 (USD).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Canada",
+   "claim": "Income tax (central, state and local) and employee social contributions in Canada for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "124",
+    "year": 2025,
+    "currency": "CAD",
+    "fxPerEur": 1.578726,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      61908.55,
+      8612.43,
+      5090.61
+     ],
+     [
+      92400.83,
+      17405.09,
+      6257.58
+     ],
+     [
+      154309.38,
+      41795.44,
+      6257.58
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "Canada, 2025, single person no children at 100% of average wage: gross earnings 92,401, central income tax 12,085, state and local taxes 5,320, employee social security 6,258, take-home pay 68,738 (CAD).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Japan",
+   "claim": "Income tax (central, state and local) and employee social contributions in Japan for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "392",
+    "year": 2025,
+    "currency": "JPY",
+    "fxPerEur": 169.043451,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      3821035.79,
+      223900.0,
+      561692.26
+     ],
+     [
+      5703038.49,
+      453200.0,
+      838346.66
+     ],
+     [
+      9524074.28,
+      1329400.0,
+      1242286.12
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "Japan, 2025, single person no children at 100% of average wage: gross earnings 5,703,038, central income tax 166,300, state and local taxes 286,900, employee social security 838,347, take-home pay 4,411,492 (JPY).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:South Korea",
+   "claim": "Income tax (central, state and local) and employee social contributions in South Korea for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "410",
+    "year": 2025,
+    "currency": "KRW",
+    "fxPerEur": 1605.452275,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      38022363.68,
+      1473100.64,
+      3575652.55
+     ],
+     [
+      56749796.54,
+      4046709.46,
+      5336794.85
+     ],
+     [
+      94772160.22,
+      11792013.73,
+      8033500.19
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "South Korea, 2025, single person no children at 100% of average wage: gross earnings 56,749,797, central income tax 3,678,827, state and local taxes 367,883, employee social security 5,336,795, take-home pay 47,366,292 (KRW).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Australia",
+   "claim": "Income tax (central, state and local) and employee social contributions in Australia for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "036",
+    "year": 2025,
+    "currency": "AUD",
+    "fxPerEur": 1.75176,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      72811.58,
+      14087.71,
+      0.0
+     ],
+     [
+      108674.0,
+      25563.68,
+      0.0
+     ],
+     [
+      181485.58,
+      52117.38,
+      0.0
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "Australia, 2025, single person no children at 100% of average wage: gross earnings 108,674, central income tax 25,564, state and local taxes 0, employee social security 0, take-home pay 83,110 (AUD).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:New Zealand",
+   "claim": "Income tax (central, state and local) and employee social contributions in New Zealand for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "554",
+    "year": 2025,
+    "currency": "NZD",
+    "fxPerEur": 1.942172,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      55658.91,
+      8398.17,
+      0.0
+     ],
+     [
+      83073.0,
+      17291.59,
+      0.0
+     ],
+     [
+      138731.91,
+      35659.03,
+      0.0
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "New Zealand, 2025, single person no children at 100% of average wage: gross earnings 83,073, central income tax 17,292, state and local taxes 0, employee social security 0, take-home pay 65,781 (NZD).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Chile",
+   "claim": "Income tax (central, state and local) and employee social contributions in Chile for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "152",
+    "year": 2025,
+    "currency": "CLP",
+    "fxPerEur": 1074.986241,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      9515240.84,
+      -0.0,
+      666066.86
+     ],
+     [
+      14201852.0,
+      15833.39,
+      994129.64
+     ],
+     [
+      23717092.84,
+      325078.72,
+      1660196.5
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ],
+    "simplified": "OECD data covers incomes up to 1.67× the average wage (about EUR 22,000 a year); above that the figure is extended from the last two points."
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "Chile, 2025, single person no children at 100% of average wage: gross earnings 14,201,852, central income tax 15,833, state and local taxes 0, employee social security 994,130, take-home pay 13,191,889 (CLP).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Israel",
+   "claim": "Income tax (central, state and local) and employee social contributions in Israel for a single person without children, at 67%, 100% and 167% of the average wage (2025).",
+   "value": {
+    "kind": "points",
+    "iso": "376",
+    "year": 2025,
+    "currency": "ILS",
+    "fxPerEur": 3.892726,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "pctOfAverage": [
+     67,
+     100,
+     167
+    ],
+    "points": [
+     [
+      140522.7,
+      10962.54,
+      9970.76
+     ],
+     [
+      209735.37,
+      26557.97,
+      18393.94
+     ],
+     [
+      350258.08,
+      73359.13,
+      35495.55
+     ]
+    ],
+    "columns": [
+     "gross",
+     "tax",
+     "social"
+    ]
+   },
+   "source": {
+    "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS",
+    "publisher": "OECD",
+    "title": "Taxing Wages – OECD member country tables (DF_TW_COU)"
+   },
+   "quote": "Israel, 2025, single person no children at 100% of average wage: gross earnings 209,735, central income tax 26,558, state and local taxes 0, employee social security 18,394, take-home pay 164,783 (ILS).",
+   "checked": "2026-12-05",
+   "status": "verified"
+  },
+  {
+   "id": "tax:Serbia",
+   "claim": "Employment income tax and employee social contributions in Serbia (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "688",
+    "year": 2026,
+    "currency": "RSD",
+    "fxPerEur": 117.490449,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.199
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 410652,
+     "brackets": [
+      [
+       null,
+       0.1
+      ]
+     ]
+    },
+    "simplified": "Supplementary annual tax (above 3× the average annual salary) and the contribution cap are not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/serbia/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Serbia – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Employment income remains subject to PIT at a 10% flat rate after deducting the RSD 34,221 non-taxable salary cap … For the employee: Pension and disability insurance: 14%. Health insurance: 5.15%. Unemployment insurance: 0.75%.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "07 August 2026"
+  },
+  {
+   "id": "tax:Bosnia and Herzegovina",
+   "claim": "Employment income tax and employee social contributions in Bosnia and Herzegovina (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "070",
+    "year": 2026,
+    "currency": "BAM",
+    "fxPerEur": 1.961571,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.31
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 3600,
+     "brackets": [
+      [
+       null,
+       0.1
+      ]
+     ]
+    },
+    "simplified": "Federation of BiH rules (Sarajevo)."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/bosnia-and-herzegovina/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Bosnia and Herzegovina – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "The PIT rate in the Federation of Bosnia and Herzegovina is a flat rate of 10%. … Contribution for pension and invalid insurance 17.0; health insurance 12.5; unemployment insurance 1.5 (employee %). Personal allowance 300 BAM monthly.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "23 September 2026"
+  },
+  {
+   "id": "tax:Montenegro",
+   "claim": "Employment income tax and employee social contributions in Montenegro (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "499",
+    "year": 2026,
+    "currency": "EUR",
+    "fxPerEur": 1.0,
+    "fxSource": null,
+    "rules": {
+     "ssc": [
+      [
+       75453,
+       0.105
+      ],
+      [
+       null,
+       0.005
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       8400,
+       0
+      ],
+      [
+       12000,
+       0.09
+      ],
+      [
+       null,
+       0.15
+      ]
+     ],
+     "surcharge": 0.15
+    },
+    "simplified": "Podgorica surtax 15% of the tax; pension contribution capped at EUR 75,453."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/montenegro/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Montenegro – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Salaries up to 700 euros (EUR) (gross) are subject to 0% tax. Salaries between EUR 700.01 and EUR 1,000 (gross) are subject to 9% tax. Salaries exceeding EUR 1,000 (gross) are subject to 15% tax. … A surtax rate of 13% applies in all municipalities, except Podgorica and Cetinje, where the rate is 15%.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "07 August 2026"
+  },
+  {
+   "id": "tax:North Macedonia",
+   "claim": "Employment income tax and employee social contributions in North Macedonia (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "807",
+    "year": 2026,
+    "currency": "MKD",
+    "fxPerEur": 61.759191,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.28
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 123240,
+     "brackets": [
+      [
+       null,
+       0.1
+      ]
+     ]
+    },
+    "simplified": "Contribution base limits (50% and 16× the average salary) are not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/north-macedonia/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "North Macedonia – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "A 10% flat tax rate is applicable on individual's income from work … Pension and disability insurance: 18.8%. Health insurance: 7.5%. Employment insurance: 1.2%. Additional health insurance: 0.5%. … annual personal tax exemption … MKD 123,240",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "23 July 2026"
+  },
+  {
+   "id": "tax:Albania",
+   "claim": "Employment income tax and employee social contributions in Albania (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "008",
+    "year": 2026,
+    "currency": "ALL",
+    "fxPerEur": 98.086303,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.112
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       360000,
+       0
+      ],
+      [
+       2400000,
+       0.13
+      ],
+      [
+       null,
+       0.23
+      ]
+     ]
+    },
+    "simplified": "Uses the monthly withholding table for salaries above ALL 60,000 (first ALL 30,000 a month tax-free)."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/albania/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Albania – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Monthly personal income from employment 60,001 and above: taxable income 30,001–200,000 at 13% of the amount exceeding ALL 30,000; above 200,000: ALL 22,100 + 23% … Employees pay social security contributions at the rate of 11.2%.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "22 July 2026"
+  },
+  {
+   "id": "tax:Kosovo",
+   "claim": "Employment income tax and employee social contributions in Kosovo (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "XK",
+    "year": 2026,
+    "currency": "EUR",
+    "fxPerEur": 1.0,
+    "fxSource": null,
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.05
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       3000,
+       0
+      ],
+      [
+       5400,
+       0.08
+      ],
+      [
+       null,
+       0.1
+      ]
+     ]
+    },
+    "simplified": ""
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/kosovo/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Kosovo – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "0% for salaries up to and including 3,000.00 euros (EUR)/year. 8% for salaries between EUR 3,000.01 and EUR 5,400.00/year. 10% for salaries of EUR 5,400.01/year and above. … 5% represents the employee’s share",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "07 August 2026"
+  },
+  {
+   "id": "tax:Moldova",
+   "claim": "Employment income tax and employee social contributions in Moldova (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "498",
+    "year": 2026,
+    "currency": "MDL",
+    "fxPerEur": 19.636675,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.09
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 29700,
+     "deductionPhaseOut": {
+      "above": 360000,
+      "cap": 0,
+      "divisor": 1
+     },
+     "brackets": [
+      [
+       null,
+       0.12
+      ]
+     ]
+    },
+    "simplified": ""
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/moldova/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Moldova – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "12% from the total taxable income … Personal allowance 29,700 (MDL annual) … granted only to Moldovan resident taxpayers whose annual taxable income … does not exceed MDL 360,000. … The mandatory health insurance contribution … is established at 9% and is fully borne by the employees.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "24 June 2026"
+  },
+  {
+   "id": "tax:Ukraine",
+   "claim": "Employment income tax and employee social contributions in Ukraine (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "804",
+    "year": 2026,
+    "currency": "UAH",
+    "fxPerEur": 47.107948,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0
+      ]
+     ],
+     "brackets": [
+      [
+       null,
+       0.23
+      ]
+     ]
+    },
+    "simplified": "18% income tax + 5% military tax; social contribution is paid by the employer."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/ukraine/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Ukraine – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "The standard tax rate of 18% applies to income received as salary … Military tax for individuals: Increased from 1.5% to 5%; the tax base is the same as the PIT base. … The USC basic rate (the contribution of a company …) is 22% of the gross remuneration.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "30 June 2026"
+  },
+  {
+   "id": "tax:Brazil",
+   "claim": "Employment income tax and employee social contributions in Brazil (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "076",
+    "year": 2026,
+    "currency": "BRL",
+    "fxPerEur": 6.307167,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       19452,
+       0.075
+      ],
+      [
+       34834.08,
+       0.09
+      ],
+      [
+       52251.24,
+       0.12
+      ],
+      [
+       101706.6,
+       0.14
+      ],
+      [
+       null,
+       0
+      ]
+     ],
+     "sscDeductible": true,
+     "brackets": [
+      [
+       29145.6,
+       0
+      ],
+      [
+       33919.8,
+       0.075
+      ],
+      [
+       45012.6,
+       0.15
+      ],
+      [
+       55976.16,
+       0.225
+      ],
+      [
+       null,
+       0.275
+      ]
+     ]
+    },
+    "simplified": "Monthly tables × 12; 13th salary not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/brazil/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Brazil – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Monthly income tax as of January 2026: up to BRL 2,428.80 exempt; 7.5%; 15.0%; 22.5%; 4,664.68 and above 27.5%. … Employee social security January 2026: 0–1,621.00 7.5%; to 2,902.84 9%; to 4,354.27 12%; to 8,475.55 14%. … Deductions: Brazilian official social security contributions made by the individual.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "23 September 2026"
+  },
+  {
+   "id": "tax:Argentina",
+   "claim": "Employment income tax and employee social contributions in Argentina (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "032",
+    "year": 2026,
+    "currency": "ARS",
+    "fxPerEur": 1402.140988,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.17
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       2336953,
+       0.05
+      ],
+      [
+       4673907,
+       0.09
+      ],
+      [
+       7010861,
+       0.12
+      ],
+      [
+       10516291,
+       0.15
+      ],
+      [
+       21032583,
+       0.19
+      ],
+      [
+       31548874,
+       0.23
+      ],
+      [
+       47323312,
+       0.27
+      ],
+      [
+       70984968,
+       0.31
+      ],
+      [
+       null,
+       0.35
+      ]
+     ]
+    },
+    "simplified": "Personal deductions (non-taxable minimum) and the contribution cap are not modelled, so tax is overstated."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/argentina/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Argentina – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "PIT rates applicable as of 30 December 2025: 0–2,336,953 5%; … 47,323,312–70,984,968 31%; above 35%. … The total employee Social Security Tax rate is 17%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "16 June 2026"
+  },
+  {
+   "id": "tax:India",
+   "claim": "Employment income tax and employee social contributions in India (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "356",
+    "year": 2026,
+    "currency": "INR",
+    "fxPerEur": 98.523912,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.12
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 75000,
+     "brackets": [
+      [
+       400000,
+       0
+      ],
+      [
+       800000,
+       0.05
+      ],
+      [
+       1200000,
+       0.1
+      ],
+      [
+       1600000,
+       0.15
+      ],
+      [
+       2000000,
+       0.2
+      ],
+      [
+       2400000,
+       0.25
+      ],
+      [
+       null,
+       0.3
+      ]
+     ],
+     "rebateUpTo": {
+      "income": 1200000,
+      "max": 60000
+     }
+    },
+    "simplified": "Cess and surcharge not modelled; 12% provident fund as for international workers."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "India – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Alternate personal tax regime from 1 April 2025: 0–400,000 nil; 5%; 10%; 15%; 20%; 2,000,000–2,400,000 25%; above 30%. A rebate of 100% income-tax has been allowed for resident individuals where total income does not exceed INR 1.2 million. … standard deduction … INR 75,000 under the ATPR. … social security scheme mandatory for cross-border workers (12%).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "12 May 2026"
+  },
+  {
+   "id": "tax:China",
+   "claim": "Employment income tax and employee social contributions in China (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "156",
+    "year": 2026,
+    "currency": "CNY",
+    "fxPerEur": 8.118504,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.1
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 60000,
+     "brackets": [
+      [
+       36000,
+       0.03
+      ],
+      [
+       144000,
+       0.1
+      ],
+      [
+       300000,
+       0.2
+      ],
+      [
+       420000,
+       0.25
+      ],
+      [
+       660000,
+       0.3
+      ],
+      [
+       960000,
+       0.35
+      ],
+      [
+       null,
+       0.45
+      ]
+     ]
+    },
+    "simplified": "Contribution base cap (300% of the city average) and housing fund not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/peoples-republic-of-china/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "China – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Annual taxable income: 0 to 36,000 3%; … over 960,000 45%. The amount of the standard basic deduction is CNY 60,000. Pension 8%, Medical 2% (employee).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "22 July 2026"
+  },
+  {
+   "id": "tax:China (Hong Kong)",
+   "claim": "Employment income tax and employee social contributions in China (Hong Kong) (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "344",
+    "year": 2026,
+    "currency": "HKD",
+    "fxPerEur": 8.810416,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       360000,
+       0.05
+      ],
+      [
+       null,
+       0
+      ]
+     ],
+     "sscDeductible": true,
+     "deduction": 145000,
+     "brackets": [
+      [
+       50000,
+       0.02
+      ],
+      [
+       100000,
+       0.06
+      ],
+      [
+       150000,
+       0.1
+      ],
+      [
+       200000,
+       0.14
+      ],
+      [
+       null,
+       0.17
+      ]
+     ]
+    },
+    "simplified": "Standard-rate cap (15% of net income) not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/hong-kong-sar/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "China (Hong Kong) – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Progressive rates 2025/26: 0–50,000 2%; 50,000–100,000 6%; 100,000–150,000 10%; 150,000–200,000 14%; above 17%. Basic allowance (for single persons) 145,000. Mandatory contributions to an MPF scheme … deductible up to a maximum of HKD 18,000 … An employee is required to contribute 5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "22 July 2026"
+  },
+  {
+   "id": "tax:Singapore",
+   "claim": "Employment income tax and employee social contributions in Singapore (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "702",
+    "year": 2026,
+    "currency": "SGD",
+    "fxPerEur": 1.475569,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0
+      ]
+     ],
+     "brackets": [
+      [
+       20000,
+       0
+      ],
+      [
+       30000,
+       0.02
+      ],
+      [
+       40000,
+       0.035
+      ],
+      [
+       80000,
+       0.07
+      ],
+      [
+       120000,
+       0.115
+      ],
+      [
+       160000,
+       0.15
+      ],
+      [
+       200000,
+       0.18
+      ],
+      [
+       240000,
+       0.19
+      ],
+      [
+       280000,
+       0.195
+      ],
+      [
+       320000,
+       0.2
+      ],
+      [
+       500000,
+       0.22
+      ],
+      [
+       1000000,
+       0.23
+      ],
+      [
+       null,
+       0.24
+      ]
+     ]
+    },
+    "simplified": "Resident rates; personal reliefs not modelled; no CPF for foreigners."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/singapore/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Singapore – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Resident rates YA 2024 onwards: 0–20,000 nil; 2.00%; 3.50%; 7.00%; 11.50%; 15.00%; 18.00%; 19.00%; 19.50%; 20.00%; 22.00%; 23.00%; above 1,000,000 24.00%. CPF … Contributions are payable by Singapore citizens and Singapore Permanent Residents only.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "02 July 2026"
+  },
+  {
+   "id": "tax:Thailand",
+   "claim": "Employment income tax and employee social contributions in Thailand (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "764",
+    "year": 2026,
+    "currency": "THB",
+    "fxPerEur": 37.115788,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       210000,
+       0.05
+      ],
+      [
+       null,
+       0
+      ]
+     ],
+     "sscDeductible": false,
+     "deductionPct": 0.5,
+     "deductionPctCap": 100000,
+     "deduction": 60000,
+     "brackets": [
+      [
+       150000,
+       0
+      ],
+      [
+       300000,
+       0.05
+      ],
+      [
+       500000,
+       0.1
+      ],
+      [
+       750000,
+       0.15
+      ],
+      [
+       1000000,
+       0.2
+      ],
+      [
+       2000000,
+       0.25
+      ],
+      [
+       5000000,
+       0.3
+      ],
+      [
+       null,
+       0.35
+      ]
+     ]
+    },
+    "simplified": "Contribution cap approximated as 5% up to THB 210,000 a year."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/thailand/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Thailand – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Net income 0 to 150,000 exempt; 5%; 10%; 15%; 20%; 25%; 30%; over 5,000,000 35%. A standard deduction of 50%, with a limit of THB 100,000 … personal allowance of THB 60,000 … 5% of their salary, up to a maximum contribution of THB 875 per month.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "24 August 2026"
+  },
+  {
+   "id": "tax:Vietnam",
+   "claim": "Employment income tax and employee social contributions in Vietnam (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "704",
+    "year": 2026,
+    "currency": "VND",
+    "fxPerEur": 27305.913505,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2024 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.1
+      ]
+     ],
+     "sscDeductible": false,
+     "deduction": 186000000,
+     "brackets": [
+      [
+       120000000,
+       0.05
+      ],
+      [
+       360000000,
+       0.1
+      ],
+      [
+       720000000,
+       0.2
+      ],
+      [
+       1200000000,
+       0.3
+      ],
+      [
+       null,
+       0.35
+      ]
+     ]
+    },
+    "simplified": "Contribution caps not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Vietnam – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Annual taxable income (million VND) 0 to 120 5%; 120 to 360 10%; 360 to 720 20%; 720 to 1,200 30%; more than 1,200 35%. Personal allowance: VND 15.5 million per month. … SI 8%, HI 1%, UI 1% for employees.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "23 September 2026"
+  },
+  {
+   "id": "tax:Malaysia",
+   "claim": "Employment income tax and employee social contributions in Malaysia (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "458",
+    "year": 2026,
+    "currency": "MYR",
+    "fxPerEur": 4.833863,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.11
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       5000,
+       0
+      ],
+      [
+       20000,
+       0.01
+      ],
+      [
+       35000,
+       0.03
+      ],
+      [
+       50000,
+       0.06
+      ],
+      [
+       70000,
+       0.11
+      ],
+      [
+       100000,
+       0.19
+      ],
+      [
+       400000,
+       0.25
+      ],
+      [
+       600000,
+       0.26
+      ],
+      [
+       2000000,
+       0.28
+      ],
+      [
+       null,
+       0.3
+      ]
+     ]
+    },
+    "simplified": "Personal reliefs not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/malaysia/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Malaysia – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Chargeable income bands (MYR): 0–5,000 0; 1%; 3%; 6%; 11%; 19%; 25%; 26%; 28%; above 2,000,000 30%. Employees’ Provident Fund (EPF) Employee: 11%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "16 June 2026"
+  },
+  {
+   "id": "tax:United Arab Emirates",
+   "claim": "Employment income tax and employee social contributions in United Arab Emirates (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "784",
+    "year": 2026,
+    "currency": "AED",
+    "fxPerEur": 4.149863,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0
+      ]
+     ],
+     "brackets": [
+      [
+       null,
+       0
+      ]
+     ]
+    },
+    "simplified": ""
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/united-arab-emirates/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "United Arab Emirates – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "There is currently no personal income tax in the United Arab Emirates. … Non-GCC nationals are not subject to social security in the United Arab Emirates.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "25 November 2026"
+  },
+  {
+   "id": "tax:South Africa",
+   "claim": "Employment income tax and employee social contributions in South Africa (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "710",
+    "year": 2026,
+    "currency": "ZAR",
+    "fxPerEur": 20.178855,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0
+      ]
+     ],
+     "brackets": [
+      [
+       245100,
+       0.18
+      ],
+      [
+       383100,
+       0.26
+      ],
+      [
+       530200,
+       0.31
+      ],
+      [
+       695800,
+       0.36
+      ],
+      [
+       887000,
+       0.39
+      ],
+      [
+       1878600,
+       0.41
+      ],
+      [
+       null,
+       0.45
+      ]
+     ]
+    },
+    "simplified": "Primary rebate and UIF not modelled, so tax is overstated."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/south-africa/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "South Africa – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Rates for the tax year commencing on 1 March 2026: 1 to 245,100 18%; 26%; 31%; 36%; 39%; 41%; 1,878,601 and above 45%. South Africa does not have a comprehensive social security system … no significant social security taxes are levied.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "29 May 2026"
+  },
+  {
+   "id": "tax:Kenya",
+   "claim": "Employment income tax and employee social contributions in Kenya (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "404",
+    "year": 2026,
+    "currency": "KES",
+    "fxPerEur": 146.109726,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.0425
+      ]
+     ],
+     "sscDeductible": false,
+     "credit": 28800,
+     "brackets": [
+      [
+       288000,
+       0.1
+      ],
+      [
+       388000,
+       0.25
+      ],
+      [
+       6000000,
+       0.3
+      ],
+      [
+       9600000,
+       0.325
+      ],
+      [
+       null,
+       0.35
+      ]
+     ]
+    },
+    "simplified": "NSSF (max KES 6,480 a month) not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/kenya/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Kenya – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "On the first 288,000 10; next 100,000 25; next 5,612,000 30; next 3,600,000 32.5; over 9,600,000 35. Personal relief of KES 2,400 per month. … SHIF 2.75% … AHL 1.5%",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "17 July 2026"
+  },
+  {
+   "id": "tax:Nigeria",
+   "claim": "Employment income tax and employee social contributions in Nigeria (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "566",
+    "year": 2026,
+    "currency": "NGN",
+    "fxPerEur": 1715.744867,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.025
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       800000,
+       0
+      ],
+      [
+       3000000,
+       0.15
+      ],
+      [
+       12000000,
+       0.18
+      ],
+      [
+       25000000,
+       0.21
+      ],
+      [
+       50000000,
+       0.23
+      ],
+      [
+       null,
+       0.25
+      ]
+     ]
+    },
+    "simplified": "Pension contribution not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/nigeria/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Nigeria – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "First 800,000 0; Next 2,200,000 15; Next 9,000,000 18; Next 13,000,000 21; Next 25,000,000 23; Above 50,000,000 25. … The employer is required to deduct 2.5% of the monthly income from employees (NHF).",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "29 May 2026"
+  },
+  {
+   "id": "tax:Egypt",
+   "claim": "Employment income tax and employee social contributions in Egypt (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "818",
+    "year": 2026,
+    "currency": "EGP",
+    "fxPerEur": 55.626534,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0.11
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       40000,
+       0
+      ],
+      [
+       55000,
+       0.1
+      ],
+      [
+       70000,
+       0.15
+      ],
+      [
+       200000,
+       0.2
+      ],
+      [
+       400000,
+       0.225
+      ],
+      [
+       1200000,
+       0.25
+      ],
+      [
+       null,
+       0.275
+      ]
+     ]
+    },
+    "simplified": "Insurable salary cap not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Egypt – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "From 1 to 40,000 0; 40,000 to 55,000 10.0; 55,000 to 70,000 15.0; 70,000 to 200,000 20.0; 200,000 to 400,000 22.5; 400,000 to 1,200,000 25.0; more than 1,200,000 27.5. The employee contribution percentage is 11% of the total social insurance salary.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "17 August 2026"
+  },
+  {
+   "id": "tax:Morocco",
+   "claim": "Employment income tax and employee social contributions in Morocco (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "504",
+    "year": 2026,
+    "currency": "MAD",
+    "fxPerEur": 10.565655,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       72000,
+       0.0448
+      ],
+      [
+       null,
+       0
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       40000,
+       0
+      ],
+      [
+       60000,
+       0.1
+      ],
+      [
+       80000,
+       0.2
+      ],
+      [
+       100000,
+       0.3
+      ],
+      [
+       180000,
+       0.34
+      ],
+      [
+       null,
+       0.37
+      ]
+     ]
+    },
+    "simplified": "Health insurance (AMO) not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/morocco/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Morocco – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "0 to 40,000 0; 40,001 to 60,000 10; 60,001 to 80,000 20; 80,001 to 100,000 30; 100,001 to 180,000 34; more than 180,000 37. Social allocation employee 4.48%, monthly salary limit MAD 6,000.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "30 April 2026"
+  },
+  {
+   "id": "tax:Mexico",
+   "claim": "Employment income tax and employee social contributions in Mexico (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "484",
+    "year": 2026,
+    "currency": "MXN",
+    "fxPerEur": 21.670477,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       null,
+       0
+      ]
+     ],
+     "brackets": [
+      [
+       10135.11,
+       0.0192
+      ],
+      [
+       86022.11,
+       0.064
+      ],
+      [
+       151176.19,
+       0.1088
+      ],
+      [
+       175735.66,
+       0.16
+      ],
+      [
+       210403.69,
+       0.1792
+      ],
+      [
+       424353.97,
+       0.2136
+      ],
+      [
+       668840.14,
+       0.2352
+      ],
+      [
+       1276925.98,
+       0.3
+      ],
+      [
+       1702567.97,
+       0.32
+      ],
+      [
+       5107703.92,
+       0.34
+      ],
+      [
+       null,
+       0.35
+      ]
+     ]
+    },
+    "simplified": "Employee social security (at most MXN 29,103 a year) not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/mexico/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Mexico – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Tax rates effective for resident individuals for calendar year 2026: 0.01–10,135.11 1.92%; … 1,702,567.98–5,107,703.92 34.00%; above 35.00%. The maximum annual contribution for employees is MXN 29,103.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "06 August 2026"
+  },
+  {
+   "id": "tax:Colombia",
+   "claim": "Employment income tax and employee social contributions in Colombia (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "170",
+    "year": 2026,
+    "currency": "COP",
+    "fxPerEur": 4579.975145,
+    "fxSource": {
+     "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "publisher": "World Bank",
+     "title": "Official exchange rate (PA.NUS.FCRF), 2025 annual average, converted to EUR with the ECB USD rate"
+    },
+    "rules": {
+     "ssc": [
+      [
+       84043440,
+       0.08
+      ],
+      [
+       null,
+       0.09
+      ]
+     ],
+     "sscDeductible": false,
+     "brackets": [
+      [
+       57087660,
+       0
+      ],
+      [
+       89035800,
+       0.19
+      ],
+      [
+       214733400,
+       0.28
+      ],
+      [
+       454082580,
+       0.33
+      ],
+      [
+       993534780,
+       0.35
+      ],
+      [
+       1623594000,
+       0.37
+      ],
+      [
+       null,
+       0.39
+      ]
+     ]
+    },
+    "simplified": "UVT = COP 52,374 (2026, derived from PwC's 72,000 UVT figure); 25% exempt labour income not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/colombia/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Colombia – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Taxable income in UVT: 0–1,090 0%; 1,090–1,700 19%; 1,700–4,100 28%; 4,100–8,670 33%; 8,670–18,970 35%; 18,970–31,000 37%; above 39%. 72,000 UVT (COP 3,770,928,000 for 2026). Health: employee 4%. Pension: employee 4%; above four minimum monthly salaries (COP 7,003,620) an additional 1%.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "21 July 2026"
+  },
+  {
+   "id": "tax:Türkiye",
+   "claim": "Employment income tax and employee social contributions in Türkiye (PwC Worldwide Tax Summaries).",
+   "value": {
+    "kind": "rules",
+    "iso": "792",
+    "year": 2026,
+    "currency": "TRY",
+    "fxPerEur": 44.816135,
+    "fxSource": {
+     "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+     "publisher": "European Central Bank",
+     "title": "ECB reference exchange rates, 2025 annual average"
+    },
+    "rules": {
+     "ssc": [
+      [
+       3567240,
+       0.14
+      ],
+      [
+       null,
+       0
+      ]
+     ],
+     "sscDeductible": true,
+     "brackets": [
+      [
+       190000,
+       0.15
+      ],
+      [
+       400000,
+       0.2
+      ],
+      [
+       1500000,
+       0.27
+      ],
+      [
+       5300000,
+       0.35
+      ],
+      [
+       null,
+       0.4
+      ]
+     ]
+    },
+    "simplified": "Unemployment insurance (employee share) not modelled."
+   },
+   "source": {
+    "url": "https://taxsummaries.pwc.com/turkiye/individual/taxes-on-personal-income",
+    "publisher": "PwC Worldwide Tax Summaries",
+    "title": "Türkiye – Individual taxes (taxes on personal income, income determination, deductions, other taxes)"
+   },
+   "quote": "Employment income from 1 January 2026: 0–190,000 15%; 190,000–400,000 20%; 400,000–1,500,000 27%; 1,500,000–5,300,000 35%; above 40%. … maximum of TRY 297,270.00 per month … 14% for the employee. The employee's portion of the social security contributions is deductible in determining taxable income.",
+   "checked": "2026-12-05",
+   "status": "verified",
+   "sourceUpdated": "09 September 2026"
+  }
+ ]
+}
