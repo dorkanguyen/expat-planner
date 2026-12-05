@@ -45,7 +45,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [sentence, setSentence] = useState(DEMO_SENTENCE);
   const [toggles, setToggles] = useState<Toggles>({});
   const [scenario, setScenario] = useState<Scenario>("real");
-  const [city, setCity] = useState<LiveCityId>("vienna");
   const [questions, setQuestions] = useState<string[]>([]);
   const [profileSource, setProfileSource] = useState<State["profileSource"]>("demo");
   const [hydrated, setHydrated] = useState(false);
@@ -87,7 +86,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         if (s.sentence) setSentence(s.sentence);
         if (s.toggles) setToggles(s.toggles);
         if (s.scenario) setScenario(s.scenario);
-        if (isLiveCity(s.city)) setCity(s.city);
         if (s.profileSource) setProfileSource(s.profileSource);
       }
     } catch {}
@@ -97,8 +95,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    try { localStorage.setItem(KEY, JSON.stringify({ profile, sentence, toggles, scenario, city, profileSource })); } catch {}
-  }, [hydrated, profile, sentence, toggles, scenario, city, profileSource]);
+    try { localStorage.setItem(KEY, JSON.stringify({ profile, sentence, toggles, scenario, profileSource })); } catch {}
+  }, [hydrated, profile, sentence, toggles, scenario, profileSource]);
 
   const results = useMemo(() => simulateAll(profile, toggles), [profile, toggles]);
 
@@ -108,7 +106,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     sentence, setSentence,
     toggles, setToggles,
     toggle: (id, on) => setToggles((t) => ({ ...t, [id]: on ?? t[id] === false })),
-    scenario, setScenario, city, setCity, results, questions, setQuestions,
+    scenario, setScenario, results,
+    /* one destination everywhere: the map, Profile "To", Community and the city card all use profile.targetCity */
+    city: profile.targetCity,
+    setCity: (c) => setProfile((prev) => (c === prev.home || c === prev.targetCity ? prev : { ...prev, targetCity: c })), questions, setQuestions,
     profileSource, setProfileSource, hydrated, view, go,
     duel, setDuel, openDuel: (c) => { go("ranking"); setDuel(c); },
   };

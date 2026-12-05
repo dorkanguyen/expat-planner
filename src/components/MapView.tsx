@@ -343,7 +343,6 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const onDest = (id: LiveCityId | null) => {
     if (!id) { setPicked(null); if (europe) flyTo(europe); return; }
     pickCity(id);
-    if (id !== home) patchProfile({ targetCity: id });
     const pp = proj?.([LIVE_CITIES[id].lon, LIVE_CITIES[id].lat]);
     if (pp && europe) {
       const k = Math.max(t.k, europe.k * 1.15);
@@ -465,7 +464,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
           <span className="h-1.5 w-1.5 rounded-full bg-acc shadow-[0_0_10px_#c8ff2e]" />
           Expat planner · {SCENARIO_NAME[scenario]} scenario
         </div>
-        <RouteSearch dest={picked && picked !== home ? picked : null} onDest={onDest} />
+        <RouteSearch dest={profile.targetCity !== home ? profile.targetCity : null} onDest={onDest} />
         <p className="sr-only" aria-live="polite">{headlineL} {event}</p>
       </div>
 
