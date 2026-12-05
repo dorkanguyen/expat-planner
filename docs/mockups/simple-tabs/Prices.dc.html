@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everyday prices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#c8ff2e}a:hover{color:#e4ff8f}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; background: #07090d; color: #e8edf3; font-family: 'Hanken Grotesk', sans-serif; padding: 28px 64px 36px; display: flex; flex-direction: column; gap: 26px">
+
+  <header style="display: flex; align-items: center; justify-content: space-between">
+    <span style="display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: #131922; font-size: 16px; font-weight: 600">Budapest <span style="color: #8a95a5; font-weight: 400">→</span> Vienna</span>
+    <a href="#" style="font-size: 14px">Change</a>
+  </header>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 15px; color: #9aa6b6">Everyday prices</span>
+    <h1 style="margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1">Things cost more in Vienna, but you earn <span style="color: #c8ff2e">twice as much</span>.</h1>
+    <span style="font-size: 18px; color: #c9d1dc">So each of these actually takes less of your working time.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 20px; background: #131922; padding: 6px 24px">
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr; gap: 16px; padding: 12px 0; font-size: 14px; color: #8a95a5">
+      <span></span><span>Budapest</span><span>Vienna</span><span>Work time to pay for it</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+      <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.06)">
+        <span style="font-size: 19px; font-weight: 600">{{r.item}}</span>
+        <span style="font-size: 19px; color: #c9d1dc">{{r.a}}</span>
+        <span style="font-size: 19px; font-weight: 600">{{r.b}}</span>
+        <span style="{{r.pill}}">{{r.time}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var netA = 1296, netB = 2800, hours = 160;
+    function mins(p, net) { return p / (net / hours) * 60; }
+    function fmt(m) { return m >= 90 ? (m / 60).toFixed(m >= 600 ? 0 : 1) + " h" : Math.round(m) + " min"; }
+    var R = [["A cappuccino", 2.20, 2.64], ["Monthly transit pass", 23, 39], ["Groceries for a month", 250, 300], ["Going out for a month", 120, 200], ["Rent, 50 m² flat", 627, 1222]];
+    var rows = R.map(function (r) {
+      var ma = mins(r[1], netA), mb = mins(r[2], netB), less = mb < ma;
+      var money = function (v) { return "€" + (v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString("en-GB")); };
+      return {
+        item: r[0], a: money(r[1]), b: money(r[2]),
+        time: (less ? "✓ " : "✕ ") + fmt(mb) + " instead of " + fmt(ma),
+        pill: "justify-self:start;font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap;" + (less ? "background:rgba(200,255,46,0.12);color:#d8ff6e" : "background:rgba(255,154,90,0.14);color:#ffb27f")
+      };
+    });
+    return { rows: rows };
+  }
+}
+</script>
+</body>
+</html>

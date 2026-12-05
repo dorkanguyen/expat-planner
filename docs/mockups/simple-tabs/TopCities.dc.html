@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Best cities for me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#c8ff2e}a:hover{color:#e4ff8f}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; background: #07090d; color: #e8edf3; font-family: 'Hanken Grotesk', sans-serif; padding: 28px 64px 36px; display: flex; flex-direction: column; gap: 26px">
+
+  <header style="display: flex; align-items: center; justify-content: space-between">
+    <span style="display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: #131922; font-size: 16px; font-weight: 600">From Budapest</span>
+    <a href="#" style="font-size: 14px">Change</a>
+  </header>
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 15px; color: #9aa6b6">Best cities for me · based on what you care about</span>
+      <h1 style="margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.03em">Your top 5 cities.</h1>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: none; background: #e8edf3; color: #07090d; font: inherit; font-size: 14px; font-weight: 600">Balanced</button>
+      <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #c9d1dc; font: inherit; font-size: 14px">Money first</button>
+      <button type="button" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #c9d1dc; font: inherit; font-size: 14px">Happiness first</button>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{cities}}" as="c" hint-placeholder-count="5">
+      <div style="{{c.card}}">
+        <span style="font-size: 30px; font-weight: 700; color: #8a95a5; width: 40px">{{c.rank}}</span>
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+          <span style="font-size: 22px; font-weight: 700">{{c.name}} <span style="font-size: 15px; font-weight: 400; color: #9aa6b6">{{c.country}}</span></span>
+          <span style="font-size: 16px; color: #c9d1dc">{{c.why}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; width: 170px">
+          <span style="font-size: 22px; font-weight: 700">{{c.money}}</span>
+          <span style="font-size: 13px; color: #9aa6b6">in 5 years vs. staying</span>
+        </div>
+        <a href="#" style="{{c.btn}}">{{c.cta}}</a>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var C = [
+      ["Stockholm", "Sweden", "Big savings and people rate life highly", "+€64,343", false],
+      ["Berlin", "Germany", "Good savings, cheaper rent than most rich cities", "+€44,403", false],
+      ["Helsinki", "Finland", "Among the happiest places in the world", "+€39,105", false],
+      ["Luxembourg", "Luxembourg", "Top salaries, close to home", "+€59,567", false],
+      ["Vienna", "Austria", "Twice your salary, a short trip home", "+€25,814", true]
+    ];
+    var cities = C.map(function (c, i) {
+      return {
+        rank: String(i + 1), name: c[0], country: c[1], why: c[2], money: c[3],
+        cta: c[4] ? "Your pick" : "Choose",
+        card: "display:flex;align-items:center;gap:24px;padding:18px 24px;border-radius:18px;background:#131922;border:1px solid " + (c[4] ? "rgba(200,255,46,0.45)" : "transparent"),
+        btn: "display:inline-flex;align-items:center;justify-content:center;height:44px;width:120px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;" + (c[4] ? "background:transparent;color:#c8ff2e;border:1px solid rgba(200,255,46,0.45)" : "background:#c8ff2e;color:#07090d")
+      };
+    });
+    return { cities: cities };
+  }
+}
+</script>
+</body>
+</html>

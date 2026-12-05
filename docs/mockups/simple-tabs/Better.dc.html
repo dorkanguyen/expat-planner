@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What changes for me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#07090d}
+a{color:#c8ff2e}a:hover{color:#e4ff8f}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; background: #07090d; color: #e8edf3; font-family: 'Hanken Grotesk', sans-serif; padding: 28px 64px 36px; display: flex; flex-direction: column; gap: 28px">
+
+  <header style="display: flex; align-items: center; justify-content: space-between">
+    <span style="display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: #131922; font-size: 16px; font-weight: 600">Budapest <span style="color: #8a95a5; font-weight: 400">→</span> Vienna</span>
+    <a href="#" style="font-size: 14px">Change</a>
+  </header>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 15px; color: #9aa6b6">What changes for me</span>
+    <h1 style="margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.03em">7 things get better, 6 get worse.</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: #c8ff2e">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Gets better
+      </div>
+      <sc-for list="{{better}}" as="r" hint-placeholder-count="7">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: 14px; background: #131922">
+          <span style="font-size: 17px; font-weight: 500">{{r.text}}</span>
+          <span style="font-size: 15px; color: #c9d1dc; white-space: nowrap">{{r.nums}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: #ff9a5a">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Gets worse
+      </div>
+      <sc-for list="{{worse}}" as="r" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: 14px; background: #131922">
+          <span style="font-size: 17px; font-weight: 500">{{r.text}}</span>
+          <span style="font-size: 15px; color: #c9d1dc; white-space: nowrap">{{r.nums}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <span style="font-size: 14px; color: #8a95a5">Want to see it for another city? <a href="#">Change the destination</a></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      better: [
+        { text: "Your salary doubles", nums: "€1,949 → €3,888 / mo" },
+        { text: "You save a lot more", nums: "€73 → €693 / mo" },
+        { text: "More money after 5 years", nums: "€15k → €41k" },
+        { text: "A coffee costs less of your time", nums: "16 → 9 min of work" },
+        { text: "People are happier", nums: "5.9 → 6.8 / 10" },
+        { text: "You could buy a bigger flat", nums: "15 → 20 m²" },
+        { text: "Take-home pay is higher", nums: "€1,296 → €2,800" }
+      ],
+      worse: [
+        { text: "Rent almost doubles", nums: "€627 → €1,222 / mo" },
+        { text: "Going out costs more", nums: "+67%" },
+        { text: "Public transport costs more", nums: "€23 → €39 / mo" },
+        { text: "Groceries cost more", nums: "+20%" },
+        { text: "You’ll need German at work", nums: "basic now" },
+        { text: "Home is a trip away", nums: "1 h flight · €65" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
