@@ -1,4 +1,5 @@
 "use client";
+import { askProfile, type ProfileInput } from "@/lib/ai/profileClient";
 import { useRef, useState, type ReactNode } from "react";
 import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
@@ -207,15 +208,14 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
   const [over, setOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const call = async (body: object, kind: "cv" | "text") => {
+  const call = async (input: ProfileInput, kind: "cv" | "text") => {
     setBusy(kind); setMsg(null);
     try {
-      const r = await fetch("api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      const j = await r.json();
-      if (!r.ok || j.error) throw new Error(j.error || `Something went wrong (${r.status}).`);
+      const j = await askProfile(input);
+      if (j.error && Object.keys(j.patch).length === 0) throw new Error(j.error);
       onResult(j as AiResult);
       const n = Object.keys(j.patch ?? {}).length;
-      setMsg({ tone: "ok", text: n === 0 ? "Nothing new found. Fill in the fields by hand." : j.source === "ai" ? "Done. Check the highlighted fields." : "Filled in without AI (no key set). Check the highlighted fields." });
+      setMsg({ tone: "ok", text: j.error ? j.error : n === 0 ? "Nothing new found. Fill in the fields by hand." : j.source === "ai" ? "Done. Check the highlighted fields." : "Filled in without AI (no key set). Check the highlighted fields." });
     } catch (e) {
       setMsg({ tone: "err", text: e instanceof Error ? e.message : "Something went wrong." });
     } finally {
@@ -226,16 +226,10 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
   const readFile = (f: File) => {
     const name = f.name.toLowerCase();
     if (/\.(docx?|odt|pages)$/.test(name)) return setMsg({ tone: "err", text: "Please save your CV as a PDF first, then drop it here." });
-    const isPdf = f.type === "application/pdf" || name.endsWith(".pdf");
-    const isText = f.type.startsWith("text/") || /\.(txt|md)$/.test(name);
-    if (!isPdf && !isText) return setMsg({ tone: "err", text: "Use a PDF or a plain text file." });
+    const ok = f.type === "application/pdf" || name.endsWith(".pdf") || f.type.startsWith("text/") || /\.(txt|md)$/.test(name) || /^image\/(png|jpeg|webp)$/.test(f.type);
+    if (!ok) return setMsg({ tone: "err", text: "Use a PDF, an image or a plain text file." });
     if (f.size > MAX_MB * 1024 * 1024) return setMsg({ tone: "err", text: `The file is over ${MAX_MB} MB.` });
-    const reader = new FileReader();
-    reader.onload = () => {
-      const data = String(reader.result).split(",")[1] ?? "";
-      call({ file: { name: f.name, mediaType: isPdf ? "application/pdf" : "text/plain", data } }, "cv");
-    };
-    reader.readAsDataURL(f);
+    call({ file: f }, "cv");
   };
 
   return (
@@ -252,8 +246,8 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
           over ? "border-acc bg-acc/[0.1]" : "border-acc/45 bg-acc/[0.03] hover:bg-acc/[0.06]"}`}>
         <FileUp size={24} strokeWidth={1.7} className={`text-acc ${busy === "cv" ? "animate-pulse" : ""}`} aria-hidden />
         <span className="text-[15px] font-semibold">{busy === "cv" ? "Reading your CV…" : "Drop your CV here"}</span>
-        <span className="text-[11.5px] text-fg-2">PDF or text · up to {MAX_MB} MB · we don’t store it</span>
-        <input ref={fileRef} type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" className="sr-only" disabled={busy !== null}
+        <span className="text-[11.5px] text-fg-2">PDF, image or text · up to {MAX_MB} MB · we don’t store it</span>
+        <input ref={fileRef} type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,image/png,image/jpeg,image/webp" className="sr-only" disabled={busy !== null}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f); e.target.value = ""; }} />
       </label>
 

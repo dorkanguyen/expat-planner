@@ -5,7 +5,8 @@ import { useApp, useResult } from "./AppState";
 import { HIDDEN_QUESTIONS, type HiddenQ } from "@/lib/data/hidden";
 import { LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { hiddenLines } from "@/lib/sim/engine";
-import { huntFallback, type Hunt, type HuntInput } from "@/lib/hiddenHunt";
+import { HUNT_JSON_FORMAT, HUNT_SYSTEM, huntFallback, huntPrompt, sanitizeHunt, type Hunt, type HuntInput } from "@/lib/hiddenHunt";
+import { HIDE_CODES, artifactClaude, sampleErrorText, type SampleFn } from "@/lib/ai/artifact";
 import { eur } from "@/lib/ui/format";
 
 /**
@@ -22,22 +23,52 @@ export function HiddenCosts({ id }: { id: LiveCityId }) {
   };
   const key = JSON.stringify(input);
   const [hunt, setHunt] = useState<{ key: string; h: Hunt } | null>(null);
+  // Claude in the artifact preview: null = not there, undefined = still checking
+  const [sample, setSample] = useState<SampleFn | null | undefined>(undefined);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [aiUsed, setAiUsed] = useState(false);
+
+  useEffect(() => { let live = true; artifactClaude().then((s) => { if (live) setSample(s); }); return () => { live = false; }; }, []);
+
+  const askClaude = async (s: SampleFn, k: string) => {
+    const inp = JSON.parse(k) as HuntInput;
+    setBusy(true); setErr(null);
+    try {
+      const raw = await s.json(`${HUNT_SYSTEM}\n\n${HUNT_JSON_FORMAT}\n\n${huntPrompt(inp).user}`, { modelTier: "quick" });
+      setHunt({ key: k, h: sanitizeHunt(raw, inp) });
+      setAiUsed(true);
+    } catch (e) {
+      setErr(sampleErrorText(e));
+      if (HIDE_CODES.has((e as { code?: string })?.code ?? "")) setSample(null);
+      setHunt({ key: k, h: huntFallback(inp) });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
+    if (sample === undefined) return;
     let live = true;
     const inp = JSON.parse(key) as HuntInput;
+    // the preview asks Claude only on a click (see answer / the button)
+    if (sample) return;
     fetch("api/hidden", { method: "POST", headers: { "content-type": "application/json" }, body: key })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((h: Hunt) => { if (live) setHunt({ key, h }); })
       .catch(() => { if (live) setHunt({ key, h: huntFallback(inp) }); });
     return () => { live = false; };
-  }, [key]);
+  }, [key, sample]);
 
-  const h = hunt?.key === key ? hunt.h : null;
+  const h = hunt?.key === key ? hunt.h : sample ? huntFallback(input) : null;
   const c = res.cities[id];
   const lines = hiddenLines(id, profile, {}, c.month1.tax);
   const homeLines = hiddenLines(profile.home, profile, {}, res.cities[profile.home].month1.tax);
-  const answer = (q: HiddenQ, v: string) => patchProfile({ life: { ...life, [q]: v } });
+  const setLife = (next: typeof life) => {
+    patchProfile({ life: next });
+    if (sample && aiUsed) void askClaude(sample, JSON.stringify({ ...input, answers: next }));
+  };
+  const answer = (q: HiddenQ, v: string) => setLife({ ...life, [q]: v });
   const totalM = lines.reduce((a, l) => a + (toggles[`hid_${l.item.id}`] === false ? 0 : l.monthly), 0);
   const totalOnce = lines.reduce((a, l) => a + (toggles[`hid_${l.item.id}`] === false ? 0 : l.once), 0);
 
@@ -46,9 +77,17 @@ export function HiddenCosts({ id }: { id: LiveCityId }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-[13.5px] font-semibold"><Search size={14} aria-hidden />Hidden cost hunter</div>
         <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-dim">
-          {h?.source === "ai" ? <><Sparkles size={11} aria-hidden />AI</> : h ? "rules" : "thinking…"}
+          {busy ? "thinking…" : h?.source === "ai" ? <><Sparkles size={11} aria-hidden />AI</> : h ? "rules" : "…"}
         </span>
       </div>
+
+      {sample && h?.source !== "ai" && (
+        <button onClick={() => askClaude(sample, key)} disabled={busy}
+          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full border border-acc/50 bg-acc/[0.06] px-3 py-1.5 text-[12.5px] font-semibold text-acc hover:bg-acc/[0.12] disabled:opacity-60">
+          <Sparkles size={13} aria-hidden />{busy ? "Claude is hunting…" : "Hunt with Claude"}
+        </button>
+      )}
+      {err && <p className="mt-1.5 text-[11.5px] text-behind">{err}</p>}
 
       {h && h.ask.length > 0 && (
         <div className="mt-2.5 space-y-2.5">
@@ -71,7 +110,7 @@ export function HiddenCosts({ id }: { id: LiveCityId }) {
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {(Object.entries(life) as [HiddenQ, string][]).map(([q, v]) => (
             <button key={q} title="Change this answer"
-              onClick={() => { const next = { ...life }; delete next[q]; patchProfile({ life: next }); }}
+              onClick={() => { const next = { ...life }; delete next[q]; setLife(next); }}
               className="rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-fg-2 hover:text-fg">
               {HIDDEN_QUESTIONS[q].text.replace(/\?$/, "")}: {HIDDEN_QUESTIONS[q].options.find((o) => o[0] === v)?.[1]} ×
             </button>
