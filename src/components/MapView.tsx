@@ -170,9 +170,12 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const tRef = useRef(t);
   useEffect(() => { tRef.current = t; });
   useEffect(() => {
-    const el = svgRef.current;
+    const el = wrap.current;
     if (!el || !interactive) return;
     const onWheel = (e: WheelEvent) => {
+      // zoom over the map itself and over city symbols/labels, not over panels (header, card, controls)
+      const tg = e.target as Element;
+      if (!svgRef.current?.contains(tg) && !tg.closest("[data-map-mark]")) return;
       e.preventDefault();
       stopAnim();
       const r = el.getBoundingClientRect();
@@ -404,7 +407,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const col = neg ? COL.behind : isHome && lens === "far" ? COL.home : rankColor(n);
         const sel = picked === id;
         return (
-          <button key={id} onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
+          <button key={id} data-map-mark onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
             aria-label={`${LIVE_CITIES[id].name}: ${lensText(id)}`}
             className={`pop-in absolute z-[2] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,opacity] duration-500 ${ui} ${sel ? "ring-2" : ""}`}
             style={{ left: x, top: y, width: size + 10, height: size + 10, ["--tw-ring-color" as string]: col, background: `radial-gradient(circle, ${col}2e 0%, ${col}10 55%, transparent 72%)` }}>
@@ -425,7 +428,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const r = isBp ? 0 : Math.min(44, 10 + Math.abs(gross ? 8000 : d) / 700);
         const sel = picked === id;
         return (
-          <div key={id} className={`absolute z-[2] transition-opacity ${ui}`} style={{ left: x, top: y }}>
+          <div key={id} data-map-mark className={`absolute z-[2] transition-opacity ${ui}`} style={{ left: x, top: y }}>
             {!isBp && !mock && (
               <span aria-hidden className="pointer-events-none absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300"
                 style={{ width: 2 * r, height: 2 * r, background: `radial-gradient(circle, ${col}33 0%, ${col}10 45%, ${col}00 70%)` }} />
@@ -449,7 +452,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const sel = picked === id;
         return (
           <button key={id} onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
-            tabIndex={-1} aria-hidden
+            tabIndex={-1} aria-hidden data-map-mark
             className={`glass absolute z-[3] flex items-center gap-2 whitespace-nowrap rounded-lg px-2 text-left transition-opacity ${ui} ${sel ? "ring-1" : ""}`}
             style={{ left: pos.x, top: pos.y, height: LABEL_H, ["--tw-ring-color" as string]: col }}>
             <span className={`text-[12px] font-semibold ${tierOf(id) === "approx" || tierOf(id) === "mock" ? "text-fg-2" : "text-fg"}`}>{lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name}</span>
