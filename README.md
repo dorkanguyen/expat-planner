@@ -1,29 +1,98 @@
-# Expat planner – meggazdagodsz külföldön?
+# Expat planner
 
-Magyar szemszögű „expat reality check”: egy mondatból az AI profilt készít, a determinisztikus motor valós 2026-os adó-, bér- és lakbéradatokból kiszámolja, mennyi pénzed lenne 5 év múlva Bécsben, Münchenben vagy Amszterdamban ahhoz képest, ha Budapesten maradsz.
+**Would you be better off abroad?** Expat planner compares your life in your home city with 70 cities around the world. It starts from a profile of you: your job, salary, family, savings and flat. From that it works out how much money you would have after five years, how you would live there, and which cities fit what matters to you.
 
-## Mi működik
-- **Világtérkép** valódi országhatárokkal (Natural Earth / world-atlas, offline SVG, festett hatás), „hamarosan” városokkal.
-- **Európa-időgép**: 0–60 hónap lejátszás, a városok átszíneződnek aszerint, hogy előrébb vagy-e Budapesthez képest. A csúszka első állása a bruttó-mítosz.
-- **Városlap**: vagyonverseny (forgatókönyv-sávval), megtérülési hónap, lakás-önerő m²-ben, havi költségbontás pipákkal, a számítás minden tétele forrással és A–D adatminőséggel. Minden pipa élőben újraszámol.
-- **AI (Claude)**: profil egy mondatból, magyarázat a számokból, „mi lenne ha” kérdések, amelyek a motor paramétereit állítják. Az AI nem számol adót. Kulcs nélkül szabályalapú tartalék fut, a UI ezt jelzi.
-- **Összevetés** és **Módszertan** oldal.
+The numbers come from a deterministic engine with 2026 tax rules, salaries, rents and price levels, each with a source. Claude helps fill in your profile and hunt for hidden costs, but it never does the maths.
 
-## Futtatás
+> An information tool, not tax or financial advice.
+
+## The tabs
+
+| Tab | What it does |
+|---|---|
+| **Map** | A world map of all cities. Play the 0–60 month timeline and watch cities turn green or red depending on whether you would be ahead of staying at home. Switch lenses (money, overall life, happiness, savings, flat size, sunshine, coffee, distance). Click a city for its card: break-even month, money after five years, and hidden costs. |
+| **Profile** | Everything about you on one screen: from/to city, age, family, job, salary, savings, home and monthly spending. Type a sentence or drop your CV and Claude fills the fields in; you can keep or undo the changes. |
+| **Community** | A post-it wall of practical tips per city (rent, paperwork, language, everyday life). Tips marked *Sample* are invented demo content. |
+| **Ranking** | *Where should I go?* Set five priorities (money, home, everyday costs, wellbeing, work) and see your top 5 European cities re-sort live. Click a city to compare it with your home city in 3D column charts, with details for every item. |
+| **Method** | How every number is calculated, with formulas and linked sources. |
+
+## Getting started
+
+Requirements: Node.js 20 or newer.
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # adó- és szimulációs tesztek
 ```
-AI-hoz: `ANTHROPIC_API_KEY` környezeti változó (lokálisan `.env.local`, Vercelen Project Settings → Environment Variables). Opcionális: `AI_MODEL` (alapértelmezés: `claude-sonnet-5-5`).
+
+Other scripts:
+
+```bash
+npm test           # tax, simulation, ranking and hidden-cost tests (vitest)
+npm run lint       # eslint
+npm run build      # production build
+```
+
+### Claude (optional)
+
+The app works without an API key: rule-based fallbacks fill the profile and the hidden-cost list, and the UI says so. To use Claude, create `.env.local`:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-...
+# optional, default: claude-sonnet-5-5
+AI_MODEL=claude-sonnet-5-5
+```
+
+When the app runs inside a claude.ai artifact preview, it asks Claude on the viewer's own account instead (`src/lib/ai/artifact.ts`), so no key is needed there.
+
+## How it works
+
+1. **Profile** (`src/lib/sim/profile.ts`): who you are and what you spend. A typical person from your home city is the default.
+2. **Engine** (`src/lib/sim/engine.ts`): a month-by-month simulation over 60 months for every city, in three scenarios (optimistic, realistic, pessimistic). It covers gross to net pay, rent and living costs, one-off moving costs, savings and returns, and trips home.
+3. **Taxes** (`src/lib/sim/tax.ts`): statutory 2026 rules for Hungary, Austria, Germany and the Netherlands, and a banded model for other countries.
+4. **Life scores** (`src/lib/life.ts`): 16 items in five areas. Each item is ranked among all cities (0–100, 100 = best for you), items are averaged into areas, and areas into one score with your priority weights (`rankCities`). The map's *Overall life* lens and the Ranking tab use the same score.
+
+### Data quality
+
+Each city has a data tier, and every line item carries a source and a grade from A (official source or law) to D (estimate):
+
+| Tier | Cities |
+|---|---|
+| **precise** | Budapest, Vienna, Munich, Amsterdam |
+| **verified** | London, Berlin, Dublin, Prague, Warsaw, Bratislava, Zurich, Copenhagen, Stockholm, Paris |
+| **approx** | The other European cities |
+| **mock** | 30 world cities with realistic but invented numbers, shown as *Demo* |
+
+Living costs use Eurostat price levels. See [`docs/DATA.md`](docs/DATA.md) for every value, its source and its expected error.
+
+## Project structure
+
+```
+src/
+  app/
+    page.tsx              the single page; views are switched by the URL hash (#profile, #ranking…)
+    api/profile/          Claude: sentence or CV → profile fields
+    api/hidden/           Claude: hidden costs for a city
+  views/                  Profile, Community, Ranking, Method tabs
+  components/
+    Shell.tsx             map background, sheet and bottom navigation
+    AppState.tsx          app state, saved in localStorage
+    MapView.tsx           world map, timeline and city card
+    Columns3D.tsx         3D column charts (Ranking tab)
+    HiddenCosts.tsx       hidden-cost block on the city card
+  lib/
+    sim/                  profile, engine, tax (+ tests)
+    data/                 cities, Eurostat prices, community notes, hidden costs
+    ai/                   Claude client, artifact bridge, profile prompts
+    life.ts               life scores and ranking
+docs/
+  DATA.md                 where every number comes from and how accurate it is
+```
+
+## Tech
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, d3-geo with world-atlas for the map, zod, the Anthropic SDK and vitest.
 
 ## Deploy
-Vercel → Add New Project → ezt a repót importálni → `ANTHROPIC_API_KEY` beállítása → Deploy.
 
-## Felépítés
-- `src/lib/sim/tax.ts` – HU/AT/DE/NL bruttó → nettó, 2026
-- `src/lib/sim/engine.ts` – havi szimuláció 60 hónapra, 3 forgatókönyv, pipálható tételek
-- `src/lib/data/cities.ts` – városadatok forrásokkal
-- `src/app/api/*` – Claude-hívások (profil, magyarázat, mi lenne ha)
-
-Tájékoztató eszköz, nem adó- vagy pénzügyi tanácsadás.
+On Vercel: import the repository, set `ANTHROPIC_API_KEY` in *Project Settings → Environment Variables*, then deploy.

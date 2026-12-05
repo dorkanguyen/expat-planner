@@ -4,6 +4,7 @@ import {
 } from "../data/cities";
 import { AVG_WAGE } from "../data/eurostat";
 import type { Profile } from "./profile";
+import { HIDDEN_ITEMS, hiddenAmount, itemApplies, type HiddenAmount, type HiddenItem } from "../data/hidden";
 import { approxNetAnnual, atNetAnnual, deNetAnnual, factNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
 import { fact, TAX_BY_ISO } from "../facts";
 
@@ -41,7 +42,8 @@ const HU_RENT_GROWTH = SCEN.huRentGrowth;
 
 export type ItemId =
   | "tax" | "huRelief" | "nl30" | "double" | "move" | "gap" | "lang" | "buy" | "benefit"
-  | `cost_${CostCat}`;
+  | `cost_${CostCat}`
+  | `hid_${string}`;
 
 export interface CalcItem {
   id: ItemId;
@@ -61,7 +63,7 @@ export const ITEMS: CalcItem[] = [
   { id: "move", label: "Moving", kind: "one-off", src: "Own estimate, €2,000", grade: "D", explain: "Van, furniture, paperwork." },
   { id: "gap", label: "Job-search gap", kind: "one-off", src: "Own estimate, 0–4 months by scenario", grade: "D", explain: "Net pay lost while switching." },
   { id: "lang", label: "Language course", kind: "one-off", src: "Own estimate, €1,500", grade: "D", explain: "A2 → B1, once." },
-  { id: "buy", label: "Home purchase costs", kind: "one-off", src: "Transfer tax and agent, per city (Deloitte Property Index method), estimated", grade: "D", explain: "Only when owning: buying the new homeelekor." },
+  { id: "buy", label: "Home purchase costs", kind: "one-off", src: "Transfer tax and agent, per city (Deloitte Property Index method), estimated", grade: "D", explain: "Only when owning: when you buy the new home." },
   ...COST_CATS.map((c) => ({ id: `cost_${c.id}` as ItemId, label: c.label, kind: "monthly" as const, src: c.src, grade: c.grade, explain: "Monthly spending." })),
 ];
 
@@ -76,6 +78,8 @@ export interface MonthlyBreakdown {
   benefit: number;
   flatIncome: number;
   costs: Record<CostCat, number>;
+  /** hidden costs (licence fee, dog tax, church tax…), monthly */
+  hidden: number;
   spend: number;
   savings: number;
 }
@@ -275,9 +279,10 @@ function breakdown(
 
   if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
-  const spend = Object.values(costs).reduce((a, b) => a + b, 0);
+  const hidden = hiddenLines(id, p, t, r.tax / 12).reduce((a, l) => a + l.monthly, 0) * infl;
+  const spend = Object.values(costs).reduce((a, b) => a + b, 0) + hidden;
   const savings = net + benefit - spend;
-  return { gross, tax, social, net, benefit, flatIncome: 0, costs, spend, savings, reliefs, nl30 };
+  return { gross, tax, social, net, benefit, flatIncome: 0, costs, hidden, spend, savings, reliefs, nl30 };
 }
 
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
@@ -304,6 +309,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       const moving = fact<{ amount: number }>("one-off:moving")?.value.amount;
       if (moving && isOn(t, "move")) oneOffs.push({ id: "move", label: "Moving (removal price guide, unverified)", amount: moving });
       // language course: no credible source found, so it is not counted
+      for (const l of hiddenLines(id, p, t, b1.tax)) if (l.once > 0) oneOffs.push({ id: `hid_${l.item.id}`, label: l.item.label, amount: l.once });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
     const wealth: number[] = [startWealth - oneOffTotal];
@@ -315,7 +321,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     }
     cities[id] = {
       id, grossAnnual: gross, grossSource: source,
-      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, spend: b1.spend, savings: b1.savings },
+      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
       deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * depositMonths(id),
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,
@@ -345,6 +351,25 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     m2[id] = cities[id].wealth.map((w) => Math.max(0, w) / (c.pricePerM2 * (0.2 + c.buyCost)));
   }
   return { scenario, home, cities, breakEven, diff, grossRatio, m2, startWealth };
+}
+
+export interface HiddenLine { item: HiddenItem; amount: HiddenAmount | null; monthly: number; once: number; on: boolean }
+
+/**
+ * Hidden-cost lines for a city, in month 1 money. Amounts come only from data/hidden.ts;
+ * church tax is a share of the income tax the engine computed. Toggled-off lines count 0.
+ */
+export function hiddenLines(id: LiveCityId, p: Profile, t: Toggles, incomeTaxMonthly: number): HiddenLine[] {
+  const out: HiddenLine[] = [];
+  for (const item of HIDDEN_ITEMS) {
+    if (!itemApplies(item, p.life ?? {})) continue;
+    const amount = hiddenAmount(item, id);
+    const on = isOn(t, `hid_${item.id}`);
+    const monthly = !on || !amount ? 0 : (amount.monthly ?? 0) + (amount.taxShare ?? 0) * incomeTaxMonthly;
+    const once = !on || !amount ? 0 : amount.once ?? 0;
+    out.push({ item, amount, monthly, once, on });
+  }
+  return out;
 }
 
 /** All scenarios at once (for the range band). */

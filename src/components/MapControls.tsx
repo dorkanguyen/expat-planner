@@ -147,7 +147,7 @@ export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; 
 
 export const LENSES: Lens[] = [
   { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference" },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 dimensions, your weights (Life swap tab)" },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 dimensions" },
   { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10" },
   { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle" },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)" },

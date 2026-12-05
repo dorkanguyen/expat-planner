@@ -67,7 +67,7 @@ export function score(d: Dim, id: LiveCityId): number | null {
 }
 
 
-/** Default importance of each dimension (relative; shown to the user as % of the total). */
+/** Fixed importance of each item inside its area (relative). The user only sets the five area weights. */
 export const DEFAULT_WEIGHTS: Record<string, number> = {
   gross: 4, lang: 6,
   pay: 8, save: 8, wealth: 8,
@@ -75,28 +75,61 @@ export const DEFAULT_WEIGHTS: Record<string, number> = {
   food: 5, transport: 3, fun: 4,
   happy: 12, trip: 8,
 };
-export const weightOf = (p: Profile, id: string) => p.weights[id] ?? DEFAULT_WEIGHTS[id] ?? 0;
 
-/** Overall life score 0–100 for every city: the user-weighted mean of the percentile ranks. */
-export function lifeScores(r: SimResult, p: Profile): Record<LiveCityId, number> {
+/** The five areas, in display order: key, group, label */
+export const AREAS: [Group, string][] = [["Money", "Money"], ["Home", "Home"], ["Everyday", "Everyday costs"], ["Wellbeing", "Wellbeing"], ["Work", "Work"]];
+
+/** What matters to you: one weight 0–10 per area. Stored in profile.weights under the group name. */
+export const DEFAULT_AREA_WEIGHTS: Record<Group, number> = { Money: 8, Home: 6, Everyday: 5, Wellbeing: 9, Work: 4 };
+export const AREA_PRESETS: [string, Record<Group, number>][] = [
+  ["Balanced", DEFAULT_AREA_WEIGHTS],
+  ["Money first", { Money: 10, Home: 3, Everyday: 3, Wellbeing: 4, Work: 6 }],
+  ["Quality of life", { Money: 4, Home: 7, Everyday: 5, Wellbeing: 10, Work: 2 }],
+  ["Cheap living", { Money: 4, Home: 9, Everyday: 10, Wellbeing: 5, Work: 2 }],
+];
+export const areaWeight = (p: Profile, g: Group) => p.weights[g] ?? DEFAULT_AREA_WEIGHTS[g];
+
+export interface Ranked {
+  /** each item's rank score 0–100 per city (null = no data) */
+  items: Record<string, Record<LiveCityId, number | null>>;
+  /** each area's score 0–100 per city */
+  areas: Record<Group, Record<LiveCityId, number>>;
+  /** overall life score 0–100 per city, weighted by the user's area weights */
+  overall: Record<LiveCityId, number>;
+}
+
+/**
+ * Rank every city on every item (share of the 70 cities it beats, 100 = best for you),
+ * average the items into the five areas, then the areas into one score with the user's weights.
+ */
+export function rankCities(r: SimResult, p: Profile): Ranked {
   const dims = buildDims(r, p);
-  const per = dims.map((d) => {
+  const items = {} as Ranked["items"];
+  for (const d of dims) {
     const vals = ALL_LIVE.map((id) => d.get(id));
     const known = vals.filter((x): x is number => x !== null).sort((a, b) => a - b);
     const rank = (v: number) => {
-      // share of cities this value beats, oriented so higher = better
       let lo = 0; while (lo < known.length && known[lo] < v) lo++;
       let hi = lo; while (hi < known.length && known[hi] === v) hi++;
       const below = d.better === "high" ? lo : known.length - hi;
-      return known.length > 1 ? below / (known.length - 1) : 0.5;
+      return known.length > 1 ? Math.round((below / (known.length - 1)) * 100) : 50;
     };
-    return { w: weightOf(p, d.id), s: vals.map((v) => (v === null ? null : rank(v))) };
-  });
-  const out = {} as Record<LiveCityId, number>;
-  ALL_LIVE.forEach((id, i) => {
-    let sw = 0, acc = 0;
-    for (const x of per) { const v = x.s[i]; if (v === null || x.w <= 0) continue; sw += x.w; acc += x.w * v; }
-    out[id] = sw > 0 ? Math.round((acc / sw) * 100) : 50;
-  });
-  return out;
+    items[d.id] = Object.fromEntries(ALL_LIVE.map((id, i) => [id, vals[i] === null ? null : rank(vals[i]!)])) as Record<LiveCityId, number | null>;
+  }
+  const areas = {} as Ranked["areas"];
+  for (const [g] of AREAS) {
+    const ds = dims.filter((d) => d.group === g);
+    areas[g] = Object.fromEntries(ALL_LIVE.map((id) => {
+      let sw = 0, acc = 0;
+      for (const d of ds) { const v = items[d.id][id]; const w = DEFAULT_WEIGHTS[d.id] ?? 0; if (v === null || w <= 0) continue; sw += w; acc += w * v; }
+      return [id, sw > 0 ? Math.round(acc / sw) : 50];
+    })) as Record<LiveCityId, number>;
+  }
+  const tw = AREAS.reduce((s, [g]) => s + areaWeight(p, g), 0);
+  const overall = Object.fromEntries(ALL_LIVE.map((id) => [id,
+    tw > 0 ? Math.round(AREAS.reduce((s, [g]) => s + areaWeight(p, g) * areas[g][id], 0) / tw) : 50])) as Record<LiveCityId, number>;
+  return { items, areas, overall };
 }
+
+/** Overall life score 0–100 for every city (the map's "Overall life" lens). */
+export const lifeScores = (r: SimResult, p: Profile) => rankCities(r, p).overall;

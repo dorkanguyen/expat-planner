@@ -1,4 +1,5 @@
 import { findCity, FX_EUR_HUF, type LiveCityId } from "../data/cities";
+import type { Answers } from "../data/hidden";
 
 export interface Profile {
   /** where you start from (everything is compared to it) */
@@ -45,6 +46,8 @@ export interface Profile {
   tripsPerYear: number;
   /** importance of each life dimension (relative, by dimension id); missing = default */
   weights: Partial<Record<string, number>>;
+  /** answers to the hidden-cost questions (pet, car, daycare, church) */
+  life: Answers;
 }
 
 export type Education = "secondary" | "vocational" | "bachelor" | "master" | "phd";
@@ -87,6 +90,7 @@ export const DEFAULT_PROFILE: Profile = {
   english: "basic",
   tripsPerYear: 4,
   weights: {},
+  life: {},
 };
 
 export const EXAMPLES: { label: string; text: string }[] = [

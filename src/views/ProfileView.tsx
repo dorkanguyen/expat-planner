@@ -1,16 +1,15 @@
 "use client";
+import { askProfile, type ProfileInput } from "@/lib/ai/profileClient";
 import { useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
+import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
-import { COST_CATS, FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
-import { avgGross, BASE_M2, grossFor, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
+import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
+import { avgGross, BASE_M2, grossFor, householdScale, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
 import { eur, huf } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork, shortVisit } from "@/lib/visa";
 import type { Citation } from "@/lib/facts";
-import { WeightsEditor } from "@/components/Weights";
-import { Modal } from "@/components/ui";
 
 /* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
 function useMoney() {
@@ -60,7 +59,6 @@ export function ProfileView() {
   };
   const changedNames = FIELD_NAMES.filter(([k]) => changed.has(k)).map(([, n]) => n);
 
-  const [more, setMore] = useState(false);
   const avgMonthly = avgGross(profile.home, profile) / 12;
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
   const work = rightToWork(profile);
@@ -84,7 +82,6 @@ export function ProfileView() {
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setMore(true)} className="btn-ghost"><SlidersHorizontal size={15} aria-hidden />Spending &amp; priorities</button>
             <button type="button" onClick={() => { setProfile({ ...DEFAULT_PROFILE, home: profile.home, targetCity: profile.targetCity }); setChanged(new Set()); setUndo(null); setProfileSource("demo"); }}
               className="btn-ghost"><RotateCcw size={15} aria-hidden />Typical person</button>
           </div>
@@ -94,7 +91,7 @@ export function ProfileView() {
       <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-stretch">
         <AiCard onResult={applyAi} questions={changedNames.length > 0 ? questions : []} />
 
-        <section aria-label="Your details" className="grid grid-cols-2 content-start gap-2.5 md:grid-cols-4">
+        <section aria-label="Your details" className="grid grid-cols-2 content-start gap-2 md:grid-cols-4">
           <div className="glass relative z-20 col-span-2 rounded-[16px]">
             <CityCombo label="From" icon={Home} value={profile.home} placeholder="Start typing…"
               onPick={(id) => id && set({ home: id, targetCity: id === profile.targetCity ? (id === "vienna" ? "budapest" : "vienna") : profile.targetCity })} />
@@ -176,6 +173,8 @@ export function ProfileView() {
               : <span className="text-[15px] text-faint">you own it</span>}
           </Card>
 
+          <SpendFields />
+
           <Card label="Trips home / year" hot={hot("tripsPerYear")}>
             <NumInput value={profile.tripsPerYear} max={52} aria="Trips home a year" onChange={(v) => set({ tripsPerYear: v })} />
           </Card>
@@ -202,18 +201,6 @@ export function ProfileView() {
         </section>
       </div>
 
-      <Modal open={more} onClose={() => setMore(false)} title="Spending and priorities" width={900}>
-        <div className="flex flex-col gap-8">
-          <div>
-            <p className="mb-4 text-[14px] text-fg-2">Leave these and we use the average basket {home.inName}, grown for your household. Elsewhere, the same lifestyle at local prices.</p>
-            <SpendFields />
-          </div>
-          <div>
-            <p className="mb-4 text-[14px] text-fg-2">What matters most to you? These weights build your overall life score.</p>
-            <WeightsEditor compact />
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }
@@ -229,15 +216,14 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
   const [over, setOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const call = async (body: object, kind: "cv" | "text") => {
+  const call = async (input: ProfileInput, kind: "cv" | "text") => {
     setBusy(kind); setMsg(null);
     try {
-      const r = await fetch("api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      const j = await r.json();
-      if (!r.ok || j.error) throw new Error(j.error || `Something went wrong (${r.status}).`);
+      const j = await askProfile(input);
+      if (j.error && Object.keys(j.patch).length === 0) throw new Error(j.error);
       onResult(j as AiResult);
       const n = Object.keys(j.patch ?? {}).length;
-      setMsg({ tone: "ok", text: n === 0 ? "Nothing new found. Fill in the fields by hand." : j.source === "ai" ? "Done. Check the highlighted fields." : "Filled in without AI (no key set). Check the highlighted fields." });
+      setMsg({ tone: "ok", text: j.error ? j.error : n === 0 ? "Nothing new found. Fill in the fields by hand." : j.source === "ai" ? "Done. Check the highlighted fields." : "Filled in without AI (no key set). Check the highlighted fields." });
     } catch (e) {
       setMsg({ tone: "err", text: e instanceof Error ? e.message : "Something went wrong." });
     } finally {
@@ -248,16 +234,10 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
   const readFile = (f: File) => {
     const name = f.name.toLowerCase();
     if (/\.(docx?|odt|pages)$/.test(name)) return setMsg({ tone: "err", text: "Please save your CV as a PDF first, then drop it here." });
-    const isPdf = f.type === "application/pdf" || name.endsWith(".pdf");
-    const isText = f.type.startsWith("text/") || /\.(txt|md)$/.test(name);
-    if (!isPdf && !isText) return setMsg({ tone: "err", text: "Use a PDF or a plain text file." });
+    const ok = f.type === "application/pdf" || name.endsWith(".pdf") || f.type.startsWith("text/") || /\.(txt|md)$/.test(name) || /^image\/(png|jpeg|webp)$/.test(f.type);
+    if (!ok) return setMsg({ tone: "err", text: "Use a PDF, an image or a plain text file." });
     if (f.size > MAX_MB * 1024 * 1024) return setMsg({ tone: "err", text: `The file is over ${MAX_MB} MB.` });
-    const reader = new FileReader();
-    reader.onload = () => {
-      const data = String(reader.result).split(",")[1] ?? "";
-      call({ file: { name: f.name, mediaType: isPdf ? "application/pdf" : "text/plain", data } }, "cv");
-    };
-    reader.readAsDataURL(f);
+    call({ file: f }, "cv");
   };
 
   return (
@@ -274,8 +254,8 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
           over ? "border-acc bg-acc/[0.1]" : "border-acc/45 bg-acc/[0.03] hover:bg-acc/[0.06]"}`}>
         <FileUp size={24} strokeWidth={1.7} className={`text-acc ${busy === "cv" ? "animate-pulse" : ""}`} aria-hidden />
         <span className="text-[15px] font-semibold">{busy === "cv" ? "Reading your CV…" : "Drop your CV here"}</span>
-        <span className="text-[11.5px] text-fg-2">PDF or text · up to {MAX_MB} MB · we don’t store it</span>
-        <input ref={fileRef} type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" className="sr-only" disabled={busy !== null}
+        <span className="text-[11.5px] text-fg-2">PDF, image or text · up to {MAX_MB} MB · we don’t store it</span>
+        <input ref={fileRef} type="file" accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,image/png,image/jpeg,image/webp" className="sr-only" disabled={busy !== null}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) readFile(f); e.target.value = ""; }} />
       </label>
 
@@ -305,13 +285,13 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
 
 /* ───────────── Fields ───────────── */
 
-const INPUT = "w-full min-w-0 bg-transparent text-[16.5px] font-semibold tracking-tight text-fg outline-none placeholder:text-[13.5px] placeholder:font-normal placeholder:text-faint";
+const INPUT = "w-full min-w-0 bg-transparent text-[16px] font-semibold tracking-tight text-fg outline-none placeholder:text-[13.5px] placeholder:font-normal placeholder:text-faint";
 
 function Card({ label, hot, right, off = false, title, children }: {
   label: string; hot: boolean; right?: ReactNode; off?: boolean; title?: string; children: ReactNode;
 }) {
   return (
-    <div title={title} className={`flex min-h-[62px] min-w-0 flex-col justify-center gap-0.5 rounded-[14px] border px-3 py-2 transition-colors ${
+    <div title={title} className={`flex min-h-[54px] min-w-0 flex-col justify-center gap-0 rounded-[14px] border px-3 py-1.5 transition-colors ${
       hot ? "border-acc/60 bg-acc/[0.06]" : off ? "border-white/[0.04] bg-transparent" : "border-white/[0.07] bg-white/[0.025] focus-within:border-white/20"}`}>
       <span className="flex items-center justify-between gap-2 text-[11.5px] text-fg-2">
         <span className="truncate">{label}</span>
@@ -362,29 +342,33 @@ function OfferCard({ id, hot }: { id: LiveCityId; hot: boolean }) {
   );
 }
 
+const SPEND_LABEL: Record<SpendCat, string> = { food: "Groceries", transport: "Transport", fun: "Going out", other: "Other spending" };
+
+/** Monthly spending, one card per category. Empty = the average basket at home, grown for the household. */
 function SpendFields() {
   const { profile, patchProfile, setProfileSource } = useApp();
   const m = useMoney();
   const home = LIVE_CITIES[profile.home];
+  const scale = householdScale(profile);
   const setSpend = (cat: SpendCat, v: number | null) => {
     const sp = { ...profile.spend };
     if (v === null) delete sp[cat]; else sp[cat] = m.store(v);
     patchProfile({ spend: sp }); setProfileSource("manual");
   };
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <>
       {SPEND_CATS.map((cat) => {
         const own = profile.spend[cat];
         return (
-          <Card key={cat} label={`${COST_CATS.find((k) => k.id === cat)!.label} a month (${m.unit})`} hot={false}>
-            <NumInput value={own != null ? m.show(own) : null} aria={`${cat} a month`}
-              placeholder={`${m.fromEur(home.cost[cat]).toLocaleString("en-GB")} (average)`}
+          <Card key={cat} label={`${SPEND_LABEL[cat]} / mo (${m.unit})`} hot={false} right={<AvgReset on={own != null} onReset={() => setSpend(cat, null)} />}
+            title={`Leave it empty for the average ${home.inName}, sized for your household`}>
+            <NumInput value={own != null ? m.show(own) : null} aria={`${SPEND_LABEL[cat]} a month`}
+              placeholder={`${m.fromEur(home.cost[cat] * scale).toLocaleString("en-GB")} avg`}
               onChange={(v) => setSpend(cat, v > 0 ? v : null)} />
-            <AvgReset on={own != null} onReset={() => setSpend(cat, null)} />
           </Card>
         );
       })}
-    </div>
+    </>
   );
 }
 

@@ -121,3 +121,10 @@ input[type="checkbox"] { accent-color: var(--color-acc); }
 .thin-scroll { scrollbar-width: thin; scrollbar-color: #2a3240 transparent; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* 3D columns (Ranking tab) */
+.col:focus-visible .col-front, .col-on .col-front { stroke: #fff; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .col-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: col-grow 0.45s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes col-grow { from { transform: scaleY(0); } }
+}

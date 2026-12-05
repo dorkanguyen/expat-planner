@@ -1,12 +1,9 @@
 "use client";
 import { useApp } from "@/components/AppState";
 import { ProfileView } from "@/views/ProfileView";
-import { CityView } from "@/views/CityView";
-import { CompareView } from "@/views/CompareView";
 import { MethodologyView } from "@/views/MethodologyView";
-import { VacationView } from "@/views/VacationView";
-import { SwapView } from "@/views/SwapView";
 import { CommunityView } from "@/views/CommunityView";
+import { RankingView } from "@/views/RankingView";
 
 /** The map always lives in the background (Shell); the other views slide over it as panels. */
 export default function Page() {
@@ -14,11 +11,8 @@ export default function Page() {
   switch (view) {
     case "profile": return <ProfileView />;
     case "community": return <CommunityView />;
-    case "swap": return <SwapView />;
-    case "city": return <CityView />;
-    case "compare": return <CompareView />;
+    case "ranking": return <RankingView />;
     case "method": return <MethodologyView />;
-    case "vacation": return <VacationView />;
     default: return null;
   }
 }

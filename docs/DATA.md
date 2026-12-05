@@ -139,3 +139,13 @@ Ezek **szakmai becslések, nem forrásból valók**. A forint árfolyama fix **3
 5. **Kész adómotorok mérlegelése.** Az OpenFisca (FR és más országok modelljei) vagy az EUROMOD (EU-s adó-járulék modell) használata, legalább validálásra. Hosszú távon kevesebb saját adókódot kell karbantartani, de az integráció nagyobb munka, ezért hackathon után érdemes.
 
 Ha egy dologgal kezdenénk: az **1. és a 2. pont** hozza a legtöbbet. Átlátható lesz, mi honnan jön, és bizonyítható, hogy a nettó bér jó.
+
+## Rejtett költség vadász (src/lib/data/hidden.ts)
+
+A városkártyán a „Hidden cost hunter” 2–3 kattintható kérdést tesz fel (háziállat, autó, óvoda/bölcsőde, egyházi tagság). Minden válasz egy normál költségtételt kapcsol be, forrással és jeggyel. A tételek a havi költségekbe és az egyszeri költségekbe mennek, így a térképen és az időgépben is látszanak, és ugyanúgy a hazai városra is számolódnak.
+
+- **Az összegek csak a `hidden.ts` adatfájlból jönnek.** Az egyházi adót a motor számolja a jövedelemadó %-aként (Bajorország 8%, Berlin 9%).
+- **Az AI** (`/api/hidden`) csak azt dönti el, mely kérdéseket tegye fel, egy mondatban megindokolja a tételeket, és legfeljebb 2 „ezt is nézd meg” tippet ad, összeg nélkül. Kulcs nélkül szabályalapú tartalék fut.
+- **Jegyek:** az évi díjak és illetékek A–B jegyet kapnak (Serafe, ORF, Rundfunkbeitrag, TV licence, zürichi, bécsi, müncheni és berlini kutyaadó, vignetta). A kötelező kutyabiztosítás díja és a zürichi kutyás tanfolyam ára saját becslés (D). A zürichi bölcsőde ára C jegyű országos sáv alsó értéke.
+- **Ahol nincs adatunk, azt kiírjuk („no data”), és nem számoljuk bele.**
+- **Példa:** egy kutya Zürichben kb. 17 €/hó adó (CHF 190/év), kb. 7 €/hó kötelező biztosítás és kb. 430 € egyszeri tanfolyam.
