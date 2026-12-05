@@ -25,6 +25,8 @@ html, body { height: 100%; overflow: hidden; background: var(--color-bg); color:
 body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-acc); color: var(--color-bg); }
 :focus-visible { outline: 2px solid var(--color-acc); outline-offset: 2px; }
+/* a kereső dobozának kerete jelzi a fókuszt */
+input[role="combobox"]:focus-visible { outline: none; }
 input[type="checkbox"] { accent-color: var(--color-acc); }
 
 @layer components {

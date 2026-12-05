@@ -17,6 +17,9 @@ const SRC = [
   ["A 10 város lakbére és fejlesztői bére", "ONS, Daft.ie, IBB, Bolighub, Investropa, Otodom, Studapart, Global Property Guide; Euro Top Tech (2026. dec.)", "C", "Városonként a Városlapon, tételesen"],
   ["További 26 európai város: adó, bér, lakbér, megélhetés, lakásár", "Közelítő modell: országos járulék- és adósávok 2025/26, saját becslés", "D", "Hackathon-szint, városonként pontosítandó"],
   ["30 Európán kívüli város (Amerika, Ázsia, Afrika, Óceánia)", "Demó: kerekített effektív adókulcs és árszint-becslés", "D", "Csak a világtérképhez, nem valós számítás"],
+  ["Átlagbér", "KSH 2026. jan–aug. bruttó átlagkereset (≈760 000 Ft), × városi bérszorzó", "B", "Más városoknál a szorzó becsült"],
+  ["Boldogság-nézet", "World Happiness Report 2026 (Happier Lives Institute összesítő)", "A", "Országos 0–10 életértékelés"],
+  ["Napsütés-nézet, kávéár, távolság", "Kerekített klímanormálok; kávé az élelmiszer-árszintből; légvonal", "D", "Szórakoztató nézetek, közelítő"],
   [`Árfolyam (${FX_EUR_HUF} Ft/€)`, "Rögzített, az EKB-referencia közelítése", "D", "A demóban fix, élesben Frankfurter API"],
 ] as const;
 
@@ -29,11 +32,14 @@ export function MethodologyView() {
 
       <section className="tile flex flex-col gap-4 p-6 text-[14.5px] leading-relaxed text-fg-2">
         <h2 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">A képlet</h2>
-        <Formula k="Havi megtakarítás">nettó bér + helyi juttatás + budapesti lakás bérleti bevétele − (lakbér + rezsi + bevásárlás + közlekedés + egészségbiztosítás + szórakozás + hazautak + egyéb)</Formula>
+        <Formula k="Kiindulás">bármelyik városból indulhatsz. Amit nem adsz meg, ott egy átlagos ottani ember számaival számolunk: bruttó = KSH 2026 átlagkereset (760 000 Ft) × a város bérszorzója; költés = a város átlagos havi kosara.</Formula>
+        <Formula k="Ugyanaz az életmód">ugyanakkora lakás (m²) és ugyanaz a fogyasztás mindenhol. Lakbér = a város 1 hálószobás átlaga ÷ 45 m² × a lakásod m²-e; rezsi m² szerint; bevásárlás, közlekedés, szórakozás, egyéb = a te otthoni költésed × (célváros árszintje ÷ otthoni árszint).</Formula>
+        <Formula k="Saját lakás">ár = m² × új lakás €/m²; 20% önerő, 25 éves 4,5%-os annuitásos hitel. Havi költségnek a kamat + 1% fenntartás/év számít, a tőketörlesztés vagyon marad. Az új városban a vásárlás illetéke és közvetítője egyszeri költség.</Formula>
+        <Formula k="Havi megtakarítás">nettó bér + helyi juttatás − (lakhatás + rezsi + bevásárlás + közlekedés + egészségbiztosítás + szórakozás + hazautak + egyéb). Hazaút ára: 50 € + 0,07 €/km.</Formula>
         <Formula k="Vagyon">a hónap végén = előző havi vagyon × (1 + hozam/12) + havi megtakarítás. A 0. hónap a költözés napja: a kezdő megtakarításból levonjuk az egyszeri költségeket (dupla lakbér, költözés, állásrés, nyelvtanfolyam). A kaució visszajár, ezért nem csökkenti a vagyont.</Formula>
-        <Formula k="Megtérülési hónap">az első hónap, amelytől a külföldi vagyon végig nagyobb, mint a budapesti.</Formula>
+        <Formula k="Megtérülési hónap">az első hónap, amelytől a célvárosbeli vagyon végig nagyobb, mint az otthoni.</Formula>
         <Formula k="Lakás m²">vagyon ÷ (új lakás €/m² ára × (20% önerő + vásárlási költség))</Formula>
-        <p className="text-[13.5px]">Budapest ugyanezzel a motorral fut. A 25 alatti SZJA-mentesség 25 éves korodban itthon is megszűnik, ezt a szimuláció hónapra pontosan követi.</p>
+        <p className="text-[13.5px]">Az otthoni város ugyanezzel a motorral fut. Magyarországon a 25 alatti SZJA-mentesség 25 éves korodban megszűnik, ezt a szimuláció hónapra pontosan követi.</p>
       </section>
 
       <section className="tile thin-scroll overflow-x-auto p-6">

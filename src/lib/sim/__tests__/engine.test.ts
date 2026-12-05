@@ -146,3 +146,40 @@ describe("forrással ellenőrzött adómodellek (kézi referencia-számítás)",
     expect(within(net("zurich", 107_000) / 107_000, 0.7776, 0.01)).toBe(true);
   });
 });
+
+describe("bármilyen kiinduló város, átlagos alapértékek", () => {
+  it("alapból egy átlagos budapesti munkavállalóval számol (KSH átlagbér)", () => {
+    const r = simulate(DEFAULT_PROFILE);
+    expect(r.home).toBe("budapest");
+    expect(within(r.cities.budapest.grossAnnual, (760_000 * 12) / 390, 0.001)).toBe(true);
+    expect(r.diff.budapest).toBeUndefined();
+    expect(r.diff.vienna).toBeDefined();
+  });
+  it("Bécsből indulva Bécs a bázis, Budapest a célpontok között van", () => {
+    const r = simulate({ ...DEFAULT_PROFILE, home: "vienna" });
+    expect(r.home).toBe("vienna");
+    expect(r.diff.vienna).toBeUndefined();
+    expect(r.diff.budapest).toBeDefined();
+    expect(r.cities.vienna.month1.costs.flights).toBe(0);
+    expect(r.cities.budapest.month1.costs.flights).toBeGreaterThan(0);
+  });
+  it("nagyobb lakás drágább lakhatás, mindenhol", () => {
+    const small = simulate({ ...DEFAULT_PROFILE, flatM2: 40 }), big = simulate({ ...DEFAULT_PROFILE, flatM2: 80 });
+    for (const id of ["budapest", "vienna", "london"] as const)
+      expect(big.cities[id].month1.costs.rent).toBeGreaterThan(small.cities[id].month1.costs.rent * 1.9);
+  });
+  it("saját lakásnál hitelkamat + fenntartás, és egyszeri vásárlási költség", () => {
+    const r = simulate({ ...DEFAULT_PROFILE, housing: "own", flatM2: 50 });
+    const price = LIVE_CITIES.vienna.pricePerM2 * 50;
+    const exp = (price * 0.8 * 0.045) / 12 + (price * 0.01) / 12;
+    expect(within(r.cities.vienna.month1.costs.rent, exp, 0.01)).toBe(true);
+    expect(r.cities.vienna.oneOffs.some((o) => o.id === "buy")).toBe(true);
+    expect(r.cities.vienna.deposit).toBe(0);
+  });
+  it("a saját költés ugyanazzal az életmóddal, az ottani árszinten jelenik meg", () => {
+    const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * 390 } });
+    expect(within(r.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
+    const ratio = LIVE_CITIES.zurich.cost.food / LIVE_CITIES.budapest.cost.food;
+    expect(within(r.cities.zurich.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
+  });
+});
