@@ -42,3 +42,16 @@ export const tripCostKm = (km: number) => Math.round(50 + 0.07 * km);
 
 /** Cappuccino becsült ára a bevásárlási árszintből (Budapest ≈ 2,2 €), EUR */
 export const coffeePrice = (id: LiveCityId) => Math.max(0.8, 2.2 * (LIVE_CITIES[id].cost.food / LIVE_CITIES.budapest.cost.food));
+
+/** Reptéri/városkód a jegyekhez és az indulási táblához */
+export const CODE: Record<LiveCityId, string> = {
+  budapest: "BUD", vienna: "VIE", munich: "MUC", amsterdam: "AMS", berlin: "BER", brussels: "BRU", sofia: "SOF", zagreb: "ZAG",
+  nicosia: "NIC", prague: "PRG", copenhagen: "CPH", tallinn: "TLL", helsinki: "HEL", paris: "PAR", athens: "ATH", dublin: "DUB",
+  milan: "MIL", riga: "RIX", vilnius: "VNO", luxembourg: "LUX", valletta: "MLA", warsaw: "WAW", lisbon: "LIS", bucharest: "BUH",
+  bratislava: "BTS", ljubljana: "LJU", madrid: "MAD", stockholm: "STO", london: "LON", zurich: "ZRH", oslo: "OSL", reykjavik: "REK",
+  belgrade: "BEG", sarajevo: "SJJ", podgorica: "TGD", skopje: "SKP", tirana: "TIA", pristina: "PRN", chisinau: "KIV", kyiv: "IEV",
+  newyork: "NYC", sanfrancisco: "SFO", seattle: "SEA", toronto: "YTO", vancouver: "YVR", mexicocity: "MEX", saopaulo: "SAO",
+  buenosaires: "BUE", bogota: "BOG", santiago: "SCL", dubai: "DXB", telaviv: "TLV", istanbul: "IST", capetown: "CPT", nairobi: "NBO",
+  lagos: "LOS", cairo: "CAI", casablanca: "CAS", bangalore: "BLR", singapore: "SIN", hongkong: "HKG", shanghai: "SHA", tokyo: "TYO",
+  seoul: "SEL", bangkok: "BKK", hochiminh: "SGN", kualalumpur: "KUL", sydney: "SYD", melbourne: "MEL", auckland: "AKL",
+};

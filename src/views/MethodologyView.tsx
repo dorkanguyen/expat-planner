@@ -1,5 +1,7 @@
+"use client";
+import { useState, type ReactNode } from "react";
+import { Calculator, Dices, Receipt, ShieldOff, type LucideIcon } from "lucide-react";
 import { GradeBadge } from "@/components/Badge";
-import { PageHead } from "@/components/ui";
 import { FX_EUR_HUF } from "@/lib/data/cities";
 import { SCENARIOS } from "@/lib/sim/engine";
 
@@ -23,88 +25,156 @@ const SRC = [
   [`Árfolyam (${FX_EUR_HUF} Ft/€)`, "Rögzített, az EKB-referencia közelítése", "D", "A demóban fix, élesben Frankfurter API"],
 ] as const;
 
+const FORMULAS: { k: string; n: string; t: ReactNode }[] = [
+  { k: "Kiindulás", n: "01", t: <>Bármelyik városból indulhatsz. Amit nem adsz meg, ott egy <b>átlagos ottani ember</b> számaival számolunk: bruttó = KSH 2026 átlagkereset (760 000 Ft) × a város bérszorzója; költés = a város átlagos havi kosara.</> },
+  { k: "Ugyanaz az életmód", n: "02", t: <>Ugyanakkora lakás és ugyanaz a fogyasztás mindenhol. Lakbér = 1 hálószobás átlag ÷ 45 m² × a te m²-ed; rezsi m² szerint; a többi = otthoni költésed × (célváros árszintje ÷ otthoni).</> },
+  { k: "Saját lakás", n: "03", t: <>Ár = m² × új lakás €/m². 20% önerő, 25 éves 4,5%-os hitel. Havi költség a kamat + 1%/év fenntartás; a tőketörlesztés vagyon marad. A vásárlás illetéke egyszeri.</> },
+  { k: "Havi megtakarítás", n: "04", t: <>Nettó + helyi juttatás − (lakhatás + rezsi + bevásárlás + közlekedés + egészség + szórakozás + hazautak + egyéb). Hazaút: 50 € + 0,07 €/km.</> },
+  { k: "Vagyon", n: "05", t: <>Előző hónap × (1 + hozam/12) + havi megtakarítás. A 0. hónapban levonjuk az egyszeri költségeket (dupla lakbér, költözés, állásrés, nyelvtanfolyam); a kaució visszajár.</> },
+  { k: "Megtérülés", n: "06", t: <>Az első hónap, amelytől a célvárosbeli vagyon <b>végig</b> nagyobb, mint az otthoni. Az otthon is ugyanezzel a motorral fut, hónapra pontosan.</> },
+];
+
+const NOT_MODELLED = [
+  "Egyedülálló adózó vagy egyszerű család; nincs egyházi adó, magánnyugdíj, költségelszámolás.",
+  "Nyugdíjjogosultság, kettős adóztatás részletei, babaváró és CSOK Plusz büntetése.",
+  "Karrierugrás, érzelmi költségek, gyermekfelügyelet.",
+  "Az életminőség-mutatók országosak, nem városiak.",
+];
+
+type Tab = "formula" | "scen" | "src" | "not";
+const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
+  { id: "formula", label: "A képlet", icon: Calculator },
+  { id: "scen", label: "Forgatókönyvek", icon: Dices },
+  { id: "src", label: "Források", icon: Receipt },
+  { id: "not", label: "Amit nem számolunk", icon: ShieldOff },
+];
+
 export function MethodologyView() {
-  const sc = SCENARIOS;
+  const [tab, setTab] = useState<Tab>("formula");
   return (
-    <div className="mx-auto flex max-w-[900px] flex-col gap-8">
-      <PageHead label="Módszertan" title="Hogyan számolunk, és mit nem tudunk"
-        sub="Az AI nem számol: kiolvassa a profilodat, lefuttatja a determinisztikus motort, és megmagyarázza az eredményt. Minden szám egy tesztelt TypeScript-motorból jön, forrással és A–D minőségi címkével." />
-
-      <section className="tile flex flex-col gap-4 p-6 text-[14.5px] leading-relaxed text-fg-2">
-        <h2 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">A képlet</h2>
-        <Formula k="Kiindulás">bármelyik városból indulhatsz. Amit nem adsz meg, ott egy átlagos ottani ember számaival számolunk: bruttó = KSH 2026 átlagkereset (760 000 Ft) × a város bérszorzója; költés = a város átlagos havi kosara.</Formula>
-        <Formula k="Ugyanaz az életmód">ugyanakkora lakás (m²) és ugyanaz a fogyasztás mindenhol. Lakbér = a város 1 hálószobás átlaga ÷ 45 m² × a lakásod m²-e; rezsi m² szerint; bevásárlás, közlekedés, szórakozás, egyéb = a te otthoni költésed × (célváros árszintje ÷ otthoni árszint).</Formula>
-        <Formula k="Saját lakás">ár = m² × új lakás €/m²; 20% önerő, 25 éves 4,5%-os annuitásos hitel. Havi költségnek a kamat + 1% fenntartás/év számít, a tőketörlesztés vagyon marad. Az új városban a vásárlás illetéke és közvetítője egyszeri költség.</Formula>
-        <Formula k="Havi megtakarítás">nettó bér + helyi juttatás − (lakhatás + rezsi + bevásárlás + közlekedés + egészségbiztosítás + szórakozás + hazautak + egyéb). Hazaút ára: 50 € + 0,07 €/km.</Formula>
-        <Formula k="Vagyon">a hónap végén = előző havi vagyon × (1 + hozam/12) + havi megtakarítás. A 0. hónap a költözés napja: a kezdő megtakarításból levonjuk az egyszeri költségeket (dupla lakbér, költözés, állásrés, nyelvtanfolyam). A kaució visszajár, ezért nem csökkenti a vagyont.</Formula>
-        <Formula k="Megtérülési hónap">az első hónap, amelytől a célvárosbeli vagyon végig nagyobb, mint az otthoni.</Formula>
-        <Formula k="Lakás m²">vagyon ÷ (új lakás €/m² ára × (20% önerő + vásárlási költség))</Formula>
-        <p className="text-[13.5px]">Az otthoni város ugyanezzel a motorral fut. Magyarországon a 25 alatti SZJA-mentesség 25 éves korodban megszűnik, ezt a szimuláció hónapra pontosan követi.</p>
-      </section>
-
-      <section className="tile thin-scroll overflow-x-auto p-6">
-        <h2 className="mb-3 font-display text-[19px] font-semibold tracking-[-0.01em]">Forgatókönyvek</h2>
-        <table className="w-full min-w-[520px] text-[13.5px]">
-          <thead><tr className="text-left"><th className="label py-2 font-normal">Paraméter</th><th className="label py-2 text-right font-normal">Optimista</th><th className="label py-2 text-right font-normal">Reális</th><th className="label py-2 text-right font-normal">Pesszimista</th></tr></thead>
-          <tbody>
-            {([
-              ["Álláskeresési rés", (s: typeof sc.real) => `${s.gapMonths} hó`],
-              ["Kezdő fizetés a mediánhoz képest", (s: typeof sc.real) => `${Math.round(s.salaryFactor * 100)}%`],
-              ["Dupla lakbér", (s: typeof sc.real) => `${s.doubleRentMonths} hó`],
-              ["Lakbér-növekedés kint / év", (s: typeof sc.real) => `${s.rentGrowthAbroad * 100}%`],
-              ["Bérnövekedés itthon / év (Ft)", (s: typeof sc.real) => `${s.wageGrowthHu * 100}%`],
-              ["Bérnövekedés kint / év", (s: typeof sc.real) => `${s.wageGrowthAbroad * 100}%`],
-              ["Forint gyengülése / év", (s: typeof sc.real) => `${s.fxDrift * 100}%`],
-              ["Hozam a megtakarításon", (s: typeof sc.real) => `${s.returnRate * 100}%`],
-              ["Magyar kedvezmények", (s: typeof sc.real) => (s.huReliefsEndYear === null ? "maradnak" : `${s.huReliefsEndYear} év után megszűnnek`)],
-            ] as const).map(([l, f]) => (
-              <tr key={l} className="border-t border-edge-2"><td className="py-2.5 text-fg-2">{l}</td><td className="text-right font-mono text-fg-2">{f(sc.opt)}</td><td className="text-right font-mono text-fg">{f(sc.real)}</td><td className="text-right font-mono text-fg-2">{f(sc.pess)}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-3 text-[12px] text-dim">Ezek feltételezések (D). A városlapon a sáv a pesszimista és optimista közötti tartomány.</p>
-      </section>
-
-      <section className="tile thin-scroll overflow-x-auto p-6">
-        <h2 className="mb-2 font-display text-[19px] font-semibold tracking-[-0.01em]">Adatforrások és minőség</h2>
-        <div className="mb-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-dim">
-          <span className="flex items-center gap-2"><GradeBadge g="A" />hivatalos szabály vagy statisztika</span>
-          <span className="flex items-center gap-2"><GradeBadge g="B" />elismert index vagy piaci felmérés</span>
-          <span className="flex items-center gap-2"><GradeBadge g="C" />crowdsourced, kis minta</span>
-          <span className="flex items-center gap-2"><GradeBadge g="D" />saját becslés</span>
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-4 pr-12 md:pr-0">
+        <div>
+          <span className="label">Módszertan</span>
+          <h1 className="mt-2 font-display text-[40px] font-medium leading-[0.95] tracking-[-0.03em] md:text-[56px]">
+            Hogyan <em className="text-acc">számolunk</em>
+          </h1>
         </div>
-        <table className="w-full min-w-[640px] text-[13.5px]">
-          <tbody>
-            {SRC.map(([what, src, g, status]) => (
-              <tr key={what} className="border-t border-edge-2 align-top">
-                <td className="py-2.5 pr-3 text-fg">{what}</td><td className="py-2.5 pr-3 text-fg-2">{src}</td><td className="py-2.5 pr-3"><GradeBadge g={g} /></td><td className="py-2.5 text-dim">{status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+        <p className="max-w-[420px] text-[14px] leading-relaxed text-fg-2">Az AI nem számol: kiolvassa a profilod és elmagyarázza az eredményt. Minden szám egy tesztelt, determinisztikus motorból jön, A–D minőségi címkével.</p>
+      </header>
 
-      <section className="tile flex flex-col gap-3 p-6 text-[14.5px] leading-relaxed text-fg-2">
-        <h2 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-fg">Amit szándékosan nem modellezünk</h2>
-        <ul className="flex flex-col gap-1.5">
-          {[
-            "Egyedülálló adózó vagy egyszerű család; nincs egyházi adó, magánnyugdíj, egyéni költségelszámolás.",
-            "Nyugdíjjogosultság pontos értéke, kettős adóztatás részletei, babaváró és CSOK Plusz büntetése (csak figyelmeztetés).",
-            "Karrierugrás külföldön, érzelmi költségek, gyerekes családok gyermekfelügyeleti költsége.",
-            "Az életminőség-mutatók országosak, nem városiak (München = Németország).",
-          ].map((t) => <li key={t} className="flex gap-3"><span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-acc" />{t}</li>)}
-        </ul>
-        <p className="font-mono text-[11.5px] text-dim">Tájékoztató eszköz, nem adó- vagy pénzügyi tanácsadás. A motor tesztjei: src/lib/sim/__tests__</p>
-      </section>
+      <nav role="tablist" aria-label="Módszertan" className="no-scrollbar flex gap-2 overflow-x-auto">
+        {TABS.map((t) => (
+          <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
+            className={`flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-[13.5px] transition-colors ${tab === t.id ? "border-fg bg-fg font-semibold text-bg" : "border-white/[0.1] text-fg-2 hover:text-fg"}`}>
+            <t.icon size={15} aria-hidden />{t.label}
+          </button>
+        ))}
+      </nav>
+
+      <div key={tab} role="tabpanel" className="pop-in">
+        {tab === "formula" && (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {FORMULAS.map((f, i) => (
+              <article key={f.k} className={`tile relative flex min-h-[210px] flex-col gap-3 overflow-hidden p-6 ${i % 3 === 1 ? "lg:translate-y-4" : ""}`}>
+                <span aria-hidden className="pointer-events-none absolute -right-2 -top-6 font-display text-[110px] font-semibold italic leading-none text-white/[0.04]">{f.n}</span>
+                <h2 className="font-display text-[23px] font-medium tracking-[-0.01em] text-acc">{f.k}</h2>
+                <p className="text-[14px] leading-relaxed text-fg-2 [&_b]:text-fg">{f.t}</p>
+              </article>
+            ))}
+          </div>
+        )}
+        {tab === "scen" && <Scenarios />}
+        {tab === "src" && <Sources />}
+        {tab === "not" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {NOT_MODELLED.map((t, i) => (
+              <div key={t} className="tile flex items-start gap-4 p-6">
+                <span className="font-display text-[34px] italic leading-none text-behind">{i + 1}</span>
+                <p className="text-[14.5px] leading-relaxed text-fg-2">{t}</p>
+              </div>
+            ))}
+            <p className="font-mono text-[11px] text-dim sm:col-span-2">Tájékoztató eszköz, nem adó- vagy pénzügyi tanácsadás. A motor tesztjei: src/lib/sim/__tests__</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-function Formula({ k, children }: { k: string; children: React.ReactNode }) {
+function Scenarios() {
+  const sc = SCENARIOS;
+  type S = typeof sc.real;
+  const rows: [string, (s: S) => string][] = [
+    ["Álláskeresés", (s) => `${s.gapMonths} hó`],
+    ["Kezdő bér a mediánhoz", (s) => `${Math.round(s.salaryFactor * 100)}%`],
+    ["Dupla lakbér", (s) => `${s.doubleRentMonths} hó`],
+    ["Lakbér-növekedés kint", (s) => `${s.rentGrowthAbroad * 100}%/év`],
+    ["Bérnövekedés itthon", (s) => `${s.wageGrowthHu * 100}%/év`],
+    ["Bérnövekedés kint", (s) => `${s.wageGrowthAbroad * 100}%/év`],
+    ["Forint gyengülése", (s) => `${s.fxDrift * 100}%/év`],
+    ["Hozam", (s) => `${s.returnRate * 100}%/év`],
+    ["Magyar kedvezmények", (s) => (s.huReliefsEndYear === null ? "maradnak" : `${s.huReliefsEndYear} év után vége`)],
+  ];
+  const cards = [
+    { s: sc.opt, name: "Optimista", face: "☀", c: "#c8ff2e", tilt: "-rotate-[1.5deg]" },
+    { s: sc.real, name: "Reális", face: "◐", c: "#f3ecdd", tilt: "md:-translate-y-3" },
+    { s: sc.pess, name: "Pesszimista", face: "☂", c: "#ff6b4a", tilt: "rotate-[1.5deg]" },
+  ];
   return (
-    <div className="grid gap-1 border-l-2 border-acc/60 pl-4 md:grid-cols-[170px_1fr] md:gap-4">
-      <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-acc">{k}</span>
-      <span>{children}</span>
+    <div className="grid gap-4 md:grid-cols-3">
+      {cards.map((k) => (
+        <article key={k.name} className={`tile p-6 transition-transform hover:rotate-0 ${k.tilt}`} style={{ borderColor: `${k.c}33` }}>
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-[28px] font-medium italic" style={{ color: k.c }}>{k.name}</h2>
+            <span aria-hidden className="text-[30px]" style={{ color: k.c }}>{k.face}</span>
+          </div>
+          <dl className="mt-4 flex flex-col">
+            {rows.map(([l, f]) => (
+              <div key={l} className="flex items-baseline justify-between gap-3 border-t border-dashed border-white/[0.07] py-2 text-[13px]">
+                <dt className="text-fg-2">{l}</dt><dd className="font-mono text-fg">{f(k.s)}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+      <p className="text-[12px] text-dim md:col-span-3">Mind feltételezés (D). A városlapon a sáv a pesszimista és optimista közötti tartomány.</p>
+    </div>
+  );
+}
+
+function Sources() {
+  const count = { A: 0, B: 0, C: 0, D: 0 } as Record<"A" | "B" | "C" | "D", number>;
+  for (const r of SRC) count[r[2]]++;
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
+      <div className="paper zigzag-b mx-auto w-full max-w-[760px] px-6 pb-10 pt-7 font-mono text-[12px] shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] md:px-9">
+        <div className="text-center">
+          <div className="text-[15px] font-bold tracking-[0.3em]">EXPAT PLANNER</div>
+          <div className="mt-1 text-[10.5px] text-ink-2">ADATFORRÁSOK · NYUGTA · 2026</div>
+          <div className="my-4 border-t border-dashed border-ink/30" />
+        </div>
+        <ul className="flex flex-col gap-3">
+          {SRC.map(([what, src, g, status]) => (
+            <li key={what} className="grid grid-cols-[1fr_auto] gap-x-4">
+              <span className="font-sans text-[13px] font-semibold text-ink">{what}</span>
+              <span className="row-span-2 self-start rounded-[7px] bg-ink p-[3px]"><GradeBadge g={g} /></span>
+              <span className="text-[10.5px] leading-snug text-ink-2">{src} · {status}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="my-4 border-t border-dashed border-ink/30" />
+        <div className="flex justify-between text-[12px] font-bold"><span>ÖSSZESEN</span><span>{SRC.length} TÉTEL</span></div>
+        <div className="mt-1 text-center text-[10.5px] text-ink-2">KÖSZÖNJÜK, HOGY VÉGIGOLVASTAD ✶</div>
+      </div>
+      <aside className="tile flex flex-col gap-3 p-5 lg:sticky lg:top-4">
+        <span className="label">Minőségi címkék</span>
+        {([["A", "hivatalos szabály vagy statisztika"], ["B", "elismert index, piaci felmérés"], ["C", "crowdsourced, kis minta"], ["D", "saját becslés"]] as const).map(([g, l]) => (
+          <div key={g} className="flex items-center gap-3 text-[13px] text-fg-2">
+            <GradeBadge g={g} /><span className="flex-1">{l}</span><span className="font-mono text-dim">{count[g]}</span>
+          </div>
+        ))}
+      </aside>
     </div>
   );
 }

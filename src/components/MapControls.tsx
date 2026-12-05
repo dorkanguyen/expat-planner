@@ -29,7 +29,7 @@ function matches(q: string, exclude?: LiveCityId) {
   return list.map((id) => [id, score(id)] as const).filter(([, s]) => s < 9).sort((a, b) => a[1] - b[1]).map(([id]) => id);
 }
 
-function CityCombo({ label, value, placeholder, onPick, exclude, icon: Icon }: {
+export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Icon }: {
   label: string; value: LiveCityId | null; placeholder: string; onPick: (id: LiveCityId | null) => void; exclude?: LiveCityId; icon: LucideIcon;
 }) {
   const [q, setQ] = useState<string | null>(null);

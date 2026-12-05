@@ -459,9 +459,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
           Expat planner · {SCENARIO_HU[scenario]} forgatókönyv
         </div>
         <RouteSearch dest={picked && picked !== home ? picked : null} onDest={onDest} />
-        <h1 key={headlineL} className="fade-in mt-4 font-display text-[26px] font-semibold leading-[1] tracking-[-0.03em] md:mt-6 md:text-[44px]">{headlineL}</h1>
-        <p className="mt-2 hidden max-w-[380px] text-[14px] leading-relaxed text-fg-2 sm:block md:text-[15px]" aria-live="polite">{event}</p>
-        {lens !== "money" && <p className="mt-2 hidden font-mono text-[10.5px] text-faint sm:block">Forrás: {L.src}</p>}
+        <p className="sr-only" aria-live="polite">{headlineL} {event}</p>
       </div>
 
       {/* nézetválasztó */}
