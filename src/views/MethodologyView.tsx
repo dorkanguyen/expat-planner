@@ -61,13 +61,15 @@ const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   ], note: "s = scenario pay factor (1.10 / 0.95 / 0.80). No input → 760,000 Ft × city wage multiplier." },
   { n: "02", k: "Net pay", f: [
     "net = gross − income tax − social contributions",
-  ], note: "2026 rules per country. Hungarian reliefs only apply in Hungary. The AI never calculates tax." },
+    "    + partner's net   (taxed separately)",
+  ], note: "2026 rules per country. Partner abroad: their pay × wage_dest ÷ wage_home × s. Hungarian reliefs only apply in Hungary. The AI never calculates tax." },
   { n: "03", k: "Monthly costs", f: [
     "rent      = 1-bed rent ÷ 45 m² × your m²",
     "utilities = city utilities × your m² ÷ 45",
-    "cost      = your home cost × PLI_dest ÷ PLI_home",
-    "trips     = trips/yr × (€50 + €0.07 × km) ÷ 12",
-  ], note: "“cost” = groceries, leisure, other; PLI = Eurostat country price level. Transport uses monthly-pass prices the same way." },
+    "cost      = your home cost × PLI_dest ÷ PLI_home × h",
+    "h         = 1 + 0.5 (partner) + 0.3 × children",
+    "trips     = trips/yr × people × (€50 + €0.07 × km) ÷ 12",
+  ], note: "“cost” = groceries, leisure, other; PLI = Eurostat country price level; h = household size (OECD scale), not applied to your own entered amounts. Transport uses monthly-pass prices the same way." },
   { n: "04", k: "Owning a flat", f: [
     "price   = m² × €/m²",
     "loan    = 80% × price   (4.5%, 25 yrs)",

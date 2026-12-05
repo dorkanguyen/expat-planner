@@ -4,6 +4,7 @@
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-num), ui-monospace, monospace;
+  --font-hand: var(--font-kalam), "Comic Sans MS", cursive;
 
   --color-bg: #07090d;
   --color-panel: #0d1117;
