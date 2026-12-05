@@ -65,6 +65,6 @@ export function fallbackExplanation(s: CitySummary): string {
   parts.push(s.breakEvenMonth !== null
     ? `${art(s.breakEvenMonth, true)} ${s.breakEvenMonth}. hónapban éred utol magad, 5 év múlva ${d60 >= 0 ? "+" : "−"}${fmt(d60)} a különbség.`
     : `${s.scenario === "optimista" ? "Az" : "A"} ${s.scenario} forgatókönyvben 5 év alatt sem éred utol a budapesti utat (${d60 >= 0 ? "+" : "−"}${fmt(d60)}).`);
-  parts.push(`Lakásra váltva: 5 év múlva itthon kb. ${s.apartmentM2At60.budapest} m², ${s.cityIn} ${s.apartmentM2At60.city} m² önerőd lenne.`);
+  parts.push(`Lakásra váltva: 5 év múlva itthon kb. ${String(s.apartmentM2At60.budapest).replace(".", ",")} m², ${s.cityIn} ${String(s.apartmentM2At60.city).replace(".", ",")} m² önerőd lenne.`);
   return parts.join(" ");
 }

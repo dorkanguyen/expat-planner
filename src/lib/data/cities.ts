@@ -24,6 +24,10 @@ export interface LiveCity {
   devSalary: { junior: number; mid: number; senior: number };
   /** nem fejlesztőknél: a magyar bruttó hányszorosa (becsült) */
   otherFactor: number;
+  /** egy hazaút átlagára oda-vissza, EUR (becsült) */
+  tripCost: number;
+  /** helyi munkanyelv */
+  lang: "german" | "english" | null;
   /** gyerekenkénti havi helyi juttatás (EUR) */
   childBenefit: number;
   childBenefitLabel: string;
@@ -32,7 +36,7 @@ export interface LiveCity {
 
 export const LIVE_CITIES: Record<LiveCityId, LiveCity> = {
   budapest: {
-    id: "budapest", name: "Budapest", inName: "Budapesten", country: "Magyarország", iso: "348", abbr: "BP", lon: 19.04, lat: 47.5,
+    id: "budapest", tripCost: 0, lang: null, name: "Budapest", inName: "Budapesten", country: "Magyarország", iso: "348", abbr: "BP", lon: 19.04, lat: 47.5,
     pricePerM2: 4291, buyCost: 0.04,
     cost: { rent: 564, bills: 60, food: 250, transport: 23, health: 0, fun: 120, flights: 0, other: 137 },
     devSalary: { junior: 0, mid: 0, senior: 0 }, otherFactor: 1,
@@ -40,7 +44,7 @@ export const LIVE_CITIES: Record<LiveCityId, LiveCity> = {
     quality: { democracy: 6.58, gpiRank: 15, efEpi: 585, electricity: 0.114, liveability: "36." },
   },
   vienna: {
-    id: "vienna", name: "Bécs", inName: "Bécsben", country: "Ausztria", iso: "040", abbr: "BÉ", lon: 16.37, lat: 48.21,
+    id: "vienna", tripCost: 60, lang: "german", name: "Bécs", inName: "Bécsben", country: "Ausztria", iso: "040", abbr: "BÉ", lon: 16.37, lat: 48.21,
     pricePerM2: 6711, buyCost: 0.1,
     cost: { rent: 1100, bills: 120, food: 300, transport: 39, health: 0, fun: 200, flights: 30, other: 191 },
     devSalary: { junior: 45000, mid: 62000, senior: 78000 }, otherFactor: 2.1,
@@ -48,7 +52,7 @@ export const LIVE_CITIES: Record<LiveCityId, LiveCity> = {
     quality: { democracy: 8.42, gpiRank: 6, efEpi: 600, electricity: 0.326, liveability: "2." },
   },
   munich: {
-    id: "munich", name: "München", inName: "Münchenben", country: "Németország", iso: "276", abbr: "MÜ", lon: 11.58, lat: 48.14,
+    id: "munich", tripCost: 80, lang: "german", name: "München", inName: "Münchenben", country: "Németország", iso: "276", abbr: "MÜ", lon: 11.58, lat: 48.14,
     pricePerM2: 11200, buyCost: 0.1,
     cost: { rent: 1450, bills: 130, food: 320, transport: 63, health: 0, fun: 220, flights: 40, other: 217 },
     devSalary: { junior: 52000, mid: 70000, senior: 88000 }, otherFactor: 2.4,
@@ -56,7 +60,7 @@ export const LIVE_CITIES: Record<LiveCityId, LiveCity> = {
     quality: { democracy: 8.73, gpiRank: 28, efEpi: 598, electricity: 0.362, liveability: "—" },
   },
   amsterdam: {
-    id: "amsterdam", name: "Amszterdam", inName: "Amszterdamban", country: "Hollandia", iso: "528", abbr: "AM", lon: 4.9, lat: 52.37,
+    id: "amsterdam", tripCost: 100, lang: "english", name: "Amszterdam", inName: "Amszterdamban", country: "Hollandia", iso: "528", abbr: "AM", lon: 4.9, lat: 52.37,
     pricePerM2: 8650, buyCost: 0.04,
     cost: { rent: 1650, bills: 140, food: 330, transport: 107, health: 160, fun: 230, flights: 50, other: 33 },
     devSalary: { junior: 50000, mid: 68000, senior: 86000 }, otherFactor: 2.3,

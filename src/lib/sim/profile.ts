@@ -20,6 +20,12 @@ export interface Profile {
   /** konkrét ajánlatok, éves bruttó EUR */
   offers: Partial<Record<LiveCityId, number>>;
   targetCity: LiveCityId;
+  /** német nyelvtudás (Bécs, München) */
+  german: "none" | "basic" | "good";
+  /** angoltudás (Amszterdam) */
+  english: "none" | "basic" | "good";
+  /** hazautak száma évente */
+  tripsPerYear: number;
 }
 
 export const DEMO_SENTENCE =
@@ -40,6 +46,9 @@ export const DEFAULT_PROFILE: Profile = {
   hasMasters: false,
   offers: { vienna: 45_000 },
   targetCity: "vienna",
+  german: "basic",
+  english: "good",
+  tripsPerYear: 6,
 };
 
 export const EXAMPLES: { label: string; text: string }[] = [
@@ -108,6 +117,11 @@ export function parseProfileFallback(text: string): Profile {
   }
   if (/anya|anyuka|édesanya/.test(t) || (/ápoló/.test(t) && p.children > 0)) p.isMother = p.children > 0;
   if (/mester|msc|master/.test(t)) p.hasMasters = true;
+  if (/jól beszélek németül|folyékony(an)? német|német\s*(b2|c1|c2)|anyanyelv\S* német/.test(t)) p.german = "good";
+  else if (/nem beszélek németül|nem tudok németül/.test(t)) p.german = "none";
+  if (/nem beszélek angolul|nem tudok angolul/.test(t)) p.english = "none";
+  const trips = t.match(/évente\s*(\d+)\s*(?:-szor|szor|alkalommal)?\s*(?:jár|megy|utaz)/) ?? t.match(/(\d+)\s*(?:-szor|szor)\s*(?:járok|megyek|utazom)\s*haza/);
+  if (trips) p.tripsPerYear = parseInt(trips[1]);
   for (const [re, id] of CITY_WORDS) if (re.test(t)) p.targetCity = id;
   const offer = t.match(/(\d[\d.,]*)\s*(ezer|k)?\s*(?:eurós|euró|euro|€)/);
   if (offer) {

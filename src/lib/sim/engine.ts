@@ -153,6 +153,7 @@ function breakdown(
     for (const cat of COST_CATS) {
       costs[cat.id] = c.cost[cat.id] * (cat.id === "rent" ? Math.pow(1 + sc.rentGrowthAbroad, month / 12) : infl);
     }
+    costs.flights = ((p.tripsPerYear ?? 6) * c.tripCost * infl) / 12;
     if (p.housing === "own") {
       if (p.flatPlan === "rent_out" && isOn(t, "flat")) {
         const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
@@ -193,7 +194,10 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       if (isOn(t, "move")) oneOffs.push({ id: "move", label: "Költözés", amount: 2000 });
       if (isOn(t, "gap") && sc.gapMonths > 0)
         oneOffs.push({ id: "gap", label: `Álláskeresési rés (${sc.gapMonths} hó)`, amount: bp1.net * sc.gapMonths });
-      if (isOn(t, "lang")) oneOffs.push({ id: "lang", label: "Nyelvtanfolyam", amount: 1500 });
+      const lang = LIVE_CITIES[id].lang;
+      const level = lang ? (p[lang] ?? "basic") : "good";
+      if (isOn(t, "lang") && level !== "good")
+        oneOffs.push({ id: "lang", label: level === "none" ? "Nyelvtanfolyam (0 → B1)" : "Nyelvtanfolyam (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
     const wealth: number[] = [startWealth - oneOffTotal];

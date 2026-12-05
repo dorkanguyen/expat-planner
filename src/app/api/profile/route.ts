@@ -18,6 +18,9 @@ const Extracted = z.object({
   hasMasters: z.boolean(),
   targetCity: z.enum(["vienna", "munich", "amsterdam"]).nullable(),
   offerAnnualGrossEur: z.number().nullable(),
+  german: z.enum(["none", "basic", "good"]).nullable(),
+  english: z.enum(["none", "basic", "good"]).nullable(),
+  tripsPerYear: z.number().nullable(),
   questions: z.array(z.string()).describe("legfeljebb 2 rövid, magyar pontosító kérdés a hiányzó, eredményt erősen befolyásoló adatokról"),
 });
 
@@ -27,6 +30,8 @@ Olvasd ki a mezőket. Szabályok:
 - A külföldi ajánlat éves bruttó euróban; "45 ezer eurós" = 45000. Ha havi összeget mond, szorozd 12-vel (Bécsnél 14-gyel).
 - targetCity csak vienna, munich vagy amsterdam lehet; ha más várost említ, null.
 - Ha nem derül ki egy szám, null. Ne találj ki számot.
+- german/english: none (nem beszél), basic (alapfok, A2–B1), good (B2 felett). Ha nem derül ki, null.
+- tripsPerYear: hányszor jár haza évente, ha mondja.
 - level: junior (0–2 év), mid (medior, 3–5 év), senior.
 - questions: legfeljebb 2 rövid kérdés arról, ami hiányzik és sokat számít (pl. megtakarítás, van-e konkrét ajánlat, kiadná-e a lakást). Ha minden megvan, üres lista.`;
 
@@ -60,6 +65,9 @@ export async function POST(req: Request) {
       isMother: e.isMother,
       hasMasters: e.hasMasters,
       targetCity: e.targetCity ?? fallback.targetCity,
+      german: e.german ?? fallback.german,
+      english: e.english ?? fallback.english,
+      tripsPerYear: e.tripsPerYear ?? fallback.tripsPerYear,
       offers: e.offerAnnualGrossEur && e.targetCity ? { [e.targetCity]: e.offerAnnualGrossEur } : {},
     };
     return Response.json({ profile: p, questions: e.questions.slice(0, 2), source: "ai" });
