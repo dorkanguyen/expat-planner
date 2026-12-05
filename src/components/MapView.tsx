@@ -499,7 +499,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* city card */}
-      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => go("city")} onProfile={() => go("profile")} />}
+      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => { patchProfile({ targetCity: picked }); setCity(picked); go("profile"); }} onProfile={() => go("profile")} />}
 
       {/* time machine */}
       <div style={{ width: "min(780px, calc(100% - 24px))" }} className={`glass absolute bottom-[84px] left-1/2 flex -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-1 rounded-[22px] py-2.5 pl-2.5 pr-4 transition-opacity md:bottom-[96px] ${ui}`}>
@@ -576,7 +576,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
       <div className="mt-1 font-display text-[32px] font-semibold tracking-[-0.03em]">{c.name}</div>
       {c.approx && (
         <p className="mt-1 text-[12px] leading-snug text-dim">
-          {{ precise: "", verified: "Tax, rent and salary from sources (see the City page). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
+          {{ precise: "", verified: "Tax, rent and salary from sources (see the Method tab). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
           {c.note && <span className="mt-1 block text-behind/90">{c.note}</span>}
         </p>
       )}
@@ -592,7 +592,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
-      <button onClick={onOpen} className="btn-acc mt-4 w-full">Open city page <ArrowRight size={16} /></button>
+      <button onClick={onOpen} className="btn-acc mt-4 w-full">Set as my destination <ArrowRight size={16} /></button>
     </div>
   );
 }

@@ -187,7 +187,7 @@ function Scenarios() {
           ))}
         </tbody>
       </table>
-      <p className="mt-3 text-[12px] text-dim">All assumptions (grade D). On the City page the band spans pessimistic to optimistic.</p>
+      <p className="mt-3 text-[12px] text-dim">All assumptions (grade D). The band runs from the pessimistic to the optimistic case.</p>
     </div>
   );
 }
@@ -229,7 +229,7 @@ function Sources() {
             <GradeBadge g={g} /><span className="flex-1">{l}</span>
           </div>
         ))}
-        <p className="text-[12px] leading-relaxed text-dim">Each city’s exact figures and their sources are shown on its City page.</p>
+        <p className="text-[12px] leading-relaxed text-dim">Each figure’s source is listed with it above.</p>
       </aside>
     </div>
   );

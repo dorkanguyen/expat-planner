@@ -51,7 +51,7 @@ export const ITEMS: CalcItem[] = [
   { id: "move", label: "Moving", kind: "one-off", src: "Own estimate, €2,000", grade: "D", explain: "Van, furniture, paperwork." },
   { id: "gap", label: "Job-search gap", kind: "one-off", src: "Own estimate, 0–4 months by scenario", grade: "D", explain: "Net pay lost while switching." },
   { id: "lang", label: "Language course", kind: "one-off", src: "Own estimate, €1,500", grade: "D", explain: "A2 → B1, once." },
-  { id: "buy", label: "Home purchase costs", kind: "one-off", src: "Transfer tax and agent, per city (Deloitte Property Index method), estimated", grade: "D", explain: "Only when owning: buying the new homeelekor." },
+  { id: "buy", label: "Home purchase costs", kind: "one-off", src: "Transfer tax and agent, per city (Deloitte Property Index method), estimated", grade: "D", explain: "Only when owning: when you buy the new home." },
   ...COST_CATS.map((c) => ({ id: `cost_${c.id}` as ItemId, label: c.label, kind: "monthly" as const, src: c.src, grade: c.grade, explain: "Monthly spending." })),
 ];
 
@@ -250,7 +250,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       const lang = LIVE_CITIES[id].lang;
       const level = lang ? (p[lang] ?? "basic") : "good";
       if (isOn(t, "lang") && level !== "good" && lang !== LIVE_CITIES[home].lang)
-        oneOffs.push({ id: "lang", label: level === "none" ? "Nyelvtanfolyam (0 → B1)" : "Nyelvtanfolyam (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
+        oneOffs.push({ id: "lang", label: level === "none" ? "Language course (0 → B1)" : "Language course (A2 → B1)", amount: level === "none" ? 2500 : 1500 });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
     const wealth: number[] = [startWealth - oneOffTotal];

@@ -4,8 +4,8 @@ import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile"
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
-export type View = "map" | "profile" | "community" | "swap" | "city" | "compare" | "method" | "vacation";
-export const VIEWS: View[] = ["map", "profile", "community", "swap", "city", "compare", "method", "vacation"];
+export type View = "map" | "profile" | "community" | "method";
+export const VIEWS: View[] = ["map", "profile", "community", "method"];
 
 export interface AiNote { text: string; source: "ai" | "fallback" }
 
