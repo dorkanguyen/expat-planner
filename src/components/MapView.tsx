@@ -10,6 +10,7 @@ import { useApp, useResult } from "./AppState";
 import { lifeScores } from "@/lib/life";
 import { RankLegend, rankColor } from "./viz";
 import { ScenarioSwitch } from "./ScenarioSwitch";
+import { HiddenCosts } from "./HiddenCosts";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { HAPPINESS, SUN, coffeePrice, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
@@ -543,7 +544,7 @@ function MapBtn({ label, onClick, children }: { label: string; onClick: () => vo
   );
 }
 
-const cardPos = "absolute bottom-[150px] left-3 right-3 z-10 max-h-[calc(100%-330px)] overflow-y-auto md:bottom-auto md:left-auto md:right-5 md:top-[76px] md:max-h-none md:w-[370px]";
+const cardPos = "absolute bottom-[150px] left-3 right-3 z-10 max-h-[calc(100%-330px)] overflow-y-auto md:bottom-auto md:left-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-100px)] md:w-[370px]";
 
 function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
   id: LiveCityId; step: number; ui: string; onClose: () => void; onOpen: () => void; onProfile: () => void;
@@ -592,6 +593,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
+      <HiddenCosts id={id} />
       <button onClick={onOpen} className="btn-acc mt-4 w-full">Compare with {LIVE_CITIES[res.home].name} <ArrowRight size={16} /></button>
     </div>
   );
