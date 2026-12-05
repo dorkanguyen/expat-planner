@@ -1,5 +1,5 @@
 import {
-  ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES,
+  ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, PLI_CATS, PLI_SRC,
   type CostCat, type Grade, type LiveCityId,
 } from "../data/cities";
 import type { Profile } from "./profile";
@@ -339,6 +339,8 @@ export function itemsFor(id: LiveCityId, p: Profile, res: SimResult): (CalcItem 
           ? { grade: "D" as Grade, src: "Demo: rounded effective tax rate, not a real calculation" }
           : { grade: "C" as Grade, src: "Approximate tax model: national bands 2025/26, to be verified" }) };
       if (it.id === "cost_rent" && v) return { ...it, amount, applicable, ...v.rent };
+      if (lc.eurostat && (PLI_CATS as readonly string[]).includes(it.id.slice(5)))
+        return { ...it, amount, applicable, grade: "B" as Grade, src: PLI_SRC };
       if (it.id.startsWith("cost_"))
         return { ...it, amount, applicable, grade: "D" as Grade, src: lc.mock ? "Demo: price-level estimate" : "Hackathon estimate, to be verified" };
     }

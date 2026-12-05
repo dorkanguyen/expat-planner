@@ -1,4 +1,5 @@
 import type { ApproxTax } from "../sim/tax";
+import { PLI, PLI_YEAR } from "./eurostat";
 
 export type Grade = "A" | "B" | "C" | "D";
 type PreciseCityId = "budapest" | "vienna" | "munich" | "amsterdam";
@@ -118,6 +119,8 @@ export interface LiveCity {
   verified?: Verified;
   /** non-European demo city: illustrative, not a real calculation */
   mock?: boolean;
+  /** groceries, leisure and other are scaled from Budapest by Eurostat price levels */
+  eurostat?: boolean;
 }
 
 export interface Sourced { src: string; grade: Grade }
@@ -361,6 +364,19 @@ export const LIVE_CITIES = {
   ...Object.fromEntries([...APPROX_LIST, ...MOCK_LIST].map((c) => [c.id, approx(c)])),
 } as Record<LiveCityId, LiveCity>;
 
+/** Eurostat-scaled categories: cost = Budapest cost × PLI_country ÷ PLI_Hungary */
+export const PLI_CATS = ["food", "fun", "other"] as const;
+{
+  const bp = LIVE_CITIES.budapest, hu = PLI[bp.iso];
+  for (const c of Object.values(LIVE_CITIES)) {
+    const pli = PLI[c.iso];
+    if (c.mock || !pli || c === bp) continue;
+    for (const k of PLI_CATS) c.cost[k] = Math.round((bp.cost[k] * pli[k]) / hu[k]);
+    c.eurostat = true;
+  }
+}
+export const PLI_SRC = `Eurostat price level ${PLI_YEAR}, national: Budapest × country ÷ Hungary`;
+
 /** Data tier: exact engine + verified costs / source-checked / approximate / demo */
 export type Tier = "precise" | "verified" | "approx" | "mock";
 export const tierOf = (id: LiveCityId): Tier => {
@@ -381,12 +397,12 @@ export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string"
 export const COST_CATS: { id: CostCat; label: string; src: string; grade: Grade }[] = [
   { id: "rent", label: "Housing", src: "Rent: 1-bedroom average scaled per m² (Eurostat, Pararius, KSH); owned: 4.5% mortgage interest + 1% upkeep", grade: "B" },
   { id: "bills", label: "Utilities", src: "Eurostat electricity and gas prices 2026 H1 × estimated consumption, scaled by m²", grade: "C" },
-  { id: "food", label: "Groceries", src: "Estimate; to be refined with Eurostat food price levels", grade: "D" },
+  { id: "food", label: "Groceries", src: "Budapest basket (estimate) × Eurostat food price level, country vs. Hungary", grade: "B" },
   { id: "transport", label: "Transport", src: "Monthly pass: BKK, Wiener Linien, Deutschlandticket, GVB", grade: "B" },
   { id: "health", label: "Health insurance", src: "AT, DE: included in social contributions; NL: mandatory basic insurance, estimated", grade: "D" },
-  { id: "fun", label: "Leisure & sport", src: "Own estimate", grade: "D" },
+  { id: "fun", label: "Leisure & sport", src: "Budapest basket (estimate) × Eurostat recreation and restaurant price levels", grade: "B" },
   { id: "flights", label: "Trips home", src: "From distance: €50 + €0.07/km return, monthly average", grade: "D" },
-  { id: "other", label: "Other", src: "Own estimate", grade: "D" },
+  { id: "other", label: "Other", src: "Budapest basket (estimate) × Eurostat overall consumer price level", grade: "B" },
 ];
 
 /** City name in free text (English, local or Hungarian stem). The last match wins. */
