@@ -234,7 +234,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const headline = gross ? "On gross pay you win everywhere." : month === 0 ? "Moving day." : month === MONTHS ? "5 years later." : `Month ${month}.`;
   let event: string;
   if (gross) event = "Looking only at gross pay, this is the myth. Start the time machine and see what is left.";
-  else if (month === 0) event = "Deposit, moving, job-search gap: everyone starts in the red on day one.";
+  else if (month === 0) event = "Moving costs: every city starts in the red on day one.";
   else if (month === MONTHS) event = d5(best) > 0
     ? `You would be ahead in ${aheadAt5} of ${ABROAD.length} cities. ${LIVE_CITIES[best].name} leads: ${signedEur(d5(best))} compared with staying ${homeC.inName}.`
     : `Within 5 years no city beats staying ${homeC.inName}.`;
