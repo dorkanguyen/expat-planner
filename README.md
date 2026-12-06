@@ -39,8 +39,8 @@ The app works without an API key: rule-based fallbacks fill the profile and the 
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-...
-# optional, default: claude-sonnet-5-5
-AI_MODEL=claude-sonnet-5-5
+# optional, default: claude-haiku-5-5 (fastest; thinking is switched off)
+AI_MODEL=claude-haiku-5-5
 ```
 
 When the app runs inside a claude.ai artifact preview, it asks Claude on the viewer's own account instead (`src/lib/ai/artifact.ts`), so no key is needed there.

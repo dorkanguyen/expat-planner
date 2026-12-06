@@ -1,5 +1,5 @@
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { AI_MODEL, getClient } from "@/lib/ai/client";
+import { AI_MODEL, fastThinking, getClient } from "@/lib/ai/client";
 import { LIVE_CITIES } from "@/lib/data/cities";
 import { HUNT_SYSTEM, HuntOut, huntFallback, huntPrompt, sanitizeHunt, type HuntInput } from "@/lib/hiddenHunt";
 
@@ -13,6 +13,7 @@ export async function POST(req: Request) {
   try {
     const res = await client.messages.parse({
       model: AI_MODEL,
+      ...fastThinking(),
       max_tokens: 1500,
       output_config: { effort: "low", format: zodOutputFormat(HuntOut) },
       system: HUNT_SYSTEM,

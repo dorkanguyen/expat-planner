@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { AI_MODEL, getClient } from "@/lib/ai/client";
+import { AI_MODEL, fastThinking, getClient } from "@/lib/ai/client";
 import { Extracted, PROFILE_SYSTEM as SYSTEM, fallbackPatch, toPatch } from "@/lib/ai/profileAi";
 
 export const maxDuration = 60;
@@ -41,6 +41,7 @@ export async function POST(req: Request) {
   try {
     const res = await client.messages.parse({
       model: AI_MODEL,
+      ...fastThinking(),
       max_tokens: 4000,
       output_config: { effort: "low", format: zodOutputFormat(Extracted) },
       system: SYSTEM,

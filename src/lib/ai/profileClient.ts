@@ -27,7 +27,7 @@ export async function askProfile(input: ProfileInput): Promise<ProfileAiResult> 
     if (isPdf) return { patch: {}, questions: [], source: "fallback", error: "In this preview Claude can’t open PDFs. Drop a screenshot or photo of your CV (PNG or JPG), or paste its text below." };
     const what = isImage ? "The attached image is my CV." : file ? `This is my CV:\n\n${text.slice(0, 30_000)}` : text.slice(0, 2000);
     try {
-      const raw = await sample.json(`${PROFILE_SYSTEM}\n\n${PROFILE_JSON_FORMAT}\n\nInput:\n"""\n${what}\n"""`, isImage ? { images: [file!] } : {});
+      const raw = await sample.json(`${PROFILE_SYSTEM}\n\n${PROFILE_JSON_FORMAT}\n\nInput:\n"""\n${what}\n"""`, isImage ? { images: [file!], modelTier: "quick" } : { modelTier: "quick" });
       const e = parseExtracted(raw);
       if (!e) throw { code: "invalid_json" };
       return { patch: toPatch(e), questions: e.questions.slice(0, 2), source: "ai" };

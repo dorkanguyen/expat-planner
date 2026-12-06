@@ -1,4 +1,4 @@
-import { AI_MODEL, getClient } from "@/lib/ai/client";
+import { AI_MODEL, fastThinking, getClient } from "@/lib/ai/client";
 import { EXPLAIN_SYSTEM, explainFallback, explainPrompt, type ExplainInput } from "@/lib/ai/explain";
 
 export const maxDuration = 30;
@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   try {
     const res = await client.messages.create({
       model: AI_MODEL,
+      ...fastThinking(),
       max_tokens: 600,
       output_config: { effort: "low" },
       system: EXPLAIN_SYSTEM,
