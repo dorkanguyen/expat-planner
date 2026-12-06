@@ -2,9 +2,10 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useApp, useResult } from "@/components/AppState";
+import { WhatMatters } from "@/components/WhatMatters";
 import { PairColumns3D, ProfileColumns3D, type ColPair } from "@/components/Columns3D";
 import { ALL_LIVE, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
-import { AREA_PRESETS, AREAS, areaWeight, buildDims, rankCities, type Dim, type Group, type Ranked } from "@/lib/life";
+import { AREAS, areaWeight, buildDims, rankCities, type Dim, type Group, type Ranked } from "@/lib/life";
 import { MONTHS, type SimResult } from "@/lib/sim/engine";
 import type { Profile } from "@/lib/sim/profile";
 
@@ -43,12 +44,9 @@ export function RankingView() {
 /* ───────────── Ranking: what matters to you → your top 5 ───────────── */
 
 function Ranking({ ranked, onOpen }: { ranked: Ranked; onOpen: (id: LiveCityId) => void }) {
-  const { profile, patchProfile } = useApp();
+  const { profile } = useApp();
   const list = ALL_LIVE.filter((id) => !LIVE_CITIES[id].mock && id !== profile.home)
     .sort((a, b) => ranked.overall[b] - ranked.overall[a]).slice(0, TOP);
-  const total = AREAS.reduce((s, [g]) => s + areaWeight(profile, g), 0) || 1;
-  const active = AREA_PRESETS.find(([, w]) => AREAS.every(([g]) => w[g] === areaWeight(profile, g)))?.[0];
-  const setW = (w: Partial<Record<Group, number>>) => patchProfile({ weights: { ...profile.weights, ...w } });
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -59,29 +57,7 @@ function Ranking({ ranked, onOpen }: { ranked: Ranked; onOpen: (id: LiveCityId) 
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)]">
-        <section aria-label="What matters to you" className="rounded-[20px] border border-edge bg-panel-2 px-5 py-3.5">
-          <h2 className="text-[17px] font-semibold">What matters to you</h2>
-          <div role="group" aria-label="Presets" className="mb-1 mt-2.5 flex flex-wrap gap-1.5">
-            {AREA_PRESETS.map(([name, w]) => (
-              <button key={name} type="button" aria-pressed={active === name} onClick={() => setW(w)}
-                className={`h-7 rounded-full px-2.5 text-[12.5px] transition-colors ${active === name ? "bg-fg font-semibold text-bg" : "border border-edge text-fg-2 hover:text-fg"}`}>{name}</button>
-            ))}
-          </div>
-          {AREAS.map(([g, label]) => {
-            const w = areaWeight(profile, g);
-            return (
-              <div key={g} className="border-b border-edge py-1.5 last:border-b-0">
-                <div className="flex items-baseline justify-between gap-3">
-                  <label htmlFor={`w-${g}`} className="text-[15px]">{label}<span className="ml-2 text-[12.5px] text-dim">{Math.round((w / total) * 100)}% of your score</span></label>
-                  <b className="text-[15px]">{w}</b>
-                </div>
-                <input id={`w-${g}`} type="range" min={0} max={10} step={1} value={w} onChange={(e) => setW({ [g]: Number(e.target.value) })}
-                  className="scrub mt-1.5 w-full" style={{ ["--p" as string]: `${w * 10}%` }} />
-              </div>
-            );
-          })}
-          <p className="mt-2 text-[12.5px] leading-snug text-dim [@media(max-height:760px)]:hidden">Each area mixes several items: money is pay, savings and wealth; home is rent, space and buying.</p>
-        </section>
+        <WhatMatters className="rounded-[20px] border border-edge bg-panel-2 px-5 py-3.5" />
 
         <section aria-label="Your top 5" className="flex flex-col rounded-[20px] border border-edge bg-panel-2 px-5 py-3.5">
           <h2 className="text-[17px] font-semibold">Your top {TOP}</h2>

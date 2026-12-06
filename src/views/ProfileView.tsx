@@ -1,9 +1,11 @@
 "use client";
 import { askProfile, type ProfileInput } from "@/lib/ai/profileClient";
 import { useRef, useState, type ReactNode } from "react";
-import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, Sparkles, Undo2 } from "lucide-react";
+import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
+import { Modal } from "@/components/ui";
+import { WhatMatters } from "@/components/WhatMatters";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
 import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { avgGross, BASE_M2, grossFor, householdScale, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
@@ -59,6 +61,7 @@ export function ProfileView() {
   };
   const changedNames = FIELD_NAMES.filter(([k]) => changed.has(k)).map(([, n]) => n);
 
+  const [mattersOpen, setMattersOpen] = useState(false);
   const avgMonthly = avgGross(profile.home, profile) / 12;
   const avgRent = (home.cost.rent / BASE_M2) * profile.flatM2;
   const work = rightToWork(profile);
@@ -82,11 +85,16 @@ export function ProfileView() {
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setMattersOpen(true)} className="btn-ghost"><SlidersHorizontal size={15} aria-hidden />What matters to you</button>
             <button type="button" onClick={() => { setProfile({ ...DEFAULT_PROFILE, home: profile.home, targetCity: profile.targetCity }); setChanged(new Set()); setUndo(null); setProfileSource("demo"); }}
               className="btn-ghost"><RotateCcw size={15} aria-hidden />Typical person</button>
           </div>
         )}
       </header>
+      <Modal open={mattersOpen} onClose={() => setMattersOpen(false)} title="What matters to you" width={420}>
+        <WhatMatters hideTitle />
+        <p className="mt-2 text-[12.5px] text-dim">The same setting as on the Ranking tab: change it here or there, it changes everywhere.</p>
+      </Modal>
 
       <div className="grid gap-4 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-stretch">
         <AiCard onResult={applyAi} questions={changedNames.length > 0 ? questions : []} />
