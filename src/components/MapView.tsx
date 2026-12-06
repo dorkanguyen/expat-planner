@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { geoGraticule10, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
+import { geoCentroid, geoDistance, geoGraticule10, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
 import type { Topology } from "topojson-specification";
@@ -299,6 +299,23 @@ export function MapView({ interactive }: { interactive: boolean }) {
       })
       .filter((p) => p.d);
   }, [world, path]);
+  /** demo fill: a country without a city of ours borrows the colour of the nearest city (by its centre) */
+  const proxy = useMemo(() => {
+    const m = new Map<string, LiveCityId>();
+    for (const f of world.features) {
+      const id = f.id !== undefined ? String(f.id) : f.properties?.name === "Kosovo" ? "XK" : f.properties?.name ?? "";
+      if (!id || id === "010" || CITIES_BY_ISO.has(id)) continue;
+      const c = geoCentroid(f);
+      let best = ALL_LIVE[0], bd = Infinity;
+      for (const cid of ALL_LIVE) {
+        const dd = geoDistance(c, [LIVE_CITIES[cid].lon, LIVE_CITIES[cid].lat]);
+        if (dd < bd) { bd = dd; best = cid; }
+      }
+      m.set(id, best);
+    }
+    return m;
+  }, [world]);
+  const citiesIn = (iso: string): LiveCityId[] => CITIES_BY_ISO.get(iso) ?? [proxy.get(iso)!];
 
   const base = useMemo(() => {
     if (!path) return null;
@@ -308,16 +325,16 @@ export function MapView({ interactive }: { interactive: boolean }) {
         <path d={path(GRATICULE) ?? ""} fill="none" stroke="#ffffff" strokeOpacity={0.05} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
         {land.map((p, i) => (
           <path key={i} d={p.d} fill="#141922" stroke="#2b3443" strokeWidth={0.6}
-            vectorEffect="non-scaling-stroke" strokeLinejoin="round"><title>{p.name}</title></path>
+            vectorEffect="non-scaling-stroke" strokeLinejoin="round"><title>{proxy.has(p.id) ? `${p.name} · demo: shown like ${LIVE_CITIES[proxy.get(p.id)!].name}` : p.name}</title></path>
         ))}
         <path d={path(SPHERE) ?? ""} fill="none" stroke="#2b3443" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       </g>
     );
-  }, [path, land]);
+  }, [path, land, proxy]);
 
-  const liveLand = land.filter((p) => CITIES_BY_ISO.has(p.id));
+  const liveLand = land.filter((p) => CITIES_BY_ISO.has(p.id) || proxy.has(p.id));
   /** country tint: its best city */
-  const countryDiff = (iso: string) => Math.max(...CITIES_BY_ISO.get(iso)!.map(diffAt));
+  const countryDiff = (iso: string) => Math.max(...citiesIn(iso).map(diffAt));
   const sp = (lon: number, lat: number): [number, number] => {
     const p = proj ? proj([lon, lat]) : null;
     return p ? [p[0] * t.k + t.x, p[1] * t.k + t.y] : [-999, -999];
@@ -381,9 +398,9 @@ export function MapView({ interactive }: { interactive: boolean }) {
             const isHome = p.id === homeC.iso;
             const d = isHome ? 0 : countryDiff(p.id);
             const lc = lens !== "money";
-            const lv = lc ? lensGood(CITIES_BY_ISO.get(p.id)![0]) : 0;
+            const lv = lc ? lensGood(citiesIn(p.id)[0]) : 0;
             const c = lc ? rankColor(lv) : isHome ? COL.home : d >= 0 ? COL.ahead : COL.behind;
-            const mock = !isHome && CITIES_BY_ISO.get(p.id)!.every((id) => LIVE_CITIES[id].mock);
+            const mock = !isHome && (proxy.has(p.id) || citiesIn(p.id).every((id) => LIVE_CITIES[id].mock));
             const strength = lc ? 0.04 + 0.16 * lv : (isHome ? 0.16 : 0.05 + 0.17 * Math.min(1, Math.abs(gross ? 15000 : d) / 30000)) * (mock ? 0.55 : 1);
             return (
               <path key={`${p.id}-${i}`} d={p.d} fill={c} fillOpacity={strength} stroke={c} strokeOpacity={isHome && !lc ? 0.55 : 0.18 + strength}
