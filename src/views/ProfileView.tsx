@@ -109,6 +109,13 @@ export function ProfileView() {
               onPick={(id) => { if (id) { set({ targetCity: id }); setCity(id); } }} />
           </div>
 
+          <Card label="What matters to you" hot={false} title="Your priorities for the life score: the same setting as on the Ranking tab">
+            <button type="button" onClick={() => setMattersOpen(true)} className="flex items-center gap-1.5 text-left text-[15px] font-semibold text-fg hover:text-acc">
+              <SlidersHorizontal size={14} className="shrink-0 text-acc" aria-hidden />
+              <span className="truncate">{AREA_PRESETS.find(([, w]) => AREAS.every(([g]) => w[g] === areaWeight(profile, g)))?.[0] ?? "Custom"}</span>
+              <span className="shrink-0 text-[12px] font-normal text-acc">· change</span>
+            </button>
+          </Card>
           <Card label="Age" hot={hot("age")}>
             <NumInput value={profile.age} max={80} onChange={(v) => set({ age: v })} aria="Age" />
           </Card>
@@ -185,13 +192,6 @@ export function ProfileView() {
 
           <Card label="Trips home / year" hot={hot("tripsPerYear")}>
             <NumInput value={profile.tripsPerYear} max={52} aria="Trips home a year" onChange={(v) => set({ tripsPerYear: v })} />
-          </Card>
-          <Card label="What matters to you" hot={false} title="Your priorities for the life score: the same setting as on the Ranking tab">
-            <button type="button" onClick={() => setMattersOpen(true)} className="flex items-center gap-1.5 text-left text-[15px] font-semibold text-fg hover:text-acc">
-              <SlidersHorizontal size={14} className="shrink-0 text-acc" aria-hidden />
-              <span className="truncate">{AREA_PRESETS.find(([, w]) => AREAS.every(([g]) => w[g] === areaWeight(profile, g)))?.[0] ?? "Custom"}</span>
-              <span className="shrink-0 text-[12px] font-normal text-acc">· change</span>
-            </button>
           </Card>
           <div className={`col-span-2 flex items-center gap-3 rounded-[14px] border px-3.5 py-2.5 md:col-span-2 ${work.ok ? "border-acc/30 bg-acc/[0.04]" : "border-behind/40 bg-behind/[0.06]"} ${hot("hasWorkPermit") ? "ring-1 ring-acc" : ""}`}>
             {work.ok ? <BadgeCheck size={20} className="shrink-0 text-acc" aria-hidden /> : <CircleAlert size={20} className="shrink-0 text-behind" aria-hidden />}
