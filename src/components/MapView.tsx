@@ -15,6 +15,7 @@ import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCity
 import { HAPPINESS, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
 import { Modal } from "./ui";
+import { ExplainWhy } from "./ExplainWhy";
 import { MethodPanel } from "@/views/MethodologyView";
 import { MONTHS } from "@/lib/sim/engine";
 import { eur, plainEur, ratio, signedEur } from "@/lib/ui/format";
@@ -599,6 +600,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
+      <ExplainWhy res={res} id={id} month={month} />
       <HiddenCosts id={id} />
       <button onClick={onOpen} className="btn-acc mt-4 w-full">Compare with {LIVE_CITIES[res.home].name} <ArrowRight size={16} /></button>
     </div>
