@@ -12,7 +12,7 @@ The numbers come from a deterministic engine with 2026 tax rules, salaries, rent
 |---|---|
 | **Map** | A world map of all cities. Play the 0–60 month timeline and watch cities turn green or red depending on whether you would be ahead of staying at home. Switch lenses (money, overall life, happiness, savings, flat size, sunshine, coffee, distance). Click a city for its card: break-even month, money after five years, and hidden costs. |
 | **Profile** | Everything about you on one screen: from/to city, age, family, job, salary, savings, home and monthly spending. Type a sentence or drop your CV and Claude fills the fields in; you can keep or undo the changes. |
-| **Community** | A post-it wall of practical tips per city (rent, paperwork, language, everyday life). Tips marked *Sample* are invented demo content. |
+| **Community** | A post-it wall of practical tips per city (rent, paperwork, language, everyday life). Notes marked *Demo* are built from the app's sourced facts (rent, deposits, taxes, right to work…), each with its source link. |
 | **Ranking** | *Where should I go?* Set five priorities (money, home, everyday costs, wellbeing, work) and see your top 5 European cities re-sort live. Click a city to compare it with your home city in 3D column charts, with details for every item. |
 | **How we calculate** | A button on the map opens the formulas, scenarios and every linked source, graded A–D. |
 

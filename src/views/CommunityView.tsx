@@ -5,7 +5,7 @@ import { useApp } from "@/components/AppState";
 import { CitySelect, Modal } from "@/components/ui";
 import { LIVE_CITIES } from "@/lib/data/cities";
 import { SEED_NOTES, TOPICS, type Note, type Topic } from "@/lib/data/community";
-import { DEMO_NOTES } from "@/lib/data/demoNotes";
+import { sourcedNotes } from "@/lib/data/sourcedNotes";
 
 const KEY = "expat-planner:notes";
 const MAX = 280;
@@ -37,7 +37,7 @@ export function CommunityView() {
   const PAGE = usePageSize();
   const target = LIVE_CITIES[city];
 
-  const notes = [...own.filter((n) => n.city === city), ...SEED_NOTES.filter((n) => n.city === city), ...DEMO_NOTES.filter((n) => n.city === city)]
+  const notes = [...own.filter((n) => n.city === city), ...SEED_NOTES.filter((n) => n.city === city), ...sourcedNotes(city)]
     .filter((n) => topic === "all" || n.topic === topic);
   const pages = Math.max(1, Math.ceil(notes.length / PAGE));
   const at = Math.min(page, pages - 1);
@@ -56,7 +56,7 @@ export function CommunityView() {
         <div className="min-w-0">
           <span className="label">Community · {LIVE_CITIES[profile.home].name} → {target.name}</span>
           <h1 className="mt-1.5 text-[26px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[30px] xl:text-[34px]">Notes from people who moved to {target.name}.</h1>
-          <p className="mt-1.5 text-[13.5px] text-fg-2">Notes with a source link summarise public guides and forums. Notes marked “Sample” are made up for the demo.</p>
+          <p className="mt-1.5 text-[13.5px] text-fg-2">Demo data: notes marked “Demo” come from the app’s sourced facts (official statistics, laws, market data), each with its source link. Member notes will appear here once posting is live.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <CitySelect value={city} onChange={(c) => { setCity(c); setPage(0); }} label="City" exclude={profile.home} />
@@ -112,12 +112,12 @@ function PostIt({ note, i }: { note: Note; i: number }) {
       style={{ transform: `rotate(${TILT[i % TILT.length]}deg) translateY(${LIFT[i % LIFT.length]}px)` }}>
       <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full shadow-[0_2px_3px_rgba(0,0,0,0.5)]" style={{ background: PIN[i % PIN.length] }} />
       <span className="flex justify-between gap-2 text-[10.5px] font-bold uppercase tracking-[0.06em] opacity-75">
-        {topic}{note.demo ? <span>Sample</span> : note.member && <span>Member</span>}
+        {topic}{note.demo ? <span>Demo</span> : note.member && <span>Member</span>}
       </span>
       <p className="font-hand text-[16.5px] leading-[1.28]">{note.text}</p>
       <span className="mt-auto text-[10.5px] leading-snug opacity-80">
         {note.source ? (
-          <>Summarised from {note.source.label} · <a href={note.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">source</a></>
+          <>{note.demo ? "Demo · " : "Summarised from "}{note.source.label} · <a href={note.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">source</a></>
         ) : note.member ? (
           <>{note.member.name} · moved from {note.member.from} · {note.member.date}</>
         ) : null}
