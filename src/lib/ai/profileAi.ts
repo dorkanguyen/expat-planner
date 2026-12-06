@@ -6,35 +6,35 @@ import { NATIONALITIES } from "@/lib/visa";
 /** Shared by the API route (Anthropic SDK) and the artifact preview (Claude in the viewer). */
 export const Extracted = z.object({
   age: z.number().nullable(),
-  occupation: z.enum(["dev", "other"]).nullable(),
-  occupationLabel: z.string().nullable(),
-  level: z.enum(["junior", "mid", "senior"]).nullable(),
-  education: z.enum(["secondary", "vocational", "bachelor", "master", "phd"]).nullable(),
-  nationality: z.string().nullable().describe("citizenship as an English country name, only if stated"),
+  occupation: z.enum(["dev", "other", "unknown"]),
+  occupationLabel: z.string().describe("empty string if unknown"),
+  level: z.enum(["junior", "mid", "senior", "unknown"]),
+  education: z.enum(["secondary", "vocational", "bachelor", "master", "phd", "unknown"]),
+  nationality: z.string().describe("citizenship as an English country name, only if stated; otherwise empty string"),
   hasWorkPermit: z.boolean().nullable(),
   huGrossMonthlyHuf: z.number().nullable(),
   savingsHuf: z.number().nullable(),
-  housing: z.enum(["rent", "own"]).nullable(),
+  housing: z.enum(["rent", "own", "unknown"]),
   huRentMonthlyHuf: z.number().nullable(),
   flatM2: z.number().nullable().describe("flat size in m², if stated"),
   children: z.number().nullable(),
   isMother: z.boolean().nullable(),
   partner: z.boolean().nullable().describe("moving together with a partner/spouse"),
   partnerGrossMonthlyHuf: z.number().nullable().describe("partner's monthly gross salary in HUF; 0 if they don't work"),
-  targetCity: z.enum(ALL_LIVE as [LiveCityId, ...LiveCityId[]]).nullable(),
+  targetCity: z.enum(["unknown", ...ALL_LIVE] as ["unknown", ...LiveCityId[]]),
   offerAnnualGrossEur: z.number().nullable(),
-  german: z.enum(["none", "basic", "good"]).nullable(),
-  english: z.enum(["none", "basic", "good"]).nullable(),
+  german: z.enum(["none", "basic", "good", "unknown"]),
+  english: z.enum(["none", "basic", "good", "unknown"]),
   tripsPerYear: z.number().nullable(),
   questions: z.array(z.string()).describe("at most 2 short English follow-up questions about missing data that strongly affects the result"),
 });
 
 export const PROFILE_SYSTEM = `You extract a profile for an "expat reality check" planner. You get either a sentence or two about the person (English or Hungarian) or their CV.
 Read out the fields. Rules:
-- Only fill a field when the input states it or it follows directly (e.g. a CV's newest degree, years of experience → level). Otherwise null. Never invent numbers.
+- Only fill a field when the input states it or it follows directly (e.g. a CV's newest degree, years of experience → level). Otherwise null (choice fields: "unknown"; text fields: empty string). Never invent numbers.
 - Store money in HUF: monthly gross salary, savings and monthly rent. "700k" or "700 ezer" = 700000, "1.2 million" = 1200000. If the user gives euros, convert at 1 EUR = ${FX_EUR_HUF} HUF (an annual euro salary: divide by 12 first).
 - The job offer abroad is annual gross EUR; "€45k" = 45000. If they give a monthly figure, multiply by 12 (by 14 for Austria).
-- targetCity must be one of: ${CITY_ID_LIST}. If they mention another city, null. The city they live in now is not the target.
+- targetCity must be one of: ${CITY_ID_LIST}. If they mention another city, "unknown". The city they live in now is not the target.
 - occupation: "dev" for software developers/engineers, otherwise "other". occupationLabel: a short English job title, e.g. "nurse", "mid-level software developer".
 - level: junior (0–2 years of experience), mid (3–5 years), senior (6+).
 - education: the highest finished level. secondary = high school, vocational = vocational/trade school, bachelor, master, phd.
@@ -64,10 +64,10 @@ export function parseExtracted(raw: unknown): ExtractedProfile | null {
 export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   const p: Partial<Profile> = {};
   if (e.age !== null) p.age = e.age;
-  if (e.occupation !== null) p.occupation = e.occupation;
+  if (e.occupation !== "unknown") p.occupation = e.occupation;
   if (e.occupationLabel) p.occupationLabel = e.occupationLabel;
-  if (e.level !== null) p.level = e.level;
-  if (e.education !== null) { p.education = e.education; p.hasMasters = isMastersOrUp(e.education); }
+  if (e.level !== "unknown") p.level = e.level;
+  if (e.education !== "unknown") { p.education = e.education; p.hasMasters = isMastersOrUp(e.education); }
   if (e.nationality) {
     const n = NATIONALITIES.find((x) => x.toLowerCase() === e.nationality!.trim().toLowerCase());
     if (n) p.nationality = n;
@@ -75,7 +75,7 @@ export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   if (e.hasWorkPermit !== null) p.hasWorkPermit = e.hasWorkPermit;
   if (e.huGrossMonthlyHuf !== null) { p.huGrossMonthly = e.huGrossMonthlyHuf; p.salaryAuto = false; }
   if (e.savingsHuf !== null) p.savingsHuf = e.savingsHuf;
-  if (e.housing !== null) p.housing = e.housing;
+  if (e.housing !== "unknown") p.housing = e.housing;
   if (e.housing === "own") p.huRentMonthly = 0;
   else if (e.huRentMonthlyHuf !== null) p.huRentMonthly = e.huRentMonthlyHuf;
   if (e.flatM2 !== null) p.flatM2 = e.flatM2;
@@ -83,10 +83,10 @@ export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   if (e.isMother !== null) p.isMother = e.isMother;
   if (e.partner !== null) p.partner = e.partner;
   if (e.partnerGrossMonthlyHuf !== null) { p.partner = true; p.partnerHufGross = e.partnerGrossMonthlyHuf; }
-  if (e.targetCity !== null) p.targetCity = e.targetCity;
-  if (e.offerAnnualGrossEur !== null && e.targetCity) p.offers = { [e.targetCity]: e.offerAnnualGrossEur };
-  if (e.german !== null) p.german = e.german;
-  if (e.english !== null) p.english = e.english;
+  if (e.targetCity !== "unknown") p.targetCity = e.targetCity;
+  if (e.offerAnnualGrossEur !== null && e.targetCity !== "unknown") p.offers = { [e.targetCity]: e.offerAnnualGrossEur };
+  if (e.german !== "unknown") p.german = e.german;
+  if (e.english !== "unknown") p.english = e.english;
   if (e.tripsPerYear !== null) p.tripsPerYear = e.tripsPerYear;
   return p;
 }
