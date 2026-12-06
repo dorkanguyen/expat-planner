@@ -123,11 +123,11 @@ describe("every city has a sourced tax model", () => {
 });
 
 describe("shown cities", () => {
-  it("every city shown has a sourced rent; demo cities only with an unverified one", async () => {
+  it("every European city shown has a sourced rent; demo cities show with estimates or an unverified rent", async () => {
     const { fact } = await import("../facts");
     for (const id of ALL_LIVE) {
-      expect(fact(`rent:${id}`), id).toBeDefined();
-      if (LIVE_CITIES[id].mock) expect(fact(`rent:${id}`)!.status, id).toBe("unverified");
+      if (!LIVE_CITIES[id].mock) expect(fact(`rent:${id}`), id).toBeDefined();
+      else if (fact(`rent:${id}`)) expect(fact(`rent:${id}`)!.status, id).toBe("unverified");
     }
   });
 });
