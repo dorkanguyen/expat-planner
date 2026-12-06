@@ -5,6 +5,9 @@ import { fact } from "../facts";
  *  Source: Happier Lives Institute summary, 19 Mar 2026. */
 export const HAPPINESS: Record<string, number> = (fact<{ byIso: Record<string, number> }>("index:happiness")!).value.byIso;
 
+/** Mean annual sunshine hours by city (rounded climate normals, unverified). */
+export const SUN: Record<string, number> = (fact<Record<string, number>>("index:sunshine")!).value;
+
 /** Straight-line distance in km */
 export function distanceKm(a: LiveCityId, b: LiveCityId) {
   const A = LIVE_CITIES[a], B = LIVE_CITIES[b];

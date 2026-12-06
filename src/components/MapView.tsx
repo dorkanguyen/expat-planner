@@ -12,7 +12,7 @@ import { RankLegend, rankColor } from "./viz";
 import { ScenarioSwitch } from "./ScenarioSwitch";
 import { HiddenCosts } from "./HiddenCosts";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
-import { HAPPINESS, distanceKm } from "@/lib/data/fun";
+import { HAPPINESS, SUN } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
 import { Modal } from "./ui";
 import { ExplainWhy } from "./ExplainWhy";
@@ -256,15 +256,15 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "happy": return HAPPINESS[LIVE_CITIES[id].iso] ?? null;
       case "save": return res.cities[id].month1.savings;
       case "flat": return res.m2[id][MONTHS];
-      case "far": return id === home ? null : distanceKm(home, id);
+      case "sun": return SUN[id] ?? null;
       default: return null;
     }
   };
   const lensVals = ALL_LIVE.map(lensRaw).filter((v): v is number => v !== null);
   const [lo, hi] = lens === "happy" ? [3.5, 7.8] : [Math.max(0, Math.min(...lensVals)), Math.max(...lensVals)];
   const lensNorm = (id: LiveCityId) => { const v = lensRaw(id); return v === null ? 0 : clamp((v - lo) / (hi - lo || 1), 0, 1); };
-  /** 0..1 where 1 = best for you (closer is better for distance); drives the shared rank colour and size */
-  const lensGood = (id: LiveCityId) => (lens === "far" ? 1 - lensNorm(id) : lensNorm(id));
+  /** 0..1 where 1 = best for you; drives the shared rank colour and size */
+  const lensGood = lensNorm;
   const lensText = (id: LiveCityId) => {
     const v = lensRaw(id);
     if (v === null) return id === home ? "home" : "—";
@@ -273,7 +273,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "happy": return `${v.toFixed(1)}/10`;
       case "save": return `${plainEur(v)}/mo`;
       case "flat": return `${Math.round(v)} m²`;
-      case "far": return `${Math.round(v).toLocaleString("en-GB")} km`;
+      case "sun": return `${Math.round(v).toLocaleString("en-GB")} h/yr`;
       default: return "";
     }
   };
@@ -282,9 +282,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   if (lens !== "money") {
     const ranked = ALL_LIVE.filter((id) => lensRaw(id) !== null && lensShow(id)).sort((a, b) => lensRaw(b)! - lensRaw(a)!);
     const top = ranked.slice(0, 3).map((id) => `${lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name} (${lensText(id)})`);
-    event = lens === "far"
-      ? `Farthest: ${top.join(", ")}. Bigger and brighter = closer to ${homeC.name}.`
-      : `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Bigger and brighter = better for you.`;
+    event = `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Bigger and brighter = better for you.`;
   }
   const headlineL = lens === "money" ? headline : L.q;
 
@@ -359,6 +357,20 @@ export function MapView({ interactive }: { interactive: boolean }) {
     ? layoutLabels([...pts].sort((a, b) => prio(b.id) - prio(a.id)).filter((p) => showLabels || p.id === picked || p.id === hover), w, h - 170, reserved)
     : new Map<LiveCityId, { x: number; y: number }>();
 
+  /** Lens icon sizes: smaller when zoomed out; an icon that would overlap a more important one shrinks until it fits */
+  const iconSizes = lens === "money" ? null : (() => {
+    const zoom = europe ? clamp(t.k / europe.k, 0.35, 1.6) : 1;
+    const placed: { x: number; y: number; r: number }[] = [];
+    const out = new Map<LiveCityId, number>();
+    for (const p of [...pts].sort((a, b) => prio(b.id) - prio(a.id) || lensGood(b.id) - lensGood(a.id))) {
+      let size = Math.round((10 + 24 * Math.sqrt(lensGood(p.id))) * zoom);
+      const room = Math.min(Infinity, ...placed.map((q) => Math.hypot(q.x - p.x, q.y - p.y) - q.r - 2));
+      size = Math.max(8, Math.min(size, Math.floor(room * 2)));
+      out.set(p.id, size);
+      placed.push({ x: p.x, y: p.y, r: size / 2 + 2 });
+    }
+    return out;
+  })();
   const pickCity = (id: LiveCityId) => { setPicked(id); setCity(id); };
   /** To: select it and fly there */
   const onDest = (id: LiveCityId | null) => {
@@ -414,22 +426,23 @@ export function MapView({ interactive }: { interactive: boolean }) {
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 75% 70% at 55% 50%, transparent 55%, rgba(7,9,13,.88) 100%)" }} />
 
       {/* lens icons */}
-      {lens !== "money" && pts.map(({ id, x, y }) => {
+      {lens !== "money" && iconSizes && pts.map(({ id, x, y }) => {
         const v = lensRaw(id);
         const n = lensGood(id);
-        const isHome = id === home;
-        const Icon = isHome && lens === "far" ? Home : lens === "happy" && v !== null ? faceFor(v) : L.icon;
-        const size = Math.round(16 + 34 * Math.sqrt(n));
+        const Icon = lens === "happy" && v !== null ? faceFor(v) : L.icon;
+        const size = iconSizes.get(id) ?? 8;
         const neg = lens === "save" && v !== null && v < 0;
-        const col = neg ? COL.behind : isHome && lens === "far" ? COL.home : rankColor(n);
+        const col = neg ? COL.behind : rankColor(n);
         const sel = picked === id;
         return (
           <button key={id} data-map-mark onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
             aria-label={`${LIVE_CITIES[id].name}: ${lensText(id)}`}
             className={`pop-in absolute z-[2] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,opacity] duration-500 ${ui} ${sel ? "ring-2" : ""}`}
-            style={{ left: x, top: y, width: size + 10, height: size + 10, ["--tw-ring-color" as string]: col, background: `radial-gradient(circle, ${col}2e 0%, ${col}10 55%, transparent 72%)` }}>
-            <Icon size={size} strokeWidth={size > 34 ? 1.6 : 2} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-500"
-              style={{ color: col, filter: `drop-shadow(0 0 ${4 + n * 10}px ${col}aa)`, opacity: LIVE_CITIES[id].mock ? 0.75 : 1 }} />
+            style={{ left: x, top: y, width: size + 4, height: size + 4, ["--tw-ring-color" as string]: col, background: `radial-gradient(circle, ${col}2e 0%, ${col}10 55%, transparent 72%)` }}>
+            {size < 12
+              ? <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: col, boxShadow: `0 0 0 2px #07090d`, opacity: LIVE_CITIES[id].mock ? 0.75 : 1 }} />
+              : <Icon size={size} strokeWidth={size > 28 ? 1.7 : 2} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-500"
+                  style={{ color: col, filter: `drop-shadow(0 0 ${2 + n * 4}px ${col}88)`, opacity: LIVE_CITIES[id].mock ? 0.75 : 1 }} />}
           </button>
         );
       })}
