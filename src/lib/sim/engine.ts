@@ -312,11 +312,13 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       for (const l of hiddenLines(id, p, t, b1.tax)) if (l.once > 0) oneOffs.push({ id: `hid_${l.item.id}`, label: l.item.label, amount: l.once });
     }
     const oneOffTotal = oneOffs.reduce((a, b) => a + b.amount, 0);
-    const wealth: number[] = [startWealth - oneOffTotal];
+    // month 0 = today, before anything happens: every city starts level with home.
+    // The one-off moving costs land in month 1, together with the first month's pay and bills.
+    const wealth: number[] = [startWealth];
     let w = wealth[0];
     for (let m = 1; m <= MONTHS; m++) {
       const b = m === 1 ? b1 : breakdown(id, p, t, sc, m - 1, gross);
-      w = w * (1 + r) + b.savings;
+      w = (m === 1 ? w - oneOffTotal : w) * (1 + r) + b.savings;
       wealth.push(w);
     }
     cities[id] = {

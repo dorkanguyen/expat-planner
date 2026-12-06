@@ -70,7 +70,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [world, setWorld] = useState<Feat>(WORLD);
   const [tfState, setTfState] = useState<{ key: string; tf: Tf } | null>(null);
-  const [step, setStep] = useState(MONTHS); // -1 = gross (the myth), months 0..60
+  const [step, setStep] = useState(MONTHS); // months 0..60; 0 = today, before the move
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<LiveCityId | null>(null);
   const [lens, setLens] = useState<LensId>("money");
@@ -217,12 +217,11 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const onUp = (e: RPointerEvent<SVGSVGElement>) => { pointers.current.delete(e.pointerId); };
 
   // Numbers
-  const gross = step < 0;
-  const month = Math.max(0, step);
+  const month = step;
   const home = res.home;
   const homeC = LIVE_CITIES[home];
   const diffAt = (id: LiveCityId) =>
-    id === home ? 0 : gross ? res.cities[id].grossAnnual - res.cities[home].grossAnnual : res.diff[id]![month];
+    id === home ? 0 : res.diff[id]![month];
   const colorOf = (id: LiveCityId) => (id === home ? COL.home : diffAt(id) >= 0 ? COL.ahead : COL.behind);
   const d5 = (id: LiveCityId) => res.diff[id]![MONTHS];
   // the summary is about real (European) cities only; demo cities don't count
@@ -231,10 +230,9 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const passed = ABROAD.filter((id) => res.breakEven[id] !== null && res.breakEven[id]! <= month);
   const aheadAt5 = ABROAD.filter((id) => d5(id) > 0).length;
 
-  const headline = gross ? "On gross pay you win everywhere." : month === 0 ? "Moving day." : month === MONTHS ? "5 years later." : `Month ${month}.`;
+  const headline = month === 0 ? "Today, before the move." : month === MONTHS ? "5 years later." : `Month ${month}.`;
   let event: string;
-  if (gross) event = "Looking only at gross pay, this is the myth. Start the time machine and see what is left.";
-  else if (month === 0) event = "Moving costs: every city starts in the red on day one.";
+  if (month === 0) event = "Today: no difference yet. The moving costs come in month 1, then pay starts to catch up.";
   else if (month === MONTHS) event = d5(best) > 0
     ? `You would be ahead in ${aheadAt5} of ${ABROAD.length} cities. ${LIVE_CITIES[best].name} leads: ${signedEur(d5(best))} compared with staying ${homeC.inName}.`
     : `Within 5 years no city beats staying ${homeC.inName}.`;
@@ -389,11 +387,11 @@ export function MapView({ interactive }: { interactive: boolean }) {
   };
   const play = () => {
     if (playing) { setPlaying(false); return; }
-    if (step >= MONTHS) setStep(-1);
+    if (step >= MONTHS) setStep(0);
     setPlaying(true);
     if (europe && Math.abs(t.k - europe.k) / europe.k > 0.4) flyTo(europe);
   };
-  const pct = ((step + 1) / (MONTHS + 1)) * 100;
+  const pct = (step / MONTHS) * 100;
   const ui = interactive ? "opacity-100" : "pointer-events-none opacity-0";
 
   return (
@@ -417,7 +415,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
             const lv = lc ? lensGood(citiesIn(p.id)[0]) : 0;
             const c = lc ? rankColor(lv) : isHome ? COL.home : d >= 0 ? COL.ahead : COL.behind;
             const mock = !isHome && (proxy.has(p.id) || citiesIn(p.id).every((id) => LIVE_CITIES[id].mock));
-            const strength = lc ? 0.04 + 0.16 * lv : (isHome ? 0.16 : 0.05 + 0.17 * Math.min(1, Math.abs(gross ? 15000 : d) / 30000)) * (mock ? 0.55 : 1);
+            const strength = lc ? 0.04 + 0.16 * lv : (isHome ? 0.16 : 0.05 + 0.17 * Math.min(1, Math.abs(d) / 30000)) * (mock ? 0.55 : 1);
             return (
               <path key={`${p.id}-${i}`} d={p.d} fill={c} fillOpacity={strength} stroke={c} strokeOpacity={isHome && !lc ? 0.55 : 0.18 + strength}
                 strokeWidth={0.9} strokeDasharray={mock ? "3 3" : undefined} vectorEffect="non-scaling-stroke" style={{ transition: "fill .35s, stroke .35s" }} pointerEvents="none" />
@@ -459,7 +457,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const tier = tierOf(id);
         const precise = tier === "precise" || tier === "verified";
         const mock = tier === "mock";
-        const r = isBp ? 0 : Math.min(44, 10 + Math.abs(gross ? 8000 : d) / 700);
+        const r = isBp ? 0 : Math.min(44, 10 + Math.abs(d) / 700);
         const sel = picked === id;
         return (
           <div key={id} data-map-mark className={`absolute z-[2] transition-opacity ${ui}`} style={{ left: x, top: y }}>
@@ -551,16 +549,16 @@ export function MapView({ interactive }: { interactive: boolean }) {
         </button>
         <div className="w-[92px] shrink-0 font-mono">
           <div className="text-[10px] uppercase tracking-[0.08em] text-dim">time machine</div>
-          <div className="text-[14px] text-fg">{gross ? "gross" : month === 0 ? "move" : `month ${month}`}</div>
+          <div className="text-[14px] text-fg">{month === 0 ? "today" : `month ${month}`}</div>
         </div>
         <div className="min-w-[160px] flex-1">
-          <input type="range" min={-1} max={MONTHS} step={1} value={step} aria-label="Time machine: month"
+          <input type="range" min={0} max={MONTHS} step={1} value={step} aria-label="Time machine: month"
             onChange={(e) => { setPlaying(false); setStep(parseInt(e.target.value)); }}
             className="scrub" style={{ ["--p" as string]: `${pct}%` }} />
           <div className="relative h-3 font-mono text-[9.5px] text-faint">
-            {[[-1, "gross"], [12, "1 yr"], [24, "2"], [36, "3"], [48, "4"], [60, "5 yrs"]].map(([v, l]) => (
+            {[[0, "today"], [12, "1 yr"], [24, "2"], [36, "3"], [48, "4"], [60, "5 yrs"]].map(([v, l]) => (
               <button key={v} onClick={() => { setPlaying(false); setStep(v as number); }}
-                className="absolute -translate-x-1/2 whitespace-nowrap hover:text-fg" style={{ left: `calc(8px + (100% - 16px) * ${((v as number) + 1) / (MONTHS + 1)})` }}>{l}</button>
+                className="absolute -translate-x-1/2 whitespace-nowrap hover:text-fg" style={{ left: `calc(8px + (100% - 16px) * ${(v as number) / MONTHS})` }}>{l}</button>
             ))}
           </div>
         </div>
@@ -609,7 +607,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
     );
   }
   const diff = res.diff[id]!;
-  const now = step < 0 ? null : diff[month];
+  const now = diff[month];
   const be = res.breakEven[id];
   const col = (v: number) => (v >= 0 ? COL.ahead : COL.behind);
   return (
@@ -628,7 +626,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
           <div className="mt-1.5 text-[12px] text-dim">{now === null ? "after 5 years" : month === 0 ? "on moving day" : `in month ${month}`}, compared with staying {LIVE_CITIES[res.home].inName}</div>
         </div>
       </div>
-      <Spark values={diff} at={step < 0 ? MONTHS : month} be={be} />
+      <Spark values={diff} at={month} be={be} />
       <div className="mt-3 grid grid-cols-3 gap-2">
         <Mini k="Gross" v={`${ratio(res.grossRatio[id]!)}×`} />
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
