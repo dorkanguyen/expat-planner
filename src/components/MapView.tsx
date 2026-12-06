@@ -108,7 +108,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         if (s >= MONTHS) { setPlaying(false); return s; }
         return s + 1;
       });
-    }, 110);
+    }, 300);
     return () => clearInterval(id);
   }, [playing]);
 
@@ -324,7 +324,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const showLabels = europe ? t.k >= europe.k * 0.55 : true;
   const [hover, setHover] = useState<LiveCityId | null>(null);
   const valueText = (id: LiveCityId) => lens !== "money" ? lensText(id) :
-    id === home ? "base" : gross ? `${ratio(res.grossRatio[id] ?? 1)}×` : signedEur(diffAt(id));
+    id === home ? "base" : signedEur(diffAt(id));
   const pts = ALL_LIVE.map((id) => {
     const [x, y] = sp(LIVE_CITIES[id].lon, LIVE_CITIES[id].lat);
     return { id, x, y, w: 22 + LIVE_CITIES[id].name.length * 7.4 + valueText(id).length * 7 };
