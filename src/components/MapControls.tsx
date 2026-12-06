@@ -143,15 +143,15 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
 /* ───────────── Lenses: icons on the map ───────────── */
 
 export type LensId = "money" | "life" | "happy" | "save" | "flat" | "far";
-export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string }
+export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string; how: string }
 
 export const LENSES: Lens[] = [
-  { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference" },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 dimensions" },
-  { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10" },
-  { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle" },
-  { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)" },
-  { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city" },
+  { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference", how: "Your savings in that city minus staying home, at the time machine's month: pay after tax, rent, living costs, trips home and one-off moving costs, in the chosen scenario." },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 16 items in 5 areas", how: "Each city is ranked among all cities on 16 items (pay, savings, rent, space, prices, happiness, sun, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
+  { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10", how: "World Happiness Report 2026: how people rate their lives, 0–10. A national average, not per city." },
+  { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
+  { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)", how: "How many m² of a new flat your savings after 5 years buy: 20% down payment plus purchase costs, at the city's price per m²." },
+  { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city", how: "Straight-line distance from your home city, in km." },
 ];
 
 /** Happiness face by score */
@@ -170,7 +170,8 @@ export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: L
     return () => { window.removeEventListener("pointerdown", close); window.removeEventListener("keydown", esc); };
   }, [open]);
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative flex items-center gap-1.5">
+      <InfoTip label={`How ${cur.label} is calculated`} text={cur.how} glass />
       <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open}
         className="glass flex h-11 items-center gap-2.5 rounded-full pl-2 pr-3.5 text-[13px] font-medium text-fg">
         <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: `${cur.color}22`, color: cur.color }}><cur.icon size={16} /></span>
@@ -178,11 +179,11 @@ export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: L
         <ChevronDown size={15} className={`text-dim transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <ul role="listbox" aria-label="Map lens" className="pop-in absolute right-0 top-full z-50 mt-2 w-[270px] rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
+        <ul role="listbox" aria-label="Map lens" className="pop-in absolute right-0 top-full z-50 mt-2 w-[300px] rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
           {LENSES.map((l) => (
-            <li key={l.id} role="option" aria-selected={l.id === value}>
+            <li key={l.id} role="option" aria-selected={l.id === value} className="relative flex items-center">
               <button type="button" onClick={() => { onChange(l.id); setOpen(false); }}
-                className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/[0.06] ${l.id === value ? "bg-white/[0.05]" : ""}`}>
+                className={`flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/[0.06] ${l.id === value ? "bg-white/[0.05]" : ""}`}>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ background: `${l.color}1f`, color: l.color }}><l.icon size={17} /></span>
                 <span className="min-w-0">
                   <span className="block text-[13.5px] font-semibold text-fg">{l.label}</span>
@@ -190,10 +191,24 @@ export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: L
                 </span>
                 {l.id === value && <Check size={14} className="ml-auto shrink-0 text-acc" />}
               </button>
+              <InfoTip label={`How ${l.label} is calculated`} text={l.how} />
             </li>
           ))}
         </ul>
       )}
     </div>
+  );
+}
+
+/** A small "i": hover or focus it to read how a lens is calculated. The tip opens to the left. */
+function InfoTip({ label, text, glass }: { label: string; text: string; glass?: boolean }) {
+  return (
+    <span className="group relative shrink-0">
+      <button type="button" aria-label={label}
+        className={`flex items-center justify-center rounded-full font-serif text-[13px] font-semibold italic text-fg-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-acc ${glass ? "glass h-11 w-11" : "mr-1 h-7 w-7 border border-white/15"}`}>i</button>
+      <span role="tooltip" className="pointer-events-none invisible absolute right-full top-1/2 z-[60] mr-2 w-[260px] -translate-y-1/2 rounded-xl border border-white/10 bg-[#0d1117] px-3.5 py-2.5 text-[12.5px] font-normal not-italic leading-relaxed text-fg-2 opacity-0 shadow-[0_18px_40px_-16px_rgba(0,0,0,.9)] transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <b className="mb-0.5 block text-[12.5px] font-semibold text-fg">{label}</b>{text}
+      </span>
+    </span>
   );
 }
