@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Search, Smile, Sun, Wallet,
+  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Sun, Wallet,
   HeartPulse, type LucideIcon,
 } from "lucide-react";
 import { useApp } from "./AppState";
@@ -142,7 +142,7 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
 
 /* ───────────── Lenses: icons on the map ───────────── */
 
-export type LensId = "money" | "life" | "happy" | "save" | "flat" | "sun";
+export type LensId = "money" | "life" | "happy" | "save" | "flat" | "sun" | "far";
 export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string; how: string }
 
 export const LENSES: Lens[] = [
@@ -152,6 +152,7 @@ export const LENSES: Lens[] = [
   { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)", how: "How many m² of a new flat your savings after 5 years buy: 20% down payment plus purchase costs, at the city's price per m²." },
   { id: "sun", label: "Sunshine", q: "Where would you get the most sun?", icon: Sun, color: "#c8ff2e", src: "Sunny hours a year, rounded climate normals (unverified)", how: "Sunny hours in an average year, from long-term climate normals, rounded. Unverified: carried over from an earlier version, not re-checked against the weather services." },
+  { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city", how: "Straight-line distance from your home city, in km. Closer counts as better: bigger and brighter." },
 ];
 
 /** Happiness face by score */

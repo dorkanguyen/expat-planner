@@ -12,7 +12,7 @@ import { RankLegend, rankColor } from "./viz";
 import { ScenarioSwitch } from "./ScenarioSwitch";
 import { HiddenCosts } from "./HiddenCosts";
 import { ALL_LIVE, EUROPE_ABROAD, LIVE_CITIES, TIER_LABEL, tierOf, type LiveCityId } from "@/lib/data/cities";
-import { HAPPINESS, SUN } from "@/lib/data/fun";
+import { HAPPINESS, SUN, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
 import { Modal } from "./ui";
 import { ExplainWhy } from "./ExplainWhy";
@@ -257,14 +257,15 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "save": return res.cities[id].month1.savings;
       case "flat": return res.m2[id][MONTHS];
       case "sun": return SUN[id] ?? null;
+      case "far": return id === home ? null : distanceKm(home, id);
       default: return null;
     }
   };
   const lensVals = ALL_LIVE.map(lensRaw).filter((v): v is number => v !== null);
   const [lo, hi] = lens === "happy" ? [3.5, 7.8] : [Math.max(0, Math.min(...lensVals)), Math.max(...lensVals)];
   const lensNorm = (id: LiveCityId) => { const v = lensRaw(id); return v === null ? 0 : clamp((v - lo) / (hi - lo || 1), 0, 1); };
-  /** 0..1 where 1 = best for you; drives the shared rank colour and size */
-  const lensGood = lensNorm;
+  /** 0..1 where 1 = best for you (closer is better for distance); drives the shared rank colour and size */
+  const lensGood = (id: LiveCityId) => (lens === "far" ? 1 - lensNorm(id) : lensNorm(id));
   const lensText = (id: LiveCityId) => {
     const v = lensRaw(id);
     if (v === null) return id === home ? "home" : "—";
@@ -274,6 +275,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       case "save": return `${plainEur(v)}/mo`;
       case "flat": return `${Math.round(v)} m²`;
       case "sun": return `${Math.round(v).toLocaleString("en-GB")} h/yr`;
+      case "far": return `${Math.round(v).toLocaleString("en-GB")} km`;
       default: return "";
     }
   };
@@ -282,7 +284,9 @@ export function MapView({ interactive }: { interactive: boolean }) {
   if (lens !== "money") {
     const ranked = ALL_LIVE.filter((id) => lensRaw(id) !== null && lensShow(id)).sort((a, b) => lensRaw(b)! - lensRaw(a)!);
     const top = ranked.slice(0, 3).map((id) => `${lens === "happy" ? LIVE_CITIES[id].country : LIVE_CITIES[id].name} (${lensText(id)})`);
-    event = `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Bigger and brighter = better for you.`;
+    event = lens === "far"
+      ? `Closest: ${ranked.slice(-3).reverse().map((id) => `${LIVE_CITIES[id].name} (${lensText(id)})`).join(", ")}. Bigger and brighter = closer to ${homeC.name}.`
+      : `Top: ${top.join(", ")}. ${lens === "happy" ? homeC.country : homeC.name}: ${lensText(home)}. Bigger and brighter = better for you.`;
   }
   const headlineL = lens === "money" ? headline : L.q;
 
@@ -429,10 +433,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
       {lens !== "money" && iconSizes && pts.map(({ id, x, y }) => {
         const v = lensRaw(id);
         const n = lensGood(id);
-        const Icon = lens === "happy" && v !== null ? faceFor(v) : L.icon;
+        const Icon = id === home && lens === "far" ? Home : lens === "happy" && v !== null ? faceFor(v) : L.icon;
         const size = iconSizes.get(id) ?? 8;
         const neg = lens === "save" && v !== null && v < 0;
-        const col = neg ? COL.behind : rankColor(n);
+        const col = neg ? COL.behind : id === home && lens === "far" ? COL.home : rankColor(n);
         const sel = picked === id;
         return (
           <button key={id} data-map-mark onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
