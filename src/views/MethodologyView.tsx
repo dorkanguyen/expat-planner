@@ -57,13 +57,13 @@ const OWN_ESTIMATES = "Average wage in the UK and non-EU Europe (multiplier × E
 const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   { n: "01", k: "Gross pay", f: [
     "gross = your offer",
-    "   or = developer median[level] × s",
-    "   or = your gross ÷ avg_home × avg_dest × s",
-  ], note: "avg = average wage: KSH for Hungary (760,000 Ft/month), Eurostat for other countries, fixed in €. s = scenario pay factor (1.10 / 0.95 / 0.80)." },
+    "   or = developer median[level]",
+    "   or = your gross ÷ avg_home × avg_dest",
+  ], note: "avg = average wage: KSH for Hungary (760,000 Ft/month), Eurostat for other countries, fixed in €." },
   { n: "02", k: "Net pay", f: [
     "net = gross − income tax − social contributions",
     "    + partner's net   (taxed separately)",
-  ], note: "2026 rules per country. Partner abroad: their pay ÷ avg_home × avg_dest × s. Hungarian reliefs only apply in Hungary. The AI never calculates tax." },
+  ], note: "2026 rules per country. Partner abroad: their pay ÷ avg_home × avg_dest. Hungarian reliefs only apply in Hungary. The AI never calculates tax." },
   { n: "03", k: "Monthly costs", f: [
     "rent      = 1-bed rent ÷ 45 m² × your m²",
     "utilities = city utilities × your m² ÷ 45",

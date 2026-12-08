@@ -6,19 +6,6 @@ import { ALL_LIVE, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/citie
 
 const ALL_SORTED = [...ALL_LIVE].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
 
-export function PageHead({ label, title, sub, right }: { label: string; title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
-  return (
-    <header className="flex flex-wrap items-end justify-between gap-5">
-      <div className="min-w-0 max-w-[780px]">
-        <div className="label pr-12 md:pr-0">{label}</div>
-        <h1 className="mt-3 font-display text-[34px] font-semibold leading-[1.02] tracking-[-0.03em] md:text-[48px]">{title}</h1>
-        {sub && <p className="mt-3 text-[15px] leading-relaxed text-fg-2 md:text-[16px]">{sub}</p>}
-      </div>
-      {right && <div className="flex flex-wrap items-center gap-2">{right}</div>}
-    </header>
-  );
-}
-
 export function Seg<T extends string>({ value, options, onChange, size = "md", label }: {
   value: T; options: [T, string][]; onChange: (v: T) => void; size?: "sm" | "md"; label?: string;
 }) {
@@ -32,25 +19,6 @@ export function Seg<T extends string>({ value, options, onChange, size = "md", l
           {l}
         </button>
       ))}
-    </div>
-  );
-}
-
-export function Stat({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "ahead" | "behind" }) {
-  return (
-    <div className="tile flex flex-col gap-1.5 px-4 py-4 sm:px-5">
-      <div className="label">{label}</div>
-      <div className={`font-mono text-[20px] font-medium leading-tight tracking-tight sm:text-[26px] md:text-[30px] ${tone === "ahead" ? "text-ahead" : tone === "behind" ? "text-behind" : "text-fg"}`}>{value}</div>
-      {sub && <div className="text-[12px] text-dim">{sub}</div>}
-    </div>
-  );
-}
-
-export function TileHead({ title, note }: { title: string; note?: ReactNode }) {
-  return (
-    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-      <h2 className="font-display text-[19px] font-semibold tracking-[-0.01em]">{title}</h2>
-      {note && <span className="text-[12px] text-dim">{note}</span>}
     </div>
   );
 }

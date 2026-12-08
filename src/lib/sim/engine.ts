@@ -1,6 +1,6 @@
 import {
-  ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, PLI_CATS, PLI_SRC,
-  type CostCat, type Grade, type LiveCityId,
+  ALL_LIVE, COST_CATS, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES,
+  type CostCat, type LiveCityId,
 } from "../data/cities";
 import { AVG_WAGE } from "../data/eurostat";
 import type { Profile } from "./profile";
@@ -16,7 +16,7 @@ export interface ScenarioParams {
   salaryFactor: number;
   doubleRentMonths: number;
   rentGrowthAbroad: number;
-  wageGrowthHu: number; // HUF-ban
+  wageGrowthHu: number; // in HUF
   wageGrowthAbroad: number;
   fxDrift: number; // + = forint weakens
   returnRate: number;
@@ -45,27 +45,6 @@ export type ItemId =
   | `cost_${CostCat}`
   | `hid_${string}`;
 
-export interface CalcItem {
-  id: ItemId;
-  label: string;
-  kind: "monthly" | "one-off" | "rule";
-  src: string;
-  grade: Grade;
-  explain: string;
-}
-
-export const ITEMS: CalcItem[] = [
-  { id: "tax", label: "Tax and social contributions", kind: "rule", src: "NAV, BMF §32a EStG, WKO, Belastingdienst/KVK 2026", grade: "A", explain: "Switch it off and we compare gross pay: that is the myth." },
-  { id: "huRelief", label: "Hungarian reliefs (under-25, mothers, family)", kind: "rule", src: "NAV 2026: under 25, income tax-free up to HUF 715,765/month", grade: "A", explain: "You get them in Hungary and lose them abroad." },
-  { id: "nl30", label: "Dutch 30% ruling", kind: "rule", src: "Belastingdienst, Baker Tilly 2026: salary threshold €48,013", grade: "A", explain: "Only if the salary reaches the threshold." },
-  { id: "benefit", label: "Local child benefit", kind: "monthly", src: "Kindergeld (BMF), Familienbeihilfe (BKA), SVB", grade: "A", explain: "Per child, per month." },
-  { id: "double", label: "Double rent", kind: "one-off", src: "Own estimate", grade: "D", explain: "Overlap between the two flats." },
-  { id: "move", label: "Moving", kind: "one-off", src: "Own estimate, €2,000", grade: "D", explain: "Van, furniture, paperwork." },
-  { id: "gap", label: "Job-search gap", kind: "one-off", src: "Own estimate, 0–4 months by scenario", grade: "D", explain: "Net pay lost while switching." },
-  { id: "lang", label: "Language course", kind: "one-off", src: "Own estimate, €1,500", grade: "D", explain: "A2 → B1, once." },
-  { id: "buy", label: "Home purchase costs", kind: "one-off", src: "Transfer tax and agent, per city (Deloitte Property Index method), estimated", grade: "D", explain: "Only when owning: when you buy the new home." },
-  ...COST_CATS.map((c) => ({ id: `cost_${c.id}` as ItemId, label: c.label, kind: "monthly" as const, src: c.src, grade: c.grade, explain: "Monthly spending." })),
-];
 
 export type Toggles = Partial<Record<ItemId, boolean>>;
 export const isOn = (t: Toggles, id: ItemId) => t[id] !== false;
@@ -73,6 +52,8 @@ export const isOn = (t: Toggles, id: ItemId) => t[id] !== false;
 export interface MonthlyBreakdown {
   gross: number;
   tax: number;
+  /** the main earner's income tax alone (the base of church tax), monthly */
+  incomeTax: number;
   social: number;
   net: number;
   benefit: number;
@@ -135,11 +116,6 @@ export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level"
   return AVG_WAGE[c.iso]?.eur ?? c.otherFactor * AVG_WAGE[LIVE_CITIES.budapest.iso].eur;
 }
 
-/** Salary source per city for non-developers */
-export const wageSrc = (id: LiveCityId) => {
-  const c = LIVE_CITIES[id], w = AVG_WAGE[c.iso];
-  return isHU(id) ? "KSH average earnings 2026" : w ? `Eurostat average wage ${w.year}` : "estimated multiplier × Eurostat HU average";
-};
 
 /** The user's monthly home spending in a category, EUR (own number or the home average) */
 export function homeSpend(p: Profile, cat: SpendCat) {
@@ -243,7 +219,8 @@ function breakdown(
   // Hungarian pay grows in HUF; in EUR less, as the forint weakens
   const wageG = hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
   const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
-  const rentG = Math.pow(1 + (hu ? HU_RENT_GROWTH : sc.rentGrowthAbroad), month / 12);
+  // Hungarian rents grow in HUF; in EUR they grow less, as the forint weakens
+  const rentG = hu ? Math.pow(1 + HU_RENT_GROWTH, month / 12) / Math.pow(1 + sc.fxDrift, month / 12) : Math.pow(1 + sc.rentGrowthAbroad, month / 12);
 
   const grossA = gross0 * Math.pow(1 + wageG, year);
   const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
@@ -262,7 +239,7 @@ function breakdown(
   const m2 = p.flatM2;
   const costs = {} as Record<CostCat, number>;
   if (p.housing === "own") costs.rent = ownCostMonthly(flatPrice(id, m2), month, mortgageRate(id), upkeepMonthly(id, flatPrice(id, m2)) * infl);
-  else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / (isHU(p.home) ? fx : FX_EUR_HUF)) * rentG;
+  else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / FX_EUR_HUF) * rentG;
   else costs.rent = (c.cost.rent / BASE_M2) * m2 * rentG;
   costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
   // averages are for one adult; an own figure is already the household's
@@ -279,10 +256,11 @@ function breakdown(
 
   if (!isOn(t, "tax")) { tax = 0; social = 0; net = gross; }
   for (const cat of COST_CATS) if (!isOn(t, `cost_${cat.id}`)) costs[cat.id] = 0;
-  const hidden = hiddenLines(id, p, t, r.tax / 12).reduce((a, l) => a + l.monthly, 0) * infl;
+  const incomeTax = r.tax / 12;
+  const hidden = hiddenLines(id, p, t, incomeTax).reduce((a, l) => a + l.monthly, 0) * infl;
   const spend = Object.values(costs).reduce((a, b) => a + b, 0) + hidden;
   const savings = net + benefit - spend;
-  return { gross, tax, social, net, benefit, flatIncome: 0, costs, hidden, spend, savings, reliefs, nl30 };
+  return { gross, tax, incomeTax, social, net, benefit, flatIncome: 0, costs, hidden, spend, savings, reliefs, nl30 };
 }
 
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
@@ -323,7 +301,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     }
     cities[id] = {
       id, grossAnnual: gross, grossSource: source,
-      month1: { gross: b1.gross, tax: b1.tax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
+      month1: { gross: b1.gross, tax: b1.tax, incomeTax: b1.incomeTax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
       deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * depositMonths(id),
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,
@@ -338,7 +316,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     if (id === home) continue;
     const a = cities[id].wealth;
     diff[id] = a.map((v, i) => v - hw[i]);
-    grossRatio[id] = cities[id].grossAnnual / cities[home].grossAnnual;
+    grossRatio[id] = cities[home].grossAnnual > 0 ? cities[id].grossAnnual / cities[home].grossAnnual : 1;
     let found: number | null = null;
     for (let m = 0; m <= MONTHS; m++) {
       let ok = true;
@@ -379,62 +357,5 @@ export function simulateAll(p: Profile, t: Toggles = {}) {
   return { opt: simulate(p, t, "opt"), real: simulate(p, t, "real"), pess: simulate(p, t, "pess") };
 }
 
-/** Live item list for a city (for the checklist). */
-export function itemsFor(id: LiveCityId, p: Profile, res: SimResult): (CalcItem & { amount: string; applicable: boolean })[] {
-  const c = res.cities[id];
-  const bp = res.cities[res.home];
-  const hn = LIVE_CITIES[res.home].name;
-  const eur = (n: number) => `${Math.round(n).toLocaleString("en-GB")} €`;
-  return ITEMS.map((it) => {
-    let amount = "";
-    let applicable = true;
-    switch (it.id) {
-      case "tax": amount = `${eur(c.month1.gross)} gross → ${eur(c.month1.net)} net / mo`; break;
-      case "huRelief": {
-        const hu = res.home === "budapest" ? bp : id === "budapest" ? c : null;
-        const v = hu ? hu.reliefs.reduce((a, b) => a + b.monthly, 0) : 0;
-        applicable = v > 0;
-        amount = applicable ? `+${eur(v)}/mo in Hungary (${hu!.reliefs.map((r) => r.label).join(", ")})` : "does not apply to you";
-        break;
-      }
-      case "nl30": applicable = id === "amsterdam"; amount = c.nl30 ? `+${eur(c.reliefs.find((r) => r.id === "nl30")?.monthly ?? 0)}/mo` : (id === "amsterdam" ? "salary below the threshold" : "Amsterdam only"); break;
-      case "benefit": applicable = p.children > 0 && id !== "budapest"; amount = applicable ? `${eur(c.month1.benefit)}/mo` : "no children"; break;
-      case "double": case "move": case "gap": case "lang": case "buy": {
-        const o = c.oneOffs.find((x) => x.id === it.id);
-        amount = o ? `${eur(o.amount)}, once` : it.id === "buy" && p.housing !== "own" ? "only when owning" : "€0 in this scenario";
-        applicable = id !== res.home && (it.id !== "buy" || p.housing === "own");
-        break;
-      }
-      default: {
-        const cat = it.id.replace("cost_", "") as CostCat;
-        amount = `${eur(c.month1.costs[cat])}/mo (${hn}: ${eur(bp.month1.costs[cat])})`;
-      }
-    }
-    // sourced housing facts first (rent, transfer tax)
-    const rentF = fact(`rent:${id}`);
-    if (it.id === "cost_rent" && rentF && p.housing !== "own")
-      return { ...it, amount, applicable, grade: "B" as Grade, src: `${rentF.source.publisher}: ${(rentF.value as { basis: string }).basis} (checked ${rentF.checked})` };
-    const ttF = fact(`transfer-tax:${LIVE_CITIES[id].country}`);
-    if (it.id === "buy" && ttF) return { ...it, amount, applicable, grade: "B" as Grade, src: `Transfer tax: ${ttF.source.publisher}` };
-    // for non-precise cities the source and grade differ per city
-    const lc = LIVE_CITIES[id];
-    if (lc.approx) {
-      const v = lc.verified;
-      const tl = id !== "berlin" ? taxSourceLabel(id) : undefined;
-      if (it.id === "tax" && tl)
-        return { ...it, amount, applicable, grade: (taxFact(id)!.source.publisher === "PwC Worldwide Tax Summaries" ? "B" : "A") as Grade, src: tl };
-      if (it.id === "tax")
-        return { ...it, amount, applicable, ...(v ? v.tax : lc.mock
-          ? { grade: "D" as Grade, src: "Demo: rounded effective tax rate, not a real calculation" }
-          : { grade: "C" as Grade, src: "Approximate tax model: national bands 2025/26, to be verified" }) };
-      if (it.id === "cost_rent" && v) return { ...it, amount, applicable, ...v.rent };
-      if (lc.eurostat && (PLI_CATS as readonly string[]).includes(it.id.slice(5)))
-        return { ...it, amount, applicable, grade: "B" as Grade, src: PLI_SRC };
-      if (it.id.startsWith("cost_"))
-        return { ...it, amount, applicable, grade: "D" as Grade, src: lc.mock ? "Demo: price-level estimate" : "Hackathon estimate, to be verified" };
-    }
-    return { ...it, amount, applicable };
-  });
-}
 
 export { nl30Eligible };

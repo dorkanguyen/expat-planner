@@ -2,22 +2,26 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { AI_MODEL, fastThinking, getClient } from "@/lib/ai/client";
 import { Extracted, PROFILE_SYSTEM as SYSTEM, fallbackPatch, toPatch } from "@/lib/ai/profileAi";
+import { rateLimited, readJson, tooMany } from "@/lib/ai/guard";
 
 export const maxDuration = 60;
 
-const MAX_FILE = 5 * 1024 * 1024;
+/** Vercel Functions take request bodies up to 4.5 MB; base64 adds a third. */
+const MAX_FILE = 3 * 1024 * 1024;
 
 interface Body { text?: string; file?: { name: string; mediaType: string; data: string } }
 
 export async function POST(req: Request) {
-  const { text, file } = (await req.json()) as Body;
+  const body = (await readJson(req)) as Body | null;
+  if (!body) return Response.json({ error: "The request could not be read. If you sent a file, it may be too large (max 3 MB)." }, { status: 400 });
+  const { text, file } = body;
   const isPdf = file?.mediaType === "application/pdf";
   const img = file && /^image\/(png|jpeg|webp)$/.test(file.mediaType) ? (file.mediaType as "image/png" | "image/jpeg" | "image/webp") : null;
   // plain-text CVs are read as text
   const plain = file && !isPdf && !img ? Buffer.from(file.data, "base64").toString("utf8") : null;
   const input = (plain ?? text ?? "").trim();
 
-  if (file && Buffer.byteLength(file.data, "base64") > MAX_FILE) return Response.json({ error: "The file is over 5 MB." }, { status: 413 });
+  if (file && Buffer.byteLength(file.data, "base64") > MAX_FILE) return Response.json({ error: "The file is over 3 MB." }, { status: 413 });
 
   const client = getClient();
   if (!client) {
@@ -25,6 +29,7 @@ export async function POST(req: Request) {
     return Response.json({ patch: fallbackPatch(input), questions: [], source: "fallback" });
   }
   if (!isPdf && !img && !input) return Response.json({ patch: {}, questions: [], source: "fallback" });
+  if (rateLimited(req, 6)) return tooMany();
 
   const content: Anthropic.ContentBlockParam[] = img
     ? [

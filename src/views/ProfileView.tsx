@@ -1,6 +1,6 @@
 "use client";
 import { askProfile, type ProfileInput } from "@/lib/ai/profileClient";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BadgeCheck, CircleAlert, FileUp, Home, RotateCcw, Search, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
 import { useApp } from "@/components/AppState";
 import { CityCombo } from "@/components/MapControls";
@@ -49,7 +49,11 @@ export function ProfileView() {
   const set = (p: Patch) => { patchProfile(p); setProfileSource("manual"); };
   const hot = (...keys: (keyof Profile)[]) => keys.some((k) => changed.has(k));
 
+  // the AI call can take a while: apply its answer to the profile as it is then, not as it was when asked
+  const latest = useRef(profile);
+  useEffect(() => { latest.current = profile; }, [profile]);
   const applyAi = ({ patch, questions, source }: AiResult) => {
+    const profile = latest.current;
     const next: Profile = { ...profile, ...patch, offers: patch.offers ? { ...profile.offers, ...patch.offers } : profile.offers };
     if (next.targetCity === next.home) next.targetCity = profile.targetCity;
     const diff = (Object.keys(patch) as (keyof Profile)[]).filter((k) => JSON.stringify(profile[k]) !== JSON.stringify(next[k]));
@@ -222,7 +226,7 @@ export function ProfileView() {
 
 /* ───────────── The AI card: drop a CV, or describe yourself ───────────── */
 
-const MAX_MB = 5;
+const MAX_MB = 3;
 
 function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; questions: string[] }) {
   const { sentence, setSentence } = useApp();

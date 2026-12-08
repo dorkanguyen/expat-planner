@@ -37,7 +37,7 @@ export const TAX_BY_ISO = new Map(TAX_FACTS.map((f) => [f.value.iso, f]));
 /** Housing: rent:<city>, price:<city>, transfer-tax:<country>, mortgage:<country>. */
 export const HOUSING_FACTS = housingFacts.facts as unknown as Fact<Record<string, unknown>>[];
 /** Every fact in the database, for the sourcing tests. */
-/** Living costs, benefits, scenarios (not yet used by the calculation). */
+/** Living costs, benefits, scenarios (used by the calculation). */
 export const LIVING_FACTS = livingFacts.facts as unknown as Fact<Record<string, unknown>>[];
 export const ALL_FACTS: Fact[] = [...WORK_FACTS, ...TAX_FACTS, ...HOUSING_FACTS, ...LIVING_FACTS];
 

@@ -28,11 +28,13 @@ export function ExplainWhy({ res, id, month }: { res: SimResult; id: LiveCityId;
       const s = await artifactClaude();
       if (s) out = { text: (await s(`${EXPLAIN_SYSTEM}\n\n${explainPrompt(input)}`, { modelTier: "quick" })).text.trim() || out.text, ai: true };
       else {
-        const j = (await (await fetch("api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) })).json()) as { text: string; source: string };
-        out = { text: j.text, ai: j.source === "ai" };
+        const r = await fetch("api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) });
+        const j = r.ok ? ((await r.json()) as { text?: string; source?: string }) : null;
+        if (j?.text) out = { text: j.text, ai: j.source === "ai" };
       }
     } catch { /* keep the rule-based text */ }
-    cache.set(key, out);
+    // only real answers are kept: a failed call is tried again next time
+    if (out.ai) cache.set(key, out);
     setShown({ key, ...out });
     setBusy(false);
   };

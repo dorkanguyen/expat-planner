@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ALL_LIVE, CITY_ID_LIST, FX_EUR_HUF, type LiveCityId } from "@/lib/data/cities";
-import { DEFAULT_PROFILE, isMastersOrUp, parseProfileFallback, type Profile } from "@/lib/sim/profile";
+import { isMastersOrUp, parseProfileFallback, type Profile } from "@/lib/sim/profile";
 import { NATIONALITIES } from "@/lib/visa";
 
 /** Shared by the API route (Anthropic SDK) and the artifact preview (Claude in the viewer). */
@@ -73,7 +73,7 @@ export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
     if (n) p.nationality = n;
   }
   if (e.hasWorkPermit !== null) p.hasWorkPermit = e.hasWorkPermit;
-  if (e.huGrossMonthlyHuf !== null) { p.huGrossMonthly = e.huGrossMonthlyHuf; p.salaryAuto = false; }
+  if (e.huGrossMonthlyHuf !== null && e.huGrossMonthlyHuf > 0) { p.huGrossMonthly = e.huGrossMonthlyHuf; p.salaryAuto = false; }
   if (e.savingsHuf !== null) p.savingsHuf = e.savingsHuf;
   if (e.housing !== "unknown") p.housing = e.housing;
   if (e.housing === "own") p.huRentMonthly = 0;
@@ -91,13 +91,7 @@ export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   return p;
 }
 
-/** Rule-based patch: whatever the parser read that differs from the defaults. */
+/** Rule-based patch: only the fields the text actually mentions. */
 export function fallbackPatch(text: string): Partial<Profile> {
-  const f = parseProfileFallback(text);
-  // "employee" is the parser's placeholder when no job was named
-  if (f.occupation === "other" && f.occupationLabel === "employee") f.occupationLabel = DEFAULT_PROFILE.occupationLabel;
-  return Object.fromEntries(
-    (Object.keys(f) as (keyof Profile)[]).filter((k) => JSON.stringify(f[k]) !== JSON.stringify(DEFAULT_PROFILE[k])).map((k) => [k, f[k]]),
-  ) as Partial<Profile>;
+  return parseProfileFallback(text);
 }
-

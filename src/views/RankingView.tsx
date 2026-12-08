@@ -209,8 +209,8 @@ function Detail({ sel, id, r, ranked, dims, profile, onBack }: {
       </div>
       <div className="flex flex-wrap gap-1.5">
         {AREAS.map(([g, l]) => {
-          const up = ranked.areas[g][id] > ranked.areas[g][home];
-          return <span key={g} className={`rounded-full px-2.5 py-0.5 text-[12.5px] ${up ? "bg-acc/12 text-acc" : "bg-behind/12 text-behind"}`}>{up ? "▲" : "▼"} {l}</span>;
+          const d = ranked.areas[g][id] - ranked.areas[g][home];
+          return <span key={g} className={`rounded-full px-2.5 py-0.5 text-[12.5px] ${d > 0 ? "bg-acc/12 text-acc" : d < 0 ? "bg-behind/12 text-behind" : "bg-white/[0.06] text-fg-2"}`}>{d > 0 ? "▲" : d < 0 ? "▼" : "="} {l}</span>;
         })}
       </div>
       <p className="text-[14px] text-fg-2">Better in {better} of 5 areas. Click any column for the details.</p>

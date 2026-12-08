@@ -29,8 +29,10 @@ function matches(q: string, exclude?: LiveCityId) {
   return list.map((id) => [id, score(id)] as const).filter(([, s]) => s < 9).sort((a, b) => a[1] - b[1]).map(([id]) => id);
 }
 
-export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Icon }: {
+export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Icon, allowAny = false }: {
   label: string; value: LiveCityId | null; placeholder: string; onPick: (id: LiveCityId | null) => void; exclude?: LiveCityId; icon: LucideIcon;
+  /** offer "Anywhere: show the whole map" to clear the choice */
+  allowAny?: boolean;
 }) {
   const [q, setQ] = useState<string | null>(null);
   const [active, setActive] = useState(0);
@@ -68,7 +70,7 @@ export function CityCombo({ label, value, placeholder, onPick, exclude, icon: Ic
       </label>
       {open && (
         <ul id={listId} role="listbox" className="pop-in thin-scroll absolute left-0 right-0 top-full z-50 mt-1.5 max-h-[300px] overflow-y-auto rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
-          {label === "Hova" && !q && (
+          {allowAny && !q && (
             <li role="option" aria-selected={false}>
               <button type="button" onClick={() => pick(null)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[13.5px] text-fg-2 hover:bg-white/[0.06]">
                 <MapPin size={14} aria-hidden />Anywhere: show the whole map
@@ -111,7 +113,7 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
       <div className="glass relative z-20 rounded-[22px] focus-within:border-acc/40">
         <CityCombo label="From" icon={Home} value={home} placeholder="Where do you live now?" onPick={(id) => id && setHome(id)} />
         <div className="mx-4 border-t border-white/[0.07]" />
-        <CityCombo label="To" icon={Search} value={dest} placeholder="Anywhere" exclude={home} onPick={onDest} />
+        <CityCombo label="To" icon={Search} value={dest} placeholder="Anywhere" exclude={home} onPick={onDest} allowAny />
         <button type="button" onClick={swap} disabled={!dest} aria-label="Swap from and to" title="Swap"
           className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-edge bg-panel-2 text-fg-2 transition-colors hover:border-acc hover:text-acc disabled:opacity-30">
           <ArrowDownUp size={14} />
@@ -147,7 +149,7 @@ export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; 
 
 export const LENSES: Lens[] = [
   { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference", how: "Your savings in that city minus staying home, at the time machine's month: pay after tax, rent, living costs, trips home and one-off moving costs, in the chosen scenario." },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 16 items in 5 areas", how: "Each city is ranked among all cities on 16 items (pay, savings, rent, space, prices, happiness, sun, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 items in 5 areas", how: "Each city is ranked among all cities on 13 items (pay, savings, rent, space, prices, happiness, distance, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
   { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10", how: "World Happiness Report 2026: how people rate their lives, 0–10. A national average, not per city." },
   { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)", how: "How many m² of a new flat your savings after 5 years buy: 20% down payment plus purchase costs, at the city's price per m²." },

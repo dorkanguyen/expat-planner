@@ -50,18 +50,21 @@ export function buildDims(r: SimResult, p: Profile): Dim[] {
       note: () => "National life evaluation, World Happiness Report 2026" },
     { id: "trip", group: "Wellbeing", label: "Trip back home", icon: Plane, get: (id) => distanceKm(home, id), fmt: (v) => (v < 50 ? "you are home" : `${num(v)} km`), unit: 400, better: "low",
       note: (_h, d) => (d < 50 ? "" : `${num(d)} km as the crow flies`) },
-    { id: "lang", group: "Work", label: "Work language", icon: Languages, get: (id) => { const l = LIVE_CITIES[id].lang; return l ? LEVEL_SCORE[p[l]] : 1; }, fmt: (v) => (v >= 1 ? "you’re fluent" : v >= 0.5 ? "basic, need to improve" : "you don’t speak it"), unit: 0.25, better: "high",
+    { id: "lang", group: "Work", label: "Work language", icon: Languages, get: (id) => { const l = LIVE_CITIES[id].lang; return l ? LEVEL_SCORE[p[l]] : LIVE_CITIES[id].country === LIVE_CITIES[home].country ? 1 : 0; }, fmt: (v) => (v >= 1 ? "you’re fluent" : v >= 0.5 ? "basic, need to improve" : "you don’t speak it"), unit: 0.25, better: "high",
       note: () => { const l = LIVE_CITIES[destOf(r, p)].lang; return l ? `At work: ${l === "german" ? "German" : "English"}` : "At work: the local language"; } },
   ];
 }
 
 export const destOf = (r: SimResult, p: Profile): LiveCityId => (p.targetCity !== r.home ? p.targetCity : r.home === "vienna" ? "budapest" : "vienna");
 
-/** percentile 0..1 among all cities, oriented so that 1 = best */
+/** The reference set for percentiles: real cities only, so invented demo numbers never move a real city's rank. */
+const REAL = ALL_LIVE.filter((id) => !LIVE_CITIES[id].mock);
+
+/** percentile 0..1 among the real cities, oriented so that 1 = best */
 export function score(d: Dim, id: LiveCityId): number | null {
   const v = d.get(id);
   if (v === null) return null;
-  const all = ALL_LIVE.map(d.get).filter((x): x is number => x !== null);
+  const all = REAL.map(d.get).filter((x): x is number => x !== null);
   const below = all.filter((x) => (d.better === "high" ? x < v : x > v)).length;
   return all.length > 1 ? below / (all.length - 1) : 0.5;
 }
@@ -107,12 +110,12 @@ export function rankCities(r: SimResult, p: Profile): Ranked {
   const items = {} as Ranked["items"];
   for (const d of dims) {
     const vals = ALL_LIVE.map((id) => d.get(id));
-    const known = vals.filter((x): x is number => x !== null).sort((a, b) => a - b);
+    const known = REAL.map((id) => d.get(id)).filter((x): x is number => x !== null).sort((a, b) => a - b);
     const rank = (v: number) => {
       let lo = 0; while (lo < known.length && known[lo] < v) lo++;
       let hi = lo; while (hi < known.length && known[hi] === v) hi++;
       const below = d.better === "high" ? lo : known.length - hi;
-      return known.length > 1 ? Math.round((below / (known.length - 1)) * 100) : 50;
+      return known.length > 1 ? Math.max(0, Math.min(100, Math.round((below / (known.length - 1)) * 100))) : 50;
     };
     items[d.id] = Object.fromEntries(ALL_LIVE.map((id, i) => [id, vals[i] === null ? null : rank(vals[i]!)])) as Record<LiveCityId, number | null>;
   }

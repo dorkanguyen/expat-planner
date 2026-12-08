@@ -10,7 +10,7 @@ The numbers come from a deterministic engine with 2026 tax rules, salaries, rent
 
 | Tab | What it does |
 |---|---|
-| **Map** | A world map of all cities. Play the 0–60 month timeline and watch cities turn green or red depending on whether you would be ahead of staying at home. Switch lenses (money, overall life, happiness, savings, flat size, sunshine, coffee, distance). Click a city for its card: break-even month, money after five years, and hidden costs. |
+| **Map** | A world map of all cities. Play the 0–60 month timeline and watch cities turn green or red depending on whether you would be ahead of staying at home. Switch lenses (money, overall life, happiness, savings, flat size, sunshine, distance). Click a city for its card: break-even month, money after five years, and hidden costs. |
 | **Profile** | Everything about you on one screen: from/to city, age, family, job, salary, savings, home and monthly spending. Type a sentence or drop your CV and Claude fills the fields in; you can keep or undo the changes. |
 | **Community** | A post-it wall of practical tips per city (rent, paperwork, language, everyday life). Notes marked *Demo* are built from the app's sourced facts (rent, deposits, taxes, right to work…), each with its source link. |
 | **Ranking** | *Where should I go?* Set five priorities (money, home, everyday costs, wellbeing, work) and see your top 5 European cities re-sort live. Click a city to compare it with your home city in 3D column charts, with details for every item. |
@@ -50,7 +50,7 @@ When the app runs inside a claude.ai artifact preview, it asks Claude on the vie
 1. **Profile** (`src/lib/sim/profile.ts`): who you are and what you spend. A typical person from your home city is the default.
 2. **Engine** (`src/lib/sim/engine.ts`): a month-by-month simulation over 60 months for every city, in three scenarios (optimistic, realistic, pessimistic). It covers gross to net pay, rent and living costs, one-off moving costs, savings and returns, and trips home.
 3. **Taxes** (`src/lib/sim/tax.ts`): statutory 2026 rules for Hungary, Austria, Germany and the Netherlands, and a banded model for other countries.
-4. **Life scores** (`src/lib/life.ts`): 16 items in five areas. Each item is ranked among all cities (0–100, 100 = best for you), items are averaged into areas, and areas into one score with your priority weights (`rankCities`). The map's *Overall life* lens and the Ranking tab use the same score.
+4. **Life scores** (`src/lib/life.ts`): 13 items in five areas. Each item is ranked among all cities (0–100, 100 = best for you), items are averaged into areas, and areas into one score with your priority weights (`rankCities`). The map's *Overall life* lens and the Ranking tab use the same score.
 
 ### Data quality
 

@@ -40,7 +40,9 @@ export async function askProfile(input: ProfileInput): Promise<ProfileAiResult> 
   try {
     const body = file ? { file: { name: file.name, mediaType: isPdf ? "application/pdf" : isImage ? file.type : "text/plain", data: await fileB64(file) } } : { text };
     const r = await fetch("api/profile", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    const j = await r.json();
+    const j = await r.json().catch(() => null);
+    if (!j && r.status === 413) return { patch: {}, questions: [], source: "fallback", error: "The file is too large to send (max 3 MB)." };
+    if (!j) throw new Error(String(r.status));
     if (!r.ok || j.error) return { patch: {}, questions: [], source: "fallback", error: j.error || `Something went wrong (${r.status}).` };
     return j as ProfileAiResult;
   } catch {

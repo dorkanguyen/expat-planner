@@ -109,7 +109,12 @@ export const levelLabel = (l: Profile["level"]) => (l === "mid" ? "mid-level" : 
 export const devLabel = (l: Profile["level"]) => `${levelLabel(l)} software developer`;
 
 function num(s: string): number {
-  return parseFloat(s.replace(/\s/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", "."));
+  return parseFloat(
+    s.replace(/\s/g, "")
+      .replace(/,(?=\d{3}(?!\d))/g, "") // 3,000 → 3000
+      .replace(/\.(?=\d{3}(?!\d))/g, "") // European 45.000 → 45000
+      .replace(",", "."), // 1,5 → 1.5
+  );
 }
 
 const UNIT = "(k|m|thousand|million|mn|ezer|millió|millio)?";
@@ -119,30 +124,51 @@ function money(m: RegExpMatchArray | null, unitIdx = 2): number | null {
   const n = num(m[1]);
   const unit = (m[unitIdx] || "").toLowerCase();
   if (unit.startsWith("milli") || unit === "m" || unit === "mn") return n * 1_000_000;
-  if (unit.startsWith("ezer") || unit.startsWith("thousand") || unit === "e" || unit === "k") return n * 1_000;
+  if (unit.startsWith("ezer") || unit.startsWith("thousand") || unit === "k") return n * 1_000;
   return n;
 }
 /** HUF from an amount that may be in EUR (monthly if small, annual if large) */
 const toHufMonthly = (v: number, eur: boolean) => (eur || v < 30_000 ? (v > 25_000 ? (v / 12) * FX_EUR_HUF : v * FX_EUR_HUF) : v);
 const NUM = String.raw`(\d[\d.,]*(?:\s\d{3})*)`;
 const WORDNUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, egy: 1, két: 2, kettő: 2, három: 3 };
+/** words after "I'm a …" that are not a job */
+const NOT_A_JOB = /^(?:in|from|based|not|the|so|also|currently|still|single|married|mother|mom|mum|father|dad|parent|happy|interested|looking|thinking|planning|moving|living|working|considering|employed|unemployed|self)$|ing$/;
 
-/** Rule-based fallback when there is no AI key or the AI call fails. English first, Hungarian also understood. */
-export function parseProfileFallback(text: string): Profile {
-  const p: Profile = { ...DEFAULT_PROFILE, offers: {} };
-  const t = text.toLowerCase();
+/** Rule-based fallback when there is no AI key or the AI call fails. English first, Hungarian also understood.
+ *  Returns only the fields the text actually mentions, so the rest of the current profile is kept. */
+export function parseProfileFallback(text: string): Partial<Profile> {
+  const p: Partial<Profile> = {};
+  let t = text.toLowerCase();
+
+  // the partner's pay first, so it is not read as your own
+  const partnerPay = t.match(new RegExp(`(?:partner|wife|husband|spouse|girlfriend|boyfriend|feleségem|férjem|párom)\\s+(?:also\\s+)?(?:earns|makes|gets|keres|visz haza)\\s*(?:€|eur\\s*)?${NUM}\\s*${UNIT}\\s*(€|eur\\w*|huf|ft|forint)?`));
+  const partnerAmt = money(partnerPay);
+  if (partnerPay && partnerAmt) {
+    p.partner = true;
+    p.partnerHufGross = Math.round(toHufMonthly(partnerAmt, /€|eur/.test(partnerPay[0])));
+    t = t.replace(partnerPay[0], " ");
+  }
 
   const age = t.match(/(\d{2})\s*(?:-|\s)?(?:years?[- ]old|y\/?o\b|éves)/) ?? t.match(/\b(?:i'?m|i am|aged?)\s+(\d{2})\b/);
   if (age) p.age = parseInt(age[1]);
 
   if (/develop|engineer|programm|software|coder|fejleszt|programoz|szoftver/.test(t)) {
     p.occupation = "dev";
-    p.level = /senior/.test(t) ? "senior" : /medior|mid/.test(t) ? "mid" : "junior";
-    p.occupationLabel = devLabel(p.level);
+    const years = t.match(/(\d{1,2})\+?\s*(?:years?|yrs?|év)\s*(?:of\s+)?(?:\w+\s+)?(?:experience|exp\b|tapasztalat)/);
+    const level: Profile["level"] | undefined =
+      /\bsenior\b|\blead\b|\bprincipal\b/.test(t) ? "senior"
+      : /\bmedior\b|\bmid(?:-?level)?\b/.test(t) ? "mid"
+      : /\bjunior\b|\bintern\b|\bgraduate\b|pályakezdő/.test(t) ? "junior"
+      : years ? (+years[1] <= 2 ? "junior" : +years[1] <= 5 ? "mid" : "senior")
+      : undefined;
+    if (level) p.level = level;
+    p.occupationLabel = level ? devLabel(level) : "software developer";
   } else {
-    p.occupation = "other";
-    const occ = t.match(/\b(?:i'?m|i am)\s+(?:an?\s+)?(?:\d{2}[- ]years?[- ]old\s+)?([a-z]+)/) ?? t.match(/(\S+)\s+vagyok/);
-    p.occupationLabel = occ && !/^\d/.test(occ[1]) ? occ[1] : "employee";
+    const occ = t.match(/\b(?:i'?m|i am|work(?:ing)? as)\s+(?:\d{2}\s*,?\s*)?(?:an?\s+)?(?:\d{2}[- ]years?[- ]old\s+)?([a-zà-ž]+)/) ?? t.match(/(\S+)\s+vagyok/);
+    if (occ && !/^\d/.test(occ[1]) && !NOT_A_JOB.test(occ[1])) {
+      p.occupation = "other";
+      p.occupationLabel = occ[1];
+    }
   }
 
   const grossM =
@@ -160,10 +186,10 @@ export function parseProfileFallback(text: string): Profile {
     p.housing = "own";
     p.huRentMonthly = 0;
   } else {
-    p.housing = "rent";
     const rentM = t.match(new RegExp(`(?:rent(?:\\s+is)?|albérlet\\S*)\\s*(?:€)?${NUM}\\s*${UNIT}`));
     const rent = money(rentM);
-    p.huRentMonthly = rent && rentM ? Math.round(toHufMonthly(rent, /€|eur/.test(rentM[0]))) : 0;
+    if (rent && rentM) { p.housing = "rent"; p.huRentMonthly = Math.round(toHufMonthly(rent, /€|eur/.test(rentM[0]))); }
+    else if (/\brent(?:ing)?\b|tenant|albérlet/.test(t)) { p.housing = "rent"; p.huRentMonthly = 0; }
   }
 
   const m2 = t.match(/(\d{2,3})\s*(?:m2|m²|sqm|square met|nm|négyzetméter)/);
@@ -171,13 +197,14 @@ export function parseProfileFallback(text: string): Profile {
 
   const kids = t.match(/(one|two|three|four|egy|két|kettő|három|\d)\s*(?:kids?|child(?:ren)?|gyerek)/);
   if (kids) p.children = WORDNUM[kids[1]] ?? parseInt(kids[1]);
-  if (/\b(?:mother|mom|mum)\b|anya|anyuka|édesanya/.test(t)) p.isMother = p.children > 0;
+  else if (/\bno (?:kids|children)\b|nincs gyerek/.test(t)) p.children = 0;
+  if (/\b(?:mother|mom|mum)\b|anya|anyuka|édesanya/.test(t)) p.isMother = (p.children ?? 0) > 0;
   if (/\b(?:partner|wife|husband|girlfriend|boyfriend|spouse|married)\b|feleség|férj|barátnő|barátom|párom|házas/.test(t)) p.partner = true;
   if (/\bphd\b|doctorate|doktor/.test(t)) p.education = "phd";
   else if (/master|msc|\bma\b|mester/.test(t)) p.education = "master";
   else if (/bachelor|\bbsc\b|\bba\b|degree|university|egyetem|főiskola|diploma/.test(t)) p.education = "bachelor";
   else if (/vocational|szakma|szakiskola|technikum/.test(t)) p.education = "vocational";
-  p.hasMasters = isMastersOrUp(p.education);
+  if (p.education) p.hasMasters = isMastersOrUp(p.education);
 
   if (/fluent (?:in )?german|german\s*(?:b2|c1|c2)|native german|speak german well|jól beszélek németül|folyékony(an)? német|német\s*(b2|c1|c2)/.test(t)) p.german = "good";
   else if (/no german|(?:don'?t|do not) speak german|nem beszélek németül|nem tudok németül/.test(t)) p.german = "none";
@@ -189,13 +216,16 @@ export function parseProfileFallback(text: string): Profile {
   if (trips) p.tripsPerYear = parseInt(trips[1]);
 
   // where you live now is not the destination
-  const city = findCity(t.replace(/(?:i live in|living in|based in|i'?m in)\s+[a-zà-ž]+(?:\s[a-z]+)?/g, "").replace(/\S+(?:ban|ben|on|en|ön)\s+(?:élek|lakom)/g, ""));
-  if (city && city !== p.home) p.targetCity = city;
+  const city = findCity(t.replace(/(?:i live in|living in|based in|i'?m in|(?:flat|apartment|home|house) in)\s+[a-zà-ž]+(?:\s[a-z]+)?/g, "").replace(/\S+(?:ban|ben|on|en|ön)\s+(?:élek|lakom)/g, ""));
+  if (city && city !== DEFAULT_PROFILE.home) p.targetCity = city;
 
-  const offerM = t.match(/(?:€|eur\s?)(\d[\d.,]*)\s*(k|thousand)?/) ?? t.match(/(\d[\d.,]*)\s*(ezer|k|thousand)?\s*(?:eurós|euró|euro|eur|€)/);
-  if (offerM && /offer|ajánlat/.test(t)) {
-    const v = money(offerM);
-    if (v && v > 5000) p.offers[p.targetCity] = v;
+  // the job offer: the largest euro amount, when an offer is mentioned and we know where
+  if (/offer|ajánlat/.test(t) && p.targetCity) {
+    const amounts = [
+      ...[...t.matchAll(/(?:€|\beur\s?)(\d[\d.,]*)\s*(k|thousand)?/g)].map((m) => money(m)),
+      ...[...t.matchAll(/(\d[\d.,]*)\s*(ezer|k|thousand)?\s*(?:eurós|euró|euro|eur|€)/g)].map((m) => money(m)),
+    ].filter((v): v is number => v !== null && v > 5000);
+    if (amounts.length) p.offers = { [p.targetCity]: Math.max(...amounts) };
   }
   return p;
 }

@@ -1,12 +1,14 @@
 import { AI_MODEL, fastThinking, getClient } from "@/lib/ai/client";
-import { EXPLAIN_SYSTEM, explainFallback, explainPrompt, type ExplainInput } from "@/lib/ai/explain";
+import { EXPLAIN_SYSTEM, explainFallback, explainPrompt, parseExplainInput } from "@/lib/ai/explain";
+import { rateLimited, readJson, tooMany } from "@/lib/ai/guard";
 
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const i = (await req.json()) as ExplainInput;
-  if (!i || !Array.isArray(i.monthly)) return Response.json({ error: "bad input" }, { status: 400 });
+  const i = parseExplainInput(await readJson(req));
+  if (!i) return Response.json({ error: "bad input" }, { status: 400 });
   const client = getClient();
+  if (client && rateLimited(req)) return tooMany();
   if (!client) return Response.json({ text: explainFallback(i), source: "fallback" });
   try {
     const res = await client.messages.create({

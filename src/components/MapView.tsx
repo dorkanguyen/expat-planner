@@ -222,7 +222,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const homeC = LIVE_CITIES[home];
   const diffAt = (id: LiveCityId) =>
     id === home ? 0 : res.diff[id]![month];
-  const colorOf = (id: LiveCityId) => (id === home ? COL.home : diffAt(id) >= 0 ? COL.ahead : COL.behind);
+  const colorOf = (id: LiveCityId) => (id === home || month === 0 ? COL.home : diffAt(id) >= 0 ? COL.ahead : COL.behind);
   const d5 = (id: LiveCityId) => res.diff[id]![MONTHS];
   // the summary is about real (European) cities only; demo cities don't count
   const ABROAD = [...EUROPE_ABROAD, "budapest" as LiveCityId].filter((id) => id !== home);
@@ -609,7 +609,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
   const diff = res.diff[id]!;
   const now = diff[month];
   const be = res.breakEven[id];
-  const col = (v: number) => (v >= 0 ? COL.ahead : COL.behind);
+  const col = (v: number) => (month === 0 && v === 0 ? COL.home : v >= 0 ? COL.ahead : COL.behind);
   return (
     <div className={`glass pop-in ${cardPos} rounded-[24px] p-5 transition-opacity ${ui}`}>
       <CardTop label={`${TIER_LABEL[tierOf(id)]} · ${c.country}`} onClose={onClose} />
@@ -623,13 +623,13 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
       <div className="mt-3 flex items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[30px] leading-none tracking-tight" style={{ color: col(now ?? diff[MONTHS]) }}>{signedEur(now ?? diff[MONTHS])}</div>
-          <div className="mt-1.5 text-[12px] text-dim">{now === null ? "after 5 years" : month === 0 ? "on moving day" : `in month ${month}`}, compared with staying {LIVE_CITIES[res.home].inName}</div>
+          <div className="mt-1.5 text-[12px] text-dim">{now === null ? "after 5 years" : month === 0 ? "today, before the move" : `in month ${month}`}, compared with staying {LIVE_CITIES[res.home].inName}</div>
         </div>
       </div>
       <Spark values={diff} at={month} be={be} />
       <div className="mt-3 grid grid-cols-3 gap-2">
         <Mini k="Gross" v={`${ratio(res.grossRatio[id]!)}×`} />
-        <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : be === 0 ? "right away" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
+        <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
       <ExplainWhy res={res} id={id} month={month} />

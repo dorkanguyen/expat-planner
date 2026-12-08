@@ -104,7 +104,8 @@ export interface LiveCity {
   otherFactor: number;
   /** average return trip home, EUR (estimated) */
   tripCost: number;
-  /** helyi munkanyelv */
+  /** local working language */
+  /** working language; null = the local language (only natives count as fluent) */
   lang: "german" | "english" | null;
   /** local monthly benefit per child (EUR) */
   childBenefit: number;
@@ -135,12 +136,19 @@ interface ApproxIn {
   m2: number; buy?: number; cost: Costs7; dev: [number, number, number]; other: number; trip: number;
   lang?: LiveCity["lang"]; child: number; tax: ApproxTax; note?: string; verified?: Verified; mock?: boolean;
 }
+/** Working language when a city does not set one: English where offices mostly work in English, else the local language (null). */
+const ENGLISH_AT_WORK = new Set([
+  "United Kingdom", "Ireland", "Malta", "Cyprus", "Netherlands", "Denmark", "Sweden", "Norway", "Finland", "Iceland", "Estonia", "Luxembourg",
+  "USA", "Canada", "Australia", "New Zealand", "Singapore", "China (Hong Kong)", "United Arab Emirates", "India", "South Africa", "Nigeria", "Kenya",
+]);
+const GERMAN_AT_WORK = new Set(["Germany", "Austria", "Switzerland", "Liechtenstein"]);
+const defaultLang = (country: string): LiveCity["lang"] => (ENGLISH_AT_WORK.has(country) ? "english" : GERMAN_AT_WORK.has(country) ? "german" : null);
 const approx = (c: ApproxIn): LiveCity => ({
   id: c.id, en: c.en, name: c.name, inName: c.inName, country: c.country, iso: c.iso, abbr: c.name.slice(0, 2).toUpperCase(),
   lon: c.lon, lat: c.lat, pricePerM2: c.m2, buyCost: c.buy ?? 0.06,
   cost: { rent: c.cost[0], bills: c.cost[1], food: c.cost[2], transport: c.cost[3], health: c.cost[4], fun: c.cost[5], flights: Math.round((c.trip * 6) / 12), other: c.cost[6] },
   devSalary: { junior: c.dev[0], mid: c.dev[1], senior: c.dev[2] }, otherFactor: c.other, tripCost: c.trip,
-  lang: c.lang ?? "english", childBenefit: c.child, childBenefitLabel: "Local child benefit (estimated)",
+  lang: c.lang !== undefined ? c.lang : defaultLang(c.country), childBenefit: c.child, childBenefitLabel: "Local child benefit (estimated)",
   approx: true, tax: c.tax, note: c.note, verified: c.verified, mock: c.mock,
 });
 
@@ -442,18 +450,16 @@ export const ALL_LIVE = (Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) =
 export const ABROAD = ALL_LIVE.filter((id) => id !== "budapest");
 /** real (non-demo) cities abroad: Europe */
 export const EUROPE_ABROAD = ABROAD.filter((id) => !LIVE_CITIES[id].mock);
-/** alphabetical, for pickers */
-export const ABROAD_SORTED = [...ABROAD].sort((a, b) => LIVE_CITIES[a].name.localeCompare(LIVE_CITIES[b].name, "en"));
-export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string" && s in LIVE_CITIES && !HIDDEN.has(s as LiveCityId);
+export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string" && Object.hasOwn(LIVE_CITIES, s) && !HIDDEN.has(s as LiveCityId);
 
 export const COST_CATS: { id: CostCat; label: string; src: string; grade: Grade }[] = [
-  { id: "rent", label: "Housing", src: "Rent: 1-bedroom average scaled per m² (Eurostat, Pararius, KSH); owned: 4.5% mortgage interest + 1% upkeep", grade: "B" },
+  { id: "rent", label: "Housing", src: "Rent: 1-bedroom average scaled per m² (Eurostat, Pararius, KSH); owned: mortgage interest (per-country rate: ECB, central banks, Deloitte) + upkeep", grade: "B" },
   { id: "bills", label: "Utilities", src: "Eurostat electricity and gas prices 2026 H1 × estimated consumption, scaled by m²", grade: "C" },
   { id: "food", label: "Groceries", src: "Budapest basket (estimate) × Eurostat food price level, country vs. Hungary", grade: "B" },
   { id: "transport", label: "Transport", src: "Monthly pass: BKK, Wiener Linien, Deutschlandticket, GVB", grade: "B" },
-  { id: "health", label: "Health insurance", src: "AT, DE: included in social contributions; NL: mandatory basic insurance, estimated", grade: "D" },
+  { id: "health", label: "Health insurance", src: "Included in social contributions in most countries; NL: mandatory basic insurance premium (sourced fact)", grade: "D" },
   { id: "fun", label: "Leisure & sport", src: "Budapest basket (estimate) × Eurostat recreation and restaurant price levels", grade: "B" },
-  { id: "flights", label: "Trips home", src: "From distance: €50 + €0.07/km return, monthly average", grade: "D" },
+  { id: "flights", label: "Trips home", src: "Average European return flight per person × trips home × people, monthly average (unverified study)", grade: "D" },
   { id: "other", label: "Other", src: "Budapest basket (estimate) × Eurostat overall consumer price level", grade: "B" },
 ];
 

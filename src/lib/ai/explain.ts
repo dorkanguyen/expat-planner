@@ -1,4 +1,5 @@
 import { COST_CATS, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
+import { z } from "zod";
 import type { SimResult } from "@/lib/sim/engine";
 
 /** Everything Claude gets to explain one city at one month of the time machine: numbers only, all from the engine. */
@@ -57,4 +58,26 @@ export function explainFallback(i: ExplainInput): string {
   if (one) parts.push(`Moving costs about €${one.toLocaleString("en-GB")} up front, which the monthly difference has to win back first.`);
   parts.push(i.breakEven === null ? "Within five years it does not pay off." : `It pays off from month ${i.breakEven}; at month ${i.month} you are ${i.ahead >= 0 ? "ahead" : "behind"} by €${Math.abs(i.ahead).toLocaleString("en-GB")}.`);
   return parts.join(" ");
+}
+
+/** Labels the engine can send; anything else is dropped before it reaches a prompt. */
+const LABELS = new Set(["Gross pay", "Net pay", "Child benefit", ...COST_CATS.map((c) => c.label), "Hidden costs", "Left over (saved)"]);
+const CITY_NAMES = new Set(Object.values(LIVE_CITIES).map((c) => c.name));
+const money = z.number().finite().gt(-1e7).lt(1e7);
+const ExplainSchema = z.object({
+  home: z.string().refine((s) => CITY_NAMES.has(s)),
+  dest: z.string().refine((s) => CITY_NAMES.has(s)),
+  month: z.number().int().min(0).max(60),
+  scenario: z.enum(["opt", "real", "pess"]),
+  ahead: money,
+  breakEven: z.number().int().min(0).max(60).nullable(),
+  monthly: z.array(z.tuple([z.string(), money, money])).max(30),
+  oneOffs: z.array(z.tuple([z.string().max(60).regex(/^[\p{L} ,’'()/-]+$/u), money])).max(20),
+});
+
+/** A request body checked against what explainInput produces, or null. */
+export function parseExplainInput(raw: unknown): ExplainInput | null {
+  const r = ExplainSchema.safeParse(raw);
+  if (!r.success) return null;
+  return { ...r.data, monthly: r.data.monthly.filter(([l]) => LABELS.has(l)), oneOffs: r.data.oneOffs };
 }

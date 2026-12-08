@@ -62,8 +62,8 @@ export function HiddenCosts({ id }: { id: LiveCityId }) {
 
   const h = hunt?.key === key ? hunt.h : sample ? huntFallback(input) : null;
   const c = res.cities[id];
-  const lines = hiddenLines(id, profile, {}, c.month1.tax);
-  const homeLines = hiddenLines(profile.home, profile, {}, res.cities[profile.home].month1.tax);
+  const lines = hiddenLines(id, profile, {}, c.month1.incomeTax);
+  const homeLines = hiddenLines(profile.home, profile, {}, res.cities[profile.home].month1.incomeTax);
   const setLife = (next: typeof life) => {
     patchProfile({ life: next });
     if (sample && aiUsed) void askClaude(sample, JSON.stringify({ ...input, answers: next }));

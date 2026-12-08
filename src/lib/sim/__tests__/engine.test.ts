@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
-import { grossFor, mortgageRate, SCENARIOS, simulate, upkeepMonthly } from "../engine";
+import { BASE_M2, grossFor, mortgageRate, SCENARIOS, simulate, upkeepMonthly } from "../engine";
 import { AVG_WAGE } from "../../data/eurostat";
 import { DEFAULT_PROFILE, EXAMPLES, parseProfileFallback } from "../profile";
 import { ABROAD, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, findCity } from "../../data/cities";
@@ -107,7 +107,7 @@ describe("fallback profile parser", () => {
     expect(p.age).toBe(24);
     expect(p.huGrossMonthly).toBe(700_000);
     expect(p.savingsHuf).toBe(1_500_000);
-    expect(p.offers.vienna).toBe(45_000);
+    expect(p.offers?.vienna).toBe(45_000);
   });
   it("owned flat and Munich", () => {
     const p = parseProfileFallback(EXAMPLES[1].text);
@@ -135,7 +135,37 @@ describe("fallback profile parser", () => {
     expect(p.age).toBe(24);
     expect(p.huGrossMonthly).toBe(700_000);
     expect(p.savingsHuf).toBe(1_500_000);
-    expect(p.offers.vienna).toBe(45_000);
+    expect(p.offers?.vienna).toBe(45_000);
+  });
+});
+
+describe("fallback parser: only what the text says", () => {
+  it("does not guess junior for an unnamed level, reads years of experience", () => {
+    expect(parseProfileFallback("30 y/o software engineer, 1.2M HUF gross/month").level).toBeUndefined();
+    expect(parseProfileFallback("I have 8 years of experience as a backend developer").level).toBe("senior");
+    expect(parseProfileFallback("developer with 3 years experience").level).toBe("mid");
+    expect(parseProfileFallback("software developer living amid the Midlands").level).toBeUndefined();
+  });
+  it("returns only mentioned fields, so example chips do not leak into each other", () => {
+    const p = parseProfileFallback(EXAMPLES[2].text);
+    expect(p.occupation).toBe("other");
+    expect(p.occupationLabel).toBe("nurse");
+    expect(p.housing).toBe("rent");
+    expect(p.targetCity).toBe("vienna");
+    expect(parseProfileFallback("I'm 30, moving with my wife").occupation).toBeUndefined();
+  });
+  it("takes the offer, not the current salary, and reads European thousands", () => {
+    const p = parseProfileFallback("I earn €3,000 gross a month, I have an offer of €60k in Munich");
+    expect(p.offers?.munich).toBe(60_000);
+    expect(p.huGrossMonthly).toBe(3000 * FX_EUR_HUF);
+    expect(parseProfileFallback("teacher with a salary of 45.000 EUR").huGrossMonthly).toBe(Math.round((45_000 / 12) * FX_EUR_HUF));
+  });
+  it("reads the partner's pay separately, and a job after the age", () => {
+    const p = parseProfileFallback("I earn 900k HUF gross, my partner earns 500k");
+    expect(p.huGrossMonthly).toBe(900_000);
+    expect(p.partnerHufGross).toBe(500_000);
+    expect(p.partner).toBe(true);
+    expect(parseProfileFallback("I'm 35, a teacher").occupationLabel).toBe("teacher");
   });
 });
 
@@ -156,7 +186,7 @@ describe("all European cities", () => {
     expect(findCity("london vagy dublin")).toBe("dublin");
     expect(findCity("Varsóba mennék")).toBe("warsaw");
     expect(findCity("irigy vagyok")).toBeUndefined();
-    expect(parseProfileFallback("30 éves fejlesztő, Lisszabonban 40 ezer eurós ajánlat").offers.lisbon).toBe(40_000);
+    expect(parseProfileFallback("30 éves fejlesztő, Lisszabonban 40 ezer eurós ajánlat").offers?.lisbon).toBe(40_000);
   });
 });
 
@@ -241,6 +271,20 @@ describe("household: partner and children", () => {
   });
   it("the sentence parser spots a partner", () => {
     expect(parseProfileFallback("I'm 30, moving with my wife").partner).toBe(true);
-    expect(parseProfileFallback("I'm 30, a nurse").partner).toBe(false);
+    expect(parseProfileFallback("I'm 30, a nurse").partner).toBeUndefined();
+  });
+});
+
+describe("Budapest rent in euros", () => {
+  it("the default rent grows like the same rent typed in", () => {
+    const base = { ...DEFAULT_PROFILE, offers: {} };
+    const typed = { ...base, huRentMonthly: (LIVE_CITIES.budapest.cost.rent / BASE_M2) * base.flatM2 * FX_EUR_HUF };
+    const a = simulate(base).cities.budapest.wealth[60];
+    const b = simulate(typed).cities.budapest.wealth[60];
+    expect(Math.abs(a - b)).toBeLessThan(1);
+  });
+  it("a zero home salary does not give NaN ratios", () => {
+    const r = simulate({ ...DEFAULT_PROFILE, salaryAuto: false, huGrossMonthly: 0 });
+    expect(Object.values(r.grossRatio).every((v) => Number.isFinite(v))).toBe(true);
   });
 });
