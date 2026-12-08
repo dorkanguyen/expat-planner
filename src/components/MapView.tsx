@@ -69,6 +69,9 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [world, setWorld] = useState<Feat>(WORLD);
+  /** sideways turn of the Earth in degrees: dragging left/right spins the world round, with no edge */
+  const [rot, setRot] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const [tfState, setTfState] = useState<{ key: string; tf: Tf } | null>(null);
   const [step, setStep] = useState(MONTHS); // months 0..60; 0 = today, before the move
   const [playing, setPlaying] = useState(false);
@@ -117,15 +120,21 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const key = `${w}x${h}`;
   const wide = w >= 1024;
 
-  const proj: GeoProjection | null = useMemo(
+  /** unturned projection: frames (Europe, whole world) are measured on it */
+  const proj0: GeoProjection | null = useMemo(
     () => (w && h ? geoNaturalEarth1().fitExtent([[16, 16], [w - 16, h - 16]], SPHERE) : null),
     [w, h],
   );
+  // turning does not change the outline of the world, so the fit of proj0 still holds
+  const proj: GeoProjection | null = useMemo(() => (proj0 ? geoNaturalEarth1().scale(proj0.scale()).translate(proj0.translate()).rotate([rot, 0]) : null), [proj0, rot]);
   const path = useMemo(() => (proj ? geoPath(proj) : null), [proj]);
+  /** screen px per degree of longitude at the equator, before zoom (Natural Earth: 0.8707 × scale per radian) */
+  const pxPerDeg = proj0 ? (proj0.scale() * Math.PI / 180) * 0.8707 : 1;
+  const turn = (deg: number) => setRot((r) => ((((r + deg) % 360) + 540) % 360) - 180);
 
   const europe: Tf | null = useMemo(() => {
-    if (!proj) return null;
-    const pts = (w < 640 ? EUROPE_FRAME_NARROW : EUROPE_FRAME).map((p) => proj(p)!);
+    if (!proj0) return null;
+    const pts = (w < 640 ? EUROPE_FRAME_NARROW : EUROPE_FRAME).map((p) => proj0(p)!);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const area = wide
@@ -133,7 +142,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       : { l: 12, r: w - 12, t: 170, b: h - 170 };
     const k = Math.min((area.r - area.l) / (x1 - x0), (area.b - area.t) / (y1 - y0));
     return { k, x: (area.l + area.r) / 2 - (k * (x0 + x1)) / 2, y: (area.t + area.b) / 2 - (k * (y0 + y1)) / 2 };
-  }, [proj, w, h, wide]);
+  }, [proj0, w, h, wide]);
 
   const t: Tf = tfState?.key === key ? tfState.tf : europe ?? { k: 1, x: 0, y: 0 };
 
@@ -152,9 +161,11 @@ export function MapView({ interactive }: { interactive: boolean }) {
     return { k, x: mx - (mx - from.x) * f, y: my - (my - from.y) * f };
   };
   const stopAnim = () => { if (anim.current) cancelAnimationFrame(anim.current); anim.current = null; };
-  const flyTo = (target: Tf, ms = 750) => {
+  /** rotTo: also turn the world to this angle on the way (Europe = 0) */
+  const flyTo = (target: Tf, ms = 750, rotTo?: number) => {
     stopAnim();
     const from = t;
+    const r0 = rot, dr = rotTo === undefined ? 0 : ((((rotTo - rot) % 360) + 540) % 360) - 180;
     const c0 = [(w / 2 - from.x) / from.k, (h / 2 - from.y) / from.k];
     const to = fit(target);
     const c1 = [(w / 2 - to.x) / to.k, (h / 2 - to.y) / to.k];
@@ -165,6 +176,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       const k = from.k * Math.pow(to.k / from.k, e);
       const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
       setTfState({ key, tf: { k, x: w / 2 - cx * k, y: h / 2 - cy * k } });
+      if (dr) setRot(r0 + dr * e);
       anim.current = p < 1 ? requestAnimationFrame(tick) : null;
     };
     anim.current = requestAnimationFrame(tick);
@@ -203,7 +215,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
     if (!prev) return;
     const r = e.currentTarget.getBoundingClientRect();
     if (ps.size === 1) {
-      setT({ ...t, x: t.x + e.clientX - prev.x, y: t.y + e.clientY - prev.y });
+      // sideways turns the Earth (no edge), up and down moves the map
+      if (!dragging) setDragging(true);
+      turn((e.clientX - prev.x) / (t.k * pxPerDeg));
+      setT({ ...t, y: t.y + e.clientY - prev.y });
     } else if (ps.size === 2) {
       const other = [...ps.entries()].find(([id]) => id !== e.pointerId)![1];
       const d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
@@ -214,7 +229,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     }
     ps.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
-  const onUp = (e: RPointerEvent<SVGSVGElement>) => { pointers.current.delete(e.pointerId); };
+  const onUp = (e: RPointerEvent<SVGSVGElement>) => { pointers.current.delete(e.pointerId); if (pointers.current.size === 0) setDragging(false); };
 
   // Numbers
   const month = step;
@@ -289,16 +304,17 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const headlineL = lens === "money" ? headline : L.q;
 
   // Map layers (the background only redraws on resize and data change)
+  const shapes = dragging ? WORLD : world;
   const land = useMemo(() => {
     if (!path) return [];
-    return world.features
+    return shapes.features
       .filter((f) => String(f.id) !== "010")
       .map((f) => {
         const name = f.properties?.name ?? "";
         return { id: f.id !== undefined ? String(f.id) : name === "Kosovo" ? "XK" : name, name, d: path(f) ?? "" };
       })
       .filter((p) => p.d);
-  }, [world, path]);
+  }, [shapes, path]);
   /** demo fill: a country without a city of ours borrows the colour of the nearest city (by its centre) */
   const proxy = useMemo(() => {
     const m = new Map<string, LiveCityId>();
@@ -376,7 +392,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   const pickCity = (id: LiveCityId) => { setPicked(id); setCity(id); };
   /** To: select it and fly there */
   const onDest = (id: LiveCityId | null) => {
-    if (!id) { setPicked(null); if (europe) flyTo(europe); return; }
+    if (!id) { setPicked(null); if (europe) flyTo(europe, 750, 0); return; }
     pickCity(id);
     const pp = proj?.([LIVE_CITIES[id].lon, LIVE_CITIES[id].lat]);
     if (pp && europe) {
@@ -389,7 +405,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     if (playing) { setPlaying(false); return; }
     if (step >= MONTHS) setStep(0);
     setPlaying(true);
-    if (europe && Math.abs(t.k - europe.k) / europe.k > 0.4) flyTo(europe);
+    if (europe && Math.abs(t.k - europe.k) / europe.k > 0.4) flyTo(europe, 750, 0);
   };
   const pct = (step / MONTHS) * 100;
   const ui = interactive ? "opacity-100" : "pointer-events-none opacity-0";
@@ -534,7 +550,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       <div className={`absolute bottom-[172px] right-5 hidden flex-col gap-1.5 transition-opacity md:flex ${ui}`}>
         <MapBtn label="Zoom in" onClick={() => flyTo(zoomAt(t, 1.6, w / 2, h / 2), 300)}><Plus size={16} /></MapBtn>
         <MapBtn label="Zoom out" onClick={() => flyTo(zoomAt(t, 1 / 1.6, w / 2, h / 2), 300)}><Minus size={16} /></MapBtn>
-        <MapBtn label="Europe" onClick={() => europe && flyTo(europe)}><Locate size={16} /></MapBtn>
+        <MapBtn label="Europe" onClick={() => europe && flyTo(europe, 750, 0)}><Locate size={16} /></MapBtn>
         <MapBtn label="Whole world" onClick={() => flyTo(worldTf())}><Globe2 size={16} /></MapBtn>
       </div>
 
