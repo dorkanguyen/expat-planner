@@ -14,7 +14,7 @@ const SOURCES: { group: string; rows: Row[] }[] = [
     { what: "Hungary", g: "A", links: [["NAV", "https://nav.gov.hu"]] },
     { what: "Austria", g: "A", links: [["WKO", "https://www.wko.at"], ["oesterreich.gv.at (Familienbeihilfe)", "https://www.oesterreich.gv.at"]] },
     { what: "Germany", g: "A", links: [["§32a EStG", "https://www.gesetze-im-internet.de/estg/__32a.html"], ["BMF", "https://www.bundesfinanzministerium.de"], ["TK", "https://www.tk.de"], ["Haufe", "https://www.haufe.de"], ["Kindergeld", "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld"]] },
-    { what: "Netherlands", g: "A", links: [["Belastingdienst", "https://www.belastingdienst.nl"], ["KVK", "https://www.kvk.nl"], ["Baker Tilly", "https://www.bakertilly.com"], ["SVB", "https://www.svb.nl"]] },
+    { what: "Netherlands", g: "A", links: [["Belastingdienst", "https://www.belastingdienst.nl"], ["KVK", "https://www.kvk.nl"], ["Baker Tilly", "https://www.bakertilly.com"]] },
     { what: "All other EU countries, Norway, Iceland, Switzerland", g: "A", links: [["Eurostat net earnings 2025 (CH, NO, IS: 2023)", "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"]] },
     { what: "UK, USA, Canada, Japan, South Korea, Australia, New Zealand, Israel, Chile", g: "A", links: [["OECD Taxing Wages 2025", "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS"]] },
     { what: "Balkans, Moldova, Ukraine and the other countries outside Europe", g: "B", links: [["PwC Worldwide Tax Summaries (reviewed 2026)", "https://taxsummaries.pwc.com"]] },
@@ -27,9 +27,8 @@ const SOURCES: { group: string; rows: Row[] }[] = [
   ] },
   { group: "Housing", rows: [
     { what: "Rent (asking): Budapest, Vienna, Munich, Amsterdam", g: "B", links: [["ingatlan.com via economx", "https://www.economx.hu/ingatlan/2026/05/26/sokkolo-mennyibe-kerul-ma-egy-alberlet-a-magyar-fizetesekhez-kepest/"], ["ImmoScout24 Austria", "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/13-10-2026-mietpreise.html"], ["City of Munich", "https://lhm.muenchen.swm.de/dam/jcr:37d1fda8-9941-4579-8974-5a69b20dd3b5/Wohnungsmarktbarometer_2026HJ1.pdf"], ["Pararius via NH Nieuws", "https://www.nhnieuws.nl/nieuws/356211/amsterdam-nog-steeds-met-afstand-duurste-stad-huurprijzen-stijgen-met-9-procent"]] },
-    { what: "Rent: other checked cities", g: "C", links: [["ONS (London)", "https://www.ons.gov.uk"], ["IBB (Berlin)", "https://www.ibb.de"], ["Daft.ie (Dublin)", "https://www.daft.ie"], ["Bolighub (Copenhagen)", "https://bolighub.dk"], ["Studapart (Paris)", "https://www.studapart.com"], ["Otodom (Warsaw)", "https://www.otodom.pl"], ["Investropa (Prague, Bratislava)", "https://investropa.com"], ["Dagens PS (Stockholm)", "https://www.dagensps.se"], ["Global Property Guide (Zurich)", "https://www.globalpropertyguide.com"]] },
+    { what: "Rent: other checked cities", g: "C", links: [["IBB (Berlin)", "https://www.ibb.de"], ["Daft.ie (Dublin)", "https://www.daft.ie"], ["Studapart (Paris)", "https://www.studapart.com"], ["Otodom (Warsaw)", "https://www.otodom.pl"], ["Investropa (Prague, Bratislava)", "https://investropa.com"], ["Dagens PS (Stockholm)", "https://www.dagensps.se"], ["Global Property Guide (Zurich)", "https://www.globalpropertyguide.com"]] },
     { what: "Rent: Tallinn, Riga, Vilnius, Ljubljana, Nicosia, Valletta, Reykjavík, Athens, Zagreb and the Balkan capitals", g: "A", links: [["Eurostat city rents 2025, 1-bedroom (good-quality flats)", "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table"]] },
-    { what: "Rent: Kyiv, Chișinău", g: "C", links: [["LUN via Glavcom", "https://glavcom.ua/economics/personal-money/tsiny-na-orendu-kvartyr-u-kyievi-v-zhovtni-2026-roku-1147448.html"], ["real-imobil.md (unverified)", "https://www.real-imobil.md/chisinau/chirie/apartament"]] },
     { what: "New-build prices (€/m²), transfer tax", g: "B", links: [["Deloitte Property Index 2026", "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf"]] },
     { what: "Mortgage rates", g: "A", links: [["ECB interest rate statistics (euro area)", "https://data.ecb.europa.eu/data/datasets/MIR"], ["Deloitte (HU, PL, RO, NO)", "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf"]] },
   ] },
@@ -38,12 +37,6 @@ const SOURCES: { group: string; rows: Row[] }[] = [
     { what: "Electricity and gas", g: "C", links: [["Eurostat energy prices", "https://ec.europa.eu/eurostat"]] },
     { what: "Public transport passes", g: "B", links: [["BKK", "https://bkk.hu"], ["Wiener Linien", "https://www.wienerlinien.at"], ["Deutschlandticket", "https://deutschlandticket.de"], ["GVB", "https://www.gvb.nl"]] },
   ] },
-  { group: "Quality of life", rows: [
-    { what: "Happiness", g: "A", links: [["World Happiness Report 2026", "https://worldhappiness.report"], ["Happier Lives Institute", "https://www.happierlivesinstitute.org"]] },
-    { what: "Democracy", g: "B", links: [["EIU Democracy Index", "https://www.eiu.com"]] },
-    { what: "Peace", g: "B", links: [["Global Peace Index", "https://www.visionofhumanity.org"]] },
-    { what: "English proficiency", g: "B", links: [["EF EPI", "https://www.ef.com/wwen/epi/"]] },
-  ] },
   { group: "Map and exchange rate", rows: [
     { what: "Country borders", g: "A", links: [["Natural Earth", "https://www.naturalearthdata.com"], ["world-atlas", "https://github.com/topojson/world-atlas"]] },
     { what: `Exchange rate (fixed ${FX_EUR_HUF} HUF/€, ECB 4 Dec 2026)`, g: "B", links: [["ECB reference rates", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"]] },
@@ -51,7 +44,7 @@ const SOURCES: { group: string; rows: Row[] }[] = [
 ];
 
 /** What has no external source: our own assumptions (grade D). */
-const OWN_ESTIMATES = "Average wage in the UK and non-EU Europe (multiplier × Eurostat HU average); developer salaries outside the 14 Euro Top Tech cities; flat prices outside Deloitte’s 24 cities; mortgage rates where neither the ECB, a central bank nor Deloitte publishes one. Weaker sources, marked unverified: moving (€2,500, removal price guide) and trips home (€228.50 per person return, Raisin study via NL Times). Not counted at all, because no credible source was found: language course, job-search gap, double rent, a newcomer pay discount.";
+const OWN_ESTIMATES = "None in the result. Only verified figures from reliable sources are used: a city is shown only when its rent, flat price, tax and average wage all have one. Developer pay is used only where Euro Top Tech publishes a city median; elsewhere your pay is scaled by the Eurostat average wage. Not counted at all, because no reliable source was found: moving costs, trips home, language course, job-search gap, double rent, a newcomer pay discount, Dutch child benefit. Demo cities outside Europe are removed for now.";
 
 /** Each step: the formula lines, then a one-line legend. Mirrors src/lib/sim/engine.ts. */
 const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [

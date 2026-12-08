@@ -41,7 +41,11 @@ export const HOUSING_FACTS = housingFacts.facts as unknown as Fact<Record<string
 export const LIVING_FACTS = livingFacts.facts as unknown as Fact<Record<string, unknown>>[];
 export const ALL_FACTS: Fact[] = [...WORK_FACTS, ...TAX_FACTS, ...HOUSING_FACTS, ...LIVING_FACTS];
 
-const byId = new Map(ALL_FACTS.map((f) => [f.id, f]));
+/**
+ * Only verified facts are used by the app. Unverified ones stay in the files as leads for a later
+ * rebuild from reliable sources, but fact() never returns them.
+ */
+const byId = new Map(ALL_FACTS.filter((f) => f.status === "verified").map((f) => [f.id, f]));
 export function fact<T = unknown>(id: string): Fact<T> | undefined {
   return byId.get(id) as Fact<T> | undefined;
 }

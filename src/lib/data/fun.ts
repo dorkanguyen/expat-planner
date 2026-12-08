@@ -3,10 +3,10 @@ import { fact } from "../facts";
 
 /** World Happiness Report 2026, life evaluation 0–10 (2023–25 average), by country ISO code.
  *  Source: Happier Lives Institute summary, 19 Mar 2026. */
-export const HAPPINESS: Record<string, number> = (fact<{ byIso: Record<string, number> }>("index:happiness")!).value.byIso;
+export const HAPPINESS: Record<string, number> = fact<{ byIso: Record<string, number> }>("index:happiness")?.value.byIso ?? {};
 
 /** Mean annual sunshine hours by city (rounded climate normals, unverified). */
-export const SUN: Record<string, number> = (fact<Record<string, number>>("index:sunshine")!).value;
+export const SUN: Record<string, number> = fact<Record<string, number>>("index:sunshine")?.value ?? {};
 
 /** Straight-line distance in km */
 export function distanceKm(a: LiveCityId, b: LiveCityId) {

@@ -1,6 +1,6 @@
 import type { ApproxTax } from "../sim/tax";
-import { PLI, PLI_YEAR } from "./eurostat";
-import { fact } from "../facts";
+import { AVG_WAGE, PLI, PLI_YEAR } from "./eurostat";
+import { TAX_BY_ISO, fact } from "../facts";
 
 export type Grade = "A" | "B" | "C" | "D";
 type PreciseCityId = "budapest" | "vienna" | "munich" | "amsterdam";
@@ -442,10 +442,23 @@ export const TIER_LABEL: Record<Tier, string> = { precise: "Verified data", veri
 export const TIER_GRADE: Record<Tier, Grade> = { precise: "A", verified: "B", approx: "D", mock: "D" };
 
 /**
+ * A city is shown only when every number everyone sees comes from a reliable, verified source:
+ * rent and flat price (database), tax (law engine or database), and the average wage (KSH or Eurostat).
+ * Demo cities never qualify. The rest stay in the data until they are rebuilt from reliable sources.
+ */
+function hasReliableData(id: LiveCityId): boolean {
+  const c = LIVE_CITIES[id];
+  if (c.mock || !fact(`rent:${id}`) || !fact(`price:${id}`)) return false;
+  const wage = c.country === "Hungary" || !!AVG_WAGE[c.iso];
+  const tax = !c.approx || !!TAX_BY_ISO.get(c.iso);
+  return wage && tax;
+}
+
+/**
  * Cities shown in the app: only those whose rent has a source (rent:<city> in the database) and that are not
  * demo cities. The others stay in the data so they can be restored once sourced (docs/SOURCING.md).
  */
-export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !LIVE_CITIES[id].mock && !fact(`rent:${id}`)));
+export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !hasReliableData(id)));
 export const ALL_LIVE = (Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !HIDDEN.has(id));
 export const ABROAD = ALL_LIVE.filter((id) => id !== "budapest");
 /** real (non-demo) cities abroad: Europe */
@@ -459,7 +472,7 @@ export const COST_CATS: { id: CostCat; label: string; src: string; grade: Grade 
   { id: "transport", label: "Transport", src: "Monthly pass: BKK, Wiener Linien, Deutschlandticket, GVB", grade: "B" },
   { id: "health", label: "Health insurance", src: "Included in social contributions in most countries; NL: mandatory basic insurance premium (sourced fact)", grade: "D" },
   { id: "fun", label: "Leisure & sport", src: "Budapest basket (estimate) × Eurostat recreation and restaurant price levels", grade: "B" },
-  { id: "flights", label: "Trips home", src: "Average European return flight per person × trips home × people, monthly average (unverified study)", grade: "D" },
+  { id: "flights", label: "Trips home", src: "Not counted for now: no reliable source for the fare", grade: "D" },
   { id: "other", label: "Other", src: "Budapest basket (estimate) × Eurostat overall consumer price level", grade: "B" },
 ];
 

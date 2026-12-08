@@ -82,10 +82,9 @@ describe("right to work uses only sourced facts", () => {
     expect(rightToWork(nonEu, "vienna").text).toContain("Blue Card");
   });
 
-  it("short visits are labelled unverified and skipped inside free movement", () => {
+  it("short visits are not shown while the visa dataset is unverified", () => {
     expect(shortVisit(DEFAULT_PROFILE, "vienna")).toBeNull();
-    const v = shortVisit(nonEu, "vienna");
-    expect(v?.source.status).toBe("unverified");
+    expect(shortVisit(nonEu, "vienna")).toBeNull();
   });
 });
 

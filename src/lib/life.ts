@@ -1,9 +1,9 @@
 import {
-  Briefcase, Building2, Coins, KeyRound, Languages, PartyPopper, PiggyBank, Plane, Ruler, ShoppingBasket, Smile,
+  Briefcase, Building2, Coins, KeyRound, Languages, PartyPopper, PiggyBank, Plane, Ruler, ShoppingBasket,
   TrainFront, TrendingUp, type LucideIcon,
 } from "lucide-react";
 import { ALL_LIVE, LIVE_CITIES, type LiveCityId } from "./data/cities";
-import { HAPPINESS, distanceKm } from "./data/fun";
+import { distanceKm } from "./data/fun";
 import { BASE_M2, MONTHS, type SimResult } from "./sim/engine";
 import type { Profile } from "./sim/profile";
 import { eur, num, plainEur } from "./ui/format";
@@ -46,8 +46,6 @@ export function buildDims(r: SimResult, p: Profile): Dim[] {
     { id: "food", group: "Everyday", label: "Groceries", icon: ShoppingBasket, get: (id) => c(id).month1.costs.food, fmt: (v) => `${eur(v)}/mo`, unit: 40, better: "low" },
     { id: "transport", group: "Everyday", label: "Getting around", icon: TrainFront, get: (id) => c(id).month1.costs.transport, fmt: (v) => `${eur(v)}/mo`, unit: 10, better: "low" },
     { id: "fun", group: "Everyday", label: "Going out", icon: PartyPopper, get: (id) => c(id).month1.costs.fun, fmt: (v) => `${eur(v)}/mo`, unit: 30, better: "low" },
-    { id: "happy", group: "Wellbeing", label: "Happiness", icon: Smile, get: (id) => HAPPINESS[LIVE_CITIES[id].iso] ?? null, fmt: (v) => `${v.toFixed(1)}/10`, unit: 1, better: "high",
-      note: () => "National life evaluation, World Happiness Report 2026" },
     { id: "trip", group: "Wellbeing", label: "Trip back home", icon: Plane, get: (id) => distanceKm(home, id), fmt: (v) => (v < 50 ? "you are home" : `${num(v)} km`), unit: 400, better: "low",
       note: (_h, d) => (d < 50 ? "" : `${num(d)} km as the crow flies`) },
     { id: "lang", group: "Work", label: "Work language", icon: Languages, get: (id) => { const l = LIVE_CITIES[id].lang; return l ? LEVEL_SCORE[p[l]] : LIVE_CITIES[id].country === LIVE_CITIES[home].country ? 1 : 0; }, fmt: (v) => (v >= 1 ? "you’re fluent" : v >= 0.5 ? "basic, need to improve" : "you don’t speak it"), unit: 0.25, better: "high",
@@ -76,7 +74,7 @@ export const DEFAULT_WEIGHTS: Record<string, number> = {
   pay: 8, save: 8, wealth: 8,
   rent: 7, space: 6, flat: 4,
   food: 5, transport: 3, fun: 4,
-  happy: 12, trip: 8,
+  trip: 8,
 };
 
 /** The five areas, in display order: key, group, label */

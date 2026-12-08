@@ -68,10 +68,9 @@ describe("NL 2026", () => {
 
 describe("simulation", () => {
   const r = simulate(DEFAULT_PROFILE);
-  it("moving is counted (unverified source); language course, job-search gap and double rent are not", () => {
+  it("nothing without a reliable source is counted: moving, language course, job-search gap, double rent", () => {
     const ids = r.cities.vienna.oneOffs.map((o) => o.id);
-    expect(ids).toContain("move");
-    for (const x of ["lang", "gap", "double"]) expect(ids).not.toContain(x);
+    for (const x of ["move", "lang", "gap", "double"]) expect(ids).not.toContain(x);
   });
   it("non-developer pay abroad is the Eurostat average, independent of the forint rate", () => {
     const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: HU_AVG_GROSS_HUF };
@@ -172,7 +171,7 @@ describe("fallback parser: only what the text says", () => {
 describe("all European cities", () => {
   it("gives finite results with realistic net pay for every city", () => {
     const r = simulate({ ...DEFAULT_PROFILE, offers: {}, level: "mid" });
-    expect(ABROAD.length).toBeGreaterThanOrEqual(20); // only cities with a sourced rent are shown
+    expect(ABROAD.length).toBeGreaterThanOrEqual(15); // only cities whose core numbers are all sourced are shown
     for (const id of ABROAD) {
       const c = r.cities[id];
       expect(Number.isFinite(c.wealth[60]), id).toBe(true);
@@ -222,12 +221,13 @@ describe("any home city, average defaults", () => {
     expect(r.home).toBe("vienna");
     expect(r.diff.vienna).toBeUndefined();
     expect(r.diff.budapest).toBeDefined();
+    // trips home are not counted until the fare has a reliable source
     expect(r.cities.vienna.month1.costs.flights).toBe(0);
-    expect(r.cities.budapest.month1.costs.flights).toBeGreaterThan(0);
+    expect(r.cities.budapest.month1.costs.flights).toBe(0);
   });
   it("a bigger flat costs more everywhere", () => {
     const small = simulate({ ...DEFAULT_PROFILE, flatM2: 40 }), big = simulate({ ...DEFAULT_PROFILE, flatM2: 80 });
-    for (const id of ["budapest", "vienna", "london"] as const)
+    for (const id of ["budapest", "vienna", "paris"] as const)
       expect(big.cities[id].month1.costs.rent).toBeGreaterThan(small.cities[id].month1.costs.rent * 1.9);
   });
   it("owning: mortgage interest + upkeep, and a one-off purchase cost", () => {
@@ -241,8 +241,8 @@ describe("any home city, average defaults", () => {
   it("own spending carries over as the same lifestyle at local prices", () => {
     const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * FX_EUR_HUF } });
     expect(within(r.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
-    const ratio = LIVE_CITIES.zurich.cost.food / LIVE_CITIES.budapest.cost.food;
-    expect(within(r.cities.zurich.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
+    const ratio = LIVE_CITIES.paris.cost.food / LIVE_CITIES.budapest.cost.food;
+    expect(within(r.cities.paris.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
   });
 });
 

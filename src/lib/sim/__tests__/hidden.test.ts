@@ -14,13 +14,13 @@ describe("hidden costs", () => {
   });
 
   it("a dog in Zurich: CHF 190/yr tax + insurance per month, the course once", () => {
-    const r = simulate(P({ pet: "dog" }));
+    // Zurich is not shown in the app for now (its flat price has no source), but the hidden-cost data stays checked
     const lines = hiddenLines("zurich", P({ pet: "dog" }), {}, 0);
     const tax = lines.find((l) => l.item.id === "dogtax")!;
     expect(tax.monthly).toBeCloseTo((190 * CHF_EUR) / 12, 5);
-    expect(r.cities.zurich.oneOffs.some((o) => o.id === "hid_dogcourse")).toBe(true);
+    expect(lines.some((l) => l.item.id === "dogcourse" && l.once > 0)).toBe(true);
     // far from €600 a month
-    expect(r.cities.zurich.month1.hidden).toBeLessThan(60);
+    expect(lines.reduce((a, l) => a + l.monthly, 0)).toBeLessThan(60);
   });
 
   it("church tax is a share of the computed income tax", () => {

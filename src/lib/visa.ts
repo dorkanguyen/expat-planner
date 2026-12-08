@@ -88,6 +88,8 @@ export interface ShortVisit { text: string; source: Citation; note: string }
 
 /** Entry rule for a short visit (tourism, interviews), from the Passport Index dataset. Not a right to work. */
 export function shortVisit(p: Pick<Profile, "nationality" | "home">, target: LiveCityId): ShortVisit | null {
+  // the dataset is community-maintained (unverified): not shown until replaced by an official source
+  if (VISA_FREE.status !== "verified") return null;
   const nat = nationalityOf(p);
   const country = LIVE_CITIES[target].country;
   if (nat === country || (FREE_MOVEMENT.has(nat) && FREE_MOVEMENT.has(country))) return null;

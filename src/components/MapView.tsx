@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { geoCentroid, geoDistance, geoGraticule10, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
+import { geoGraticule10, geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
 import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
 import type { Topology } from "topojson-specification";
@@ -315,22 +315,8 @@ export function MapView({ interactive }: { interactive: boolean }) {
       })
       .filter((p) => p.d);
   }, [shapes, path]);
-  /** demo fill: a country without a city of ours borrows the colour of the nearest city (by its centre) */
-  const proxy = useMemo(() => {
-    const m = new Map<string, LiveCityId>();
-    for (const f of world.features) {
-      const id = f.id !== undefined ? String(f.id) : f.properties?.name === "Kosovo" ? "XK" : f.properties?.name ?? "";
-      if (!id || id === "010" || CITIES_BY_ISO.has(id)) continue;
-      const c = geoCentroid(f);
-      let best = ALL_LIVE[0], bd = Infinity;
-      for (const cid of ALL_LIVE) {
-        const dd = geoDistance(c, [LIVE_CITIES[cid].lon, LIVE_CITIES[cid].lat]);
-        if (dd < bd) { bd = dd; best = cid; }
-      }
-      m.set(id, best);
-    }
-    return m;
-  }, [world]);
+  /** countries without a city of ours stay plain: no borrowed (demo) colour */
+  const proxy = useMemo(() => new Map<string, LiveCityId>(), []);
   const citiesIn = (iso: string): LiveCityId[] => CITIES_BY_ISO.get(iso) ?? [proxy.get(iso)!];
 
   const base = useMemo(() => {
@@ -539,7 +525,6 @@ export function MapView({ interactive }: { interactive: boolean }) {
         <Key color={COL.behind} label="behind home" />
         <Key color={COL.home} label={`${homeC.name}, the base`} />
         <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-1.5 w-1.5 rounded-full bg-fg-2" />small dot: approximate data</span>
-        <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-2 w-2 rounded-full border-2 border-fg-2" />hollow dot: demo data (outside Europe)</span>
         <span className="mt-1 font-mono text-[10.5px] text-faint">drag · scroll · click a city</span>
       </div>
       <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden rounded-xl bg-bg/60 px-3 py-2 transition-opacity ${lens !== "money" ? "lg:flex" : ""} ${ui}`}>

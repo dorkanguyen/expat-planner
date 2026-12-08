@@ -109,9 +109,12 @@ export const hufToEur = (huf: number) => huf / FX_EUR_HUF;
  * average wage of the country, fixed in EUR, so the forint rate does not move foreign pay.
  * No Eurostat figure → estimated multiplier × the Eurostat Hungarian average (also fixed EUR).
  */
+/** Developer pay only where it is measured (Euro Top Tech city medians); elsewhere it is not estimated. */
+export const devPaySourced = (id: LiveCityId) => !LIVE_CITIES[id].approx || !!LIVE_CITIES[id].verified?.salary?.src.startsWith("Euro Top Tech");
+
 export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level">) {
   const c = LIVE_CITIES[id];
-  if (p.occupation === "dev") return c.devSalary[p.level];
+  if (p.occupation === "dev" && devPaySourced(id)) return c.devSalary[p.level];
   if (isHU(id)) return (HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF;
   return AVG_WAGE[c.iso]?.eur ?? c.otherFactor * AVG_WAGE[LIVE_CITIES.budapest.iso].eur;
 }
@@ -158,9 +161,10 @@ export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gros
   const offer = p.offers[id];
   if (offer) return { gross: offer, source: "offer" };
   const c = LIVE_CITIES[id];
-  if (p.occupation === "dev") return { gross: c.devSalary[p.level] * sc.salaryFactor, source: "median" };
-  // same position relative to the local average: your pay ÷ home average × destination average
-  return { gross: mine * (avgGross(id, p) / avgGross(home, p)) * sc.salaryFactor, source: "estimated" };
+  if (p.occupation === "dev" && devPaySourced(id)) return { gross: c.devSalary[p.level] * sc.salaryFactor, source: "median" };
+  // same position relative to the local average wage (KSH / Eurostat): your pay ÷ home average × destination average
+  const all = { occupation: "other", level: p.level } as const;
+  return { gross: mine * (avgGross(id, all) / avgGross(home, all)) * sc.salaryFactor, source: "estimated" };
 }
 
 /** Partner's annual gross, EUR: their own pay at home; abroad the same job at local pay levels. 0 = no partner income. */

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Sun, Wallet,
+  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Wallet,
   HeartPulse, type LucideIcon,
 } from "lucide-react";
 import { useApp } from "./AppState";
@@ -149,11 +149,9 @@ export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; 
 
 export const LENSES: Lens[] = [
   { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference", how: "Your savings in that city minus staying home, at the time machine's month: pay after tax, rent, living costs, trips home and one-off moving costs, in the chosen scenario." },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 13 items in 5 areas", how: "Each city is ranked among all cities on 13 items (pay, savings, rent, space, prices, happiness, distance, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
-  { id: "happy", label: "Happiness", q: "Where would you be happiest?", icon: Smile, color: "#c8ff2e", src: "World Happiness Report 2026, national 0–10", how: "World Happiness Report 2026: how people rate their lives, 0–10. A national average, not per city." },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 12 items in 5 areas", how: "Each city is ranked among all cities on 12 items (pay, savings, rent, space, prices, distance, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
   { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)", how: "How many m² of a new flat your savings after 5 years buy: 20% down payment plus purchase costs, at the city's price per m²." },
-  { id: "sun", label: "Sunshine", q: "Where would you get the most sun?", icon: Sun, color: "#c8ff2e", src: "Sunny hours a year, rounded climate normals (unverified)", how: "Sunny hours in an average year, from long-term climate normals, rounded. Unverified: carried over from an earlier version, not re-checked against the weather services." },
   { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city", how: "Straight-line distance from your home city, in km. Closer counts as better: bigger and brighter." },
 ];
 
