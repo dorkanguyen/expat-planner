@@ -1,4 +1,135 @@
 {
   "about": "Overnight research candidates, official sources only. Not used by the app. See docs/RESEARCH-TASKS.md.",
-  "facts": []
+  "facts": [
+    {
+      "id": "price:stockholm",
+      "claim": "Stockholm flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "SCB publishes only national/regional avg totals and new-build production price (Stor-Stockholm flerbostadshus 70,680 SEK/m2, not a market price); no official resale SEK/m2 for Stockholm city found.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:tallinn",
+      "claim": "Tallinn flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Statistics Estonia (stat.ee) 2025 release gives only index values (+5% Tallinn apartments), no EUR/m2 level.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:ljubljana",
+      "claim": "Ljubljana flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "gov.si 2025 market report only says Ljubljana used flats above 5,000 EUR/m2 (no exact figure); SURS/GURS table not readable (PDF >10MB).",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:zurich",
+      "claim": "Zurich flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Statistik Stadt Zurich open-data (Stockwerkeigentum median CHF/m2 by quartier) exists but dataset page/CSV could not be read; no figure obtained.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:sofia",
+      "claim": "sofia flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:nicosia",
+      "claim": "nicosia flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:riga",
+      "claim": "riga flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:vilnius",
+      "claim": "vilnius flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:valletta",
+      "claim": "valletta flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "price:reykjavik",
+      "claim": "reykjavik flat price per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Searched official sources (stat office/central bank/registry); only indices or private-portal EUR/m2 found, no official level figure readable.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    }
+  ]
 }
