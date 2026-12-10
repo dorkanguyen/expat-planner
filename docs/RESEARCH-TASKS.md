@@ -73,3 +73,31 @@ Same rules (official sources only, same entry format, checker after). Budget per
 For each city: `rent:<city>`, `price:<city>`, `wage:<city>` from the country's official statistics office or central bank (per m² only if the official source gives per m²; otherwise not-found — no dividing by assumed flat sizes).
 Order: toronto, vancouver (Statistics Canada / CMHC), sydney, melbourne (ABS), auckland (Stats NZ), tokyo (Statistics Japan / MLIT), seoul (KOSIS / Korea Real Estate Board), singapore (URA / HDB / MOM), hongkong (Rating and Valuation Department / C&SD), newyork, sanfrancisco, seattle (BLS / Census), telaviv (CBS Israel), istanbul (TurkStat / CBRT), santiago, mexicocity, bogota, saopaulo, buenosaires, dubai, capetown, bangalore, kualalumpur, bangkok, hochiminh, shanghai, nairobi, lagos, cairo, casablanca.
 Stop R2-B after about 120 page reads in total for round 2.
+
+## Round 3 (2026-12-10): fill the gaps, then new cities
+
+Same rules and format. Budget 5 searches + 5 page reads per task. Upsert by id. Do NOT touch entries with review "pass".
+
+**R3-A. Gaps of existing cities — try these official leads first**
+- hongkong: Rating and Valuation Department (rvd.gov.hk) "Property Market Statistics" — average rents and prices by class, HK$ per m². rent:hongkong, price:hongkong.
+- singapore: URA private residential median rent / price per sq ft (psf → m²: ×10.7639, state it). rent:singapore, price:singapore.
+- tokyo: Statistics Bureau of Japan, Retail Price Survey / Housing and Land Survey — rent per 3.3 m² (tsubo) or per m² for Tokyo ku-area. rent:tokyo. price:tokyo via MLIT / Real Estate Information Network (REINS is not official; Tokyo Kantei is not official).
+- seoul: Korea Real Estate Board (R-ONE) average apartment price per m² Seoul. price:seoul.
+- stockholm: SCB "Bostadsrätter, medelpris per kvm" (Mäklarstatistik is not official). price:stockholm.
+- riga, vilnius, sofia, valletta, reykjavik: retry price; rent:copenhagen: DST table BOL106/"Lejeboliger husleje per m2"; wage:kyiv: Ukrstat.
+- toronto/vancouver/sydney/melbourne/auckland/newyork etc.: rent only if the official source gives per m² (usually it does not → not-found fast, 1 search max).
+
+**R3-B. New cities (only countries already in tax.json, so tax and wage exist)**
+For each: `rent:<id>` and `price:<id>` per m², official only. Good official per-m² sources:
+- Spain: MIVAU "valor tasado de vivienda libre" €/m² by municipality; rent: MIVAU "Sistema Estatal de Referencia del Precio del Alquiler" €/m². → barcelona, valencia, seville, malaga
+- Portugal: INE "valor mediano das vendas por m²" and "renda mediana por m²" by municipality. → porto, braga, faro
+- Poland: GUS average price per m² of dwellings (BDL); rent: not-found unless GUS has it. → krakow, wroclaw, gdansk, poznan
+- Germany: city Gutachterausschuss reports / Mietspiegel (official, €/m²). → hamburg, frankfurt, cologne
+- France: DVF via data.gouv.fr / Notaires-INSEE; rent: "Observatoires locaux des loyers" (official network, €/m²). → lyon, marseille, toulouse, bordeaux
+- Italy: Agenzia Entrate OMI €/m² (price and rent ranges). → rome, turin, bologna, florence
+- Netherlands: CBS average price (no m² → not-found if none). → rotterdam, utrecht, the hague
+- Austria: Statistik Austria Wohnungsmieten €/m² by state; price €/m² (Häuser- und Wohnungspreise). → graz, salzburg, linz
+- Czechia: CZSO prices of flats CZK/m². → brno
+- Hungary: KSH lakáspiaci árak Ft/m² by city. → debrecen, szeged
+- Romania: INS / ANCPI. → cluj
+New-city entries also need `city: {name, country, lat, lon}` inside value (coordinates from the city's own official site or GeoNames).
