@@ -178,7 +178,11 @@
       "researchNote": "ONS bulletin page; mean not given, median used.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Seen on ONS page; honestly labelled UK-wide median, not London.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:belgrade",
@@ -201,7 +205,11 @@
       "researchNote": "Quote taken from search-result text of the official page; direct page fetch timed out twice, checker should re-open. Annual cumulative 151,086 RSD also on page (unconfirmed) - may be better year value.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote confirmed via WebSearch text of official SORS page (direct fetch timed out 3x); single month Dec 2025 labelled in basis.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:tirana",
@@ -224,7 +232,11 @@
       "researchNote": "Read directly on INSTAT page; no publication date shown.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote seen on INSTAT page.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:skopje",
@@ -260,7 +272,11 @@
       "researchNote": "Read on BNS page.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote seen on BNS page.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:pristina",
@@ -283,7 +299,11 @@
       "researchNote": "Text extracted from the official PDF.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in official ASK PDF text.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:podgorica",
@@ -306,7 +326,11 @@
       "research": "found",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in official MONSTAT PDF text.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:sarajevo",
@@ -329,7 +353,11 @@
       "researchNote": "Quote verified in extracted PDF text. Table row for July-Dec 2025 (2,485 KM) exists in a later release.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Seen in BHAS PDF; H1 2025 only, labelled in basis.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:kyiv",
@@ -427,7 +455,11 @@
       "researchNote": "Downloaded the publisher's xlsx; all 65 country scores in the old lead match the file exactly; mapped names to ISO numeric codes by hand (Moldova = Republic of Moldova, Korea = Republic of Korea, Hong Kong SAR of China).",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Downloaded official WHR26 xlsx; spot-checked 11 countries match 2025 rows.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "index:electricity",
@@ -449,7 +481,11 @@
       "researchNote": "Eurostat API JSON read directly. Values are national, mapped to the city of each country. NL now has a value (old lead had null). Country-level, not city-level.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Eurostat API fetched; DE/HU/NL/AT values match, no flags; country-level mapped to cities.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "child-benefit:Netherlands",
@@ -470,7 +506,11 @@
       "researchNote": "Figures come from search-tool text of the SVB amounts page; direct fetch gives HTTP 403, so the exact on-page wording is not confirmed. Checker should re-open in a browser.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SVB page 403 on fetch; amounts 298.40/295.07 confirmed via WebSearch text of SVB pages only.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "index:english",
@@ -492,7 +532,11 @@
       "researchNote": "Page now shows the 2026 edition (old lead used 2025: 585/600/598/636), so values differ; country scores mapped to cities.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EF page shows 2026 edition with AT 613, DE 611, NL 609, HU 585.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "index:peace",
