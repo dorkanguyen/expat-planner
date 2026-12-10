@@ -48,3 +48,28 @@ A pass needs: official publisher, URL opens, quote is really on the page, value 
 - Standard web search only; at most 3 searches and 3 page reads per task, then give up (`not-found`).
 - Do not read the whole repo. Only the files named here.
 - Save and commit after every few tasks: `git add src/data/research docs/RESEARCH-TASKS.md && git commit -m "Research: ..." && git push -u origin data-research`. Never touch main.
+
+## Round 2 (2026-12-10): retry with hints, then more countries
+
+Same rules (official sources only, same entry format, checker after). Budget per task raised to 5 searches + 5 page reads. Upsert by id; a round-1 `not-found` may become `found`.
+
+**R2-A. Retry not-found, with leads to try first**
+- price:sofia — NSI Bulgaria "average market prices of dwellings" by district centre (BGN/m², quarterly).
+- price:ljubljana — SURS prices of used flats, Ljubljana, EUR/m².
+- price:zurich — Statistik Stadt Zürich / BFS, transaction or asking price per m².
+- price:stockholm — SCB "bostadsrätter" average price per m² (Stockholm municipality/county).
+- price:tallinn — Maa- ja Ruumiamet (Estonian Land Board) transaction statistics, EUR/m² Tallinn.
+- price:riga — State Land Service (VZD) or CSB Latvia, EUR/m² Riga flats.
+- price:vilnius — Registrų centras or Statistics Lithuania, EUR/m² Vilnius flats.
+- price:reykjavik — HMS (Housing and Construction Authority) / Statistics Iceland, ISK/m² capital area.
+- price:nicosia, price:valletta — Central Bank of Cyprus / CYSTAT; NSO Malta or Central Bank of Malta.
+- rent:copenhagen — Statistics Denmark (DST) rent per m² tables (BOL / LEJ), Copenhagen municipality.
+- wage:skopje — MAKSTAT average monthly gross wage, latest month/year.
+- wage:kyiv — Ukrstat / State Statistics Service average monthly wage (Kyiv city or Ukraine).
+- index:sunshine — national weather services' climate normals (1991–2020) per city; partial is fine: store only the cities you confirmed.
+- index:peace — Institute for Economics & Peace (visionofhumanity.org) GPI report; index:democracy — EIU Democracy Index report (eiu.com).
+
+**R2-B. More countries: the removed world cities**
+For each city: `rent:<city>`, `price:<city>`, `wage:<city>` from the country's official statistics office or central bank (per m² only if the official source gives per m²; otherwise not-found — no dividing by assumed flat sizes).
+Order: toronto, vancouver (Statistics Canada / CMHC), sydney, melbourne (ABS), auckland (Stats NZ), tokyo (Statistics Japan / MLIT), seoul (KOSIS / Korea Real Estate Board), singapore (URA / HDB / MOM), hongkong (Rating and Valuation Department / C&SD), newyork, sanfrancisco, seattle (BLS / Census), telaviv (CBS Israel), istanbul (TurkStat / CBRT), santiago, mexicocity, bogota, saopaulo, buenosaires, dubai, capetown, bangalore, kualalumpur, bangkok, hochiminh, shanghai, nairobi, lagos, cairo, casablanca.
+Stop R2-B after about 120 page reads in total for round 2.
