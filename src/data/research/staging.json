@@ -130,6 +130,101 @@
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
+    },
+    {
+      "id": "rent:copenhagen",
+      "claim": "Copenhagen rent per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "DST only publishes rent indices; per-m2 levels found only for social housing (Landsbyggefonden/BL), not the market.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "rent:chisinau",
+      "claim": "Chisinau rent per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "No NBS/NBM rent-per-m2 figure found; only private-portal data.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:london",
+      "claim": "Median gross annual earnings of full-time employees in the UK were GBP 39,039 in April 2025.",
+      "value": {
+        "amount": 39039,
+        "period": "year",
+        "currency": "GBP",
+        "year": 2025,
+        "basis": "UK-wide MEDIAN (not mean) gross annual earnings, full-time employees, ONS ASHE April 2025; national figure, not London-specific"
+      },
+      "source": {
+        "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025",
+        "publisher": "Office for National Statistics",
+        "title": "Employee earnings in the UK: 2025"
+      },
+      "quote": "Median gross annual earnings for full-time employees were £39,039 in April 2025",
+      "sourceUpdated": "23 October 2025",
+      "research": "found",
+      "researchNote": "ONS bulletin page; mean not given, median used.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:belgrade",
+      "claim": "Average gross salary per employee in Serbia was RSD 169,921 in December 2025.",
+      "value": {
+        "amount": 169921,
+        "period": "month",
+        "currency": "RSD",
+        "year": 2025,
+        "basis": "national average gross salary and wages per employee, December 2025 (single month; Jan-Dec 2025 cumulative reportedly 151,086)"
+      },
+      "source": {
+        "url": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261050.html",
+        "publisher": "Statistical Office of the Republic of Serbia",
+        "title": "Average salaries and wages per employee, December 2025"
+      },
+      "quote": "Average gross salaries and wages calculated for December 2025 amounted to 169 921 RSD, while average net salaries and wages amounted to 124 089 RSD.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Quote taken from search-result text of the official page; direct page fetch timed out twice, checker should re-open. Annual cumulative 151,086 RSD also on page (unconfirmed) - may be better year value.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:sarajevo",
+      "claim": "Average monthly gross wage per employee in Bosnia and Herzegovina was 2,388 KM in H1 2025.",
+      "value": {
+        "amount": 2388,
+        "period": "month",
+        "currency": "BAM",
+        "year": 2025,
+        "basis": "national average, January-June 2025, employees in legal entities"
+      },
+      "source": {
+        "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2025/LAB_05_2025_H1_1_HR.pdf",
+        "publisher": "Agency for Statistics of Bosnia and Herzegovina",
+        "title": "Average monthly gross wages, first half 2025 (release 18.08.2025)"
+      },
+      "quote": "u BiH iznosila je 2 388 KM",
+      "sourceUpdated": "18 August 2025",
+      "research": "found",
+      "researchNote": "Figure from search-result text of official PDF; PDF compressed and not readable by fetch tool, checker should open it. Not a full-year figure.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
     }
   ]
 }
