@@ -558,6 +558,19 @@
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
+    },
+    {
+      "id": "visa:schengen-annex",
+      "claim": "Schengen visa annex lists",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "EUR-Lex (Reg. 2018/1806) returns empty/blocked responses to automated fetch; home-affairs page 404.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
     }
   ]
 }
