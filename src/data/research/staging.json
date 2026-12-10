@@ -661,6 +661,581 @@
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
+    },
+    {
+      "id": "wage:toronto",
+      "claim": "Average annual wage in Canada was CAD 85,588 in 2025 (OECD).",
+      "value": {
+        "amount": 85588,
+        "period": "year",
+        "currency": "CAD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not toronto-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CAN......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CAN,WG,CAD,A,V,MEAN,_Z,2025,85587.553",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:vancouver",
+      "claim": "Average annual wage in Canada was CAD 85,588 in 2025 (OECD).",
+      "value": {
+        "amount": 85588,
+        "period": "year",
+        "currency": "CAD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not vancouver-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CAN......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CAN,WG,CAD,A,V,MEAN,_Z,2025,85587.553",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:sydney",
+      "claim": "Average annual wage in Australia was AUD 105,478 in 2025 (OECD).",
+      "value": {
+        "amount": 105478,
+        "period": "year",
+        "currency": "AUD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not sydney-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/AUS......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): AUS,WG,AUD,A,V,MEAN,_Z,2025,105477.7",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:melbourne",
+      "claim": "Average annual wage in Australia was AUD 105,478 in 2025 (OECD).",
+      "value": {
+        "amount": 105478,
+        "period": "year",
+        "currency": "AUD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not melbourne-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/AUS......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): AUS,WG,AUD,A,V,MEAN,_Z,2025,105477.7",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:auckland",
+      "claim": "Average annual wage in New Zealand was NZD 93,116 in 2025 (OECD).",
+      "value": {
+        "amount": 93116,
+        "period": "year",
+        "currency": "NZD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not auckland-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/NZL......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): NZL,WG,NZD,A,V,MEAN,_Z,2025,93115.631",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:tokyo",
+      "claim": "Average annual wage in Japan was JPY 5,185,703 in 2025 (OECD).",
+      "value": {
+        "amount": 5185703,
+        "period": "year",
+        "currency": "JPY",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not tokyo-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/JPN......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): JPN,WG,JPY,A,V,MEAN,_Z,2025,5185703",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:seoul",
+      "claim": "Average annual wage in Korea was KRW 53,915,741 in 2025 (OECD).",
+      "value": {
+        "amount": 53915741,
+        "period": "year",
+        "currency": "KRW",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not seoul-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/KOR......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): KOR,WG,KRW,A,V,MEAN,_Z,2025,53915741",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:telaviv",
+      "claim": "Average annual wage in Israel was ILS 209,935 in 2025 (OECD).",
+      "value": {
+        "amount": 209935,
+        "period": "year",
+        "currency": "ILS",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not telaviv-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/ISR......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): ISR,WG,ILS,A,V,MEAN,_Z,2025,209935.17",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:istanbul",
+      "claim": "Average annual wage in Turkiye was TRY 742,961 in 2024 (OECD).",
+      "value": {
+        "amount": 742961,
+        "period": "year",
+        "currency": "TRY",
+        "year": 2024,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not istanbul-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/TUR......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): TUR,WG,TRY,A,V,MEAN,_Z,2024,742960.89",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:santiago",
+      "claim": "Average annual wage in Chile was CLP 18,161,084 in 2023 (OECD).",
+      "value": {
+        "amount": 18161084,
+        "period": "year",
+        "currency": "CLP",
+        "year": 2023,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not santiago-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CHL......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CHL,WG,CLP,A,V,MEAN,_Z,2023,18161084",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:mexicocity",
+      "claim": "Average annual wage in Mexico was MXN 276,648 in 2025 (OECD).",
+      "value": {
+        "amount": 276648,
+        "period": "year",
+        "currency": "MXN",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not mexicocity-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/MEX......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): MEX,WG,MXN,A,V,MEAN,_Z,2025,276648.01",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:bogota",
+      "claim": "Average annual wage in Colombia was COP 47,790,272 in 2024 (OECD).",
+      "value": {
+        "amount": 47790272,
+        "period": "year",
+        "currency": "COP",
+        "year": 2024,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not bogota-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/COL......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): COL,WG,COP,A,V,MEAN,_Z,2024,47790272",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:newyork",
+      "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+      "value": {
+        "amount": 86977,
+        "period": "year",
+        "currency": "USD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not newyork-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:sanfrancisco",
+      "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+      "value": {
+        "amount": 86977,
+        "period": "year",
+        "currency": "USD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not sanfrancisco-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:seattle",
+      "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+      "value": {
+        "amount": 86977,
+        "period": "year",
+        "currency": "USD",
+        "year": 2025,
+        "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not seattle-specific"
+      },
+      "source": {
+        "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+        "publisher": "OECD",
+        "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+      },
+      "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:singapore",
+      "claim": "Median gross monthly income from work of full-time employed Singapore residents was SGD 5,775 in 2025.",
+      "value": {
+        "amount": 5775,
+        "period": "month",
+        "currency": "SGD",
+        "year": 2025,
+        "basis": "MEDIAN (not mean) gross monthly income from employment incl. employer CPF, full-time employed residents (citizens + PRs), national, MOM Labour Force in Singapore 2025 advance release"
+      },
+      "source": {
+        "url": "https://www.mom.gov.sg/newsroom/press-releases/2025/1128-labour-force-in-singapore-advance-release-2025",
+        "publisher": "Ministry of Manpower, Singapore",
+        "title": "Labour Force in Singapore Advance Release 2025"
+      },
+      "quote": "Workers at both the 20th percentile (P20) and median (P50) saw higher nominal income levels (P20: $3,164, P50: $5,775)",
+      "sourceUpdated": "2025-11-28",
+      "research": "found",
+      "researchNote": "Read the MOM press release page; quote is from paragraph 5.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:hongkong",
+      "claim": "Median monthly wage of employees in Hong Kong was HK$21,200 in May-June 2025.",
+      "value": {
+        "amount": 21200,
+        "period": "month",
+        "currency": "HKD",
+        "year": 2025,
+        "basis": "MEDIAN (not mean) monthly wage of employees, May-June 2025, Annual Earnings and Hours Survey (excludes government employees and some groups)"
+      },
+      "source": {
+        "url": "https://www.info.gov.hk/gia/general/202603/23/P2026032300370.htm",
+        "publisher": "Hong Kong Census and Statistics Department (government press release)",
+        "title": "Survey results of 2025 Annual Earnings and Hours Survey released"
+      },
+      "quote": "the median monthly wage of employees in Hong Kong in May – June 2025 was $21,200.",
+      "sourceUpdated": "2026-03-23",
+      "research": "found",
+      "researchNote": "Read the info.gov.hk press release page.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:saopaulo",
+      "claim": "Average monthly earnings of employees in Brazil were BRL 3,393 in 2025 (ILOSTAT).",
+      "value": {
+        "amount": 3393,
+        "period": "month",
+        "currency": "BRL",
+        "year": 2025,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BX:6355; not saopaulo-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=BRA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): BRA,BX:6355,EAR_EMTA_SEX_NB,SEX_T,2025,3393.154",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:buenosaires",
+      "claim": "Average monthly earnings of employees in Argentina were ARS 1,006,879 in 2025 (ILOSTAT).",
+      "value": {
+        "amount": 1006879,
+        "period": "month",
+        "currency": "ARS",
+        "year": 2025,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:150; not buenosaires-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ARG&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ARG,BA:150,EAR_EMTA_SEX_NB,SEX_T,2025,1006879.138",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:cairo",
+      "claim": "Average monthly earnings of employees in Egypt were EGP 6,301 in 2025 (ILOSTAT).",
+      "value": {
+        "amount": 6301,
+        "period": "month",
+        "currency": "EGP",
+        "year": 2025,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:582; not cairo-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=EGY&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): EGY,BA:582,EAR_EMTA_SEX_NB,SEX_T,2025,6300.566",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:bangalore",
+      "claim": "Average monthly earnings of employees in India were INR 22,220 in 2025 (ILOSTAT).",
+      "value": {
+        "amount": 22220,
+        "period": "month",
+        "currency": "INR",
+        "year": 2025,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:14121; not bangalore-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=IND&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): IND,BA:14121,EAR_EMTA_SEX_NB,SEX_T,2025,22219.99",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:bangkok",
+      "claim": "Average monthly earnings of employees in Thailand were THB 16,699 in 2025 (ILOSTAT).",
+      "value": {
+        "amount": 16699,
+        "period": "month",
+        "currency": "THB",
+        "year": 2025,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:741; not bangkok-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=THA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): THA,BA:741,EAR_EMTA_SEX_NB,SEX_T,2025,16698.516",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:hochiminh",
+      "claim": "Average monthly earnings of employees in Viet Nam were VND 8,579,562 in 2024 (ILOSTAT).",
+      "value": {
+        "amount": 8579562,
+        "period": "month",
+        "currency": "VND",
+        "year": 2024,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:1788; not hochiminh-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=VNM&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): VNM,BA:1788,EAR_EMTA_SEX_NB,SEX_T,2024,8579562.366",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:lagos",
+      "claim": "Average monthly earnings of employees in Nigeria were NGN 76,489 in 2024 (ILOSTAT).",
+      "value": {
+        "amount": 76489,
+        "period": "month",
+        "currency": "NGN",
+        "year": 2024,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BX:7338; not lagos-specific"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=NGA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): NGA,BX:7338,EAR_EMTA_SEX_NB,SEX_T,2024,76488.787",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:capetown",
+      "claim": "Average monthly earnings of employees in South Africa were ZAR 7,980 in 2020 (ILOSTAT).",
+      "value": {
+        "amount": 7980,
+        "period": "month",
+        "currency": "ZAR",
+        "year": 2020,
+        "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BB:16198; not capetown-specific; latest year available is old"
+      },
+      "source": {
+        "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ZAF&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+        "publisher": "ILO (ILOSTAT, UN agency)",
+        "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+      },
+      "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ZAF,BB:16198,EAR_EMTA_SEX_NB,SEX_T,2020,7980.252",
+      "sourceUpdated": "2026-11-29",
+      "research": "found",
+      "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
     }
   ]
 }
