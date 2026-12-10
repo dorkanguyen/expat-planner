@@ -2214,6 +2214,338 @@
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
+    },
+    {
+      "id": "price:porto",
+      "claim": "Median sale value of flats in Porto municipality: EUR 3737/m2 (12 months to Q2 2026).",
+      "value": {
+        "perM2": 3737,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level).",
+        "city": {
+          "name": "Porto",
+          "country": "Portugal",
+          "lat": 41.1496,
+          "lon": -8.611
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+      },
+      "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Porto: valor 3737",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-23",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Porto in 2nd Quarter 2026.",
+      "review": null
+    },
+    {
+      "id": "rent:porto",
+      "claim": "Median rent of new lease agreements in Porto municipality: EUR 12.58/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 12.58,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Porto",
+          "country": "Portugal",
+          "lat": 41.1496,
+          "lon": -8.611
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Porto: valor 12.58",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
+      "review": null
+    },
+    {
+      "id": "price:braga",
+      "claim": "Median sale value of flats in Braga municipality: EUR 2323/m2 (12 months to Q2 2026).",
+      "value": {
+        "perM2": 2323,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level).",
+        "city": {
+          "name": "Braga",
+          "country": "Portugal",
+          "lat": 41.5503,
+          "lon": -8.42
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+      },
+      "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Braga: valor 2323",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-23",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Braga in 2nd Quarter 2026.",
+      "review": null
+    },
+    {
+      "id": "rent:braga",
+      "claim": "Median rent of new lease agreements in Braga municipality: EUR 7.69/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 7.69,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Braga",
+          "country": "Portugal",
+          "lat": 41.5503,
+          "lon": -8.42
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Braga: valor 7.69",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
+      "review": null
+    },
+    {
+      "id": "price:faro",
+      "claim": "Median sale value of flats in Faro municipality: EUR 3324/m2 (12 months to Q2 2026).",
+      "value": {
+        "perM2": 3324,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level).",
+        "city": {
+          "name": "Faro",
+          "country": "Portugal",
+          "lat": 37.0194,
+          "lon": -7.9322
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+      },
+      "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Faro: valor 3324",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-23",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Faro in 2nd Quarter 2026.",
+      "review": null
+    },
+    {
+      "id": "rent:faro",
+      "claim": "Median rent of new lease agreements in Faro municipality: EUR 8.33/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 8.33,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Faro",
+          "country": "Portugal",
+          "lat": 37.0194,
+          "lon": -7.9322
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Faro: valor 8.33",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
+      "review": null
+    },
+    {
+      "id": "price:krakow",
+      "claim": "Average price of flats sold in market transactions in Krakow: PLN 14551/m2 (2025).",
+      "value": {
+        "perM2": 14551,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Krakow (GUS Local Data Bank).",
+        "city": {
+          "name": "Krakow",
+          "country": "Poland",
+          "lat": 50.0647,
+          "lon": 19.945
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+      },
+      "quote": "BDL API data/by-unit/011212161000?var-id=633692: year 2025 val 14551 (zl)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/011212161000?var-id=633692); 2024 values match GUS-based public tables.",
+      "review": null
+    },
+    {
+      "id": "rent:krakow",
+      "claim": "rent krakow per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:wroclaw",
+      "claim": "Average price of flats sold in market transactions in Wroclaw: PLN 12379/m2 (2025).",
+      "value": {
+        "perM2": 12379,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Wroclaw (GUS Local Data Bank).",
+        "city": {
+          "name": "Wroclaw",
+          "country": "Poland",
+          "lat": 51.1079,
+          "lon": 17.0385
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+      },
+      "quote": "BDL API data/by-unit/030210564000?var-id=633692: year 2025 val 12379 (zl)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/030210564000?var-id=633692); 2024 values match GUS-based public tables.",
+      "review": null
+    },
+    {
+      "id": "rent:wroclaw",
+      "claim": "rent wroclaw per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:gdansk",
+      "claim": "Average price of flats sold in market transactions in Gdansk: PLN 13471/m2 (2025).",
+      "value": {
+        "perM2": 13471,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Gdansk (GUS Local Data Bank).",
+        "city": {
+          "name": "Gdansk",
+          "country": "Poland",
+          "lat": 54.352,
+          "lon": 18.6466
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+      },
+      "quote": "BDL API data/by-unit/042214361000?var-id=633692: year 2025 val 13471 (zl)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/042214361000?var-id=633692); 2024 values match GUS-based public tables.",
+      "review": null
+    },
+    {
+      "id": "rent:gdansk",
+      "claim": "rent gdansk per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:poznan",
+      "claim": "Average price of flats sold in market transactions in Poznan: PLN 11236/m2 (2025).",
+      "value": {
+        "perM2": 11236,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Poznan (GUS Local Data Bank).",
+        "city": {
+          "name": "Poznan",
+          "country": "Poland",
+          "lat": 52.4064,
+          "lon": 16.9252
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+      },
+      "quote": "BDL API data/by-unit/023016264000?var-id=633692: year 2025 val 11236 (zl)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/023016264000?var-id=633692); 2024 values match GUS-based public tables.",
+      "review": null
+    },
+    {
+      "id": "rent:poznan",
+      "claim": "rent poznan per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "review": null
     }
   ]
 }
