@@ -2392,7 +2392,7 @@
         "year": 2025,
         "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Krakow (GUS Local Data Bank).",
         "city": {
-          "name": "Krakow",
+          "name": "Kraków",
           "country": "Poland",
           "lat": 50.0647,
           "lon": 19.945
@@ -2401,7 +2401,7 @@
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
         "publisher": "GUS (Statistics Poland), Local Data Bank",
-        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
       },
       "quote": "BDL API data/by-unit/011212161000?var-id=633692: year 2025 val 14551 (zl)",
       "checked": "2026-12-10",
@@ -2433,7 +2433,7 @@
         "year": 2025,
         "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Wroclaw (GUS Local Data Bank).",
         "city": {
-          "name": "Wroclaw",
+          "name": "Wrocław",
           "country": "Poland",
           "lat": 51.1079,
           "lon": 17.0385
@@ -2442,7 +2442,7 @@
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
         "publisher": "GUS (Statistics Poland), Local Data Bank",
-        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
       },
       "quote": "BDL API data/by-unit/030210564000?var-id=633692: year 2025 val 12379 (zl)",
       "checked": "2026-12-10",
@@ -2474,7 +2474,7 @@
         "year": 2025,
         "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Gdansk (GUS Local Data Bank).",
         "city": {
-          "name": "Gdansk",
+          "name": "Gdańsk",
           "country": "Poland",
           "lat": 54.352,
           "lon": 18.6466
@@ -2483,7 +2483,7 @@
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
         "publisher": "GUS (Statistics Poland), Local Data Bank",
-        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
       },
       "quote": "BDL API data/by-unit/042214361000?var-id=633692: year 2025 val 13471 (zl)",
       "checked": "2026-12-10",
@@ -2515,7 +2515,7 @@
         "year": 2025,
         "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Poznan (GUS Local Data Bank).",
         "city": {
-          "name": "Poznan",
+          "name": "Poznań",
           "country": "Poland",
           "lat": 52.4064,
           "lon": 16.9252
@@ -2524,7 +2524,7 @@
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
         "publisher": "GUS (Statistics Poland), Local Data Bank",
-        "title": "Srednia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogolem"
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
       },
       "quote": "BDL API data/by-unit/023016264000?var-id=633692: year 2025 val 11236 (zl)",
       "checked": "2026-12-10",
@@ -2545,6 +2545,431 @@
       "status": "unverified",
       "research": "not-found",
       "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:debrecen",
+      "claim": "Average price of second-hand housing in Debrecen: HUF 941,000/m2 (Q1 2026).",
+      "value": {
+        "perM2": 941000,
+        "currency": "HUF",
+        "year": 2026,
+        "note": "Average price per square metre of second-hand housing in county seat, Q1 2026 (KSH shows thousand HUF; x1000).",
+        "city": {
+          "name": "Debrecen",
+          "country": "Hungary",
+          "lat": 47.5316,
+          "lon": 21.6273
+        }
+      },
+      "source": {
+        "url": "https://www.ksh.hu/s/en/publications/housing-prices-housing-price-index-q1-2026/index.html",
+        "publisher": "KSH (Hungarian Central Statistical Office)",
+        "title": "Housing prices, housing price index, Q1 2026"
+      },
+      "quote": "Table 2 Changes in second-hand housing prices in county seats, Q1 2026 - County seat / Average price per square metre thousand HUF: Debrecen 941",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read on the KSH publication page (fetched HTML, Table 2).",
+      "review": null
+    },
+    {
+      "id": "rent:debrecen",
+      "claim": "rent debrecen per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:szeged",
+      "claim": "Average price of second-hand housing in Szeged: HUF 863,000/m2 (Q1 2026).",
+      "value": {
+        "perM2": 863000,
+        "currency": "HUF",
+        "year": 2026,
+        "note": "Average price per square metre of second-hand housing in county seat, Q1 2026 (KSH shows thousand HUF; x1000).",
+        "city": {
+          "name": "Szeged",
+          "country": "Hungary",
+          "lat": 46.253,
+          "lon": 20.1414
+        }
+      },
+      "source": {
+        "url": "https://www.ksh.hu/s/en/publications/housing-prices-housing-price-index-q1-2026/index.html",
+        "publisher": "KSH (Hungarian Central Statistical Office)",
+        "title": "Housing prices, housing price index, Q1 2026"
+      },
+      "quote": "Table 2 Changes in second-hand housing prices in county seats, Q1 2026 - County seat / Average price per square metre thousand HUF: Szeged 863",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read on the KSH publication page (fetched HTML, Table 2).",
+      "review": null
+    },
+    {
+      "id": "rent:szeged",
+      "claim": "rent szeged per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found.",
+      "review": null
+    },
+    {
+      "id": "price:brno",
+      "claim": "Average purchase price of flats in Brno-city district: CZK 88,333/m2 (2024).",
+      "value": {
+        "perM2": 88333,
+        "currency": "CZK",
+        "year": 2024,
+        "note": "Average purchase price of flats (byty), okres Brno-mesto, 2024 (CZSO).",
+        "city": {
+          "name": "Brno",
+          "country": "Czechia",
+          "lat": 49.1951,
+          "lon": 16.6068
+        }
+      },
+      "source": {
+        "url": "https://csu.gov.cz/pha/ceny-nemovitosti-v-praze-v-roce-2024",
+        "publisher": "CZSO (Czech Statistical Office)",
+        "title": "Ceny nemovitostí v Praze v roce 2024"
+      },
+      "quote": "Druhých nejvyšších hodnot dosáhly ceny bytů v okrese Brno-město (88 333 Kč/m2).",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-05-06",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read on csu.gov.cz page (WebFetch); 2025 district figure not available in static pages (data table loads dynamically).",
+      "review": null
+    },
+    {
+      "id": "rent:brno",
+      "claim": "rent brno per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "CZSO publishes no city rent per m2; not-found.",
+      "review": null
+    },
+    {
+      "id": "rent:rome",
+      "claim": "Average rent of new long-term ordinary leases registered in Rome in 2025: EUR 162.2/m2 a year (EUR 13.52/m2 a month).",
+      "value": {
+        "perM2": 13.52,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 162.2/m2 a year divided by 12 months",
+        "city": {
+          "name": "Rome",
+          "country": "Italy",
+          "lat": 41.9028,
+          "lon": 12.4964
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: ROMA 10.818 2,0% 866.644 80,1 140,5 162,2 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
+      "review": null
+    },
+    {
+      "id": "price:rome",
+      "claim": "price rome per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "review": null
+    },
+    {
+      "id": "rent:turin",
+      "claim": "Average rent of new long-term ordinary leases registered in Turin in 2025: EUR 113.3/m2 a year (EUR 9.44/m2 a month).",
+      "value": {
+        "perM2": 9.44,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 113.3/m2 a year divided by 12 months",
+        "city": {
+          "name": "Turin",
+          "country": "Italy",
+          "lat": 45.0703,
+          "lon": 7.6869
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: TORINO 14.125 6,4% 953.610 67,5 108,0 113,3 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
+      "review": null
+    },
+    {
+      "id": "price:turin",
+      "claim": "price turin per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "review": null
+    },
+    {
+      "id": "rent:bologna",
+      "claim": "Average rent of new long-term ordinary leases registered in Bologna in 2025: EUR 156.3/m2 a year (EUR 13.03/m2 a month).",
+      "value": {
+        "perM2": 13.03,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 156.3/m2 a year divided by 12 months",
+        "city": {
+          "name": "Bologna",
+          "country": "Italy",
+          "lat": 44.4949,
+          "lon": 11.3426
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: BOLOGNA 7.863 7,4% 552.992 70,3 86,4 156,3 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
+      "review": null
+    },
+    {
+      "id": "price:bologna",
+      "claim": "price bologna per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "review": null
+    },
+    {
+      "id": "rent:florence",
+      "claim": "Average rent of new long-term ordinary leases registered in Florence in 2025: EUR 167.0/m2 a year (EUR 13.92/m2 a month).",
+      "value": {
+        "perM2": 13.92,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 167.0/m2 a year divided by 12 months",
+        "city": {
+          "name": "Florence",
+          "country": "Italy",
+          "lat": 43.7696,
+          "lon": 11.2558
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: FIRENZE 4.232 4,9% 346.306 81,8 57,8 167,0 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
+      "review": null
+    },
+    {
+      "id": "price:florence",
+      "claim": "price florence per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "review": null
+    },
+    {
+      "id": "rent:hamburg",
+      "claim": "Mean net cold rent in the Hamburg Mietenspiegel 2025: EUR 9.94/m2 a month.",
+      "value": {
+        "perM2": 9.94,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "mean Nettokaltmiete of the Hamburger Mietenspiegel 2025 (qualified rent index, rents of recent years, excluding utilities); monthly",
+        "city": {
+          "name": "Hamburg",
+          "country": "Germany",
+          "lat": 53.5511,
+          "lon": 9.9937
+        }
+      },
+      "source": {
+        "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/aktuelles/pressemeldungen/mietenspiegel-2025-kaum-veraenderung-der-durchschnittsmiete-1126100",
+        "publisher": "Freie und Hansestadt Hamburg, Behoerde fuer Stadtentwicklung und Wohnen",
+        "title": "Hamburg stellt Mietenspiegel 2025 vor"
+      },
+      "quote": "Die mittlere Nettokaltmiete im Hamburger Mietenspiegel 2025 liegt bei 9,94 Euro pro Quadratmeter.",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-12-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read on hamburg.de press release (WebFetch). Mietenspiegel is a sample mean of recent rents, not asking rents.",
+      "review": null
+    },
+    {
+      "id": "rent:frankfurt",
+      "claim": "Mean net cold rent in the Frankfurt Mietspiegel 2026 sample: EUR 12.28/m2 a month.",
+      "value": {
+        "perM2": 12.28,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "Stichprobenmittel der Nettokaltmiete, Frankfurter Mietspiegel 2026 (qualified rent index), monthly, excluding utilities",
+        "city": {
+          "name": "Frankfurt",
+          "country": "Germany",
+          "lat": 50.1109,
+          "lon": 8.6821
+        }
+      },
+      "source": {
+        "url": "https://frankfurt.de/de-de/aktuelle-meldung/amt-fuer-wohnungswesen/mietspiegel2026_veroeffentlicht/",
+        "publisher": "Stadt Frankfurt am Main, Amt fuer Wohnungswesen",
+        "title": "Neuer qualifizierter Mietspiegel 2026 für Frankfurt am Main veröffentlicht"
+      },
+      "quote": "Für den Mietspiegel 2026 liegt das Stichprobenmittel der Nettokaltmiete bei 12,28 €/m².",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-06-25",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Quote only from a search-result snippet of the frankfurt.de page (WebFetch returned 403, PDF blocked); checker should re-open the page. Value 12.28 also in Hessenschau (not used as source).",
+      "review": null
+    },
+    {
+      "id": "rent:cologne",
+      "claim": "Median asking rent (net cold) in Cologne 2025: EUR 14.70/m2 a month.",
+      "value": {
+        "perM2": 14.7,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "mittlere Angebotsmiete (Nettokaltmiete pro Quadratmeter), 2025, advertised flats, city statistics office; monthly",
+        "city": {
+          "name": "Cologne",
+          "country": "Germany",
+          "lat": 50.9375,
+          "lon": 6.9603
+        }
+      },
+      "source": {
+        "url": "https://www.stadt-koeln.de/mediaasset/content/pdf15/statistik-bauen-und-wohnen/ksn_9_2026_das_mietwohnungsangebot_in_koeln_2025.pdf",
+        "publisher": "Stadt Koeln, Amt fuer Stadtentwicklung und Statistik",
+        "title": "Kölner Statistische Nachrichten 9/2026: Das Mietwohnungsangebot in Köln 2025"
+      },
+      "quote": "Angebotsmiete (Nettokaltmiete pro Quadratmeter) ist 2025 gegenüber dem Vorjahr um +4,8 Prozent von 14 Euro auf 14,70 Euro (+0,70 €) gestiegen.",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded the PDF and read text locally (page 5). Official city statistics but ASKING rents, not a Mietspiegel.",
+      "review": null
+    },
+    {
+      "id": "price:cologne",
+      "claim": "Average price of used flats sold in Cologne 2023: about EUR 4,160/m2.",
+      "value": {
+        "perM2": 4160,
+        "currency": "EUR",
+        "year": 2023,
+        "note": "Average price of used (resale) condominiums, 2023 transactions, Gutachterausschuss Koeln; new-build average was EUR 7,150/m2.",
+        "city": {
+          "name": "Cologne",
+          "country": "Germany",
+          "lat": 50.9375,
+          "lon": 6.9603
+        }
+      },
+      "source": {
+        "url": "https://www.stadt-koeln.de/mediaasset/content/pdf13/medienmitteilung_gutachterausschuss_k%C3%B6ln.pdf",
+        "publisher": "Gutachterausschuss fuer Grundstueckswerte in der Stadt Koeln",
+        "title": "Medienmitteilung: Sinkende Kaufpreise für Immobilien in Köln (Grundstücksmarktbericht 2024, Berichtsjahr 2023)"
+      },
+      "quote": "Eine gebrauchte Eigentumswohnung wurde im Durchschnitt für rd. 4.160 €/m² Wohnfläche verkauft",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2024",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded PDF and read text locally (page 1). Newer 2025 report not found in budget.",
+      "review": null
+    },
+    {
+      "id": "price:hamburg",
+      "claim": "price hamburg per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Gutachterausschuss press release 2025 gives only new-build ~EUR 8,200/m2 and +2% change; resale average EUR/m2 not found in budget.",
+      "review": null
+    },
+    {
+      "id": "price:frankfurt",
+      "claim": "price frankfurt per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Gutachterausschuss Frankfurt report not located within budget; not-found.",
       "review": null
     }
   ]
