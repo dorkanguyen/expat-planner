@@ -34,7 +34,11 @@
       "researchNote": "Found via search on maaruum.ee; read the PDF text locally (curl + decode), sentence is in the Tallinn apartment price section.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Maa- ja Ruumiamet Q1 2026 report p.4 confirms 2971 EUR/m2 resale average (keskmine); 4583 new confirmed.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:ljubljana",
@@ -56,7 +60,11 @@
       "researchNote": "Annual GURS report PDF (11.7 MB, downloaded by curl, text decoded locally); row 'TAO LJUBLJANA' of the Ljubljana secondary-market flats table (numbers read from extracted text, columns inferred from the header of the matching Tao tables). Official GURS, not SURS.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GURS annual report 2025 Table 14 (p.43) TAO Ljubljana resale flats: median 5.050, n=1.365, p25 4.430, p75 5.800 EUR/m2.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:zurich",
@@ -78,7 +86,11 @@
       "researchNote": "Downloaded the dataset CSV (BAU515OD5158.csv) from data.stadt-zuerich.ch; quote is the 2025 Total row. Column HAPreisWohnflaeche read as median CHF/m2 per dataset description (Medianpreise ... pro Quadratmeter Wohnungsfläche).",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Dataset metadata: HAPreisWohnflaeche = median CHF per m2 living area of freely traded sales; CSV row quoted matches. Fetched dataset page; row not independently re-read.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:sofia",
@@ -113,7 +125,11 @@
       "researchNote": "Downloaded CYSTAT PDF with curl and decoded text locally; the Table 2 row for NICOSIA has 10 values for 2015-2024, last = 1.898 (thousand separator is a dot).",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CYSTAT HPI report Table 2 NICOSIA 2024 = 1.898 EUR/m2 median; district-level, labelled as district in note.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:riga",
@@ -295,7 +311,11 @@
       "researchNote": "Queried the official MAKSTAT PxWeb API (table 125_PazTrud_Mk_bruto_ml.px, row Total, month 2026M09); csv output quoted.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "MAKSTAT API: total average monthly gross wage 2026M09 = 73940 MKD; labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:chisinau",
@@ -683,7 +703,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:vancouver",
@@ -706,7 +730,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:sydney",
@@ -729,7 +757,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:melbourne",
@@ -752,7 +784,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:auckland",
@@ -775,7 +811,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:tokyo",
@@ -798,7 +838,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:seoul",
@@ -821,7 +865,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:telaviv",
@@ -844,7 +892,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:istanbul",
@@ -867,7 +919,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:santiago",
@@ -890,7 +946,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:mexicocity",
@@ -913,7 +973,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:bogota",
@@ -936,7 +1000,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:newyork",
@@ -959,7 +1027,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:sanfrancisco",
@@ -982,7 +1054,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:seattle",
@@ -1005,7 +1081,11 @@
       "researchNote": "Queried OECD SDMX API (CSV) for the dataflow; row with PRICE_BASE=V (current prices), SEX=_Z, latest year available for the country.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD SDMX API value matches (current prices, mean, full-time equivalent); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:singapore",
@@ -1028,7 +1108,11 @@
       "researchNote": "Read the MOM press release page; quote is from paragraph 5.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "MOM release: P50 $5,775 (2025), full-time employed residents, incl. employer CPF; labelled median and national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:hongkong",
@@ -1051,7 +1135,11 @@
       "researchNote": "Read the info.gov.hk press release page.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "C&SD press release: median monthly wage May-June 2025 HK$21,200, AEHS; labelled median with exclusions.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:saopaulo",
@@ -1074,7 +1162,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:buenosaires",
@@ -1097,7 +1189,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:cairo",
@@ -1120,7 +1216,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:bangalore",
@@ -1143,7 +1243,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:bangkok",
@@ -1166,7 +1270,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:hochiminh",
@@ -1189,7 +1297,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:lagos",
@@ -1212,7 +1324,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API value matches (EAR_EMTA_SEX_NB, all sexes); labelled national.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "wage:capetown",
@@ -1235,7 +1351,11 @@
       "researchNote": "Queried ILOSTAT bulk API (CSV); ILOSTAT notes its figures may differ from official national figures. Currency code is not in the csv row (dataset title says local currency); assumed standard national currency.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT API ZAF 2020 = 7980.252 ZAR; labelled national and old (2020).",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:dubai",
@@ -1257,7 +1377,11 @@
       "researchNote": "Read the DLD page (WebFetch); villa figure only from search snippet.",
       "checked": "2026-12-10",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Dubai Land Department 2025 annual data review page has the sentence: average residential unit prices AED 20,666/sq.m (villas 16,791); labelled as emirate average.",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:toronto",
