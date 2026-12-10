@@ -9,7 +9,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: SCB API table FastprisBRFRegionAr (sold tenant-owned flats by region, incl. Greater Stockholm) gives only average/median price in SEK thousands per flat, not per m2; per-m2 would need assumed size, not allowed.",
+      "researchNote": "R2: SCB API table FastprisBRFRegionAr (sold tenant-owned flats by region, incl. Greater Stockholm) gives only average/median price in SEK thousands per flat, not per m2; per-m2 would need assumed size, not allowed. | R3-A retry: SCB gives price per flat only; per-kvm is Maklarstatistik (not official).",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -100,7 +100,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: NSI Q1 2026 housing price release (html) gives only q/q % changes (Sofia +5.8%); PDF is image-only; NSI market-prices-dwellings BGN/sq.m series ends 2014.",
+      "researchNote": "R2: NSI Q1 2026 housing price release (html) gives only q/q % changes (Sofia +5.8%); PDF is image-only; NSI market-prices-dwellings BGN/sq.m series ends 2014. | R3-A retry: NSI Q1 2026 release PDF still gives only % changes.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -139,7 +139,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: VZD (data.gov.lv open data) publishes median EUR/m2 only by segment (centre / microdistricts, pre-2000 series vs post-2000 new projects), no single whole-Riga figure; a combined number would need weighting. CSB gives only total contract sums.",
+      "researchNote": "R2: VZD (data.gov.lv open data) publishes median EUR/m2 only by segment (centre / microdistricts, pre-2000 series vs post-2000 new projects), no single whole-Riga figure; a combined number would need weighting. CSB gives only total contract sums. | R3-A retry: no new official source found.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -152,7 +152,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Statistics Lithuania (osp.stat.gov.lt) and Registru centras pages blocked (403) or no EUR/m2; Bank of Lithuania gives index only; EUR/m2 figures found only from Ober-Haus/GPG (not official).",
+      "researchNote": "R2: Statistics Lithuania (osp.stat.gov.lt) and Registru centras pages blocked (403) or no EUR/m2; Bank of Lithuania gives index only; EUR/m2 figures found only from Ober-Haus/GPG (not official). | R3-A retry: only private trackers (Ober-Haus etc.) in search; Statistics Lithuania/Registru centras not reachable.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -165,7 +165,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: NSO Malta pages blocked (Cloudflare 403); NSO locality publication gives relative index (national=100), CBM gives advertised-price index; no EUR/m2 for Valletta seen.",
+      "researchNote": "R2: NSO Malta pages blocked (Cloudflare 403); NSO locality publication gives relative index (national=100), CBM gives advertised-price index; no EUR/m2 for Valletta seen. | R3-A retry: NSO Malta blocked; nothing new.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -178,7 +178,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Statistics Iceland PxWeb has no housing price table; HMS monthly reports blocked by 429 rate limit; only snippet saw 'median ~920 thousand ISK/m2' (not quotable, area unclear).",
+      "researchNote": "R2: Statistics Iceland PxWeb has no housing price table; HMS monthly reports blocked by 429 rate limit; only snippet saw 'median ~920 thousand ISK/m2' (not quotable, area unclear). | R3-A retry: nothing new on HMS/Statistics Iceland.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -191,7 +191,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Searched whole Statistics Denmark (statbank API) table list in English and Danish: only rent indices (HUS1, LABY32) exist, no DKK per m2 rent table.",
+      "researchNote": "R2: Searched whole Statistics Denmark (statbank API) table list in English and Danish: only rent indices (HUS1, LABY32) exist, no DKK per m2 rent table. | R3-A retry: DST gives rent indices (2021=100) and no kr/m2 city table found.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -427,15 +427,25 @@
     },
     {
       "id": "wage:kyiv",
-      "claim": "Average wage in Ukraine/Kyiv",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "sourceUpdated": null,
-      "research": "not-found",
-      "researchNote": "R2: Oct 2026 national 33,502 UAH seen only in search snippets quoting Derzhstat via news sites; stat.gov.ua pages/regional PDFs fetched gave no readable figure for Kyiv or Ukraine.",
+      "claim": "Average nominal monthly wage of staff employees in Kyiv city, April 2026: UAH 48,003.",
+      "value": {
+        "amount": 48003,
+        "period": "month",
+        "currency": "UAH",
+        "year": 2026,
+        "basis": "average nominal wage of staff employees of enterprises, institutions and organisations in the city of Kyiv, April 2026 (Kyiv city statistics office); gross"
+      },
+      "source": {
+        "url": "https://kyiv.ukrstat.gov.ua/news.php3?id=1852&lang=1",
+        "publisher": "Main Statistics Office in Kyiv city (State Statistics Service of Ukraine)",
+        "title": "News item 1852"
+      },
+      "quote": "Середня номінальна заробітна плата штатного працівника підприємств, установ та організацій в Україні у квітні 2026 року становила 30515 грн, у м. Києві – 48003 грн.",
       "checked": "2026-12-10",
+      "sourceUpdated": "2026",
       "status": "unverified",
+      "research": "found",
+      "researchNote": "Quote only from a search-result snippet of kyiv.ukrstat.gov.ua/news.php3?id=1852 (page timed out on fetch); checker should re-open.",
       "review": null
     },
     {
@@ -1521,7 +1531,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: Statistics Bureau Housing and Land Survey 2023 has rent per m2 (e-Stat table 122-2-2) but values load dynamically and need an e-Stat API key; not read.",
+      "researchNote": "R2-B: Statistics Bureau Housing and Land Survey 2023 has rent per m2 (e-Stat table 122-2-2) but values load dynamically and need an e-Stat API key; not read. | R3-A retry: Stats Bureau/Tokyo Metropolitan give rent per tatami mat (jo), conversion not allowed; no per-m2 row verified.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1534,7 +1544,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: Statistics Bureau Housing and Land Survey 2023 has rent per m2 (e-Stat table 122-2-2) but values load dynamically and need an e-Stat API key; not read.",
+      "researchNote": "R2-B: Statistics Bureau Housing and Land Survey 2023 has rent per m2 (e-Stat table 122-2-2) but values load dynamically and need an e-Stat API key; not read. | R3-A retry: Stats Bureau/Tokyo Metropolitan give rent per tatami mat (jo), conversion not allowed; no per-m2 row verified.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1547,7 +1557,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: KOREA REAL ESTATE BOARD R-ONE gives apartment price per m2 but Seoul series needs an interactive query; only national figure seen.",
+      "researchNote": "R2-B: KOREA REAL ESTATE BOARD R-ONE gives apartment price per m2 but Seoul series needs an interactive query; only national figure seen. | R3-A retry: R-ONE per-m2 city series not reachable via search/fetch.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1560,7 +1570,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: KOREA REAL ESTATE BOARD R-ONE gives apartment price per m2 but Seoul series needs an interactive query; only national figure seen.",
+      "researchNote": "R2-B: KOREA REAL ESTATE BOARD R-ONE gives apartment price per m2 but Seoul series needs an interactive query; only national figure seen. | R3-A retry: R-ONE per-m2 city series not reachable via search/fetch.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1573,7 +1583,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: URA/HDB give price per flat or per sq ft indices, no official per-m2 figure found in time.",
+      "researchNote": "R2-B: URA/HDB give price per flat or per sq ft indices, no official per-m2 figure found in time. | R3-A retry: URA/HDB give per-sq-ft by region or per-flat; no city-wide official figure.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1586,7 +1596,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: URA/HDB give price per flat or per sq ft indices, no official per-m2 figure found in time.",
+      "researchNote": "R2-B: URA/HDB give price per flat or per sq ft indices, no official per-m2 figure found in time. | R3-A retry: URA/HDB give per-sq-ft by region or per-flat; no city-wide official figure.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1599,7 +1609,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text.",
+      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1612,7 +1622,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text.",
+      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -2970,6 +2980,486 @@
       "status": "unverified",
       "research": "not-found",
       "researchNote": "Gutachterausschuss Frankfurt report not located within budget; not-found.",
+      "review": null
+    },
+    {
+      "id": "price:lyon",
+      "claim": "Median price of flats sold in Lyon (DVF, last 10 semesters): EUR 4768/m2.",
+      "value": {
+        "perM2": 4768,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Lyon over the 10 most recent semesters of DVF data (files 2021-2025; 36041 sales); mean 4962. Single-property sales only.",
+        "city": {
+          "name": "Lyon",
+          "country": "France",
+          "lat": 45.764,
+          "lon": 4.8357
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 69123, libelle_geo Lyon, echelle_geo commune: nb_ventes_whole_appartement 36041, moy_prix_m2_whole_appartement 4962, med_prix_m2_whole_appartement 4768",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
+      "review": null
+    },
+    {
+      "id": "price:marseille",
+      "claim": "Median price of flats sold in Marseille (DVF, last 10 semesters): EUR 3095/m2.",
+      "value": {
+        "perM2": 3095,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Marseille over the 10 most recent semesters of DVF data (files 2021-2025; 56638 sales); mean 3307. Single-property sales only.",
+        "city": {
+          "name": "Marseille",
+          "country": "France",
+          "lat": 43.2965,
+          "lon": 5.3698
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 13055, libelle_geo Marseille, echelle_geo commune: nb_ventes_whole_appartement 56638, moy_prix_m2_whole_appartement 3307, med_prix_m2_whole_appartement 3095",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
+      "review": null
+    },
+    {
+      "id": "price:toulouse",
+      "claim": "Median price of flats sold in Toulouse (DVF, last 10 semesters): EUR 3295/m2.",
+      "value": {
+        "perM2": 3295,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Toulouse over the 10 most recent semesters of DVF data (files 2021-2025; 35348 sales); mean 3485. Single-property sales only.",
+        "city": {
+          "name": "Toulouse",
+          "country": "France",
+          "lat": 43.6047,
+          "lon": 1.4442
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 31555, libelle_geo Toulouse, echelle_geo commune: nb_ventes_whole_appartement 35348, moy_prix_m2_whole_appartement 3485, med_prix_m2_whole_appartement 3295",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
+      "review": null
+    },
+    {
+      "id": "price:bordeaux",
+      "claim": "Median price of flats sold in Bordeaux (DVF, last 10 semesters): EUR 4375/m2.",
+      "value": {
+        "perM2": 4375,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Bordeaux over the 10 most recent semesters of DVF data (files 2021-2025; 17652 sales); mean 4541. Single-property sales only.",
+        "city": {
+          "name": "Bordeaux",
+          "country": "France",
+          "lat": 44.8378,
+          "lon": -0.5792
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 33063, libelle_geo Bordeaux, echelle_geo commune: nb_ventes_whole_appartement 17652, moy_prix_m2_whole_appartement 4541, med_prix_m2_whole_appartement 4375",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
+      "review": null
+    },
+    {
+      "id": "rent:toulouse",
+      "claim": "Predicted advertised rent for flats in Toulouse (2025 Carte des loyers): EUR 13.98/m2 a month, charges included.",
+      "value": {
+        "perM2": 13.98,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Toulouse",
+          "country": "France",
+          "lat": 43.6047,
+          "lon": 1.4442
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 31555 Toulouse loypredm2 13,9839274240567 (lwr 11,17 upr 17,51)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV and read commune row. Ministry says values are model predictions from leboncoin/SeLoger listings, charges included.",
+      "review": null
+    },
+    {
+      "id": "rent:bordeaux",
+      "claim": "Predicted advertised rent for flats in Bordeaux (2025 Carte des loyers): EUR 15.99/m2 a month, charges included.",
+      "value": {
+        "perM2": 15.99,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Bordeaux",
+          "country": "France",
+          "lat": 44.8378,
+          "lon": -0.5792
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 33063 Bordeaux loypredm2 15,9931995588236 (lwr 12,27 upr 20,84)",
+      "checked": "2026-12-10",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV and read commune row. Ministry says values are model predictions from leboncoin/SeLoger listings, charges included.",
+      "review": null
+    },
+    {
+      "id": "rent:lyon",
+      "claim": "rent lyon per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed.",
+      "review": null
+    },
+    {
+      "id": "rent:marseille",
+      "claim": "rent marseille per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed.",
+      "review": null
+    },
+    {
+      "id": "price:barcelona",
+      "claim": "price barcelona per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "review": null
+    },
+    {
+      "id": "rent:barcelona",
+      "claim": "rent barcelona per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "review": null
+    },
+    {
+      "id": "price:valencia",
+      "claim": "price valencia per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "review": null
+    },
+    {
+      "id": "rent:valencia",
+      "claim": "rent valencia per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "review": null
+    },
+    {
+      "id": "price:seville",
+      "claim": "price seville per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "review": null
+    },
+    {
+      "id": "rent:seville",
+      "claim": "rent seville per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "review": null
+    },
+    {
+      "id": "price:malaga",
+      "claim": "price malaga per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "review": null
+    },
+    {
+      "id": "rent:malaga",
+      "claim": "rent malaga per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "review": null
+    },
+    {
+      "id": "price:rotterdam",
+      "claim": "price rotterdam per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "review": null
+    },
+    {
+      "id": "rent:rotterdam",
+      "claim": "rent rotterdam per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "review": null
+    },
+    {
+      "id": "price:utrecht",
+      "claim": "price utrecht per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "review": null
+    },
+    {
+      "id": "rent:utrecht",
+      "claim": "rent utrecht per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "review": null
+    },
+    {
+      "id": "price:thehague",
+      "claim": "price thehague per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "review": null
+    },
+    {
+      "id": "rent:thehague",
+      "claim": "rent thehague per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "review": null
+    },
+    {
+      "id": "price:graz",
+      "claim": "price graz per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria Immobilien-Durchschnittspreise 2025 PDF gives flat EUR/m2 by state only (Salzburg state 4,968); no city figure.",
+      "review": null
+    },
+    {
+      "id": "rent:graz",
+      "claim": "rent graz per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria publishes rents per m2 by state, not by city; not-found.",
+      "review": null
+    },
+    {
+      "id": "price:salzburg",
+      "claim": "price salzburg per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria Immobilien-Durchschnittspreise 2025 PDF gives flat EUR/m2 by state only (Salzburg state 4,968); no city figure.",
+      "review": null
+    },
+    {
+      "id": "rent:salzburg",
+      "claim": "rent salzburg per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria publishes rents per m2 by state, not by city; not-found.",
+      "review": null
+    },
+    {
+      "id": "price:linz",
+      "claim": "price linz per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria Immobilien-Durchschnittspreise 2025 PDF gives flat EUR/m2 by state only (Salzburg state 4,968); no city figure.",
+      "review": null
+    },
+    {
+      "id": "rent:linz",
+      "claim": "rent linz per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: Statistik Austria publishes rents per m2 by state, not by city; not-found.",
+      "review": null
+    },
+    {
+      "id": "price:cluj",
+      "claim": "price cluj per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: only portal/analyst asking-price data found; no INS/ANCPI per-m2 series located.",
+      "review": null
+    },
+    {
+      "id": "rent:cluj",
+      "claim": "rent cluj per m2",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-10",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R3: no official city rent per m2 located.",
       "review": null
     }
   ]
