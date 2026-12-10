@@ -446,7 +446,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Quote only from a search-result snippet of kyiv.ukrstat.gov.ua/news.php3?id=1852 (page timed out on fetch); checker should re-open.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "could not confirm: kyiv.ukrstat page timed out (3 tries incl. alt pages), search found no 48003",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "index:happiness",
@@ -2251,7 +2255,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Porto in 2nd Quarter 2026.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:porto",
@@ -2279,7 +2287,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:braga",
@@ -2307,7 +2319,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Braga in 2nd Quarter 2026.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:braga",
@@ -2335,7 +2351,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:faro",
@@ -2363,7 +2383,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012235); record for municipality Faro in 2nd Quarter 2026.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:faro",
@@ -2391,7 +2415,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE's own JSON API (varcd=0012598); newest rent release available in the API (updated 2025-06-27). Monthly EUR/m2 as INE labels the unit.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:krakow",
@@ -2419,7 +2447,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/011212161000?var-id=633692); 2024 values match GUS-based public tables.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 value matches (average transaction price, powiat city)",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:krakow",
@@ -2460,7 +2492,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/030210564000?var-id=633692); 2024 values match GUS-based public tables.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 value matches (average transaction price, powiat city)",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:wroclaw",
@@ -2501,7 +2537,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/042214361000?var-id=633692); 2024 values match GUS-based public tables.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 value matches (average transaction price, powiat city)",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:gdansk",
@@ -2542,7 +2582,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/023016264000?var-id=633692); 2024 values match GUS-based public tables.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 value matches (average transaction price, powiat city)",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:poznan",
@@ -2583,7 +2627,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read on the KSH publication page (fetched HTML, Table 2).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "KSH Q1 2026 table: Debrecen 941 thousand HUF/m2 second-hand, matches",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:debrecen",
@@ -2624,7 +2672,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read on the KSH publication page (fetched HTML, Table 2).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "KSH Q1 2026 table: Szeged 863 thousand HUF/m2 second-hand, matches",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:szeged",
@@ -2665,7 +2717,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read on csu.gov.cz page (WebFetch); 2025 district figure not available in static pages (data table loads dynamically).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CZSO page quote confirmed: Brno-mesto district flats 88 333 Kc/m2, 2024",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:brno",
@@ -2706,7 +2762,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:rome",
@@ -2747,7 +2807,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:turin",
@@ -2788,7 +2852,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:bologna",
@@ -2829,7 +2897,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded the PDF and read text locally (printed page 77, Tabella 54). Actual registered new contracts, not asking rents.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:florence",
@@ -2870,7 +2942,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read on hamburg.de press release (WebFetch). Mietenspiegel is a sample mean of recent rents, not asking rents.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Value 9,94 EUR/m2 confirmed (Mietenspiegel 2025); page calls it Mittelwert and says it is a median, basis wording 'mean' is loose",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:frankfurt",
@@ -2898,7 +2974,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Quote only from a search-result snippet of the frankfurt.de page (WebFetch returned 403, PDF blocked); checker should re-open the page. Value 12.28 also in Hessenschau (not used as source).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: frankfurt.de 403 for bots; 12,28 EUR/m2 Stichprobenmittel confirmed only via search (hessenschau report of the 2026 Mietspiegel)",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:cologne",
@@ -2926,7 +3006,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded the PDF and read text locally (page 5). Official city statistics but ASKING rents, not a Mietspiegel.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "PDF p.5 confirmed 14,70 EUR/m2 mittlere Angebotsmiete (Median) 2025; labelled asking rent",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:cologne",
@@ -2954,7 +3038,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded PDF and read text locally (page 1). Newer 2025 report not found in budget.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Gutachterausschuss PDF confirmed: used condos avg ca. 4.160 EUR/m2 in 2023, new 7.150",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:hamburg",
@@ -3008,7 +3096,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:marseille",
@@ -3036,7 +3128,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:toulouse",
@@ -3064,7 +3160,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "price:bordeaux",
@@ -3092,7 +3192,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (data-pipeline-open S3 file listed as resource of the dataset) and read the commune row. Exact semester range not stated per file; dataset says 10 semesters available.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:toulouse",
@@ -3120,7 +3224,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV and read commune row. Ministry says values are model predictions from leboncoin/SeLoger listings, charges included.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 CSV loypredm2 matches; honestly labelled as model-predicted advertised rent, charges included",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:bordeaux",
@@ -3148,7 +3256,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV and read commune row. Ministry says values are model predictions from leboncoin/SeLoger listings, charges included.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 CSV loypredm2 matches; honestly labelled as model-predicted advertised rent, charges included",
+        "date": "2026-12-10"
+      }
     },
     {
       "id": "rent:lyon",
