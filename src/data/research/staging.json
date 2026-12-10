@@ -204,6 +204,111 @@
       "review": null
     },
     {
+      "id": "wage:tirana",
+      "claim": "Average monthly gross wage per employee in Albania was ALL 86,984 in Q4 2025.",
+      "value": {
+        "amount": 86984,
+        "period": "month",
+        "currency": "ALL",
+        "year": 2025,
+        "basis": "national average gross monthly wage per employee, Q4 2025 (includes bonuses; Q2 83,906, Q3 83,330)"
+      },
+      "source": {
+        "url": "https://www.instat.gov.al/en/themes/labour-market-and-education/wages/publications/2025/wage-statistics-q4-2025/",
+        "publisher": "INSTAT Albania",
+        "title": "Wage Statistics, Q4 - 2025"
+      },
+      "quote": "In the fourth quarter of 2025, the average monthly gross wage per employee in Albania was 86,984 ALL.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Read directly on INSTAT page; no publication date shown.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:skopje",
+      "claim": "North Macedonia average gross wage",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Only news (MIA, tradingeconomics) repeating MAKSTAT monthly gross ~68-69k MKD found; stat.gov.mk release not reached.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:chisinau",
+      "claim": "Average gross monthly wage of an employee in Moldova was MDL 15,594.5 in 2025.",
+      "value": {
+        "amount": 15594.5,
+        "period": "month",
+        "currency": "MDL",
+        "year": 2025,
+        "basis": "national average gross monthly wage per employee, annual 2025, units with 1+ employees"
+      },
+      "source": {
+        "url": "https://statistica.gov.md/ro/castigurile-salariale-costul-fortei-de-munca-si-numarul-salariatilor-in-anul-202-9436_62601.html",
+        "publisher": "National Bureau of Statistics of Moldova",
+        "title": "Câștigurile salariale, costul forței de muncă și numărul salariaților în anul 2025"
+      },
+      "quote": "câștigul salarial mediu lunar brut al unui salariat a fost de 15594,5 lei",
+      "sourceUpdated": "24.08.2026",
+      "research": "found",
+      "researchNote": "Read on BNS page.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:pristina",
+      "claim": "Average gross wage in Kosovo was EUR 713 a month in 2025.",
+      "value": {
+        "amount": 713,
+        "period": "month",
+        "currency": "EUR",
+        "year": 2025,
+        "basis": "national average gross monthly wage, 2025 (2024: 639)"
+      },
+      "source": {
+        "url": "https://askapi.rks-gov.net/Custom/6710f2b6-7a5e-48cd-bded-80d9df03c8b7.pdf",
+        "publisher": "Kosovo Agency of Statistics (ASK)",
+        "title": "Niveli i pagave në Kosovë, 2025 (press release 29.05.2026)"
+      },
+      "quote": "Në vitin 2025, paga mesatare bruto në Kosovë ishte 713 euro, krahasuar me 639 euro në vitin 2024",
+      "sourceUpdated": "29 May 2026",
+      "research": "found",
+      "researchNote": "Text extracted from the official PDF.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:podgorica",
+      "sourceUpdated": "30 January 2026",
+      "researchNote": "Quote verified in extracted text of MONSTAT release 8/2026 (30 Jan 2026).",
+      "claim": "Average gross earnings in Montenegro in 2025 were EUR 1,206 a month.",
+      "value": {
+        "amount": 1206,
+        "period": "month",
+        "currency": "EUR",
+        "year": 2025,
+        "basis": "national average gross earnings, 2025 annual average per MONSTAT December 2025 release"
+      },
+      "source": {
+        "url": "https://monstat.org/uploads/files/zarade/2025/12/RAD_EN_Decembar_2025.pdf",
+        "publisher": "MONSTAT (Statistical Office of Montenegro)",
+        "title": "Average earnings (wages), December 2025"
+      },
+      "quote": "At the level of 2025 average gross earnings were 1 206 Euro while the average net earnings were 1 012 Euro.",
+      "research": "found",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
       "id": "wage:sarajevo",
       "claim": "Average monthly gross wage per employee in Bosnia and Herzegovina was 2,388 KM in H1 2025.",
       "value": {
@@ -211,17 +316,30 @@
         "period": "month",
         "currency": "BAM",
         "year": 2025,
-        "basis": "national average, January-June 2025, employees in legal entities"
+        "basis": "national average, January-June 2025, persons in employment in legal entities (not full-year)"
       },
       "source": {
         "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2025/LAB_05_2025_H1_1_HR.pdf",
         "publisher": "Agency for Statistics of Bosnia and Herzegovina",
-        "title": "Average monthly gross wages, first half 2025 (release 18.08.2025)"
+        "title": "Average monthly gross wages of persons in employment, 2025, I half-year (18.08.2025)"
       },
       "quote": "u BiH iznosila je 2 388 KM",
       "sourceUpdated": "18 August 2025",
       "research": "found",
-      "researchNote": "Figure from search-result text of official PDF; PDF compressed and not readable by fetch tool, checker should open it. Not a full-year figure.",
+      "researchNote": "Quote verified in extracted PDF text. Table row for July-Dec 2025 (2,485 KM) exists in a later release.",
+      "checked": "2026-12-10",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "wage:kyiv",
+      "claim": "Ukraine average wage",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "Ukrstat wage releases are PDFs/legacy-encoded pages whose figures could not be read; only news (Minfin) gave 30,926 UAH for Dec 2025.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
