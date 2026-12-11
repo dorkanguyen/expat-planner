@@ -427,30 +427,26 @@
     },
     {
       "id": "wage:kyiv",
-      "claim": "Average nominal monthly wage of staff employees in Kyiv city, April 2026: UAH 48,003.",
+      "claim": "Average nominal monthly wage of staff employees in Kyiv city: UAH 48,449 (December 2025).",
       "value": {
-        "amount": 48003,
+        "amount": 48449,
         "period": "month",
         "currency": "UAH",
-        "year": 2026,
-        "basis": "average nominal wage of staff employees of enterprises, institutions and organisations in the city of Kyiv, April 2026 (Kyiv city statistics office); gross"
+        "year": 2025,
+        "basis": "average nominal wage of staff employees of enterprises with 10+ employees, city of Kyiv (maximum among regions), December 2025 single month, gross; Ukraine average for the same month 30,926"
       },
       "source": {
-        "url": "https://kyiv.ukrstat.gov.ua/news.php3?id=1852&lang=1",
-        "publisher": "Main Statistics Office in Kyiv city (State Statistics Service of Ukraine)",
-        "title": "News item 1852"
+        "url": "https://www.zp.ukrstat.gov.ua/images/stories/inf_zarp_2025-12_03022026.pdf",
+        "publisher": "State Statistics Service of Ukraine, Zaporizhzhia regional office",
+        "title": "Wages and wage arrears in Zaporizhzhia oblast, December 2025 (regional comparison)"
       },
-      "quote": "Середня номінальна заробітна плата штатного працівника підприємств, установ та організацій в Україні у квітні 2026 року становила 30515 грн, у м. Києві – 48003 грн.",
-      "checked": "2026-12-10",
-      "sourceUpdated": "2026",
+      "quote": "Заробітна плата штатних працівників по окремих регіонах, грн 48449 28620 22110 м. Київ (максимальний розмір) Запорізька область Кіровоградська область (мінімальний розмір) Україна 30926",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-02-03",
       "status": "unverified",
       "research": "found",
-      "researchNote": "Quote only from a search-result snippet of kyiv.ukrstat.gov.ua/news.php3?id=1852 (page timed out on fetch); checker should re-open.",
-      "review": {
-        "verdict": "fail",
-        "note": "could not confirm: kyiv.ukrstat page timed out (3 tries incl. alt pages), search found no 48003",
-        "date": "2026-12-10"
-      }
+      "researchNote": "Quote only from a search-result snippet of kyiv.ukrstat.gov.ua/news.php3?id=1852 (page timed out on fetch); checker should re-open. | R5: Read PDF via text extraction (zp.ukrstat.gov.ua). DOUBTFUL: chart labels and numbers are extracted in a separate order; mapping 48449=Kyiv city is inferred from the order (28620 equals the Zaporizhzhia average on the same page). Replaces the earlier April-2026 snippet-only entry that failed review; ukrstat.gov.ua and kyiv.ukrstat pages did not respond.",
+      "review": null
     },
     {
       "id": "index:happiness",
@@ -1613,7 +1609,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure.",
+      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure. | R5: R&VD Property Market Statistics (data.gov.hk) are published by flat class A-E and indices; no all-classes per-m2 figure, combining classes not allowed.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -1626,7 +1622,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure.",
+      "researchNote": "R2-B: RVD publishes average rents/prices per m2 only by unit class and region (Class A-E, HK/Kowloon/NT), no single city figure; table numbers unreadable in PDF text. | R3-A retry: RVD publishes rents/prices per m2 only by unit class and region; no single city figure. | R5: R&VD Property Market Statistics (data.gov.hk) are published by flat class A-E and indices; no all-classes per-m2 figure, combining classes not allowed.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -2172,34 +2168,54 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget.",
+      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget. | R5: Dubai Statistics Center / UAE FCSC: only 2017 wage-band tables and no official average wage figure found; recruitment-firm averages not accepted.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
     },
     {
       "id": "wage:kualalumpur",
-      "claim": "kualalumpur average wage",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "sourceUpdated": null,
-      "research": "not-found",
-      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget.",
-      "checked": "2026-12-10",
+      "claim": "Mean monthly salaries and wages of Malaysian citizens in Kuala Lumpur: RM 4,955 (2025).",
+      "value": {
+        "amount": 4955,
+        "period": "month",
+        "currency": "MYR",
+        "year": 2025,
+        "basis": "mean monthly salaries & wages of Malaysian citizen paid employees, Wilayah Persekutuan Kuala Lumpur, 2025 (DOSM Salaries & Wages Survey Report); national mean for citizens RM 3,803, median RM 2,940; gross"
+      },
+      "source": {
+        "url": "https://www.dosm.gov.my/portal-main/release-content/salaries-and-wages-survey-report-",
+        "publisher": "Department of Statistics Malaysia (DOSM)",
+        "title": "Salaries & Wages Survey Report 2025"
+      },
+      "quote": "Wilayah Persekutuan Putrajaya recorded the highest mean monthly salaries & wages at RM5,417, while Wilayah Persekutuan Kuala Lumpur at RM4,955 and Selangor, RM4,258.",
+      "sourceUpdated": "2026-09-21",
+      "research": "found",
+      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget. | R5: Read DOSM release page (curl, text). Applies to Malaysian citizens only (86% of employees); release date from search listing (Sep 2026).",
+      "checked": "2026-12-11",
       "status": "unverified",
       "review": null
     },
     {
       "id": "wage:shanghai",
-      "claim": "shanghai average wage",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "sourceUpdated": null,
-      "research": "not-found",
-      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget.",
-      "checked": "2026-12-10",
+      "claim": "Average annual wage of employees in urban non-private units in China: CNY 129,441 (2025, national).",
+      "value": {
+        "amount": 129441,
+        "period": "year",
+        "currency": "CNY",
+        "year": 2025,
+        "basis": "national figure (not Shanghai-specific): average annual wage of employees in urban non-private units nationwide, 2025; the Shanghai-specific value is in the statistical tables but not in the bulletin text read; private units average 71,590"
+      },
+      "source": {
+        "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+        "publisher": "National Bureau of Statistics of China",
+        "title": "Average Annual Wages of Employees in Urban Units in 2025"
+      },
+      "quote": "In 2025, the average annual wages of employees in urban non-private units and private units nationwide were 129,441 yuan and 71,590 yuan, respectively.",
+      "sourceUpdated": "2026-05-16",
+      "research": "found",
+      "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget. | R5: Read NBS English press release (curl). National figure only (task allows national official figures); Shanghai row of Table 1 not found in text.",
+      "checked": "2026-12-11",
       "status": "unverified",
       "review": null
     },
@@ -3343,28 +3359,58 @@
     },
     {
       "id": "rent:lyon",
-      "claim": "rent lyon per m2",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "checked": "2026-12-10",
-      "sourceUpdated": null,
+      "claim": "Lyon median rent in the private rental stock: EUR 13.70/m2 a month (OLL data 2024).",
+      "value": {
+        "perM2": 13.7,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of the private rental stock (all leases, incl. existing tenancies), commune of Lyon, Observatoire local des loyers de l'agglomeration lyonnaise, data year 2024; monthly value",
+        "city": {
+          "name": "Lyon",
+          "country": "France",
+          "lat": 45.764,
+          "lon": 4.8357
+        }
+      },
+      "source": {
+        "url": "https://www.urbalyon.org/sites/default/storage_files/productions/2025-10/Les%20loyers%20dans%20le%20parc%20priv%C3%A9%202024.pdf",
+        "publisher": "Urbalyon (Agence d'urbanisme de l'aire metropolitaine lyonnaise) - Observatoire local des loyers (OLL, state-approved network)",
+        "title": "Les loyers dans le parc prive 2024 (Observatoire local des loyers, octobre 2025)"
+      },
+      "quote": "En 2024, le loyer median atteint 13,60 EUR/m2 dans le secteur Lyon/Villeurbanne (contre 13,00 EUR/m2 en 2023), avec 13,70 EUR/m2 a Lyon et 13,20 EUR/m2 a Villeurbanne.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-10",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed.",
+      "research": "found",
+      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read OLL 2024 PDF (curl + text extraction). DOUBTFUL-ish: observatory run by a public urban-planning agency under the national OLL network, not a statistics office; data from agents' management files.",
       "review": null
     },
     {
       "id": "rent:marseille",
-      "claim": "rent marseille per m2",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "checked": "2026-12-10",
-      "sourceUpdated": null,
+      "claim": "Marseille median rent in the private rental stock: EUR 13.30/m2 a month (OLL13, published Oct 2026).",
+      "value": {
+        "perM2": 13.3,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of the private rental stock, commune of Marseille, Observatoire local des loyers (OLL13, run by ADIL 13 on behalf of the State), published 1 Oct 2026; monthly value; reference year not stated on page (latest observatory data)",
+        "city": {
+          "name": "Marseille",
+          "country": "France",
+          "lat": 43.2965,
+          "lon": 5.3698
+        }
+      },
+      "source": {
+        "url": "https://www.anil.org/adil-13/toutes-nos-actualites/details/oll/",
+        "publisher": "ADIL des Bouches-du-Rhone (Observatoire local des loyers, for the State) via ANIL",
+        "title": "Observatoire local des loyers du parc prive"
+      },
+      "quote": "A Marseille, le loyer median est de 13,3 EUR/m2, soit 690 euros mensuels. (Date de publication : 01 octobre 2026; OLL13 'anime par l'ADIL des Bouches-du-Rhone pour le compte de l'Etat')",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-01",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed.",
+      "research": "found",
+      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read ADIL13 news page via curl. DOUBTFUL: ADIL is a state-mandated association, not a statistics office; year of data not stated.",
       "review": null
     },
     {
