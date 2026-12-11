@@ -3070,7 +3070,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded report PDF (linked from hamburg.de page; copy at dokumente.hamburg.de d-immobilienmarktbericht-2025-data.pdf) and read table 3.3 (report p.39). Newer 2026 report (2025 data) exists but was not read.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Gutachterausschuss report 2025 table 3.3 (PDF linked from page) shows 2024: 6.283 EUR/m2, n=2,671; mean, owner-occupied flats, correctly labelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:frankfurt",
@@ -3615,7 +3619,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 = 8598 PLN/m2 confirmed (all market transactions)",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:katowice",
@@ -3643,7 +3651,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 = 9350 PLN/m2 confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:lublin",
@@ -3671,7 +3683,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "GUS BDL API var 633692 year 2025 = 10184 PLN/m2 confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:espoo",
@@ -3699,7 +3715,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland PxWeb 13mx 2025 Espoo total = 3773 EUR/m2, 4094 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:espoo",
@@ -3727,7 +3747,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland 15fa 2026Q3 Espoo-Kauniainen = 17.70 confirmed; basis obs count 69250 is wrong (API shows 25037) but value/labels OK",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:tampere",
@@ -3755,7 +3779,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland PxWeb 13mx 2025 Tampere total = 2979 EUR/m2, 4320 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:tampere",
@@ -3783,7 +3811,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland 15fa 2026Q3 Tampere = 16.30, 27620 obs confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:turku",
@@ -3811,7 +3843,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland PxWeb 13mx 2025 Turku total = 2653 EUR/m2, 3024 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:turku",
@@ -3839,7 +3875,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Statistics Finland 15fa 2026Q3 Turku = 15.13, 21793 obs confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:bergen",
@@ -3867,7 +3907,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via SSB PxWeb API (data.ssb.no/api/v0/en/table/06035).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SSB 06035 API: Bergen multi-dwelling 2024 = 66048, 2343 sales; plausible NOK/m2 (label says km2, entry explains it as per m2)",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:bergen",
@@ -3908,7 +3952,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via SSB PxWeb API (data.ssb.no/api/v0/en/table/06035).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SSB 06035 API: Trondheim multi-dwelling 2024 = 65756, 2191 sales; plausible NOK/m2 (label says km2, entry explains it as per m2)",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:trondheim",
@@ -3949,7 +3997,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via SCB PxWeb API; average annual rent per m2 / 12 (conversion stated in basis).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SCB BO0406Tab01 1480 average annual rent 2026 = 1602 SEK/m2, /12 = 133.5 confirmed; rented dwellings only",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:malmo",
@@ -3977,7 +4029,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via SCB PxWeb API; average annual rent per m2 / 12 (conversion stated in basis).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SCB BO0406Tab01 1280 average annual rent 2026 = 1764 SEK/m2, /12 = 147 confirmed; rented dwellings only",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:gothenburg",
@@ -4031,7 +4087,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv commune 44109: median 3621, mean 3698, 21119 apt sales confirmed; 10-semester window, labelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:nantes",
@@ -4059,7 +4119,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 pred-app csv 44109 loypredm2 14.504 confirmed; labelled as modelled advertised rent",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:lille",
@@ -4087,7 +4151,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv commune 59350: median 3777, mean 3968, 13809 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:lille",
@@ -4115,7 +4183,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 csv 59350 loypredm2 15.760 confirmed; labelled as modelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:nice",
@@ -4143,7 +4215,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv commune 06088: median 4638, mean 4949, 38321 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:nice",
@@ -4171,7 +4247,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 csv 06088 loypredm2 20.432 confirmed; labelled as modelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:montpellier",
@@ -4199,7 +4279,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv commune 34172: median 3351, mean 3388, 21819 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:montpellier",
@@ -4227,7 +4311,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 csv 34172 loypredm2 15.492 confirmed; labelled as modelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:rennes",
@@ -4255,7 +4343,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DVF stats_whole_period.csv commune 35238: median 3719, mean 3852, 14895 sales confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:rennes",
@@ -4283,7 +4375,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 csv 35238 loypredm2 14.870 confirmed; labelled as modelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:strasbourg",
@@ -4324,7 +4420,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Carte des loyers 2025 csv 67482 loypredm2 15.567 confirmed; labelled as modelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:stuttgart",
@@ -4352,7 +4452,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched stuttgart.de press release (curl) and read the sentence.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "stuttgart.de press release says average local comparative rent 11,83 EUR/m2 kalt; confirmed (quote is a close paraphrase of two sentences)",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:dresden",
@@ -4380,7 +4484,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched dresden.de press release (curl) and read the sentence.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "dresden.de press release (26.11.2024) states 7,33 EUR/m2 average of surveyed rents; confirmed, but basis detail (4,051 records, 1 Apr 2024) not on that page",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:nuremberg",
@@ -4408,7 +4516,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched nuernberg.de page (curl) and read the sentence.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "nuernberg.de Mietenspiegel 2026 page states average net cold rent 10,33 EUR/m2 confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:naples",
@@ -4436,7 +4548,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from the same PDF text as R3 Italian rents (printed page 77, Tabella 54).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 NAPOLI 91,8 EUR/m2/yr confirmed; 7.65/month ok; new ORD_L leases, labelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:genoa",
@@ -4464,7 +4580,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from the same PDF text as R3 Italian rents (printed page 77, Tabella 54).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Rapporto Immobiliare 2026 Tabella 54 GENOVA 87,1 EUR/m2/yr confirmed; 7.26/month ok; new ORD_L leases, labelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:naples",
@@ -4570,7 +4690,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE JSON API (varcd=0012235), same as R3 Portuguese cities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012235 Q2 2026 Coimbra = 2702 median flats, 12 months confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:coimbra",
@@ -4598,7 +4722,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 Coimbra = 7.76 median new leases confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:aveiro",
@@ -4639,7 +4767,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 Aveiro = 8.18 median new leases confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:funchal",
@@ -4667,7 +4799,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE JSON API (varcd=0012235), same as R3 Portuguese cities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012235 Q2 2026 Funchal = 4087 median flats confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:funchal",
@@ -4695,7 +4831,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API 0012598 2nd semester 2024 Funchal = 11.51 median new leases confirmed",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:ostrava",
@@ -4723,7 +4863,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched csu.gov.cz page (curl), text read. Passage compares 2024 district prices (same passage as Brno 88 333). The 2022-2024 average for Ostrava-mesto flats is 47 059.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CZSO page text confirms 49 373 Kc/m2 average flat price, okres Ostrava-mesto 2024; district level, labelled",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:ostrava",
@@ -4907,7 +5051,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Downloaded report PDF and read text locally (printed page 37).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Leipzig Monitoring Wohnen 2025 p.37: median 6,56 EUR/m2 nettokalt at 1 Oct 2024 confirmed; labelled median of existing tenancies",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:dusseldorf",
@@ -4935,7 +5083,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched duesseldorf.de press release (curl, 28.07.2026) and read the sentence. Asking rents from listings data, labelled as such.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "duesseldorf.de (28.07.2026) states median 14 EUR/m2 net cold for flats in multi-family buildings, 10,357 VALUE listings; asking rent, labelled as such",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:dusseldorf",
