@@ -1893,15 +1893,30 @@
     },
     {
       "id": "rent:dubai",
-      "claim": "dubai rent per m2 a month",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "sourceUpdated": null,
-      "research": "not-found",
-      "researchNote": "R2-B: no official per-m2 series located for this city (national statistics office, central bank or ministry); stopped at the page budget rather than guess.",
-      "checked": "2026-12-10",
+      "claim": "Dubai average residential freehold unit rent: AED 1,141 per m2 a year in 2025, about AED 95 a month.",
+      "value": {
+        "perM2": 95.08333333333333,
+        "currency": "AED",
+        "fxPerEur": null,
+        "basis": "Dubai Land Department citywide average residential FREEHOLD unit rent AED 1,141 per sq.m per annum (2025) divided by 12 for a monthly value; freehold areas only; fx not given",
+        "city": {
+          "name": "Dubai",
+          "country": "United Arab Emirates",
+          "lat": 25.2048,
+          "lon": 55.2708
+        }
+      },
+      "source": {
+        "url": "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
+        "publisher": "Dubai Land Department",
+        "title": "Dubai Real Estate Market Annual Data Review 2025, p.17 Fig 4.3"
+      },
+      "quote": "Residential freehold unit rents recorded stronger growth of 63.5%, rising from AED 698 to AED 1,141 per sq.m per annum ... residential freehold unit rents rose by 13.5% to AED 1,141 per sq.m per annum.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026",
       "status": "unverified",
+      "research": "found",
+      "researchNote": "R2-B: no official per-m2 series located for this city (national statistics office, central bank or ministry); stopped at the page budget rather than guess. | R7: downloaded official DLD annual review PDF, text of PDF page 17 (also p.19). Same publication as passed price:dubai. Freehold-only scope stated in basis.",
       "review": null
     },
     {
@@ -2491,7 +2506,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: NBP pages bot-blocked (403, no workaround); GUS has no market rent per m2 for cities; city offices publish none; only portal sources (Rankomat, Otodom, Bankier).",
       "review": null
     },
     {
@@ -2536,7 +2551,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: same as krakow: NBP blocked, GUS none, only portal sources.",
       "review": null
     },
     {
@@ -2581,7 +2596,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: same as krakow: NBP blocked, GUS none, only portal sources.",
       "review": null
     },
     {
@@ -2626,7 +2641,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: same as krakow: NBP blocked, GUS none, only portal sources.",
       "review": null
     },
     {
@@ -2671,7 +2686,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2).",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2). | R7: KSH-ingatlan.com lakberindex publishes only median rent per whole flat (and is portal-based); no HUF/m2 found.",
       "review": null
     },
     {
@@ -2716,7 +2731,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2).",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2). | R7: as debrecen.",
       "review": null
     },
     {
@@ -2761,7 +2776,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "CZSO publishes no city rent per m2; not-found. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official).",
+      "researchNote": "CZSO publishes no city rent per m2; not-found. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official). | R7: CZSO and MMR have no current city rent per m2 (MMR modelled rents are from 2019 by city district); Deloitte/portal indices not accepted.",
       "review": null
     },
     {
@@ -3190,7 +3205,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "Gutachterausschuss Frankfurt report not found as a static official document in 2 searches; only hessenschau/IHK secondary reports. | R5: Gutachterausschuss Frankfurt market report PDF blocked by Cloudflare challenge (respected). City press release (via search snippets) only gives per building-age class (new 7,840; old-building 5,810; 1991+ 7,000 EUR/m2 for 2025), no overall resale average; not-found.",
+      "researchNote": "Gutachterausschuss Frankfurt report not found as a static official document in 2 searches; only hessenschau/IHK secondary reports. | R5: Gutachterausschuss Frankfurt market report PDF blocked by Cloudflare challenge (respected). City press release (via search snippets) only gives per building-age class (new 7,840; old-building 5,810; 1991+ 7,000 EUR/m2 for 2025), no overall resale average; not-found. | R7: IHK Frankfurt Wohnungsmarktbericht 2025|2026 and Transaktionen 2025 PDFs (Gutachterausschuss data) read: only district Schwerpunkt ranges and transaction counts, no city-wide EUR/m2. Press figures (hessenschau) not accepted.",
       "review": null
     },
     {
@@ -3442,7 +3457,7 @@
       "sourceUpdated": "2026-10-01",
       "status": "unverified",
       "research": "found",
-      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read ADIL13 news page via curl. DOUBTFUL: ADIL is a state-mandated association, not a statistics office; year of data not stated.",
+      "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read ADIL13 news page via curl. DOUBTFUL: ADIL is a state-mandated association, not a statistics office; year of data not stated. | R7: re-read ADIL13 page (WebFetch + HTML): median 13.3 EUR/m2 and 690 EUR/month; page labels the file ADIL13_OLL_AMP_2025 but states no data year for the figure; page also says metropole median 13.7. Kept as failed.",
       "review": {
         "verdict": "fail",
         "note": "Page text \"A Marseille, le loyer median est de 13,3 EUR/m2\" confirmed, but no data year stated anywhere (only news publication date 1 Oct 2026) and publisher is the ADIL association via ANIL, not a statistics office/ministry; cannot give an honest year.",
@@ -3459,7 +3474,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; Idescat/Generalitat open data have no EUR/m2 sale price series; not-found.",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; Idescat/Generalitat open data have no EUR/m2 sale price series; not-found. | R7: Ajuntament open data series is idealista asking prices (portal origin) and by barri; MIVAU valor tasado not reachable; no accepted city figure.",
       "review": null
     },
     {
@@ -4076,15 +4091,31 @@
     },
     {
       "id": "rent:bergen",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Average annual rent per m2 for 2-room flats in Bergen: 3200 kr (2025), i.e. 267 kr/m2 a month.",
+      "value": {
+        "perM2": 266.6666666666667,
+        "currency": "NOK",
+        "basis": "average rent of 2-room flats (Statistics Norway rental survey Table 1, 2025); annual 3200 NOK/m2 divided by 12; same basis as rent:oslo",
+        "fxPerEur": 11.7172878431373,
+        "fxSource": "ECB 2025 annual average",
+        "city": {
+          "name": "Bergen",
+          "country": "Norway",
+          "lat": 60.3913,
+          "lon": 5.3221
+        }
+      },
+      "source": {
+        "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+        "publisher": "Statistics Norway (SSB)",
+        "title": "Rental market survey, Table 1: Average monthly rents and annual rents per sqm, for dwellings with two rooms (2025)"
+      },
+      "quote": "Bergen municipality 11 870 3 200 (columns: average monthly rent, average annual rent per sqm; two-room dwellings, 2025)",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2025-12-22",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms.",
+      "research": "found",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms. | R7: read Table 1 on SSB rental survey page; two-room basis stated (as accepted for rent:oslo); fx copied from rent:oslo.",
       "review": null
     },
     {
@@ -4121,15 +4152,31 @@
     },
     {
       "id": "rent:trondheim",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Average annual rent per m2 for 2-room flats in Trondheim: 3190 kr (2025), i.e. 266 kr/m2 a month.",
+      "value": {
+        "perM2": 265.8333333333333,
+        "currency": "NOK",
+        "basis": "average rent of 2-room flats (Statistics Norway rental survey Table 1, 2025); annual 3190 NOK/m2 divided by 12; same basis as rent:oslo",
+        "fxPerEur": 11.7172878431373,
+        "fxSource": "ECB 2025 annual average",
+        "city": {
+          "name": "Trondheim",
+          "country": "Norway",
+          "lat": 63.4305,
+          "lon": 10.3951
+        }
+      },
+      "source": {
+        "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+        "publisher": "Statistics Norway (SSB)",
+        "title": "Rental market survey, Table 1: Average monthly rents and annual rents per sqm, for dwellings with two rooms (2025)"
+      },
+      "quote": "Trondheim municipality 11 850 3 190 (columns: average monthly rent, average annual rent per sqm; two-room dwellings, 2025)",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2025-12-22",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms.",
+      "research": "found",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms. | R7: read Table 1 on SSB rental survey page; two-room basis stated (as accepted for rent:oslo); fx copied from rent:oslo.",
       "review": null
     },
     {
@@ -4206,7 +4253,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found.",
+      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found. | R7: SCB gives price per flat only; per-kvm is Svensk Maklarstatistik (broker body), not accepted.",
       "review": null
     },
     {
@@ -4219,7 +4266,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found.",
+      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found. | R7: as gothenburg.",
       "review": null
     },
     {
@@ -4544,15 +4591,30 @@
     },
     {
       "id": "price:strasbourg",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Strasbourg median price of used apartments: EUR 3,390/m2 in 2025 (notaries' data).",
+      "value": {
+        "perM2": 3390,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of existing (ancien) apartments, commune of Strasbourg, sales 1 Jan - 31 Dec 2025, Notaires de France base (PERVAL) via Chambre des notaires du Bas-Rhin / ADNOV; median sale price 185,000 EUR, median living area 63 m2. New apartments 5,730 EUR/m2 not used.",
+        "city": {
+          "name": "Strasbourg",
+          "country": "France",
+          "lat": 48.5734,
+          "lon": 7.7521
+        }
+      },
+      "source": {
+        "url": "https://chambre-bas-rhin.notaires.fr/storage/file_manager_files/2026/04/cid-light67-2025t4.pdf",
+        "publisher": "Notaires de France / ADNOV (Chambre des notaires du Bas-Rhin)",
+        "title": "Conjoncture immobiliere departementale 67 - Bas-Rhin, Synthese mars 2026 (period 1 Jan-31 Dec 2025)"
+      },
+      "quote": "1. Marche immobilier des appartements anciens: Strasbourg 3 390 EUR (prix/m2 median) +0,7% (evolution sur 1 an) 185 000 EUR (prix de vente median) 63 m2 (surface habitable mediane); periode d'etude du 1er janvier au 31 decembre 2025",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-03",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "DVF stats_whole_period.csv has an empty row for Strasbourg: Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle) is not covered by DVF.",
+      "research": "found",
+      "researchNote": "DVF stats_whole_period.csv has an empty row for Strasbourg: Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle) is not covered by DVF. | R7: downloaded PDF from chambre-bas-rhin.notaires.fr and read page 2 table 1 with pypdf. Alsace-Moselle is not in DVF, so notaries (official in France, Notaires de France) used as allowed by round 7. DOUBTFUL only in that notaries are a professional body, not a statistics office.",
       "review": null
     },
     {
@@ -4813,12 +4875,12 @@
     },
     {
       "id": "price:padua",
-      "claim": "Padua average residential quotation (OMI, municipality only): about EUR 1598/m2 in 2025.",
+      "claim": "Padua average residential quotation (OMI, municipality): about EUR 1659/m2 in 2025.",
       "value": {
-        "perM2": 1598,
+        "perM2": 1659,
         "currency": "EUR",
         "year": 2025,
-        "note": "Average OMI 'quotazione media' for residential dwellings, Padova capoluogo only (solo capoluogo), 2025, stock-weighted; an OMI valuation quotation, not a recorded transaction price.",
+        "note": "OMI average residential quotation (valuation, not a recorded transaction price) for the comune of Padua, 2025, city total row of the zone table (weighted by zone), same basis as the other Italian cities.",
         "city": {
           "name": "Padua",
           "country": "Italy",
@@ -4827,30 +4889,26 @@
         }
       },
       "source": {
-        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf/b9d7b4cb-c99d-7191-ca20-902b5540bbc9?t=1780658612084",
-        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
-        "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)"
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
+        "publisher": "Agenzia delle Entrate, OMI",
+        "title": "Statistiche regionali 2026 - Veneto, Tabella 26: NTN, IMI e quotazione media (PDF p.30)"
       },
-      "quote": "Statistiche regionali VENETO. Tabella 8 'Quotazione media e variazione annua per capoluogo e resto provincia' (Capoluogo. EUR/m2 2025): PADOVA 1.598 ; and provincial focus table row 'PADOVA (solo capoluogo) 1.598'",
+      "quote": "PADOVA 3.461 -3,9% 2,94% 1.659 0,4%  [columns: NTN 2025, NTN var %, IMI 2025, Quotazione media EUR/m2 2025, var %]",
       "checked": "2026-12-11",
       "sourceUpdated": "2026-06",
       "status": "unverified",
       "research": "found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.29). OMI quotation (valuation) not transaction price.",
-      "review": {
-        "verdict": "fail",
-        "note": "Value is Table 8 (simple mean of zone mid-values), but entry says \"stock-weighted\"; same PDF gives stock-weighted city figure 1.659 (Padova zone table, p30). Inconsistent with Table-14 basis of other Italian cities; use weighted figure or re-do.",
-        "date": "2026-12-11"
-      }
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.29). OMI quotation (valuation) not transaction price. | R7: re-read PDF with pypdf, page 30 Tabella 26 city total row; replaces failed simple-mean Table 8 figure (1598).",
+      "review": null
     },
     {
       "id": "price:verona",
-      "claim": "Verona average residential quotation (OMI, municipality only): about EUR 2229/m2 in 2025.",
+      "claim": "Verona average residential quotation (OMI, municipality): about EUR 2158/m2 in 2025.",
       "value": {
-        "perM2": 2229,
+        "perM2": 2158,
         "currency": "EUR",
         "year": 2025,
-        "note": "Average OMI 'quotazione media' for residential dwellings, Verona capoluogo only (solo capoluogo), 2025, stock-weighted; an OMI valuation quotation, not a recorded transaction price.",
+        "note": "OMI average residential quotation (valuation, not a recorded transaction price) for the comune of Verona, 2025, city total row of the zone table (weighted by zone), same basis as the other Italian cities.",
         "city": {
           "name": "Verona",
           "country": "Italy",
@@ -4859,21 +4917,17 @@
         }
       },
       "source": {
-        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf/b9d7b4cb-c99d-7191-ca20-902b5540bbc9?t=1780658612084",
-        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
-        "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)"
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
+        "publisher": "Agenzia delle Entrate, OMI",
+        "title": "Statistiche regionali 2026 - Veneto, Tabella 38: NTN, IMI e quotazione media (PDF p.45)"
       },
-      "quote": "Statistiche regionali VENETO. Tabella 8 'Quotazione media e variazione annua per capoluogo e resto provincia' (Capoluogo. EUR/m2 2025): VERONA 2.229 ; and provincial focus table row 'VERONA (solo capoluogo) 2.229'",
+      "quote": "VERONA 3.723 7,7% 2,63% 2.158 10,8%  [columns: NTN 2025, NTN var %, IMI 2025, Quotazione media EUR/m2 2025, var %]",
       "checked": "2026-12-11",
       "sourceUpdated": "2026-06",
       "status": "unverified",
       "research": "found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.44). OMI quotation (valuation) not transaction price.",
-      "review": {
-        "verdict": "fail",
-        "note": "Value is Table 8 (simple mean of zone mid-values), but entry says \"stock-weighted\"; same PDF Table 38 gives city total 2.158 (p45, weighted by zone). Inconsistent with Table-14 basis of other Italian cities; use weighted figure or re-do.",
-        "date": "2026-12-11"
-      }
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.44). OMI quotation (valuation) not transaction price. | R7: re-read PDF with pypdf, page 45 Tabella 38 city total row; replaces failed simple-mean Table 8 figure (2229).",
+      "review": null
     },
     {
       "id": "rent:padua",
@@ -5135,20 +5189,35 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "CZSO publishes no city/district rent per m2. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official).",
+      "researchNote": "CZSO publishes no city/district rent per m2. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official). | R7: as brno: no current official city rent per m2.",
       "review": null
     },
     {
       "id": "rent:lodz",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Lodz free-market net rent: average 48 zl/m2 a month (March 2024, listings monitored by the city).",
+      "value": {
+        "perM2": 48,
+        "currency": "PLN",
+        "fxPerEur": null,
+        "basis": "average net asking rent (czynsz najmu netto, excl. operating costs) per m2 per month, 1-3-room flats, 513 listings, March 2024; median 46 zl/m2; city of Lodz monitoring unit, listings taken from portals",
+        "city": {
+          "name": "Lodz",
+          "country": "Poland",
+          "lat": 51.7592,
+          "lon": 19.456
+        }
+      },
+      "source": {
+        "url": "https://nowy.log.lodz.pl/wp-content/uploads/2024/05/Wolnorynkowy_najem_mieszkalnych_03_2024.pdf",
+        "publisher": "Lodzki Osrodek Geodezji (Lodz city) - Dzial Monitoringu Rynku Nieruchomosci",
+        "title": "Rynek mieszkaniowy w Lodzi - wolnorynkowy najem lokali mieszkalnych - marzec 2024, p.11"
+      },
+      "quote": "W sierpniu 2023 r. srednia stawka czynszu najmu netto wynosila 50 zl/m2, mediana stawki 48 zl/m2, a w marcu 2024 r. srednia 48 zl/m2, natomiast mediana 46 zl/m2.",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2024-05",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "research": "found",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: DOUBTFUL. Read PDF p.11 (pypdf). Municipal publisher but data are asking rents scraped from portals (Gratka, Otodom, OLX), and it is March 2024 (no newer edition found). NBP/GUS blocked or have no city rent.",
       "review": null
     },
     {
@@ -5161,7 +5230,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: same as krakow: NBP blocked, GUS none, only portal sources.",
       "review": null
     },
     {
@@ -5174,7 +5243,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: same as krakow: NBP blocked, GUS none, only portal sources.",
       "review": null
     },
     {
@@ -5245,7 +5314,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city rent per m2 found. | R5: Ministry of Construction review 2024/2025 gives median rent per m2 only for counties (Split-Dalmatia 12.1 EUR/m2) and Zagreb, not Split city.",
+      "researchNote": "No official city rent per m2 found. | R5: Ministry of Construction review 2024/2025 gives median rent per m2 only for counties (Split-Dalmatia 12.1 EUR/m2) and Zagreb, not Split city. | R7: Croatian eNekretnine 'Pregled trzista nekretnina 2025' (EIZG PDF, section najam i zakup) probably has Split but eizg.hr fails SSL certificate verification for curl and WebFetch; not bypassed.",
       "review": null
     },
     {
@@ -5412,7 +5481,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "Gutachterausschuss Duesseldorf Grundstuecksmarktbericht 2025 gives only zone price ranges (Immobilienrichtwerte), no city-wide average EUR/m2 for flats. | R5: Read Grundstuecksmarktbericht Duesseldorf 2026 (boris.nrw.de PDF) and city press release: price-development percentages and Immobilienrichtwerte only, no overall EUR/m2 average for flats; not-found.",
+      "researchNote": "Gutachterausschuss Duesseldorf Grundstuecksmarktbericht 2025 gives only zone price ranges (Immobilienrichtwerte), no city-wide average EUR/m2 for flats. | R5: Read Grundstuecksmarktbericht Duesseldorf 2026 (boris.nrw.de PDF) and city press release: price-development percentages and Immobilienrichtwerte only, no overall EUR/m2 average for flats; not-found. | R7: city press release has only % changes; EUR/m2 sits in the BORIS-NRW Grundstuecksmarktbericht 2026 which was not reachable; NRW.BANK 4,470 EUR/m2 is a bank profile, not accepted.",
       "review": null
     },
     {
@@ -5457,7 +5526,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read Marktbericht Leipzig 2026 PDF (static.leipzig.de): resale flat prices only per building-age group / district tables, no single city-wide total; not-found.",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read Marktbericht Leipzig 2026 PDF (static.leipzig.de): resale flat prices only per building-age group / district tables, no single city-wide total; not-found. | R7: Gutachterausschuss report 2025 not readable via search/fetch; only Sparkasse/press figures.",
       "review": null
     },
     {
@@ -5502,7 +5571,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: City press release gives only ranges (existing flats EUR 1,800-6,800/m2); report sample PDF has no data; full report is paid; not-found.",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: City press release gives only ranges (existing flats EUR 1,800-6,800/m2); report sample PDF has no data; full report is paid; not-found. | R7: city Wohnungsmarktbeobachtung 2025 PDF read: only new-build median >6,000 EUR/m2 and charts; no city-wide resale EUR/m2; full Gutachterausschuss report is paid.",
       "review": null
     }
   ]
