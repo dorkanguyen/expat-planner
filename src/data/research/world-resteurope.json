@@ -28,7 +28,11 @@
    "researchNote": "R8: Same basis as rent:london. Value is per month, not per m2.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ONS page read: avg private rent GBP 1,386 Oct 2026 matches; all property types, local authority",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:edinburgh",
@@ -57,7 +61,11 @@
    "researchNote": "R8: Page says the figure is for the Lothian rental area that Edinburgh belongs to; checker should confirm. Also gov.scot: Lothian 2-bed mean GBP 1,356 a month, year to Sept 2025.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ONS page read: GBP 1,409 Oct 2026 matches; ONS states it is Lothian broad rental area, basis says so",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "price:geneva",
@@ -87,7 +95,11 @@
    "researchNote": "R8: Text extracted from official PDF. Canton level; City of Geneva alone was higher (CHF 11,707 vs 9,375 canton median in 2020, older OCSTAT release).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OCSTAT PDF read: median 10 853 CHF/m2 non-new free-market PPE 2024 matches; canton-level, note says so",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "price:podgorica",
@@ -115,7 +127,11 @@
    "researchNote": "R8: Table 1 in official PDF. Release text says 'in 2024' in one sentence but table and graph are 2025.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "MONSTAT PDF read: Podgorica 2 127 EUR/m2 (2025 column of table/chart, enterprises 2 247 matches); release text says 2024 (typo) but series/table end 2025; new builds only",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:geneva",
@@ -145,7 +161,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 3150 CHF / 3350 EUR, fx 0.9403 ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:reykjavik",
@@ -175,7 +195,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 333 150 ISK / 2 350 EUR, fx ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:sarajevo",
@@ -205,7 +229,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 2 200 BAM / 1 150 EUR; derived fx 1.913 is ~2% off the peg 1.95583 because booklet EUR is rounded to 50 - use the peg",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:tirana",
@@ -235,7 +263,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 90 300 ALL / 920 EUR, fx ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:podgorica",
@@ -263,7 +295,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 840 EUR",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:skopje",
@@ -293,7 +329,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 28 900 MKD / 470 EUR, fx ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:belgrade",
@@ -323,7 +363,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 128 950 RSD / 1 100 EUR, fx ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:pristina",
@@ -351,7 +395,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 520 EUR",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:chisinau",
@@ -381,7 +429,11 @@
    "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Eurostat/ISRP rent booklet opened; row and EUR line match, 2-bed column, good-quality area, excl. charges, unfurnished; basis wording accurate; 16 600 MDL / 840 EUR, fx ok",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:oslo",
@@ -412,7 +464,11 @@
    "researchNote": "R8 pass 2: National figure. Full-time-equivalent basis, not full-time employees only.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "SSB page read: avg monthly pay per FTE 2025 62 070 NOK matches (median 55 800 too); national, basis says so",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:zurich",
@@ -443,7 +499,11 @@
    "researchNote": "R8 pass 2: Region (canton-based), not city only. Preliminary results.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "cited admin.ch URL blocks (403); same BFS release text read in BFS PDF (dam-api.bfs.admin.ch): Region Zurich median 7502 CHF, national 7024, 2024; matches",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:geneva",
@@ -474,7 +534,11 @@
    "researchNote": "R8 pass 2: National figure.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "cited admin.ch URL blocks (403); BFS PDF and official admin.ch search snippet confirm national median 7024 CHF 2024; basis says national",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:reykjavik",
@@ -505,7 +569,11 @@
    "researchNote": "R8 pass 2: National figure; mean, not median.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Statistics Iceland page read: mean total monthly earnings FT 1,058 thousand ISK 2025 matches; national, as basis says",
+    "date": "2026-12-11"
+   }
   }
  ],
  "candidates": [

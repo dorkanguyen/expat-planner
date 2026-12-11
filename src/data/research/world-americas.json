@@ -30,7 +30,11 @@
    "researchNote": "R8: Federal Register notice read directly; only the LA row is in that notice, other metros need the huduser.gov FY2026 FMR schedule which blocks automated downloads (HTTP 202, empty). Doubtful: FMR is a policy rent standard, not an average.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Federal Register FY2026 revised FMR notice read; LA 2BR $2,903 matches; basis labels FMR as 40th-percentile policy standard, metro, not average - accurate",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:chicago",
@@ -59,7 +63,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:losangeles",
@@ -88,7 +96,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:houston",
@@ -117,7 +129,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:boston",
@@ -146,7 +162,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:miami",
@@ -175,7 +195,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:washington",
@@ -204,7 +228,11 @@
    "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (USA 2025 86,977)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:toronto",
@@ -236,7 +264,11 @@
    "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "StatCan Daily read; Toronto CMA 2BR asking rent $2,720 Q3 2025 matches; basis says asking rent",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:montreal",
@@ -268,7 +300,11 @@
    "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "StatCan Daily read; Montreal $1,930 Q3 2025 matches; asking rent, CMA",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:vancouver",
@@ -300,7 +336,11 @@
    "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "StatCan Daily read; Vancouver $3,190 Q3 2025 matches; asking rent, CMA",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:montreal",
@@ -329,7 +369,11 @@
    "researchNote": "R8: national figure reused from wage:toronto (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (CAN 2025 85,588)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:calgary",
@@ -358,7 +402,11 @@
    "researchNote": "R8: national figure reused from wage:toronto (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (CAN 2025 85,588)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:guadalajara",
@@ -387,7 +435,11 @@
    "researchNote": "R8: national figure reused from wage:mexicocity (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (MEX 2025 276,648)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:monterrey",
@@ -416,7 +468,11 @@
    "researchNote": "R8: national figure reused from wage:mexicocity (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (MEX 2025 276,648)",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:riodejaneiro",
@@ -445,7 +501,11 @@
    "researchNote": "R8: national figure reused from wage:saopaulo (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ILOSTAT CSV re-fetched; row matches value and year; national, basis says so; BRA 2025 3393",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "price:buenosaires",
@@ -475,7 +535,11 @@
    "researchNote": "R8: PDF downloaded and text-extracted with pypdf; table C.2 row read directly.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "IEC CABA PDF opened; table C.2 used 2 ambientes 2.343 USD/m2, 42 m2 matches; asking prices (Argenprop) per basis, provisional Q2 2026",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:buenosaires",
@@ -506,7 +570,11 @@
    "researchNote": "R8: Value taken from the earlier Round 6 candidate (same PDF); not re-read in R8 - checker should open it. Doubtful: that extraction showed \"17.7 79\".",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "IEC CABA PDF opened; C.2 2 ambientes shows '17.7 79' = extraction split of 17.779 (41 m2); consistent with 764,485/43 m2; asking rent, used flats",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:cordoba",
@@ -535,7 +603,11 @@
    "researchNote": "R8: national figure reused from wage:buenosaires (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ILOSTAT CSV re-fetched; row matches value and year; national, basis says so; ARG 2025 1006879",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:medellin",
@@ -564,7 +636,11 @@
    "researchNote": "R8: national figure reused from wage:bogota (same country, same OECD source, already passed there)",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (COL 2024 47,790,272)",
+    "date": "2026-12-11"
+   }
   }
  ],
  "candidates": [

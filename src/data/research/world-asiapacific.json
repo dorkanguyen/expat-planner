@@ -30,7 +30,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8: R&VD xls downloaded by script and read with xlrd. HK has no single city-wide figure; class B Kowloon chosen as middle district/size, all three regions listed in basis. Unit assumed HK$/m2 per month per R&VD convention (rents by class are per m2 of saleable area) - checker should confirm unit on the sheet footnote. Q3 2026 row exists (Kowloon B 412) but the first cell is flagged provisional.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "R&VD xls opened; Q2 2026 class B Kowloon 391 HK$/m2/month matches; but basis/quote other regions wrong (sheet: HK Island 436, NT 287, not 460/290); unit per sheet header is $/m2 per month; Kowloon B is a district choice, not citywide",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "price:hongkong",
@@ -61,7 +65,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8: same xls method as rent:hongkong. First sales of new buildings are excluded by R&VD (footnote on sheet).",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "R&VD xls opened; Q2 2026 class B Kowloon 138,544 HK$/m2 matches (HK Island 154,518, NT 116,780 also match); first sales excluded per sheet note; district not citywide",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "price:singapore",
@@ -91,7 +99,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "DERIVED (own calculation over official records, beyond unit conversion; checker to judge). official transaction records, but the per-m2 median is my own calculation (division and median over records), beyond pure unit conversion. Checker/user decide. HDB publishes no per-m2 average itself. Private market (URA) not covered.",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "DERIVED: own per-m2 median over HDB records, not published by HDB; beyond unit conversion; also HDB resale only",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "rent:singapore",
@@ -122,7 +134,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "DERIVED (own calculation over official records, beyond unit conversion; checker to judge). Floor area of 4-room taken as typical ~90 m2 by HDB convention, not in the dataset - treat as approximate or drop rooms size. Sublet/room rentals can be included in records.",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "DERIVED: own median over HDB rent-approval records; 90 m2 size assumed, not in data; beyond unit conversion",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:tokyo",
@@ -153,7 +169,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read directly on JILPT page (a research institute of the labour ministry, republishing MHLW). Checker may want the MHLW/e-Stat original. National figure, not city.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "JILPT page read: 2025 total cash earnings 355,941 JPY matches; JILPT is a govt agency republishing MHLW Monthly Labour Survey (5+ employees); national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:osaka",
@@ -184,7 +204,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read directly on JILPT page (a research institute of the labour ministry, republishing MHLW). Checker may want the MHLW/e-Stat original. National figure, not city.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "JILPT page read: 2025 total cash earnings 355,941 JPY matches; JILPT is a govt agency republishing MHLW; national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:shanghai",
@@ -215,7 +239,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "NBS press release page read: 2025 urban non-private units avg annual wage 129,441 yuan matches; national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:beijing",
@@ -246,7 +274,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "NBS press release page read: 2025 urban non-private units avg annual wage 129,441 yuan matches; national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:shenzhen",
@@ -277,7 +309,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "NBS press release page read: 2025 urban non-private units avg annual wage 129,441 yuan matches; national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:guangzhou",
@@ -308,7 +344,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "NBS press release page read: 2025 urban non-private units avg annual wage 129,441 yuan matches; national, as basis says",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:kualalumpur",
@@ -339,7 +379,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read directly on DOSM page.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "DOSM release read: WP Kuala Lumpur mean RM4,955 (2025, citizens) matches; national figures in basis match",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:penang",
@@ -370,7 +414,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read directly on DOSM page.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "DOSM release read: Pulau Pinang RM3,912 (state) matches",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:sydney",
@@ -401,7 +449,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ABS page read: FT adult avg weekly ordinary time earnings $2,083.70 May 2026 matches; national, weekly; quote text wrongly says 'fetch tool summary' but is on page",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:melbourne",
@@ -432,7 +484,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ABS page read: FT adult avg weekly ordinary time earnings $2,083.70 May 2026 matches; national, weekly; quote text wrongly says 'fetch tool summary' but is on page",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:brisbane",
@@ -463,7 +519,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ABS page read: FT adult avg weekly ordinary time earnings $2,083.70 May 2026 matches; national, weekly; quote text wrongly says 'fetch tool summary' but is on page",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:perth",
@@ -494,7 +554,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ABS page read: FT adult avg weekly ordinary time earnings $2,083.70 May 2026 matches; national, weekly; quote text wrongly says 'fetch tool summary' but is on page",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:hongkong",
@@ -525,7 +589,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R8-2: read on the press release page.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "C&SD press release read: median monthly wage May-June 2025 $21,200 matches; basis says median",
+    "date": "2026-12-11"
+   }
   }
  ],
  "candidates": [

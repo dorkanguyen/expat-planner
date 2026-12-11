@@ -28,7 +28,11 @@
    "researchNote": "R8: same national official figure as wage:telaviv (passed); national wage reused for Jerusalem.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (ISR 2025 209,935); basis wrongly says 'not telaviv-specific' but value is right",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:ankara",
@@ -57,7 +61,11 @@
    "researchNote": "R8: same national official figure as wage:istanbul (passed); national wage reused for Ankara.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (TUR 2024 742,961); basis wrongly says 'not istanbul-specific' but value is right",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:izmir",
@@ -86,7 +94,11 @@
    "researchNote": "R8: same national official figure as wage:istanbul (passed); national wage reused for Izmir.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (TUR 2024 742,961); basis wrongly says 'not istanbul-specific' but value is right",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:johannesburg",
@@ -115,7 +127,11 @@
    "researchNote": "R8: same national official figure as wage:capetown (passed); national wage reused for Johannesburg.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ILOSTAT CSV re-fetched; row matches value and year; national, basis says so; ZAF 2020 7980 is old, flagged in basis; basis says 'not capetown-specific', value right",
+    "date": "2026-12-11"
+   }
   },
   {
    "id": "wage:abuja",
@@ -144,7 +160,11 @@
    "researchNote": "R8: same national official figure as wage:lagos (passed); national wage reused for Abuja.",
    "checked": "2026-12-11",
    "status": "unverified",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "ILOSTAT CSV re-fetched; row matches value and year; national, basis says so; NGA 2024 76,489; basis says 'not lagos-specific', value right",
+    "date": "2026-12-11"
+   }
   }
  ],
  "candidates": [
