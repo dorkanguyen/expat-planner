@@ -183,7 +183,7 @@ describe("all European cities", () => {
   it("recognises city names, including inflected Hungarian ones", () => {
     expect(findCity("Prágában gondolkodom")).toBe("prague");
     expect(findCity("london vagy dublin")).toBe("dublin");
-    expect(findCity("Varsóba mennék")).toBe("warsaw");
+    expect(findCity("Athénba mennék")).toBe("athens");
     expect(findCity("irigy vagyok")).toBeUndefined();
     expect(parseProfileFallback("30 éves fejlesztő, Lisszabonban 40 ezer eurós ajánlat").offers?.lisbon).toBe(40_000);
   });

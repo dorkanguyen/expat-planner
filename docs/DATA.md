@@ -6,8 +6,8 @@
 
 The app uses **only verified figures from reliable sources**. Unverified facts stay in `src/data/facts/` as leads for a rebuild, but `fact()` never returns them.
 
-- **Cities shown:** only those whose rent, flat price, tax and average wage are all sourced. Now 20: Budapest, Vienna, Munich, Amsterdam, Berlin, Brussels, Zagreb, Prague, Helsinki, Paris, Athens, Dublin, Milan, Luxembourg, Warsaw, Lisbon, Bucharest, Bratislava, Madrid, Oslo.
-- **Removed for now:** the 30 demo world cities and the map's borrowed demo colours; Copenhagen and Chișinău (unverified rent); London and the Balkan/Moldovan/Ukrainian capitals (no official average wage in the data); Stockholm, Zurich, Sofia, Nicosia, Tallinn, Riga, Vilnius, Valletta, Ljubljana, Reykjavík (no sourced flat price).
+- **Cities shown:** only those whose rent, flat price, tax and average wage are all sourced. Now 19: Budapest, Vienna, Munich, Amsterdam, Berlin, Brussels, Zagreb, Prague, Helsinki, Paris, Athens, Dublin, Milan, Luxembourg, Lisbon, Bucharest, Bratislava, Madrid, Oslo.
+- **Removed for now:** the 30 demo world cities and the map's borrowed demo colours; Copenhagen, Chișinău and Warsaw (rent not from an official source); London and the Balkan/Moldovan/Ukrainian capitals (no official average wage in the data); Stockholm, Zurich, Sofia, Nicosia, Tallinn, Riga, Vilnius, Valletta, Ljubljana, Reykjavík (no sourced flat price).
 - **Not counted:** moving costs, trips home, Dutch child benefit (no reliable source yet).
 - **Not shown:** happiness and sunshine (map lenses and life-score item), short-visit visa rules (community dataset).
 - **Developer pay:** Euro Top Tech city medians where published; elsewhere your pay scaled by the Eurostat average wage, never an estimate.
