@@ -135,7 +135,7 @@ New-city entries carry value.city {name, country, lat, lon}.
 Same rules and format; official sources only, never a guess or own estimate. Retry `not-found` entries only (never touch `pass` entries). **Budget raised: 10 searches + 10 page reads per task, overall cap ~250 page reads.** Append to `researchNote` with an `R5:` prefix.
 
 Try harder than before:
-- When a site blocks the fetcher (e.g. nbp.pl Incapsula), try via Bash `curl -sL -A "Mozilla/5.0"`, a mirror on the same official domain, the English version, or an official open-data API (JSON/CSV/PX-Web).
+- When a site blocks automated access, do not try to get around it: look for the same figure in an official open-data API (JSON/CSV/PX-Web), another official publisher (Eurostat/OECD), or record not-found.
 - Use official APIs/data portals: Eurostat, OECD, ISTAT/OMI open data, INE Spain (API + MIVAU "valor tasado" €/m² by municipality), CBS StatLine, Statistik Austria / city statistics, Destatis + Gutachterausschuss reports, SCB/SSB/DST PX-Web, GUS BDL, KSH STADAT, CZSO, Statistics Canada, ABS, US Census/HUD, ONS, e-Stat Japan, HK Rating and Valuation Dept, Singapore URA/HDB, etc.
 - A figure for the official municipality (not the metro) is best; a city-district average is allowed only if the source itself gives a city-wide figure.
 
