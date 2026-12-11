@@ -446,7 +446,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Quote only from a search-result snippet of kyiv.ukrstat.gov.ua/news.php3?id=1852 (page timed out on fetch); checker should re-open. | R5: Read PDF via text extraction (zp.ukrstat.gov.ua). DOUBTFUL: chart labels and numbers are extracted in a separate order; mapping 48449=Kyiv city is inferred from the order (28620 equals the Zaporizhzhia average on the same page). Replaces the earlier April-2026 snippet-only entry that failed review; ukrstat.gov.ua and kyiv.ukrstat pages did not respond.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Mapping 48449=Kyiv only inferred from extraction order of a chart in a Zaporizhzhia office PDF; period also doubtful (Zaporizhzhia 32121 is the December figure, chart shows 28620, so chart is not clearly December). No official Kyiv page confirmed; search found nothing for 48449.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "index:happiness",
@@ -2194,7 +2198,11 @@
       "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget. | R5: Read DOSM release page (curl, text). Applies to Malaysian citizens only (86% of employees); release date from search listing (Sep 2026).",
       "checked": "2026-12-11",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DOSM release text confirmed: WP Kuala Lumpur mean RM4,955 (2025), national citizens mean 3,803 / median 2,940; Malaysian citizens only, mean not median.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "wage:shanghai",
@@ -2217,7 +2225,11 @@
       "researchNote": "R2-B: not in OECD average-annual-wages set and no ILOSTAT monthly-earnings row for the country (2020 onwards); national statistics office not reached within budget. | R5: Read NBS English press release (curl). National figure only (task allows national official figures); Shanghai row of Table 1 not found in text.",
       "checked": "2026-12-11",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "NBS release confirmed: 129,441 yuan urban non-private units nationwide 2025; national figure (not Shanghai), honestly stated in claim/basis; task allows country-level wage.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "wage:nairobi",
@@ -2810,7 +2822,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_LAZIO (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 21; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total row ROMA 3.062 (p21) and text \"quotazione media comunale 3.062\" confirmed; stock-weighted city-wide OMI quotation, not transactions (Table 8 3.062 vs 2.886 is a simple zone mean, so Table 14 is the right city figure).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:turin",
@@ -2870,7 +2886,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_PIEMONTE (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 20; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total TORINO 1.932 (p20) confirmed; PDF p19 says Table 14 is stock-weighted, Table 8/11 is a simple zone mean, so Table 14 is the city-wide figure; OMI valuation quotation.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:bologna",
@@ -2930,7 +2950,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_EMILIA_ROMAGNA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 19; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total BOLOGNA 3.003 (p19) and text \"intero Comune di Bologna 3.003 EUR/m2\" confirmed; weighted city-wide OMI quotation.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:florence",
@@ -2990,7 +3014,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_TOSCANA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 19; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total FIRENZE 2.905 (p19) and text \"valore medio comunale 2.905\" confirmed; weighted city-wide OMI quotation.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:hamburg",
@@ -3383,7 +3411,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read OLL 2024 PDF (curl + text extraction). DOUBTFUL-ish: observatory run by a public urban-planning agency under the national OLL network, not a statistics office; data from agents' management files.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "PDF p8 text confirmed: \"13,70 EUR/m2 a Lyon\" median, data 2024, OLL Oct 2025 (all leases, stock+market, apartments ~99%). Publisher Urbalyon is a public planning agency running the state-approved OLL; borderline official but data are the OLL national-network output.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:marseille",
@@ -3411,7 +3443,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Carte des loyers 2025 (ministry) lists only arrondissements for this city, no city-wide figure; averaging arrondissements not allowed. | R5: Read ADIL13 news page via curl. DOUBTFUL: ADIL is a state-mandated association, not a statistics office; year of data not stated.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Page text \"A Marseille, le loyer median est de 13,3 EUR/m2\" confirmed, but no data year stated anywhere (only news publication date 1 Oct 2026) and publisher is the ADIL association via ANIL, not a statistics office/ministry; cannot give an honest year.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:barcelona",
@@ -3452,7 +3488,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read. | R5: Read gencat page (curl, text of table 'Lloguer mitja/m2 gener-juny 2026'); updated 02.11.2026. Official deposit register (census-like), not a survey.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Gencat table Lloguer mitja/m2 gener-juny 2026: Total Barcelona 16,89 / 17,13 / 17,00 confirmed; Incasol deposit register, H1 2026 average of registered contracts.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:valencia",
@@ -4733,7 +4773,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read PDF SR2026_CAMPANIA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 25; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total NAPOLI 2.171 (p25) and text \"quotazione media comunale 2.171\" confirmed; weighted city-wide OMI quotation (Table 8 gives 2.109 simple mean).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:genoa",
@@ -4761,7 +4805,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read PDF SR2026_LIGURIA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 18; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Table 14 total GENOVA 1.835 (p18) confirmed; weighted city-wide OMI quotation (Table 8 gives 1.924 simple mean).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:padua",
@@ -4789,7 +4837,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.29). OMI quotation (valuation) not transaction price.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Value is Table 8 (simple mean of zone mid-values), but entry says \"stock-weighted\"; same PDF gives stock-weighted city figure 1.659 (Padova zone table, p30). Inconsistent with Table-14 basis of other Italian cities; use weighted figure or re-do.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:verona",
@@ -4817,7 +4869,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.44). OMI quotation (valuation) not transaction price.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Value is Table 8 (simple mean of zone mid-values), but entry says \"stock-weighted\"; same PDF Table 38 gives city total 2.158 (p45, weighted by zone). Inconsistent with Table-14 basis of other Italian cities; use weighted figure or re-do.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:padua",
@@ -4935,7 +4991,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "INE indicator 0012235 (flat sale median per m2) has no value for Aveiro municipality. | R5: Read INE JSON indicator API (pindica.jsp, varcd=0012234, Dim1=S5A20262). DOUBTFUL: all dwellings (not flats only) unlike the other Portuguese price entries.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "INE API indicator 0012234, 2nd Q 2026, Aveiro Total = 2391 (existing 2183, new 3103) confirmed; median of all dwellings sold, not flats only.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:aveiro",
@@ -5169,7 +5229,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka. | R5: Read PDF slide 17 (text extraction) from mpgi.gov.hr. Median per m2 for the municipality Split. Doubtful-ish: only stated as the highest value; underlying per-JLS table is an electronic annex.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Ministry/Ekonomski institut PDF slide 17 confirmed: \"2025.: Split 4.068 eura po m2\" highest median of flats/apartments among JLS; median, 2025.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:split",
@@ -5210,7 +5274,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka. | R5: Read city PDF (text extraction), page 5-6 of 54. Average (total value/area) by the report itself.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "City report PDF p6 confirmed: ST stan/apartman 798 sales, 47.495,09 m2, 2.969,93 EUR/m2 (average = total value/area), 2025; Grad Rijeka official report from the national system.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:rijeka",
@@ -5238,7 +5306,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "No official city rent per m2 found. | R5: Read city PDF (text extraction), page 25 of 54 (rent summary table). DOUBTFUL: only 179 registered leases; the report's own history is volatile (2024 8.88, 2023 15.44).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "City report PDF p25/26/28 confirmed: najam ST 179 contracts, 107.100 EUR, 9.753,63 m2, 10,98 EUR/m2 (registered leases only, volatile, 2024 8.88).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:aarhus",
@@ -5369,7 +5441,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read via WebFetch of city press release. Rounded 'rund 4.250'; release says price-development analyses not yet final (preliminary).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "City press release body text confirmed: \"Durchschnittspreis ... Wiederverkauf rund 4.250 Euro pro Quadratmeter\", new-build 8.055; release says price analyses not final (preliminary), 2025.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:leipzig",
@@ -5410,7 +5486,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read city press release (curl, text of section 'Wohnungseigentum'); Gutachterausschuss data, resale flats, 2025. Resale only; new-build figure separate.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "City press release confirmed: resold Wohnungseigentum rund 2.705 EUR/m2 in 2025 (2.610 in 2024), new 6.460; Gutachterausschuss \"vorlaeufige Eckdaten\" (preliminary).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:nuremberg",
