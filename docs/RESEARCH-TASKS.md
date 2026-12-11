@@ -101,3 +101,31 @@ For each: `rent:<id>` and `price:<id>` per m², official only. Good official per
 - Hungary: KSH lakáspiaci árak Ft/m² by city. → debrecen, szeged
 - Romania: INS / ANCPI. → cluj
 New-city entries also need `city: {name, country, lat, lon}` inside value (coordinates from the city's own official site or GeoNames).
+
+## Round 4 (2026-12-11): finish half-done cities, then more cities
+
+Same rules and format. Budget 5 searches + 5 page reads per task, overall cap ~170 page reads. Never touch entries with review "pass" (exception: rent:frankfurt — WEAK, from a news snippet; try to confirm on frankfurt.de / the official Mietspiegel PDF and replace the source; if impossible leave it).
+
+**R4-A. Missing half of existing new cities**
+- price: rome, turin, bologna, florence — Agenzia Entrate OMI "quotazioni immobiliari" compravendita €/m² (a city-wide figure; OMI "Statistiche regionali"/"Rapporto immobiliare residenziale" gives a municipal average price per m²). Same source family as their passed rents.
+- price: hamburg, frankfurt — Gutachterausschuss Immobilienmarktbericht (average €/m² for Eigentumswohnungen).
+- rent: krakow, wroclaw, gdansk, poznan — GUS / NBP (Narodowy Bank Polski "Baza cen nieruchomości mieszkaniowych" reports rents per m² for big cities; NBP is a central bank = official).
+- price + rent: barcelona, valencia, seville, malaga — retry MIVAU; also INE Spain / Generalitat de Catalunya (Agència de l'Habitatge rent per m² from deposits) / Ajuntament de Barcelona statistics.
+- rent: debrecen, szeged — KSH lakbér statistics (if per m² by city); brno — CZSO or Brno city statistics.
+- rent: lyon, marseille — retry Observatoire local des loyers (OLL) city-wide figure on the observatory's own site.
+- rotterdam, utrecht, the hague; graz, salzburg, linz; cluj — one more try each (1–2 searches), then not-found.
+
+**R4-B. More cities (countries already in tax.json)** — rent + price per m², one official dataset per country, fetched once:
+- France (DVF + Carte des loyers / OLL): nantes, lille, nice, montpellier, strasbourg, rennes
+- Italy (OMI): naples, genoa, padua, verona
+- Germany (Gutachterausschuss + Mietspiegel): stuttgart, dusseldorf, leipzig, dresden, nuremberg
+- Portugal (INE): coimbra, aveiro, funchal
+- Poland (GUS + NBP): lodz, katowice, lublin
+- Finland (Statistics Finland: prices €/m² and rents €/m² by city): tampere, turku, espoo
+- Norway (SSB: price per m², rent): bergen, trondheim
+- Sweden (SCB): gothenburg, malmo
+- Denmark (DST): aarhus
+- Slovakia (NBS / ŠÚ SR €/m²): kosice
+- Croatia (DZS €/m²): split, rijeka
+- Czechia (CZSO): ostrava
+New-city entries carry value.city {name, country, lat, lon}.
