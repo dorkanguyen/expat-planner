@@ -3728,7 +3728,7 @@
         "perM2": 17.7,
         "currency": "EUR",
         "fxPerEur": null,
-        "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Espoo-Kauniainen\" (69250 observations); monthly value ; area covers Espoo and Kauniainen together",
+        "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Espoo-Kauniainen\" (25037 observations); monthly value ; area covers Espoo and Kauniainen together",
         "city": {
           "name": "Espoo",
           "country": "Finland",
