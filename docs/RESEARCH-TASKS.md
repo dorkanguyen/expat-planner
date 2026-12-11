@@ -211,3 +211,20 @@ Official sources only again (top rules). Write to staging.json (upsert by id; ne
 **R7-A. Promote high candidates** (re-read the source, exact quote): price:padua, price:verona (OMI weighted city figure, "Tabella 26"/"Tabella 38" of the 2026 Veneto report), rent:bergen, rent:trondheim (SSB rental survey; state the dwelling-size basis).
 **R7-B. Half-done cities, missing rent:** krakow, wroclaw, gdansk, poznan, lodz, lublin, katowice (GUS/NBP; if NBP blocks, try GUS BDL, Ministry of Development or city statistics), brno, ostrava (CZSO / city), debrecen, szeged (KSH), marseille (OLL with data year), split (DZS / ministry), dubai (Dubai Land Department / RERA).
 **R7-C. Half-done cities, missing price:** frankfurt, dusseldorf, leipzig, nuremberg (Gutachterausschuss / city statistics / Destatis), gothenburg, malmo (SCB, Lantmäteriet), barcelona (INE / MIVAU / Generalitat), strasbourg (DVF / notaires de France — notaries are official in France).
+
+## Round 8 (2026-12-11): the world's big cities
+
+Same method as rounds 1–7 + round 6: per city find **rent** (`rent:<city>`), **flat price** (`price:<city>`) and, where the country has no official average wage yet, **wage** (`wage:<city>`, national figure is fine, say so).
+1. Official source found → a staging entry (same format as staging.json, `status: "unverified"`, `review: null`, value.city {name, country, lat, lon}). Rent may be `perFlat` (state rooms/size) when the official source gives no per-m² figure — the app accepts `perFlat`. Non-EUR values carry `fxPerEur` + `fxSource` (ECB/World Bank annual average 2025).
+2. No official source → a candidate (Round 6 format: sources with kind, reliability, why), so every city ends with something and its origin.
+Respect site blocks; never invent or compute beyond unit conversion; budget 6 searches + 6 page reads per id.
+
+Write to your region file only: `src/data/research/world-<region>.json` = `{ "about": "...", "facts": [staging entries], "candidates": [candidate entries] }`.
+
+Cities (countries already in tax.json first; ids lower case, no spaces):
+- **americas**: newyork, losangeles, chicago, houston, sanfrancisco, seattle, boston, miami, washington, toronto, montreal, vancouver, calgary, mexicocity, guadalajara, monterrey, saopaulo, riodejaneiro, buenosaires, cordoba, santiago, bogota, medellin
+- **asiapacific**: tokyo, osaka, seoul, busan, shanghai, beijing, shenzhen, guangzhou, hongkong, singapore, bangkok, chiangmai, hochiminh, hanoi, kualalumpur, penang, bangalore, mumbai, delhi, hyderabad, sydney, melbourne, brisbane, perth, auckland, wellington
+- **mea**: dubai, abudhabi, telaviv, jerusalem, istanbul, ankara, izmir, cairo, casablanca, rabat, marrakech, capetown, johannesburg, nairobi, lagos, abuja
+- **resteurope** (non-EU in tax.json): london, manchester, edinburgh, zurich, geneva, oslo, reykjavik, belgrade, novisad, sarajevo, podgorica, skopje, tirana, pristina, chisinau, kyiv, lviv
+Skip ids that already have a passed staging entry (check staging.json first).
+Later (not this round): countries not yet in tax.json need a tax source before their cities can appear.
