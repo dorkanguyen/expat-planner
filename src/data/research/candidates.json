@@ -2771,9 +2771,26 @@
   },
   {
    "id": "rent:newyork",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: NYC Housing and Vacancy Survey (city government/Census) gives median rents per dwelling; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "medianAskingRent": 4995,
+      "currency": "USD",
+      "period": "month",
+      "scope": "Manhattan only, July 2026; Corcoran median 5,295; per flat, NOT per m2"
+     },
+     "url": "https://streeteasy.com/blog/nyc-families-are-rent-burdened/",
+     "publisher": "StreetEasy (Zillow)",
+     "title": "July 2026 NYC housing market report",
+     "quote": "Manhattan median asking rent rising 5.2% year-over-year to $4,995 (via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large portal asking-rent index; Manhattan not the whole city; per flat. Official NYC Housing and Vacancy Survey / ACS city medians not reached."
+    }
+   ],
+   "best": 0,
+   "note": "Per-flat Manhattan medians only; no per-m2 figure."
   },
   {
    "id": "rent:sanfrancisco",
@@ -2789,9 +2806,25 @@
   },
   {
    "id": "rent:chisinau",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: no NBS rent figure; private portals only. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "oneBedroomRent": "400-450 EUR per month",
+      "currency": "EUR",
+      "note": "per flat, NOT per m2; 2024-2025 analysis"
+     },
+     "url": "https://accesimobil.md/en/blog/analysis-apartment-rental-prices-chisinau-2024",
+     "publisher": "Acces Imobil (Moldovan real-estate agency)",
+     "title": "Analysis of Apartment Rental Prices in Chisinau (2024-2025)",
+     "quote": "1-bedroom apartment: EUR 400-450/month (via search summary)",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency blog; no NBS rent figure. Global Property Guide lists median asking rents but page not readable."
+    }
+   ],
+   "best": 0,
+   "note": "No official rent figure; agency estimate per flat."
   },
   {
    "id": "rent:santiago",
@@ -2801,9 +2834,26 @@
   },
   {
    "id": "rent:mexicocity",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 338,
+      "currency": "MXN",
+      "period": "month",
+      "scope": "two-bedroom flats, October 2026 index (average rent 22,019 MXN); table header says 50 m2 so per-m2 basis ambiguous; Lamudi 334 (Aug 2026)"
+     },
+     "url": "https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf",
+     "publisher": "Inmuebles24 (portal) INDEX CDMX",
+     "title": "INDEX CDMX Reporte 2026-10",
+     "quote": "renta media MXN 22.019, o MXN 338 por m2 (via search summary)",
+     "date": "2026-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Mexican portal asking-rent index with monthly report; not official (INEGI/SHF not found for CDMX per m2)."
+    }
+   ],
+   "best": 0,
+   "note": "Portal index; no official per-m2 rent."
   },
   {
    "id": "rent:bogota",
@@ -2825,9 +2875,26 @@
   },
   {
    "id": "rent:capetown",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRent": 12561,
+      "currency": "ZAR",
+      "period": "month",
+      "scope": "Cape Town, Q2 2026, +9.7% y/y; per dwelling, NOT per m2"
+     },
+     "url": "https://www.ewn.co.za/cape-town-rents-jump-by-more-than-r1-100-in-a-year/",
+     "publisher": "PayProp (rental-payment platform) via EWN",
+     "title": "Cape Town rents jump by more than R1,100 in a year",
+     "quote": "PayProp index puts the average monthly rent at R12,561 (via search summary)",
+     "date": "2026-09-18",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Index built from actual rent payments processed by a property-management software platform; per dwelling."
+    }
+   ],
+   "best": 0,
+   "note": "Per-dwelling average only."
   },
   {
    "id": "rent:bangalore",
@@ -2837,15 +2904,47 @@
   },
   {
    "id": "rent:kualalumpur",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: NAPIC (JPPH, government) rental data not reached. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perSqft": "RM 3.5-5.5 per sq ft per month for KLCC condos (individual asking listings, April 2026)",
+      "currency": "MYR"
+     },
+     "url": "https://www.propertyguru.com.my/condo-for-rent/in-klcc-jgrve/below-750-sqft",
+     "publisher": "PropertyGuru Malaysia (portal listings)",
+     "title": "Condominiums for rent in KLCC",
+     "quote": "KLCC condo rents about RM 5.48 psf (568 sqft) and RM 4.99 psf (680 sqft), listings April 2026 (via search summary)",
+     "date": "2026-04",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Individual asking listings, not an average; unit conversion from sq ft not applied. NAPIC (government) rental data not reached; IQI (2025) says KL has the highest average rents."
+    }
+   ],
+   "best": 0,
+   "note": "Only single listings; NAPIC not reached."
   },
   {
    "id": "rent:bangkok",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 581,
+      "currency": "THB",
+      "period": "month",
+      "scope": "Grade A apartments average asking rent, Q2 2026 (Q1: 584)"
+     },
+     "url": "https://www.cbre.com/insights/figures/bangkok-overall-figures-q1-2026",
+     "publisher": "CBRE Thailand",
+     "title": "Bangkok Overall Figures Q2 2026",
+     "quote": "average asking rent for Grade A apartments about 581 baht per square metre per month, -0.5% q/q (via search summary)",
+     "date": "2026-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional research firm; Grade A serviced/rental apartments, not typical condos. Blog estimates for newer Sukhumvit condos 750-1,000 THB/m2."
+    }
+   ],
+   "best": 0,
+   "note": "CBRE Grade A figure; no official source."
   },
   {
    "id": "rent:hochiminh",
