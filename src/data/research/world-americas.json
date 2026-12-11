@@ -1196,6 +1196,29 @@
    "note": "FipeZap is not official."
   },
   {
+   "id": "rent:saopaulo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 65.78,
+      "currency": "BRL",
+      "period": "month",
+      "note": "asking rents, September 2026"
+     },
+     "url": "https://istoedinheiro.com.br/preco-do-aluguel-sobe-quase-o-dobro-da-inflacao-veja-valor-medio-do-m%C2%B2-nas-capitais",
+     "publisher": "Indice FipeZAP (FIPE + ZAP) via Istoe Dinheiro",
+     "title": "Preco do aluguel sobe quase o dobro da inflacao",
+     "quote": "Com R$ 65,78 por metro quadrado em setembro, Sao Paulo continua na lideranca (earlier lead, search summary)",
+     "date": "2026-09",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Asking-rent index with published method; not official; not read at source in R8. IBGE: rent CPI only."
+    }
+   ],
+   "best": 0,
+   "note": "FipeZap is not official."
+  },
+  {
    "id": "rent:riodejaneiro",
    "sources": [],
    "best": null,
