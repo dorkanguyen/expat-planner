@@ -228,3 +228,7 @@ Cities (countries already in tax.json first; ids lower case, no spaces):
 - **resteurope** (non-EU in tax.json): london, manchester, edinburgh, zurich, geneva, oslo, reykjavik, belgrade, novisad, sarajevo, podgorica, skopje, tirana, pristina, chisinau, kyiv, lviv
 Skip ids that already have a passed staging entry (check staging.json first).
 Later (not this round): countries not yet in tax.json need a tax source before their cities can appear.
+
+## Round 9 (2026-12-11): price per m² from price per dwelling (user-approved estimate)
+
+Where the official price is only per dwelling (USA, UK, Israel, Australia, Mexico, Moldova, Canada), find two official inputs — price per dwelling and the average floor area of the same dwelling type (city > region > country) — in src/data/research/world-derived.json. The result (price ÷ area) is computed in code, not by the researcher, and is labelled an estimate in the app.

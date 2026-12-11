@@ -14,6 +14,7 @@ Next.js app (laptop, 1366×700): where to move, what you'd earn, pay and keep. A
 
 ## Data rules (hard)
 - Only verified data from official sources (statistics offices, central banks, governments, Eurostat/OECD/UN/ILO/World Bank). No portals, news, Numbeo, Wikipedia, estimates. `src/lib/__tests__/data-quality.test.ts` checks this.
+- One allowed estimate (user decision 2026-12-11): where the official flat price exists only per dwelling, price per m² = official price per dwelling ÷ official average floor area of that dwelling type, both sourced; the fact carries both inputs in `value.derived` and the UI labels it an estimate.
 - `fact()` returns only `status: "verified"` facts; a city shows only if rent, flat price, tax and average wage are all sourced.
 - Research candidates live in `src/data/research/staging.json` (branch `data-research`), never used by the app until the user approves. Agents: `data-researcher`, `data-checker`; tasks in `docs/RESEARCH-TASKS.md`.
 
