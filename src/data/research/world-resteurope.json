@@ -1,0 +1,537 @@
+{
+ "about": "Round 8 resteurope: official staging entries and candidates (2026-12-11). Skipped (already verified/passed): rent:london, price:zurich, rent:zurich, price:oslo, rent:oslo, price:belgrade, price:tirana, wages (london, belgrade, tirana, skopje, chisinau, pristina, podgorica, sarajevo). UK city wages = national UK median (wage:london).",
+ "facts": [
+  {
+   "id": "rent:manchester",
+   "claim": "Average private rent in Manchester was GBP 1,386 a month in October 2026 (all property types and sizes).",
+   "value": {
+    "perFlat": 1386,
+    "currency": "GBP",
+    "basis": "average private rent, all property types and sizes (ONS Price Index of Private Rents), October 2026",
+    "fxPerEur": 0.8567923137255,
+    "fxSource": "ECB 2025 annual average (same rate as rent:london)",
+    "city": {
+     "name": "Manchester",
+     "country": "United Kingdom",
+     "lat": 53.4808,
+     "lon": -2.2426
+    }
+   },
+   "source": {
+    "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003",
+    "publisher": "Office for National Statistics",
+    "title": "Housing prices in Manchester"
+   },
+   "quote": "Private rents rose to an average of £1,386 in October 2026",
+   "sourceUpdated": "October 2026",
+   "research": "found",
+   "researchNote": "R8: Same basis as rent:london. Value is per month, not per m2.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:edinburgh",
+   "claim": "Average private rent in Edinburgh was GBP 1,409 a month in October 2026 (all property types and sizes).",
+   "value": {
+    "perFlat": 1409,
+    "currency": "GBP",
+    "basis": "average private rent, all property types and sizes (ONS Price Index of Private Rents), October 2026; ONS says the Edinburgh figure follows the wider Lothian rental area",
+    "fxPerEur": 0.8567923137255,
+    "fxSource": "ECB 2025 annual average (same rate as rent:london)",
+    "city": {
+     "name": "Edinburgh",
+     "country": "United Kingdom",
+     "lat": 55.9533,
+     "lon": -3.1883
+    }
+   },
+   "source": {
+    "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000036",
+    "publisher": "Office for National Statistics",
+    "title": "Housing prices in Edinburgh"
+   },
+   "quote": "Private rent prices stayed similar in the year to October 2026, at £1,409.",
+   "sourceUpdated": "October 2026",
+   "research": "found",
+   "researchNote": "R8: Page says the figure is for the Lothian rental area that Edinburgh belongs to; checker should confirm. Also gov.scot: Lothian 2-bed mean GBP 1,356 a month, year to Sept 2025.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "price:geneva",
+   "claim": "Median sale price of used free-market condominium flats (PPE) in the canton of Geneva was CHF 10,853 per m2 in 2024.",
+   "value": {
+    "perM2": 10853,
+    "currency": "CHF",
+    "year": 2024,
+    "note": "Canton of Geneva (not city only), median CHF/m2, free-market non-new PPE flats, 2024. New free-market flats: 10,284; price-controlled ZD PPE: 7,041.",
+    "fxPerEur": 0.9370309803922,
+    "fxSource": "ECB 2025 annual average (same rate as rent:zurich); data year is 2024",
+    "city": {
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.2044,
+     "lon": 6.1432
+    }
+   },
+   "source": {
+    "url": "https://statistique.ge.ch/statistique/tel/publications/2025/informations_statistiques/services_immo/is_ti_11_2025.pdf",
+    "publisher": "OCSTAT (Office cantonal de la statistique, Geneve)",
+    "title": "Statistique annuelle des transactions immobilieres: resultats 2024 (Nov 2025)"
+   },
+   "quote": "Le prix median de ces logements s'eleve a 10 853 francs par metre carre, soit 2,5 % de plus qu'en 2023.",
+   "sourceUpdated": "November 2025",
+   "research": "found",
+   "researchNote": "R8: Text extracted from official PDF. Canton level; City of Geneva alone was higher (CHF 11,707 vs 9,375 canton median in 2020, older OCSTAT release).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "price:podgorica",
+   "claim": "Average price of new dwellings sold in Podgorica was EUR 2,127 per m2 in 2025 (preliminary).",
+   "value": {
+    "perM2": 2127,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "MONSTAT average price per m2 of dwellings in new residential buildings, Podgorica, from sales contracts; enterprises-only market average 2,247; preliminary data. New builds only.",
+    "city": {
+     "name": "Podgorica",
+     "country": "Montenegro",
+     "lat": 42.4304,
+     "lon": 19.2594
+    }
+   },
+   "source": {
+    "url": "https://www.monstat.org/uploads/files/gradjevinarstvo/Cijene%20stanova%20u%20novogradnji/2025/Prices_of_dwellings_in_new_residential_buildings_2025.pdf",
+    "publisher": "MONSTAT (Statistical Office of Montenegro)",
+    "title": "Prices of dwellings in new residential buildings 2025 (release 18/2026)"
+   },
+   "quote": "The capital city of Podgorica (average) 2 127 [EUR/m2]; Enterprises (average market) 2 247",
+   "sourceUpdated": "26 February 2026",
+   "research": "found",
+   "researchNote": "R8: Table 1 in official PDF. Release text says 'in 2024' in one sentence but table and graph are 2025.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  }
+ ],
+ "candidates": [
+  {
+   "id": "price:london",
+   "sources": [
+    {
+     "value": {
+      "avgPrice": 546000,
+      "currency": "GBP",
+      "scope": "London all dwellings, September 2026",
+      "perM2": null
+     },
+     "url": "https://www.gov.uk/government/statistics/uk-house-price-index-for-september-2026/uk-house-price-index-england-september-2026",
+     "publisher": "HM Land Registry / ONS (UK HPI)",
+     "title": "UK House Price Index England: September 2026",
+     "quote": "The average price in London is now £23,000 below the recent peak in July 2025 (£569,000); equal to the recent low in March 2026 (£546,000)",
+     "date": "Sept 2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Registry transactions; per dwelling, no per-m2 figure. 546,000 read from text (no Sept table row); a search snippet showed 556,000, unconfirmed."
+    },
+    {
+     "value": {
+      "perM2": 6639,
+      "year": 2016,
+      "currency": "GBP"
+     },
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/articles/housepricepersquaremetreandhousepriceperroomenglandandwales/2004to2016",
+     "publisher": "ONS",
+     "title": "House price per square metre and per room, 2004 to 2016",
+     "quote": "London average GBP 6,639 per m2 (2016)",
+     "date": "2016",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Official but 10 years old; UCL/London Datastore dataset (Land Registry x EPC floor areas) runs to Oct 2024, not an ONS series, not read."
+    }
+   ],
+   "best": 0,
+   "note": "No current official per-m2 figure found; avg price per dwelling only."
+  },
+  {
+   "id": "price:manchester",
+   "sources": [
+    {
+     "value": {
+      "avgPrice": 255000,
+      "currency": "GBP",
+      "scope": "all dwellings, Sept 2026 provisional"
+     },
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003",
+     "publisher": "ONS (UK HPI data)",
+     "title": "Housing prices in Manchester",
+     "quote": "The average house price in Manchester was £255,000 in September 2026 (provisional)",
+     "date": "Sept 2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Land Registry based, per dwelling; no per-m2 figure."
+    }
+   ],
+   "best": 0,
+   "note": "Official average price per dwelling only; per-m2 would need UCL/EPC dataset."
+  },
+  {
+   "id": "price:edinburgh",
+   "sources": [
+    {
+     "value": {
+      "avgPrice": 306000,
+      "currency": "GBP",
+      "scope": "all dwellings, Sept 2026 provisional"
+     },
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000036",
+     "publisher": "ONS (data from Registers of Scotland)",
+     "title": "Housing prices in Edinburgh",
+     "quote": "The average house price in Edinburgh was £306,000 in September 2026 (provisional)",
+     "date": "Sept 2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Registry-based, per dwelling; no per-m2."
+    },
+    {
+     "value": {
+      "medianPrice": 275000,
+      "currency": "GBP",
+      "year": "2025-26"
+     },
+     "url": "https://www.ros.gov.uk/__data/assets/pdf_file/0004/336604/Property-Market-Report-2026-v2.pdf",
+     "publisher": "Registers of Scotland",
+     "title": "Property Market Report 2026",
+     "quote": "Edinburgh highest median price 2025-26 at £275,000 (from search summary, PDF not read)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Registers of Scotland median; not re-read."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 figure found."
+  },
+  {
+   "id": "rent:geneva",
+   "sources": [
+    {
+     "value": {
+      "note": "OCSTAT 2026 infographic: average monthly free-market rents by rooms, all flats 2,615 / 1,973 / 1,650 / 1,372 CHF; relet 2025/26: 3,345 / 2,489 / 1,989 / 1,624 CHF; mapping of rows to room counts not verified (text extracted from PDF)",
+      "currency": "CHF"
+     },
+     "url": "https://statistique.ge.ch/statistique/infographies/05/05_04/Info_Loyers.pdf",
+     "publisher": "OCSTAT",
+     "title": "Loyers dans le canton de Geneve en 2026",
+     "quote": "Loyer mensuel moyen selon le nombre de pieces (logements a loyer libre): 2 615 / 1 973 / 1 650 / 1 372 francs; reloues en 2025/2026: 3 345 / 2 489 / 1 989 / 1 624",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official canton rent survey; figures real but column-to-rooms mapping not confirmed. Checker should read the graphic (likely 5/4/3/2 pieces)."
+    }
+   ],
+   "best": 0,
+   "note": "Official data exists; needs visual read of the infographic; not per m2."
+  },
+  {
+   "id": "price:reykjavik",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 944529.41,
+      "currency": "ISK"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Reykjavik",
+     "publisher": "Numbeo",
+     "title": "Property prices Reykjavik",
+     "quote": "(from candidates.json)",
+     "date": "n/a",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced."
+    }
+   ],
+   "best": 0,
+   "note": "Statistics Iceland / HMS / Thjodskra: no 2025 per-m2 figure surfaced; Thjodskra Verdsja is the likely official source."
+  },
+  {
+   "id": "rent:reykjavik",
+   "sources": [
+    {
+     "value": {
+      "perM2PerMonth": 4041,
+      "currency": "ISK",
+      "scope": "Reykjavik, start of 2025"
+     },
+     "url": "https://www.jarniascyril.com/expatriation/find-housing-iceland-guide-prices-tips/",
+     "publisher": "jarniascyril.com",
+     "title": "Finding Housing in Iceland",
+     "quote": "Average Rent per m2 - Reykjavik 4,041 (3,639 Iceland)",
+     "date": "2025",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Blog; does not cite HMS directly."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure read; HMS Leiguskra (rent register, mandatory from 1 Jan 2026) is the official source."
+  },
+  {
+   "id": "rent:belgrade",
+   "sources": [],
+   "best": null,
+   "note": "Searched RZS/RGZ; no official rent figure found."
+  },
+  {
+   "id": "price:novisad",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2209,
+      "currency": "EUR",
+      "year": 2025,
+      "scope": "all apartments"
+     },
+     "url": "https://biznis.kurir.rs/nekretnine/9986619/cene-stanova-u-novom-sadu-porasle-za-10-39-odsto",
+     "publisher": "Kurir (reporting RGZ)",
+     "title": "Cene stanova u Novom Sadu porasle za 10,39 odsto",
+     "quote": "prosecna cena po kvadratu 2.209 evra, +10,39% (navedeno u izvestaju Republickog geodetskog zavoda)",
+     "date": "2026",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of a Republic Geodetic Authority (RGZ, government) report; another article gives 2,325 old / 2,312 new builds. Original RGZ market report not read."
+    }
+   ],
+   "best": 0,
+   "note": "RGZ original not read; RZS has no city-level figure found."
+  },
+  {
+   "id": "rent:novisad",
+   "sources": [],
+   "best": null,
+   "note": "No source found; wage:novisad = national RS wage (wage:belgrade, passed)."
+  },
+  {
+   "id": "price:sarajevo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 3126,
+      "currency": "BAM",
+      "scope": "all Bosnia and Herzegovina, new dwellings sold, Q4 2025 (NOT Sarajevo)"
+     },
+     "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/CON_05_2025_Q4_1_BS.pdf",
+     "publisher": "BHAS (Agency for Statistics of BiH)",
+     "title": "Prices of new dwellings sold, Q4 2025",
+     "quote": "Prosjecna cijena prodatih novih stanova po m2 u cetvrtom kvartalu 2025. godine iznosi 3 126 KM",
+     "date": "20 Feb 2026",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Official but national, new builds only, one quarter. fzs.ba publishes a Sarajevo canton breakdown; table not readable."
+    }
+   ],
+   "best": 0,
+   "note": "No Sarajevo-specific figure confirmed."
+  },
+  {
+   "id": "rent:sarajevo",
+   "sources": [],
+   "best": null,
+   "note": "No official rent figure found."
+  },
+  {
+   "id": "rent:podgorica",
+   "sources": [],
+   "best": null,
+   "note": "MONSTAT rent average not found; HICP rent index only."
+  },
+  {
+   "id": "price:skopje",
+   "sources": [
+    {
+     "value": {
+      "indexQ3_2025": 192.8,
+      "base": "2010=100"
+     },
+     "url": "https://fred.stlouisfed.org/series/QMKN628BIS",
+     "publisher": "BIS via FRED",
+     "title": "Residential Property Prices for Skopje",
+     "quote": "Q3 2025: 192.80",
+     "date": "2025",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Price INDEX only, no EUR/m2. MAKSTAT / Cadastre Register of Prices and Rents may hold levels; not found."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 official level."
+  },
+  {
+   "id": "rent:skopje",
+   "sources": [],
+   "best": null,
+   "note": "None found."
+  },
+  {
+   "id": "rent:tirana",
+   "sources": [],
+   "best": null,
+   "note": "No official rent found (INSTAT/Bank of Albania); only listing anecdotes."
+  },
+  {
+   "id": "rent:pristina",
+   "sources": [
+    {
+     "value": {
+      "hicpRentalsIndex": 101.69,
+      "period": "Aug-Dec 2025"
+     },
+     "url": "https://fred.stlouisfed.org/series/CP041MI15XKM086NEST",
+     "publisher": "Eurostat/ASK via FRED",
+     "title": "HICP Actual Rentals for Housing, Kosovo",
+     "quote": "flat at 101.69 Aug-Dec 2025",
+     "date": "2025",
+     "kind": "official",
+     "reliability": "low",
+     "why": "Index, not a EUR level."
+    }
+   ],
+   "best": 0,
+   "note": "No rent level."
+  },
+  {
+   "id": "price:pristina",
+   "sources": [
+    {
+     "value": {
+      "perM2": 1330,
+      "currency": "EUR",
+      "scope": "asking, 1-bed"
+     },
+     "url": "https://www.jarniascyril.com/?p=20961",
+     "publisher": "analysis of advertised prices (via search summary)",
+     "title": "Regional comparison",
+     "quote": "Pristina EUR 1,330/m2 asking",
+     "date": "2025",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Asking prices. ASK launched its first official Residential Property Price Index (Q3 2025: Pristina region +1.3% y/y): index only, no level."
+    }
+   ],
+   "best": 0,
+   "note": "Official index only."
+  },
+  {
+   "id": "price:chisinau",
+   "sources": [
+    {
+     "value": {
+      "medianOfferPriceFlat": 107000,
+      "currency": "EUR",
+      "quarter": "Q2 2025"
+     },
+     "url": "https://www.bnm.md/ro/print/content/indicele-pretului-bunurilor-imobile-rezidentiale-rppi-trimestrul-ii-2025",
+     "publisher": "National Bank of Moldova",
+     "title": "RPPI Q2 2025",
+     "quote": "a inregistrat o crestere de la 104 500 EUR la 107 000 EUR (median offer price, Chisinau)",
+     "date": "Q2 2025",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Central bank, offer prices, per flat not per m2. Agency estimates around 1,720 EUR/m2 are commercial."
+    }
+   ],
+   "best": 0,
+   "note": "Per-flat official median offer; no official per-m2 read."
+  },
+  {
+   "id": "rent:chisinau",
+   "sources": [
+    {
+     "value": {
+      "oneBedroomRent": "400-450 EUR per month"
+     },
+     "url": "https://accesimobil.md/en/blog/analysis-apartment-rental-prices-chisinau-2024",
+     "publisher": "Accesimobil",
+     "title": "Analysis rental prices Chisinau 2024",
+     "quote": "(from candidates.json)",
+     "date": "2024",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency blog."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure."
+  },
+  {
+   "id": "price:kyiv",
+   "sources": [
+    {
+     "value": {
+      "perM2USD": 1340,
+      "scope": "primary market, LUN, March 2026"
+     },
+     "url": "https://visitukraine.today/blog/7604/the-real-estate-market-in-ukraine-in-2026-prices-demand-and-rentals-during-the-war-expert-forecast",
+     "publisher": "visitukraine.today citing LUN",
+     "title": "Real estate market in Ukraine 2026",
+     "quote": "Kyiv USD 1,340 per m2 (March 2026)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal data via blog; other developers quote 1,445-2,011 USD. No NBU/Ukrstat level found."
+    }
+   ],
+   "best": 0,
+   "note": "Nothing official."
+  },
+  {
+   "id": "rent:kyiv",
+   "sources": [],
+   "best": null,
+   "note": "None found."
+  },
+  {
+   "id": "wage:kyiv",
+   "sources": [],
+   "best": null,
+   "note": "Already covered in candidates.json (existing staging entry failed review)."
+  },
+  {
+   "id": "price:lviv",
+   "sources": [
+    {
+     "value": {
+      "perM2USD": 1370,
+      "scope": "new builds, Oct 2025"
+     },
+     "url": "https://visitukraine.today/blog/7577/where-apartment-prices-rose-the-most-in-2025-the-primary-and-secondary-markets-in-ukraine",
+     "publisher": "visitukraine.today citing portal data",
+     "title": "Where apartment prices rose the most in 2025",
+     "quote": "Lviv $1,370 per m2 new builds",
+     "date": "Oct 2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal-based; nothing official."
+    }
+   ],
+   "best": 0,
+   "note": "Nothing official."
+  },
+  {
+   "id": "rent:lviv",
+   "sources": [],
+   "best": null,
+   "note": "None found."
+  },
+  {
+   "id": "wage:lviv",
+   "sources": [],
+   "best": null,
+   "note": "Use national Ukrstat wage (see wage:kyiv)."
+  }
+ ]
+}
