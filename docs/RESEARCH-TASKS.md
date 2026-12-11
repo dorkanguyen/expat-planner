@@ -147,3 +147,15 @@ Try harder than before:
 - barcelona, valencia, seville, malaga; utrecht, rotterdam, thehague; graz, linz, salzburg; cluj, split, rijeka, kosice, aveiro, strasbourg.
 
 **R5-C. World cities (only if budget is left)** — rent + price from national statistics/housing agencies: newyork, sanfrancisco, seattle, toronto, vancouver, sydney, melbourne, auckland, tokyo, seoul, singapore, hongkong. Plus wages: kyiv, dubai, shanghai, kualalumpur (national official figures).
+
+## Languages (2026-12-11): official languages + how much the local language is needed
+
+Separate file: **src/data/research/staging-languages.json**, same `{about, facts}` shape and entry format as staging.json. Same rule: official sources only.
+Countries: every country in src/data/facts/tax.json (65, ids `tax:<Country>`).
+
+Per country two entries:
+1. `lang:<Country>` — official language(s). value `{ "official": ["..."], "regional": ["..."] }`. Source: constitution or official language law (government / parliament site), or the national statistics office. Not Wikipedia, not the CIA Factbook.
+2. `lang-jobs:<Country>` — how often job ads ask for a language. value `{ "shares": [{ "language": "...", "pctOfAds": 0-100 }], "year": ..., "basis": "..." }`. Only from an official analysis of online job ads: **Cedefop Skills-OVATE / Skills Intelligence** (EU agency, online job advertisements by skill incl. languages), Eurostat experimental statistics on online job advertisements (WIH/OJA), or the national public employment service's own published statistics. Not job portals (LinkedIn, Indeed, Glassdoor), not recruiter surveys, not own counting of ads.
+   If no such official figure exists for a country, write `not-found` and, if available, give the best official proxy in `researchNote` only (e.g. Eurobarometer "Europeans and their languages" share speaking English, Eurostat AES `edat_aes_l3*` foreign-language use) — do not put the proxy in `value`.
+
+Budget: 5 searches + 5 page reads per country, total cap ~250 page reads. Fetch an EU-wide dataset once and reuse it for all EU countries.
