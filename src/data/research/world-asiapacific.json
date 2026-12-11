@@ -1,5 +1,5 @@
 {
- "about": "Round 8 asiapacific: world big cities. Facts = unverified staging entries (checker needed). Candidates = cities where no figure was read; sources empty with leads in note.",
+ "about": "Round 8 asiapacific (pass 1 + 2). facts = unverified staging entries (checker needed; see researchNote for derived/unread-page caveats). candidates = best medium/low sources or leads (empty sources = nothing readable).",
  "facts": [
   {
    "id": "rent:hongkong",
@@ -90,7 +90,7 @@
    "sourceUpdated": "2026-12",
    "status": "unverified",
    "research": "found",
-   "researchNote": "R8: DERIVED figure - official transaction records, but the per-m2 median is my own calculation (division and median over records), beyond pure unit conversion. Checker/user decide. HDB publishes no per-m2 average itself. Private market (URA) not covered.",
+   "researchNote": "DERIVED (own calculation over official records, beyond unit conversion; checker to judge). official transaction records, but the per-m2 median is my own calculation (division and median over records), beyond pure unit conversion. Checker/user decide. HDB publishes no per-m2 average itself. Private market (URA) not covered.",
    "review": null
   },
   {
@@ -121,58 +121,539 @@
    "sourceUpdated": "2026-12",
    "status": "unverified",
    "research": "found",
-   "researchNote": "R8: DERIVED median from official records (own calculation). Floor area of 4-room taken as typical ~90 m2 by HDB convention, not in the dataset - treat as approximate or drop rooms size. Sublet/room rentals can be included in records.",
+   "researchNote": "DERIVED (own calculation over official records, beyond unit conversion; checker to judge). Floor area of 4-room taken as typical ~90 m2 by HDB convention, not in the dataset - treat as approximate or drop rooms size. Sublet/room rentals can be included in records.",
+   "review": null
+  },
+  {
+   "id": "wage:tokyo",
+   "claim": "Japan average monthly total cash earnings of regular employees, 2025 (national figure, used for Tokyo)",
+   "value": {
+    "amount": 355941,
+    "period": "month",
+    "currency": "JPY",
+    "year": 2025,
+    "fxPerEur": 169.0434509803921,
+    "fxSource": "ECB reference rate, annual average 2025, JPY per EUR",
+    "basis": "National, MHLW Monthly Labour Survey, establishments with 5+ regular employees, total cash earnings (incl. bonuses paid in the month, overtime). Wage Structure Survey scheduled pay for full-time staff is 340,600 JPY (June 2025, other definition, seen only in a news snippet).",
+    "city": {
+     "name": "Tokyo",
+     "country": "Japan",
+     "lat": 35.6762,
+     "lon": 139.6503
+    }
+   },
+   "source": {
+    "url": "https://www.jil.go.jp/english/estatis/eshuyo/e0301.html",
+    "publisher": "JILPT republishing MHLW Monthly Labour Survey",
+    "title": "Average Monthly Cash Earnings of Regular Employees"
+   },
+   "quote": "Calendar year 2025 | Total cash earnings 355,941 | +2.3 % annual change",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read directly on JILPT page (a research institute of the labour ministry, republishing MHLW). Checker may want the MHLW/e-Stat original. National figure, not city.",
+   "review": null
+  },
+  {
+   "id": "wage:osaka",
+   "claim": "Japan average monthly total cash earnings of regular employees, 2025 (national figure, used for Osaka)",
+   "value": {
+    "amount": 355941,
+    "period": "month",
+    "currency": "JPY",
+    "year": 2025,
+    "fxPerEur": 169.0434509803921,
+    "fxSource": "ECB reference rate, annual average 2025, JPY per EUR",
+    "basis": "National, MHLW Monthly Labour Survey, establishments with 5+ regular employees, total cash earnings (incl. bonuses paid in the month, overtime). Wage Structure Survey scheduled pay for full-time staff is 340,600 JPY (June 2025, other definition, seen only in a news snippet).",
+    "city": {
+     "name": "Osaka",
+     "country": "Japan",
+     "lat": 34.6937,
+     "lon": 135.5023
+    }
+   },
+   "source": {
+    "url": "https://www.jil.go.jp/english/estatis/eshuyo/e0301.html",
+    "publisher": "JILPT republishing MHLW Monthly Labour Survey",
+    "title": "Average Monthly Cash Earnings of Regular Employees"
+   },
+   "quote": "Calendar year 2025 | Total cash earnings 355,941 | +2.3 % annual change",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read directly on JILPT page (a research institute of the labour ministry, republishing MHLW). Checker may want the MHLW/e-Stat original. National figure, not city.",
+   "review": null
+  },
+  {
+   "id": "wage:shanghai",
+   "claim": "China average annual wage of urban non-private units, 2025 (national figure, used for Shanghai)",
+   "value": {
+    "amount": 129441,
+    "period": "year",
+    "currency": "CNY",
+    "year": 2025,
+    "fxPerEur": 8.1185043137255,
+    "fxSource": "ECB reference rate, annual average 2025, CNY per EUR",
+    "basis": "National average, urban non-private units (state/collective/foreign etc.). Urban private units: 71,590 CNY. Eastern region 149,902.",
+    "city": {
+     "name": "Shanghai",
+     "country": "China",
+     "lat": 31.2304,
+     "lon": 121.4737
+    }
+   },
+   "source": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+    "publisher": "National Bureau of Statistics of China",
+    "title": "Average Annual Wages of Employees in Urban Units in 2025"
+   },
+   "quote": "average annual wage of urban non-private units 129,441 yuan (text as returned by search tool from stats.gov.cn)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-05-18",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
+   "review": null
+  },
+  {
+   "id": "wage:beijing",
+   "claim": "China average annual wage of urban non-private units, 2025 (national figure, used for Beijing)",
+   "value": {
+    "amount": 129441,
+    "period": "year",
+    "currency": "CNY",
+    "year": 2025,
+    "fxPerEur": 8.1185043137255,
+    "fxSource": "ECB reference rate, annual average 2025, CNY per EUR",
+    "basis": "National average, urban non-private units (state/collective/foreign etc.). Urban private units: 71,590 CNY. Eastern region 149,902.",
+    "city": {
+     "name": "Beijing",
+     "country": "China",
+     "lat": 39.9042,
+     "lon": 116.4074
+    }
+   },
+   "source": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+    "publisher": "National Bureau of Statistics of China",
+    "title": "Average Annual Wages of Employees in Urban Units in 2025"
+   },
+   "quote": "average annual wage of urban non-private units 129,441 yuan (text as returned by search tool from stats.gov.cn)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-05-18",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
+   "review": null
+  },
+  {
+   "id": "wage:shenzhen",
+   "claim": "China average annual wage of urban non-private units, 2025 (national figure, used for Shenzhen)",
+   "value": {
+    "amount": 129441,
+    "period": "year",
+    "currency": "CNY",
+    "year": 2025,
+    "fxPerEur": 8.1185043137255,
+    "fxSource": "ECB reference rate, annual average 2025, CNY per EUR",
+    "basis": "National average, urban non-private units (state/collective/foreign etc.). Urban private units: 71,590 CNY. Eastern region 149,902.",
+    "city": {
+     "name": "Shenzhen",
+     "country": "China",
+     "lat": 22.5431,
+     "lon": 114.0579
+    }
+   },
+   "source": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+    "publisher": "National Bureau of Statistics of China",
+    "title": "Average Annual Wages of Employees in Urban Units in 2025"
+   },
+   "quote": "average annual wage of urban non-private units 129,441 yuan (text as returned by search tool from stats.gov.cn)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-05-18",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
+   "review": null
+  },
+  {
+   "id": "wage:guangzhou",
+   "claim": "China average annual wage of urban non-private units, 2025 (national figure, used for Guangzhou)",
+   "value": {
+    "amount": 129441,
+    "period": "year",
+    "currency": "CNY",
+    "year": 2025,
+    "fxPerEur": 8.1185043137255,
+    "fxSource": "ECB reference rate, annual average 2025, CNY per EUR",
+    "basis": "National average, urban non-private units (state/collective/foreign etc.). Urban private units: 71,590 CNY. Eastern region 149,902.",
+    "city": {
+     "name": "Guangzhou",
+     "country": "China",
+     "lat": 23.1291,
+     "lon": 113.2644
+    }
+   },
+   "source": {
+    "url": "https://www.stats.gov.cn/english/PressRelease/202605/t20260518_1963740.html",
+    "publisher": "National Bureau of Statistics of China",
+    "title": "Average Annual Wages of Employees in Urban Units in 2025"
+   },
+   "quote": "average annual wage of urban non-private units 129,441 yuan (text as returned by search tool from stats.gov.cn)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-05-18",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: figure taken from search-tool text of the NBS press release; my direct page fetch failed (DNS error), so quote not re-read on the page. Checker must re-read. National, not city; city bureaus (e.g. Beijing/Shanghai statistics bureau) publish city wages - not found.",
+   "review": null
+  },
+  {
+   "id": "wage:kualalumpur",
+   "claim": "Kuala Lumpur mean monthly salaries and wages, 2025",
+   "value": {
+    "amount": 4955,
+    "period": "month",
+    "currency": "MYR",
+    "year": 2025,
+    "fxPerEur": 4.833862745098,
+    "fxSource": "ECB reference rate, annual average 2025, MYR per EUR",
+    "basis": "DOSM Salaries & Wages Survey 2025, mean for Wilayah Persekutuan Kuala Lumpur (citizens). National median RM2,940, national mean RM3,803.",
+    "city": {
+     "name": "Kuala Lumpur",
+     "country": "Malaysia",
+     "lat": 3.139,
+     "lon": 101.6869
+    }
+   },
+   "source": {
+    "url": "https://www.dosm.gov.my/portal-main/release-content/salaries-and-wages-survey-report-",
+    "publisher": "Department of Statistics Malaysia",
+    "title": "Salaries & Wages Survey Report 2025"
+   },
+   "quote": "while Wilayah Persekutuan Kuala Lumpur at RM4,955",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-09-21",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read directly on DOSM page.",
+   "review": null
+  },
+  {
+   "id": "wage:penang",
+   "claim": "Pulau Pinang mean monthly salaries and wages, 2025",
+   "value": {
+    "amount": 3912,
+    "period": "month",
+    "currency": "MYR",
+    "year": 2025,
+    "fxPerEur": 4.833862745098,
+    "fxSource": "ECB reference rate, annual average 2025, MYR per EUR",
+    "basis": "DOSM Salaries & Wages Survey 2025, mean for Pulau Pinang (state, not only George Town). National median RM2,940, mean RM3,803.",
+    "city": {
+     "name": "George Town, Penang",
+     "country": "Malaysia",
+     "lat": 5.4141,
+     "lon": 100.3288
+    }
+   },
+   "source": {
+    "url": "https://www.dosm.gov.my/portal-main/release-content/salaries-and-wages-survey-report-",
+    "publisher": "Department of Statistics Malaysia",
+    "title": "Salaries & Wages Survey Report 2025"
+   },
+   "quote": "Pulau Pinang (RM3,912)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-09-21",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read directly on DOSM page.",
+   "review": null
+  },
+  {
+   "id": "wage:sydney",
+   "claim": "Australia average weekly ordinary-time earnings, full-time adults, May 2026 (national figure, used for Sydney)",
+   "value": {
+    "amount": 2083.7,
+    "period": "week",
+    "currency": "AUD",
+    "year": 2026,
+    "fxPerEur": 1.75176,
+    "fxSource": "ECB reference rate, annual average 2025, AUD per EUR",
+    "basis": "ABS Average Weekly Earnings, full-time adult ordinary time earnings, reference May 2026 (period is WEEK; app needs conversion x52/12 by the user, not done here). National.",
+    "city": {
+     "name": "Sydney",
+     "country": "Australia",
+     "lat": -33.8688,
+     "lon": 151.2093
+    }
+   },
+   "source": {
+    "url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release",
+    "publisher": "Australian Bureau of Statistics",
+    "title": "Average Weekly Earnings, Australia"
+   },
+   "quote": "$2,083.70 for May 2026 (as reported by fetch tool summary of the page)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-08-13",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
+   "review": null
+  },
+  {
+   "id": "wage:melbourne",
+   "claim": "Australia average weekly ordinary-time earnings, full-time adults, May 2026 (national figure, used for Melbourne)",
+   "value": {
+    "amount": 2083.7,
+    "period": "week",
+    "currency": "AUD",
+    "year": 2026,
+    "fxPerEur": 1.75176,
+    "fxSource": "ECB reference rate, annual average 2025, AUD per EUR",
+    "basis": "ABS Average Weekly Earnings, full-time adult ordinary time earnings, reference May 2026 (period is WEEK; app needs conversion x52/12 by the user, not done here). National.",
+    "city": {
+     "name": "Melbourne",
+     "country": "Australia",
+     "lat": -37.8136,
+     "lon": 144.9631
+    }
+   },
+   "source": {
+    "url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release",
+    "publisher": "Australian Bureau of Statistics",
+    "title": "Average Weekly Earnings, Australia"
+   },
+   "quote": "$2,083.70 for May 2026 (as reported by fetch tool summary of the page)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-08-13",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
+   "review": null
+  },
+  {
+   "id": "wage:brisbane",
+   "claim": "Australia average weekly ordinary-time earnings, full-time adults, May 2026 (national figure, used for Brisbane)",
+   "value": {
+    "amount": 2083.7,
+    "period": "week",
+    "currency": "AUD",
+    "year": 2026,
+    "fxPerEur": 1.75176,
+    "fxSource": "ECB reference rate, annual average 2025, AUD per EUR",
+    "basis": "ABS Average Weekly Earnings, full-time adult ordinary time earnings, reference May 2026 (period is WEEK; app needs conversion x52/12 by the user, not done here). National.",
+    "city": {
+     "name": "Brisbane",
+     "country": "Australia",
+     "lat": -27.4698,
+     "lon": 153.0251
+    }
+   },
+   "source": {
+    "url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release",
+    "publisher": "Australian Bureau of Statistics",
+    "title": "Average Weekly Earnings, Australia"
+   },
+   "quote": "$2,083.70 for May 2026 (as reported by fetch tool summary of the page)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-08-13",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
+   "review": null
+  },
+  {
+   "id": "wage:perth",
+   "claim": "Australia average weekly ordinary-time earnings, full-time adults, May 2026 (national figure, used for Perth)",
+   "value": {
+    "amount": 2083.7,
+    "period": "week",
+    "currency": "AUD",
+    "year": 2026,
+    "fxPerEur": 1.75176,
+    "fxSource": "ECB reference rate, annual average 2025, AUD per EUR",
+    "basis": "ABS Average Weekly Earnings, full-time adult ordinary time earnings, reference May 2026 (period is WEEK; app needs conversion x52/12 by the user, not done here). National.",
+    "city": {
+     "name": "Perth",
+     "country": "Australia",
+     "lat": -31.9505,
+     "lon": 115.8605
+    }
+   },
+   "source": {
+    "url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release",
+    "publisher": "Australian Bureau of Statistics",
+    "title": "Average Weekly Earnings, Australia"
+   },
+   "quote": "$2,083.70 for May 2026 (as reported by fetch tool summary of the page)",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-08-13",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read via page fetch summary, not raw quote; checker to re-read. National figure.",
+   "review": null
+  },
+  {
+   "id": "wage:hongkong",
+   "claim": "Hong Kong median monthly wage of employees, May-June 2025",
+   "value": {
+    "amount": 21200,
+    "period": "month",
+    "currency": "HKD",
+    "year": 2025,
+    "fxPerEur": 8.8104156862745,
+    "fxSource": "ECB reference rate, annual average 2025, HKD per EUR",
+    "basis": "C&SD Annual Earnings and Hours Survey, median (not mean). General Household Survey Q2 2025 median employment earnings 22,300 HKD is a different, broader measure.",
+    "city": {
+     "name": "Hong Kong",
+     "country": "Hong Kong SAR",
+     "lat": 22.3193,
+     "lon": 114.1694
+    }
+   },
+   "source": {
+    "url": "https://www.info.gov.hk/gia/general/202603/23/P2026032300370.htm",
+    "publisher": "Census and Statistics Department, HKSAR",
+    "title": "Press release 23 March 2026 (2025 Annual Earnings and Hours Survey)"
+   },
+   "quote": "the median monthly wage of employees in Hong Kong in May - June 2025 was $21,200.",
+   "checked": "2026-12-11",
+   "sourceUpdated": "2026-03-23",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R8-2: read on the press release page.",
    "review": null
   }
  ],
  "candidates": [
   {
    "id": "rent:tokyo",
-   "sources": [],
-   "best": null,
-   "note": "R8 Tokyo: nothing recorded as a figure. Leads: Japan: official source is Statistics Bureau Housing and Land Survey 2023 (e-Stat, rent per m2/tatami by municipality; Tokyo 23 wards) and MLIT Land Prices / real-estate transaction price survey. e-Stat needs an appId or the browser table UI; not machine-read. A secondary guide cites about 2,449 JPY per m2 per month for 23 wards (2023 survey) but I could not confirm the table, so no value recorded. Official site: https://www.e-stat.go.jp/en/stat-search/files?toukei=00200522"
+   "sources": [
+    {
+     "value": {
+      "perM2": 2449,
+      "currency": "JPY",
+      "note": "23 wards, 2023"
+     },
+     "url": "https://e-housing.jp/post/tokyo-rent-per-square-meter-by-ward",
+     "publisher": "e-housing.jp (housing blog) citing Statistics Bureau Housing and Land Survey 2023",
+     "title": "Tokyo rent per square meter by ward",
+     "quote": null,
+     "date": "2025-12-03",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Blog claims the official 2023 survey gives 2,449 JPY/m2/month for the 23 wards (rent per m2 of total floor area as of 1 Oct 2023); table number not confirmed, blog not read by me - seen in search summary. Official table is on e-Stat (Housing and Land Survey 2023)."
+    },
+    {
+     "value": {
+      "perM2": 4829,
+      "currency": "JPY",
+      "note": "23 wards, Q2 2026, listings-based index"
+     },
+     "url": "https://www.savills.com/research_articles/255800/234394-1",
+     "publisher": "Savills",
+     "title": "Tokyo residential rent index (search result)",
+     "quote": null,
+     "date": "2026 Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Listing-based index, per search summary only; not page-read."
+    }
+   ],
+   "best": 1,
+   "note": "R8-2: official = Statistics Bureau Housing and Land Survey 2023 via e-Stat (needs appId; table not machine-read). Figures above are unconfirmed leads; the two bases differ by a factor of ~2 (survey vs listings)."
   },
   {
    "id": "price:tokyo",
    "sources": [],
    "best": null,
-   "note": "R8 Tokyo: nothing recorded as a figure. Leads: Japan: official source is Statistics Bureau Housing and Land Survey 2023 (e-Stat, rent per m2/tatami by municipality; Tokyo 23 wards) and MLIT Land Prices / real-estate transaction price survey. e-Stat needs an appId or the browser table UI; not machine-read. A secondary guide cites about 2,449 JPY per m2 per month for 23 wards (2023 survey) but I could not confirm the table, so no value recorded. Official site: https://www.e-stat.go.jp/en/stat-search/files?toukei=00200522"
+   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library (reinfolib.mlit.go.jp) transaction prices, Land Price Public Announcement (official, land not flats), REINS market watch (Tokyo Kanto Real Estate Network, semi-official). Not read."
   },
   {
    "id": "rent:osaka",
-   "sources": [],
-   "best": null,
-   "note": "R8 Osaka: nothing recorded as a figure. Leads: Same source as Tokyo (Housing and Land Survey 2023, Osaka City); MLIT transaction price information (reinfolib.mlit.go.jp) for prices. Not read. Official site: https://www.e-stat.go.jp/en/stat-search/files?toukei=00200522"
+   "sources": [
+    {
+     "value": {
+      "perTsubo": 9600,
+      "currency": "JPY",
+      "note": "Osaka City, J-REIT residential"
+     },
+     "url": "https://statista.com/statistics/1395108/japan-rent-for-residential-property-owned-by-reits-by-location",
+     "publisher": "Statista (J-REIT data)",
+     "title": "Rent for residential property owned by REITs by location",
+     "quote": null,
+     "date": null,
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Search snippet only: about 9.6 thousand yen per tsubo (3.3 m2) for REIT-owned apartments in Osaka City; REIT stock is newer/higher-end than average; not converted."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official source = Housing and Land Survey 2023 (e-Stat), not read."
   },
   {
    "id": "price:osaka",
    "sources": [],
    "best": null,
-   "note": "R8 Osaka: nothing recorded as a figure. Leads: Same source as Tokyo (Housing and Land Survey 2023, Osaka City); MLIT transaction price information (reinfolib.mlit.go.jp) for prices. Not read. Official site: https://www.e-stat.go.jp/en/stat-search/files?toukei=00200522"
+   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library, REINS (Kinki Real Estate Network). Not read."
   },
   {
    "id": "rent:seoul",
    "sources": [],
    "best": null,
-   "note": "R8 Seoul: nothing recorded as a figure. Leads: Korea Real Estate Board R-ONE (r-one.co.kr) publishes Seoul apartment average/median sale and jeonse prices, and KOSIS has the price per m2; site is a JS app, not machine-read. News retells Seoul median apartment about 1.1 billion KRW (Dec 2025) - not per m2, news, low. Official site: https://www.reb.or.kr"
+   "note": "R8-2: nothing found. KB Kookmin jeonse/monthly-rent series and REB R-ONE are the sources; no 2025 figure seen. Note Korean rent is mostly jeonse (deposit), not comparable to monthly rent."
   },
   {
    "id": "price:seoul",
-   "sources": [],
-   "best": null,
-   "note": "R8 Seoul: nothing recorded as a figure. Leads: Korea Real Estate Board R-ONE (r-one.co.kr) publishes Seoul apartment average/median sale and jeonse prices, and KOSIS has the price per m2; site is a JS app, not machine-read. News retells Seoul median apartment about 1.1 billion KRW (Dec 2025) - not per m2, news, low. Official site: https://www.reb.or.kr"
+   "sources": [
+    {
+     "value": {
+      "perPyeong": 63550000,
+      "currency": "KRW",
+      "note": "1 pyeong = 3.3 m2; not converted"
+     },
+     "url": "https://en.sedaily.com/finance/2026/06/15/seoul-apartment-prices-top-60-million-won-per-pyeong-for",
+     "publisher": "Seoul Economic Daily reporting Korea Housing & Urban Guarantee Corp. (HUG, public corporation)",
+     "title": "Seoul Apartment Prices Top 60 Million Won Per Pyeong for First Time",
+     "quote": "Seoul's average apartment sale price reached 63.55 million won per pyeong at end of May 2026 (fetch-tool paraphrase)",
+     "date": "2026-06-15",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News retelling HUG data; HUG figure is the average of PRESALE projects with guarantee certificates over 12 months, so it is new-build asking-type pricing, not resale transactions. Original HUG release not read."
+    },
+    {
+     "value": {
+      "medianTotalPrice": 1106000000,
+      "currency": "KRW",
+      "note": "per flat, not per m2"
+     },
+     "url": "https://en.sedaily.com/finance/2025/12/28/seoul-apartment-prices-break-15-billion-won-barrier-for",
+     "publisher": "Seoul Economic Daily",
+     "title": "Seoul Apartment Prices Break 1.5 Billion Won Barrier for First Time",
+     "quote": null,
+     "date": "2025-12",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Average 1.508bn and median 1.106bn KRW per apartment in Dec 2025; source not named in snippet; not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official sources (Korea Real Estate Board R-ONE, KB Kookmin Bank trend, MOLIT actual-transaction price disclosure) are JS apps/blocked for me; only news retelling found."
   },
   {
    "id": "rent:busan",
    "sources": [],
    "best": null,
-   "note": "R8 Busan: nothing recorded as a figure. Leads: Same: Korea Real Estate Board R-ONE and KOSIS (Busan). Not read. Official site: https://www.reb.or.kr"
+   "note": "R8-2: nothing found (same as Seoul)."
   },
   {
    "id": "price:busan",
    "sources": [],
    "best": null,
-   "note": "R8 Busan: nothing recorded as a figure. Leads: Same: Korea Real Estate Board R-ONE and KOSIS (Busan). Not read. Official site: https://www.reb.or.kr"
+   "note": "R8-2: nothing readable. REB R-ONE / KB Kookmin (medium) / MOLIT real transaction price disclosure not machine-accessible; no Busan figure seen in search."
   },
   {
    "id": "rent:shanghai",
@@ -182,9 +663,25 @@
   },
   {
    "id": "price:shanghai",
-   "sources": [],
-   "best": null,
-   "note": "R8 Shanghai: nothing recorded as a figure. Leads: NBS publishes only 70-city price INDICES, not yuan per m2. Absolute levels: Shanghai Municipal Bureau of Statistics yearbook (average sold new commercial housing yuan per m2) and the Shanghai Housing Security and Management Bureau; not found. Global Property Guide re-publishes CREIS (China Real Estate Information Corp, commercial) new-home price about 65,058 CNY per m2 (Aug 2026) as seen in search snippet - medium at best, not read from page. Official site: https://www.stats.gov.cn"
+   "sources": [
+    {
+     "value": {
+      "perM2": 65058,
+      "currency": "CNY",
+      "basis": "new-build, CREIS, Aug 2026"
+     },
+     "url": "https://www.globalpropertyguide.com/Asia/China/price-history",
+     "publisher": "Global Property Guide citing CREIS (China Real Estate Information Corp / China Index Academy)",
+     "title": "China's Residential Property Market Analysis 2026",
+     "quote": null,
+     "date": "2026-08",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
   },
   {
    "id": "rent:beijing",
@@ -194,9 +691,25 @@
   },
   {
    "id": "price:beijing",
-   "sources": [],
-   "best": null,
-   "note": "R8 Beijing: nothing recorded as a figure. Leads: NBS gives indices only. Beijing Municipal Bureau of Statistics yearbook has average commercial housing price per m2 - not found. Global Property Guide/CREIS snippet: about 47,313 CNY per m2 new-home (Aug 2026), commercial, not page-read. Official site: https://tjj.beijing.gov.cn"
+   "sources": [
+    {
+     "value": {
+      "perM2": 47313,
+      "currency": "CNY",
+      "basis": "new-build, CREIS, Aug 2026"
+     },
+     "url": "https://www.globalpropertyguide.com/Asia/China/price-history",
+     "publisher": "Global Property Guide citing CREIS (China Real Estate Information Corp / China Index Academy)",
+     "title": "China's Residential Property Market Analysis 2026",
+     "quote": null,
+     "date": "2026-08",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
   },
   {
    "id": "rent:shenzhen",
@@ -206,9 +719,25 @@
   },
   {
    "id": "price:shenzhen",
-   "sources": [],
-   "best": null,
-   "note": "R8 Shenzhen: nothing recorded as a figure. Leads: NBS gives indices only. Shenzhen Statistics Bureau yearbook / Housing Bureau for per-m2 prices not found. CREIS via Global Property Guide snippet: about 53,674 CNY per m2 (Aug 2026), commercial, not page-read. Official site: https://tjj.sz.gov.cn"
+   "sources": [
+    {
+     "value": {
+      "perM2": 53674,
+      "currency": "CNY",
+      "basis": "new-build, CREIS, Aug 2026"
+     },
+     "url": "https://www.globalpropertyguide.com/Asia/China/price-history",
+     "publisher": "Global Property Guide citing CREIS (China Real Estate Information Corp / China Index Academy)",
+     "title": "China's Residential Property Market Analysis 2026",
+     "quote": null,
+     "date": "2026-08",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
   },
   {
    "id": "rent:guangzhou",
@@ -220,79 +749,146 @@
    "id": "price:guangzhou",
    "sources": [],
    "best": null,
-   "note": "R8 Guangzhou: nothing recorded as a figure. Leads: NBS gives indices only. Guangzhou Statistics Bureau yearbook for sold commercial housing price per m2 - not found. Official site: https://tjj.gz.gov.cn"
+   "note": "R8-2: nothing found. NBS indices only; Guangzhou Statistics Bureau yearbook not located; CREIS figure for Guangzhou not seen."
   },
   {
    "id": "rent:bangkok",
    "sources": [],
    "best": null,
-   "note": "R8 Bangkok: nothing recorded as a figure. Leads: Bank of Thailand publishes residential price indices (not absolute levels) and the Real Estate Information Center (REIC, Government Housing Bank) publishes Bangkok condo price per m2 - REIC is a government-bank unit, would be semi-official. Not read. Official site: https://www.bot.or.th"
+   "note": "R8-2: nothing found (no official rent series)."
   },
   {
    "id": "price:bangkok",
-   "sources": [],
-   "best": null,
-   "note": "R8 Bangkok: nothing recorded as a figure. Leads: Bank of Thailand publishes residential price indices (not absolute levels) and the Real Estate Information Center (REIC, Government Housing Bank) publishes Bangkok condo price per m2 - REIC is a government-bank unit, would be semi-official. Not read. Official site: https://www.bot.or.th"
+   "sources": [
+    {
+     "value": {
+      "perM2": {
+       "cbd": 236869,
+       "cityFringe": 127159,
+       "suburbs": 72703
+      },
+      "currency": "THB",
+      "basis": "asking price, condominiums, Q4 2024"
+     },
+     "url": "https://content.knightfrank.com/research/2265/documents/en/bangkok-condominium-market-q4-2024-12019.pdf",
+     "publisher": "Knight Frank Thailand (chart source: REIC - Knight Frank Thailand Research)",
+     "title": "Bangkok Condominium Market Q4 2024",
+     "quote": "asking price was THB 236,869 per [sqm, CBD] ... city fringe asking price rose by 3.20% to THB 127,159 per square meter ... THB 72,703 per square meter (text extracted from PDF; sentences are split across lines)",
+     "date": "Q4 2024",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Knight Frank research using REIC (Government Housing Bank) listing data; asking prices of new/under-construction condos, not transactions; read from PDF with pypdf. Newer Q2 2025 (CBD ~239,475, suburbs ~72,193) seen in search snippets only."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: no official absolute price (BoT publishes indices). REIC (govt bank unit) is the underlying source of Knight Frank charts; reic.or.th itself not read."
   },
   {
    "id": "rent:chiangmai",
    "sources": [],
    "best": null,
-   "note": "R8 Chiang Mai: nothing recorded as a figure. Leads: Same as Bangkok (BoT index, REIC provincial data). No absolute official figure found. Official site: https://www.reic.or.th"
+   "note": "R8-2: nothing found."
   },
   {
    "id": "price:chiangmai",
    "sources": [],
    "best": null,
-   "note": "R8 Chiang Mai: nothing recorded as a figure. Leads: Same as Bangkok (BoT index, REIC provincial data). No absolute official figure found. Official site: https://www.reic.or.th"
+   "note": "R8-2: nothing found."
   },
   {
    "id": "rent:hochiminh",
    "sources": [],
    "best": null,
-   "note": "R8 Ho Chi Minh City: nothing recorded as a figure. Leads: GSO Vietnam publishes no city per-m2 housing price; HCMC Department of Construction/Statistics Office might. Nothing found. Official site: https://www.nso.gov.vn"
+   "note": "R8-2: nothing found."
   },
   {
    "id": "price:hochiminh",
    "sources": [],
    "best": null,
-   "note": "R8 Ho Chi Minh City: nothing recorded as a figure. Leads: GSO Vietnam publishes no city per-m2 housing price; HCMC Department of Construction/Statistics Office might. Nothing found. Official site: https://www.nso.gov.vn"
+   "note": "R8-2: nothing. No official per-m2 city price; leads: Ministry of Construction quarterly market reports, CBRE/Savills Vietnam (commercial, medium) not read."
   },
   {
    "id": "rent:hanoi",
    "sources": [],
    "best": null,
-   "note": "R8 Hanoi: nothing recorded as a figure. Leads: Same: GSO Vietnam gives no per-m2 city price. Nothing found. Official site: https://www.nso.gov.vn"
+   "note": "R8-2: nothing found."
   },
   {
    "id": "price:hanoi",
    "sources": [],
    "best": null,
-   "note": "R8 Hanoi: nothing recorded as a figure. Leads: Same: GSO Vietnam gives no per-m2 city price. Nothing found. Official site: https://www.nso.gov.vn"
+   "note": "R8-2: nothing. Same leads as HCMC."
   },
   {
    "id": "rent:kualalumpur",
    "sources": [],
    "best": null,
-   "note": "R8 Kuala Lumpur: nothing recorded as a figure. Leads: Malaysia: NAPIC (JPPH, Valuation and Property Services Department) Property Market Report gives house price index and average transacted prices per type for Kuala Lumpur; DOSM household income survey gives national wage. napic.jpph.gov.my not machine-read. Official site: https://napic.jpph.gov.my"
+   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read."
   },
   {
    "id": "price:kualalumpur",
-   "sources": [],
-   "best": null,
-   "note": "R8 Kuala Lumpur: nothing recorded as a figure. Leads: Malaysia: NAPIC (JPPH, Valuation and Property Services Department) Property Market Report gives house price index and average transacted prices per type for Kuala Lumpur; DOSM household income survey gives national wage. napic.jpph.gov.my not machine-read. Official site: https://napic.jpph.gov.my"
+   "sources": [
+    {
+     "value": {
+      "avgSubsalePrice": 1024793,
+      "currency": "MYR",
+      "note": "per property, Kuala Lumpur"
+     },
+     "url": "https://www.globalpropertyguide.com/Asia/Malaysia/Price-History",
+     "publisher": "Global Property Guide citing NAPIC",
+     "title": "Malaysia's Residential Property Market Analysis 2026",
+     "quote": null,
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Search snippet only (page fetch 403, block respected); may be Q1 2026 not full-year 2025; per property not per m2."
+    },
+    {
+     "value": {
+      "avgHousePrice": 502922,
+      "currency": "MYR",
+      "note": "national, per house, 2025"
+     },
+     "url": "https://napic.jpph.gov.my",
+     "publisher": "NAPIC / JPPH (Valuation and Property Services Dept), via Global Property Guide",
+     "title": "Property Market Report 2025",
+     "quote": "For the whole of 2025, the index averaged 233.1 points, an increase of 2.6% with an average house price of MYR 502,922 (from search snippet)",
+     "date": "2026-02-26",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official publisher but national, per house (not per m2, not city); seen via a secondary summary."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NAPIC portal (napic.jpph.gov.my) is the official source for KL average prices; not machine-read."
   },
   {
    "id": "rent:penang",
    "sources": [],
    "best": null,
-   "note": "R8 George Town, Penang: nothing recorded as a figure. Leads: Malaysia: NAPIC Property Market Report, Pulau Pinang state tables (official). Not read. Official site: https://napic.jpph.gov.my"
+   "note": "R8-2: nothing found."
   },
   {
    "id": "price:penang",
-   "sources": [],
-   "best": null,
-   "note": "R8 George Town, Penang: nothing recorded as a figure. Leads: Malaysia: NAPIC Property Market Report, Pulau Pinang state tables (official). Not read. Official site: https://napic.jpph.gov.my"
+   "sources": [
+    {
+     "value": {
+      "avgHousePrice": 502922,
+      "currency": "MYR",
+      "note": "national, per house, 2025"
+     },
+     "url": "https://napic.jpph.gov.my",
+     "publisher": "NAPIC / JPPH (Valuation and Property Services Dept), via Global Property Guide",
+     "title": "Property Market Report 2025",
+     "quote": "For the whole of 2025, the index averaged 233.1 points, an increase of 2.6% with an average house price of MYR 502,922 (from search snippet)",
+     "date": "2026-02-26",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official publisher but national, per house (not per m2, not city); seen via a secondary summary."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NAPIC Pulau Pinang tables not read; only national figure above."
   },
   {
    "id": "rent:bangalore",
@@ -344,81 +940,467 @@
   },
   {
    "id": "rent:sydney",
-   "sources": [],
-   "best": null,
-   "note": "R8 Sydney: nothing recorded as a figure. Leads: Australia: NSW Rent and Sales Report (Dept of Communities and Justice) gives median weekly rent by region/bedrooms and sales prices - official; the URL I tried returned 404, current page not located. ABS Total Value of Dwellings gives mean dwelling price for Greater Sydney (not per m2). Not read. Official site: https://www.abs.gov.au"
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 755,
+      "currency": "AUD",
+      "note": "Sydney, Q1 2025"
+     },
+     "url": "https://issuu.com/mcgrathestateagents/docs/sydney_residential_winter_25",
+     "publisher": "McGrath Estate Agents",
+     "title": "Sydney Residential Winter 2025",
+     "quote": null,
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency report, search snippet only."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official NSW Rent and Sales Report (DCJ) and NSW rental bond lodgement data exist; my URL 404 and no value read."
   },
   {
    "id": "price:sydney",
-   "sources": [],
-   "best": null,
-   "note": "R8 Sydney: nothing recorded as a figure. Leads: Australia: NSW Rent and Sales Report (Dept of Communities and Justice) gives median weekly rent by region/bedrooms and sales prices - official; the URL I tried returned 404, current page not located. ABS Total Value of Dwellings gives mean dwelling price for Greater Sydney (not per m2). Not read. Official site: https://www.abs.gov.au"
+   "sources": [
+    {
+     "value": {
+      "meanDwellingPrice": 1237100,
+      "currency": "AUD",
+      "note": "New South Wales STATE total, per dwelling, Sep quarter 2026"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, September Quarter 2026",
+     "quote": "mean price of residential dwellings ... (state table; Australia $1,050,200) via fetch-tool summary",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
   },
   {
    "id": "rent:melbourne",
-   "sources": [],
-   "best": null,
-   "note": "R8 Melbourne: nothing recorded as a figure. Leads: Australia: Victorian Dept of Families, Fairness and Housing Rental Report (median rent by bedrooms, from bond data) - official; ABS mean dwelling price. Not read. Official site: https://www.dffh.vic.gov.au"
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 580,
+      "currency": "AUD",
+      "note": "metropolitan Melbourne, all new lettings, Sep quarter 2025"
+     },
+     "url": "https://www.dffh.vic.gov.au/homes-victoria-rental-report-september-quarter-2025-word",
+     "publisher": "Victoria Dept of Families, Fairness and Housing (Homes Victoria)",
+     "title": "Rental report September quarter 2025",
+     "quote": null,
+     "date": "2025-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "From bond lodgements; value seen only in a search summary (Mar 585, Jun 570, Sep 580). DFFH page returned 403 to my fetch (block respected). Per dwelling, not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official figure likely good, needs re-read by checker."
   },
   {
    "id": "price:melbourne",
-   "sources": [],
-   "best": null,
-   "note": "R8 Melbourne: nothing recorded as a figure. Leads: Australia: Victorian Dept of Families, Fairness and Housing Rental Report (median rent by bedrooms, from bond data) - official; ABS mean dwelling price. Not read. Official site: https://www.dffh.vic.gov.au"
+   "sources": [
+    {
+     "value": {
+      "meanDwellingPrice": 891800,
+      "currency": "AUD",
+      "note": "Victoria STATE total, per dwelling, Sep quarter 2026"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, September Quarter 2026",
+     "quote": "mean price of residential dwellings ... (state table; Australia $1,050,200) via fetch-tool summary",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
   },
   {
    "id": "rent:brisbane",
-   "sources": [],
-   "best": null,
-   "note": "R8 Brisbane: nothing recorded as a figure. Leads: Australia: Queensland Residential Tenancies Authority median rent by bedrooms (bond data) - official; ABS dwelling values. Not read. Official site: https://www.rta.qld.gov.au"
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 600,
+      "currency": "AUD",
+      "note": "Queensland statewide 2024-25"
+     },
+     "url": "https://www.rta.qld.gov.au/sites/default/files/2025-09/RTA-Annual-Report-2024-25.pdf",
+     "publisher": "Residential Tenancies Authority Queensland",
+     "title": "RTA Annual Report 2024-25",
+     "quote": null,
+     "date": "2025-09",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Statewide, not Brisbane; Brisbane figure is in RTA quarterly median rents download (not read)."
+    },
+    {
+     "value": {
+      "medianWeeklyRent": 640,
+      "currency": "AUD",
+      "note": "Brisbane, Winter 2025"
+     },
+     "url": "https://issuu.com/mcgrathestateagents/docs/brisbane_residential_winter_25",
+     "publisher": "McGrath Estate Agents",
+     "title": "Brisbane Residential Winter 2025",
+     "quote": null,
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency report, search snippet only."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: RTA quarterly data (official) exists per postcode/LGA; Brisbane row not read."
   },
   {
    "id": "price:brisbane",
-   "sources": [],
-   "best": null,
-   "note": "R8 Brisbane: nothing recorded as a figure. Leads: Australia: Queensland Residential Tenancies Authority median rent by bedrooms (bond data) - official; ABS dwelling values. Not read. Official site: https://www.rta.qld.gov.au"
+   "sources": [
+    {
+     "value": {
+      "meanDwellingPrice": 1073700,
+      "currency": "AUD",
+      "note": "Queensland STATE total, per dwelling, Sep quarter 2026"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, September Quarter 2026",
+     "quote": "mean price of residential dwellings ... (state table; Australia $1,050,200) via fetch-tool summary",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
   },
   {
    "id": "rent:perth",
    "sources": [],
    "best": null,
-   "note": "R8 Perth: nothing recorded as a figure. Leads: Australia: WA Dept of Mines, Industry Regulation and Safety / REIWA (REIWA is industry body, medium); ABS dwelling values. Not read. Official site: https://www.abs.gov.au"
+   "note": "R8-2: nothing found. Leads: WA Dept of Mines, Industry Regulation and Safety bond data; REIWA (industry body, medium)."
   },
   {
    "id": "price:perth",
-   "sources": [],
-   "best": null,
-   "note": "R8 Perth: nothing recorded as a figure. Leads: Australia: WA Dept of Mines, Industry Regulation and Safety / REIWA (REIWA is industry body, medium); ABS dwelling values. Not read. Official site: https://www.abs.gov.au"
+   "sources": [
+    {
+     "value": {
+      "meanDwellingPrice": 1043300,
+      "currency": "AUD",
+      "note": "Western Australia STATE total, per dwelling, Sep quarter 2026"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, September Quarter 2026",
+     "quote": "mean price of residential dwellings ... (state table; Australia $1,050,200) via fetch-tool summary",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
   },
   {
    "id": "rent:auckland",
-   "sources": [],
-   "best": null,
-   "note": "R8 Auckland: nothing recorded as a figure. Leads: New Zealand: MBIE tenancy bond data (official). tenancy.govt.nz market-rent page is a per-suburb tool (Avondale only shown, median 600 NZD/week all dwellings, May-Oct 2026), no region table or download. Secondary quotes of MBIE-based Auckland median about 650 NZD/week (Cotality, Jul 2025) - not page-read. Official Excel at mbie.govt.nz 'Rental bond data' not located. Prices: Stats NZ / REINZ (REINZ is industry body). Official site: https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 650,
+      "currency": "NZD",
+      "note": "Auckland region, mid 2025"
+     },
+     "url": "https://www.cotality.com/nz/press-releases/rental-market-softens-tipping-in-favour-of-tenants",
+     "publisher": "Cotality NZ (ex CoreLogic) citing MBIE bond data",
+     "title": "Rental market softens, tipping in favour of tenants",
+     "quote": null,
+     "date": "2025-07",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Search snippet only; says median weekly rent in Auckland $650 based on MBIE data. Official MBIE regional file not located; tenancy.govt.nz page shows only per-suburb tool (Avondale median 600 NZD/week, May-Oct 2026)."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: official MBIE bond data exists; use tenancy.govt.nz market-rent tool by area (JS) or the MBIE Excel (not found)."
   },
   {
    "id": "price:auckland",
    "sources": [],
    "best": null,
-   "note": "R8 Auckland: nothing recorded as a figure. Leads: New Zealand: MBIE tenancy bond data (official). tenancy.govt.nz market-rent page is a per-suburb tool (Avondale only shown, median 600 NZD/week all dwellings, May-Oct 2026), no region table or download. Secondary quotes of MBIE-based Auckland median about 650 NZD/week (Cotality, Jul 2025) - not page-read. Official Excel at mbie.govt.nz 'Rental bond data' not located. Prices: Stats NZ / REINZ (REINZ is industry body). Official site: https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read."
   },
   {
    "id": "rent:wellington",
    "sources": [],
    "best": null,
-   "note": "R8 Wellington: nothing recorded as a figure. Leads: New Zealand: MBIE bond data (official), Wellington not shown on the market-rent page read. Excel dataset not located. Official site: https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"
+   "note": "R8-2: nothing found; MBIE bond data / tenancy.govt.nz tool."
   },
   {
    "id": "price:wellington",
    "sources": [],
    "best": null,
-   "note": "R8 Wellington: nothing recorded as a figure. Leads: New Zealand: MBIE bond data (official), Wellington not shown on the market-rent page read. Excel dataset not located. Official site: https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price (medium) not read."
   },
   {
    "id": "wage:asiapacific-all",
    "sources": [],
    "best": null,
    "note": "R8: wage not researched in this pass for any asiapacific city (budget spent on rent/price); next: ABS Average Weekly Earnings, Stats NZ, Statistics Korea/KOSIS, e-Stat Japan, DOSM, SingStat, C&SD HK."
+  },
+  {
+   "id": "wage:seoul",
+   "sources": [
+    {
+     "value": {
+      "amount": 4750000,
+      "period": "month",
+      "currency": "KRW",
+      "note": "national, all establishments with 1+ regular employees, Dec 2025"
+     },
+     "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/02/26/south-korea039s-real-wage-rises-for-third-month-in-december",
+     "publisher": "The Star (Malaysia) reporting Korean Ministry of Employment and Labor Monthly Labor Survey",
+     "title": "South Korea's real wage rises for third month in December",
+     "quote": null,
+     "date": "2026-02-26",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling an official monthly figure (nominal monthly average wage Dec 2025 4.75m KRW, includes bonuses that month); single month, not annual. Original MoEL/KOSIS release not read."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: KOSIS/MoEL original needed."
+  },
+  {
+   "id": "wage:busan",
+   "sources": [],
+   "best": null,
+   "note": "R8-2: see wage:seoul (national figure applies)."
+  },
+  {
+   "id": "wage:singapore",
+   "sources": [],
+   "best": null,
+   "note": "R8-2: nothing recorded. MOM 'Labour Force in Singapore 2025' median gross monthly income (full-time employed residents) is the source; MOM press release read gave only percent changes, stats.mom.gov.sg chart URL 404."
+  },
+  {
+   "id": "wage:bangkok",
+   "sources": [],
+   "best": null,
+   "note": "R8-2: nothing recorded. NSO Thailand Labour Force Survey quarterly PDFs (nso.go.th) contain average monthly income; only cover pages seen."
+  },
+  {
+   "id": "wage:chiangmai",
+   "sources": [],
+   "best": null,
+   "note": "R8-2: see wage:bangkok."
+  },
+  {
+   "id": "wage:hochiminh",
+   "sources": [
+    {
+     "value": {
+      "amount": 8400000,
+      "period": "month",
+      "currency": "VND",
+      "note": "Q3 2025, workers national"
+     },
+     "url": "https://www.nso.gov.vn",
+     "publisher": "National Statistics Office Vietnam (ex GSO) via press",
+     "title": "Labour force Q3 2025",
+     "quote": null,
+     "date": "2025-Q3",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official quarterly labour release retold by news (Q3 2025 average 8.4m VND; 2024 annual 7.7m); NSO PDF fetch failed (DNS). Not read."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NSO original needed."
+  },
+  {
+   "id": "wage:hanoi",
+   "sources": [
+    {
+     "value": {
+      "amount": 8400000,
+      "period": "month",
+      "currency": "VND",
+      "note": "Q3 2025, workers national"
+     },
+     "url": "https://www.nso.gov.vn",
+     "publisher": "National Statistics Office Vietnam (ex GSO) via press",
+     "title": "Labour force Q3 2025",
+     "quote": null,
+     "date": "2025-Q3",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official quarterly labour release retold by news (Q3 2025 average 8.4m VND; 2024 annual 7.7m); NSO PDF fetch failed (DNS). Not read."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: NSO original needed."
+  },
+  {
+   "id": "wage:bangalore",
+   "sources": [
+    {
+     "value": {
+      "amount": {
+       "male": 24217,
+       "female": 18353
+      },
+      "period": "month",
+      "currency": "INR",
+      "note": "regular wage/salaried employees, India, 2025"
+     },
+     "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf",
+     "publisher": "MoSPI (Periodic Labour Force Survey Annual Report 2025) via Tribune India",
+     "title": "India's rural unemployment rate falls to 2.4 pc in 2025",
+     "quote": null,
+     "date": "2026-03",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official PLFS annual report; PDF unreadable to my tool; figures from Tribune/Playroll summaries. No all-persons average seen; I did not average the two."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: MoSPI PLFS press note needs re-read by PDF text extraction."
+  },
+  {
+   "id": "wage:mumbai",
+   "sources": [
+    {
+     "value": {
+      "amount": {
+       "male": 24217,
+       "female": 18353
+      },
+      "period": "month",
+      "currency": "INR",
+      "note": "regular wage/salaried employees, India, 2025"
+     },
+     "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf",
+     "publisher": "MoSPI (Periodic Labour Force Survey Annual Report 2025) via Tribune India",
+     "title": "India's rural unemployment rate falls to 2.4 pc in 2025",
+     "quote": null,
+     "date": "2026-03",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official PLFS annual report; PDF unreadable to my tool; figures from Tribune/Playroll summaries. No all-persons average seen; I did not average the two."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: MoSPI PLFS press note needs re-read by PDF text extraction."
+  },
+  {
+   "id": "wage:delhi",
+   "sources": [
+    {
+     "value": {
+      "amount": {
+       "male": 24217,
+       "female": 18353
+      },
+      "period": "month",
+      "currency": "INR",
+      "note": "regular wage/salaried employees, India, 2025"
+     },
+     "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf",
+     "publisher": "MoSPI (Periodic Labour Force Survey Annual Report 2025) via Tribune India",
+     "title": "India's rural unemployment rate falls to 2.4 pc in 2025",
+     "quote": null,
+     "date": "2026-03",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official PLFS annual report; PDF unreadable to my tool; figures from Tribune/Playroll summaries. No all-persons average seen; I did not average the two."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: MoSPI PLFS press note needs re-read by PDF text extraction."
+  },
+  {
+   "id": "wage:hyderabad",
+   "sources": [
+    {
+     "value": {
+      "amount": {
+       "male": 24217,
+       "female": 18353
+      },
+      "period": "month",
+      "currency": "INR",
+      "note": "regular wage/salaried employees, India, 2025"
+     },
+     "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf",
+     "publisher": "MoSPI (Periodic Labour Force Survey Annual Report 2025) via Tribune India",
+     "title": "India's rural unemployment rate falls to 2.4 pc in 2025",
+     "quote": null,
+     "date": "2026-03",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official PLFS annual report; PDF unreadable to my tool; figures from Tribune/Playroll summaries. No all-persons average seen; I did not average the two."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: MoSPI PLFS press note needs re-read by PDF text extraction."
+  },
+  {
+   "id": "wage:auckland",
+   "sources": [
+    {
+     "value": {
+      "amount": 44.08,
+      "period": "hour",
+      "currency": "NZD",
+      "note": "total hourly earnings, Dec 2025 quarter, national"
+     },
+     "url": "https://www.rbnz.govt.nz/statistics/series/economic-indicators/labour-market",
+     "publisher": "Reserve Bank of NZ table of Stats NZ Quarterly Employment Survey",
+     "title": "Labour market indicators",
+     "quote": null,
+     "date": "2025-Q4",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Search snippet only; QES average hourly earnings (ordinary + overtime); weekly figure on Stats NZ Infoshare not read."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: national figure."
+  },
+  {
+   "id": "wage:wellington",
+   "sources": [
+    {
+     "value": {
+      "amount": 44.08,
+      "period": "hour",
+      "currency": "NZD",
+      "note": "total hourly earnings, Dec 2025 quarter, national"
+     },
+     "url": "https://www.rbnz.govt.nz/statistics/series/economic-indicators/labour-market",
+     "publisher": "Reserve Bank of NZ table of Stats NZ Quarterly Employment Survey",
+     "title": "Labour market indicators",
+     "quote": null,
+     "date": "2025-Q4",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Search snippet only; QES average hourly earnings (ordinary + overtime); weekly figure on Stats NZ Infoshare not read."
+    }
+   ],
+   "best": 0,
+   "note": "R8-2: national figure."
   }
  ]
 }
