@@ -1264,16 +1264,16 @@
       "alt_simple_mean_table8": 2229,
       "currency": "EUR",
       "year": 2025,
-      "scope": "Verona capoluogo, OMI quotation (valuation, not transactions), zone-weighted"
+      "scope": "Verona comune, OMI average quotation (valuation, not transactions), weighted by zone"
      },
      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
      "publisher": "Agenzia delle Entrate - OMI",
-     "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)",
-     "quote": "Table 8 VERONA 2.229 (simple mean); Table 38 p45 city total 2.158 weighted by zone (per the staging reviewer note)",
+     "title": "Statistiche regionali 2026 - Veneto, Verona il comune, Tabella 38: NTN, IMI e quotazione media (PDF p.45)",
+     "quote": "VERONA 3.723 7,7% 2,63% 2.158 10,8%  [columns: NTN 2025, NTN var %, IMI 2025, Quotazione media EUR/m2 2025, var %]",
      "date": "2026",
      "kind": "official",
      "reliability": "high",
-     "why": "Official; fails only on a basis label. 2,158 comes from the reviewer note and was not re-read by me."
+     "why": "RE-READ in the official PDF (text extraction) on 2026-12-11; Table 38 total row confirmed. Table 8 gives simple mean 2.229."
     },
     {
      "value": {
@@ -1292,7 +1292,7 @@
     }
    ],
    "best": 0,
-   "note": "Numbeo not fetched (rate limit 429)."
+   "note": "Official OMI weighted figure confirmed from the PDF (Padova Table 26 = 1.659, Verona Table 38 = 2.158)."
   },
   {
    "id": "price:padua",
@@ -1303,16 +1303,16 @@
       "alt_simple_mean_table8": 1598,
       "currency": "EUR",
       "year": 2025,
-      "scope": "Padova capoluogo, OMI quotation (valuation, not transactions), zone-weighted"
+      "scope": "Padova comune, OMI average quotation (valuation, not transactions), weighted by zone"
      },
      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
      "publisher": "Agenzia delle Entrate - OMI",
-     "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)",
-     "quote": "Table 8 PADOVA 1.598 (simple mean of zone mid-values); zone table p30 gives stock-weighted 1.659 (per the staging reviewer note)",
+     "title": "Statistiche regionali 2026 - Veneto, Padova il comune, Tabella 26: NTN, IMI e quotazione media (PDF p.30)",
+     "quote": "PADOVA 3.461 -3,9% 2,94% 1.659 0,4%  [columns: NTN 2025, NTN var %, IMI 2025, Quotazione media EUR/m2 2025, var %]",
      "date": "2026",
      "kind": "official",
      "reliability": "high",
-     "why": "Official; the earlier entry failed only on a basis label (simple mean vs weighted). 1,659 comes from the reviewer note in staging.json and was not re-read by me."
+     "why": "RE-READ in the official PDF (text extraction) on 2026-12-11. Weighted total row for Padova is Table 26 (not 38; Table 38 is Verona); Table 8 shows the simple mean 1.598. A valuation quotation, not a transaction price."
     },
     {
      "value": {
@@ -1331,7 +1331,7 @@
     }
    ],
    "best": 0,
-   "note": "Numbeo not fetched (rate limit 429)."
+   "note": "Official OMI weighted figure confirmed from the PDF (Padova Table 26 = 1.659, Verona Table 38 = 2.158)."
   },
   {
    "id": "visa:schengen-annex",
@@ -2115,9 +2115,39 @@
   },
   {
    "id": "rent:padua",
-   "sources": [],
-   "best": null,
-   "note": "No per-m2 rent found for Padua (only student single rooms ~496 EUR/month at Immobiliare.it Insights, Aug 2026); OMI rent table covers only 8 big cities."
+   "sources": [
+    {
+     "value": {
+      "perM2RangeAcrossZones": "4.2 to 10.2 EUR/m2 per month (22 zones)",
+      "currency": "EUR"
+     },
+     "url": "https://www.mercato-immobiliare.info/veneto/padova/padova.html",
+     "publisher": "mercato-immobiliare.info (private site, OMI-based)",
+     "title": "Osservatorio del mercato immobiliare a Padova",
+     "quote": "rentals from 4.2 EUR/m2 per month to 10.2 EUR/m2 per month (via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Third-party page that reuses OMI zone quotations; not the official OMI portal and it gives a zone range, no city average. The 2026 OMI Veneto PDF has no rent (locazione) tables for Padova."
+    },
+    {
+     "value": {
+      "perM2": 12.0,
+      "currency": "EUR",
+      "period": "month"
+     },
+     "url": "https://www.immobiliare.it/en/mercato-immobiliare/veneto/padova/",
+     "publisher": "Immobiliare.it",
+     "title": "Housing prices in the municipality of Padua",
+     "quote": "rent 12.00 EUR/m2, reference period March 2024 (via search summary)",
+     "date": "2024-03",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal asking rents, outdated."
+    }
+   ],
+   "best": 0,
+   "note": "Official OMI rent quotations only in the interactive portal; no official city figure read."
   },
   {
    "id": "rent:bergen",
@@ -2794,15 +2824,49 @@
   },
   {
    "id": "rent:sanfrancisco",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: only market-tracker medians per flat found; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 2476,
+      "currency": "USD",
+      "period": "month",
+      "scope": "San Francisco County (same area as the city), ACS 5-year 2020-2024; city 1-year 2025 about 2,508; per rental unit, NOT per m2"
+     },
+     "url": "https://www.census.gov/quickfacts/fact/csv/sanfranciscocountycalifornia/HSG860224",
+     "publisher": "US Census Bureau QuickFacts (American Community Survey)",
+     "title": "QuickFacts San Francisco County: Median gross rent",
+     "quote": "median gross rent 2020-2024: $2,476 (via search summary; QuickFacts page itself returned 403 to fetch)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official survey of occupied rental units, per unit and includes utilities; not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-unit median gross rent; no per-m2."
   },
   {
    "id": "rent:seattle",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: only market-tracker medians per flat found; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 2000,
+      "currency": "USD",
+      "period": "month",
+      "scope": "Seattle-Tacoma metro, ACS 2020-2024, approximate; per unit, NOT per m2"
+     },
+     "url": "https://usafacts.org/answers/how-much-do-households-spend-on-rent/metro-area/seattle-wa/",
+     "publisher": "USAFacts (non-profit) citing Census ACS",
+     "title": "How much do households in the Seattle, WA area spend on rent?",
+     "quote": "Seattle-Tacoma metro about $2,000 for 2020-2024 (via search summary)",
+     "date": "2026",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Retells Census ACS for the metro, not the city. A city-data site lists Seattle city 2,030 (2024) without naming its source (low)."
+    }
+   ],
+   "best": 0,
+   "note": "No city QuickFacts value read; metro approximate."
   },
   {
    "id": "rent:chisinau",
@@ -2828,9 +2892,25 @@
   },
   {
    "id": "rent:santiago",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 0.27,
+      "unit": "UF per m2 per month",
+      "scope": "comuna of Santiago, Q1 2026 (24horas: 0.263)"
+     },
+     "url": "https://www.cnnchile.com/pais/oferta-de-arriendos-en-santiago-se-desploma-un-37-y-los-precios-quiebran-tres-anos-de-estabilidad-a-la-baja/",
+     "publisher": "CNN Chile citing Inciti / Universidad Catolica urban studies (ICA)",
+     "title": "Oferta de arriendos en Santiago se desploma un 37%",
+     "quote": "el precio promedio de arriendo subio por primera vez en tres anos, al pasar de 0,26 a 0,27 UF por metro cuadrado (via search summary)",
+     "date": "2026-Q1",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "University urban-studies index on listing rents; UF is Chile's inflation-indexed unit (not converted to CLP)."
+    }
+   ],
+   "best": 0,
+   "note": "University index for the central comuna only; INE/MINVU have no per-m2 rent."
   },
   {
    "id": "rent:mexicocity",
@@ -2857,21 +2937,93 @@
   },
   {
    "id": "rent:bogota",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited); DANE publishes a rent CPI index only. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 47572,
+      "currency": "COP",
+      "period": "month",
+      "scope": "Bogota, March 2026, +10.9% y/y (Ciencuadras 47,821; Metrocuadrado range 38,000-55,000)"
+     },
+     "url": "https://cuantomecuesta.com/co/arriendo-bogota/",
+     "publisher": "Cuanto me cuesta (aggregator) using Fincaraiz listings",
+     "title": "Precios actualizados: abril 2026",
+     "quote": "precio medio por metro cuadrado en Bogota para arrendamiento es $47.572 COP (marzo 2026) (via search summary)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large Colombian portals publish consistent asking rents (47-48k COP/m2). DANE publishes only a rent CPI and the Bogota habitat secretariat no per-m2 rent."
+    }
+   ],
+   "best": 0,
+   "note": "Three portals agree on about 47-48k COP/m2; no official per-m2."
   },
   {
    "id": "rent:buenosaires",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": {
+       "1 ambiente (32 m2)": 18855,
+       "2 ambientes (41 m2)": 17779,
+       "3 ambientes (63 m2)": 16776
+      },
+      "currency": "ARS",
+      "period": "month",
+      "quarter": "Q2 2026 provisional",
+      "scope": "used apartments, asking prices in pesos, Argenprop listings, average per m2 by size"
+     },
+     "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2049.pdf",
+     "publisher": "Instituto de Estadistica y Censos de la Ciudad de Buenos Aires (GCBA)",
+     "title": "Dinamica del mercado de alquiler de departamentos. CABA. 2do. trimestre de 2026, cuadro C.2",
+     "quote": "C.2 ... Precio por m2 ($): 1 ambiente 18.855 (32 m2); 2 ambientes 17.779 (41 m2; extraction showed \"17.7 79\"); 3 ambientes 16.776 (63 m2)",
+     "date": "2026-08-10",
+     "kind": "official",
+     "reliability": "high",
+     "why": "City statistics office, text read from the PDF by extraction (table C.2). Asking prices from a portal, provisional, no single all-sizes citywide figure published."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-m2 rent by flat size (asking, provisional) - a new HIGH candidate; a citywide value would need weighting, which is not allowed."
   },
   {
    "id": "rent:dubai",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: Dubai Land Department / RERA rental index exists (government) but not reached. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "averageAnnualRent": {
+       "studio": 41173,
+       "oneBedroom": 61984
+      },
+      "currency": "AED",
+      "period": "year",
+      "note": "Dubai-wide averages as of 17 May 2026 (Property Monitor data), per flat, NOT per m2"
+     },
+     "url": "https://www.engelvoelkers.com/ae/en/resources/what-is-the-average-apartment-rental-in-dubai",
+     "publisher": "Engel & Voelkers Dubai (using Property Monitor data)",
+     "title": "What is the average apartment rental in Dubai",
+     "quote": "average yearly rents AED 41,173 studio and AED 61,984 1-bedroom (via search summary)",
+     "date": "2026-05-17",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Broker publication using a property-data provider built partly on registered contracts."
+    },
+    {
+     "value": {
+      "note": "registered tenancy contracts 2025: 1.38 million, total value AED 126.4 billion; no per-m2 rent"
+     },
+     "url": "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
+     "publisher": "Dubai Land Department",
+     "title": "Dubai real estate market annual data review 2025",
+     "quote": "1.38 million contracts with a total value of AED126.4 billion for 2025 (via search summary)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official totals only; the PDF may hold per-area rents but was not read."
+    }
+   ],
+   "best": 0,
+   "note": "DLD is official but gave no per-m2 or average-rent value in what I read."
   },
   {
    "id": "rent:capetown",
@@ -2898,9 +3050,26 @@
   },
   {
    "id": "rent:bangalore",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perSqft": 33,
+      "currency": "INR",
+      "period": "month",
+      "note": "citywide average on a West Bangalore page; localities 50-89; per sq ft, no conversion applied"
+     },
+     "url": "https://www.squareyards.com/property-rates/west-bangalore",
+     "publisher": "Square Yards (portal)",
+     "title": "Property rates in Bangalore",
+     "quote": "average rental rate across Bangalore is Rs 33 per sq ft, rental yield 3.55% (via search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal figure, internally inconsistent with locality rents. NHB/RBI publish price indices only."
+    }
+   ],
+   "best": 0,
+   "note": "Portal estimate only."
   },
   {
    "id": "rent:kualalumpur",
@@ -2948,39 +3117,140 @@
   },
   {
    "id": "rent:hochiminh",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 280000,
+      "currency": "VND",
+      "period": "month",
+      "range": "180,000-600,000"
+     },
+     "url": "https://bambooroutes.com/blogs/news/ho-chi-minh-city-rents",
+     "publisher": "Bamboo Routes (blog)",
+     "title": "Ho Chi Minh City rents",
+     "quote": "average apartment rent about VND 280,000 per sqm per month (via search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Blog with no stated method; no GSO or consultancy per-m2 rent found."
+    }
+   ],
+   "best": 0,
+   "note": "Blog estimate only."
   },
   {
    "id": "rent:shanghai",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: NBS publishes only price indices; not researched further. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 85.04,
+      "currency": "CNY",
+      "period": "month",
+      "note": "year not shown in the snippet (month = October)"
+     },
+     "url": "https://www.yicaiglobal.com/news/housing-rents-in-shanghai-shenzhen-rise-for-eighth-straight-month-in-october",
+     "publisher": "Yicai Global (news) citing China Index Academy",
+     "title": "Housing Rents in Shanghai, Shenzhen Rise for Eighth Straight Month in October",
+     "quote": "average monthly housing rent in Shanghai rose 0.3 percent to CNY85.04 per square meter in October (via search summary)",
+     "date": "unknown",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Press retelling of a private think-tank index; year unclear. Savills: serviced apartments 262.0 CNY per m2 per month (Q2 2026), luxury 398.6 - narrow segments."
+    }
+   ],
+   "best": 0,
+   "note": "No NBS per-m2 rent; undated think-tank figure only."
   },
   {
    "id": "rent:nairobi",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "medianMonthlyRent": 147100,
+      "currency": "KES",
+      "period": "month",
+      "scope": "flats and houses of all sizes, Sept 2026; apartments average asking May 2026 116,500; per dwelling, NOT per m2"
+     },
+     "url": "https://kenyapropertycentre.com/market-trends/average-prices/for-rent/nairobi",
+     "publisher": "Kenya Property Centre (portal)",
+     "title": "Average property prices - rent - Nairobi",
+     "quote": "Median monthly rent September 2026 KSh 147.1K /month, typical 93.6K-244.8K (via search summary)",
+     "date": "2026-09",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal asking rents; KNBS/Hass index not reached."
+    }
+   ],
+   "best": 0,
+   "note": "Portal median per dwelling only."
   },
   {
    "id": "rent:lagos",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "median2BedFlatPerYear": 9300000,
+      "median1BedPerYear": 3600000,
+      "currency": "NGN",
+      "period": "year",
+      "note": "per flat, NOT per m2; Oct 2026"
+     },
+     "url": "https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/lagos",
+     "publisher": "Nigeria Property Centre (portal rent index)",
+     "title": "Average prices for rent - Lagos",
+     "quote": "Lagos median about N9.3M a year for a 2-bed flat and N18.1M for a 3-bed, 1-bed N3.6M (via search summary)",
+     "date": "2026-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Nigerian portal, medians of asking rents with a published licence and method; asking not contract rents."
+    }
+   ],
+   "best": 0,
+   "note": "Portal median per flat; no official source."
   },
   {
    "id": "rent:cairo",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2": 80,
+      "currency": "EGP",
+      "period": "month",
+      "scope": "median, Q3 2026 (range 36 Al-Marg to 426 Zamalek); median rent 10,000 EGP"
+     },
+     "url": "https://marsadomran.info/en/2026/07/4430/",
+     "publisher": "Marsad Omran (Cairo Rent Price Index)",
+     "title": "Cairo Rent Price Index",
+     "quote": "median ... monthly rent was LE 80 per sq m; 36 in Al-Marg to 426 in Zamalek (via search summary)",
+     "date": "2026-Q3",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Housing-observatory style index of listings; publisher type and method not verified. CAPMAS publishes no per-m2 rent."
+    }
+   ],
+   "best": 0,
+   "note": "Listing-based index only."
   },
   {
    "id": "rent:casablanca",
-   "sources": [],
-   "best": null,
-   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+   "sources": [
+    {
+     "value": {
+      "perM2Range": "100-140 MAD/m2 per month (Anfa Superieur / Ain Diab); 95-135 (CFC); table does not clearly say rent or price",
+      "currency": "MAD"
+     },
+     "url": "https://reaconsult.ma/rapport/guide-prix-immobilier-casablanca-2026",
+     "publisher": "Reaconsult (real-estate consultancy)",
+     "title": "Guide prix immobilier Casablanca 2026",
+     "quote": "Anfa Superieur / Ain Diab 100 a 140 MAD/m2 par mois (via search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Consultancy guide, unclear whether rent; blog averages: T1 about 8,500 MAD/month. Bank Al-Maghrib/HCP rent index not reached."
+    }
+   ],
+   "best": 0,
+   "note": "Weak: unclear basis."
   },
   {
    "id": "price:malmo",
