@@ -2455,15 +2455,15 @@
     },
     {
       "id": "rent:krakow",
-      "claim": "rent krakow per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
       "review": null
     },
     {
@@ -2500,15 +2500,15 @@
     },
     {
       "id": "rent:wroclaw",
-      "claim": "rent wroclaw per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
       "review": null
     },
     {
@@ -2545,15 +2545,15 @@
     },
     {
       "id": "rent:gdansk",
-      "claim": "rent gdansk per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
       "review": null
     },
     {
@@ -2590,15 +2590,15 @@
     },
     {
       "id": "rent:poznan",
-      "claim": "rent poznan per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 table for cities (subjects list only sales prices); not-found.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
       "review": null
     },
     {
@@ -2770,15 +2770,15 @@
     },
     {
       "id": "price:rome",
-      "claim": "price rome per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
       "review": null
     },
     {
@@ -2815,15 +2815,15 @@
     },
     {
       "id": "price:turin",
-      "claim": "price turin per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
       "review": null
     },
     {
@@ -2860,15 +2860,15 @@
     },
     {
       "id": "price:bologna",
-      "claim": "price bologna per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
       "review": null
     },
     {
@@ -2905,15 +2905,15 @@
     },
     {
       "id": "price:florence",
-      "claim": "price florence per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "OMI publishes zone min/max quotations (portal, interactive) and city turnover, but no city EUR/m2 price figure in static documents; Rapporto Immobiliare 2026 gives only turnover per unit (dividing by area not allowed).",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
       "review": null
     },
     {
@@ -3074,15 +3074,15 @@
     },
     {
       "id": "price:frankfurt",
-      "claim": "price frankfurt per m2",
+      "claim": "",
       "value": null,
       "source": null,
       "quote": null,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "Gutachterausschuss Frankfurt report not located within budget; not-found.",
+      "researchNote": "Gutachterausschuss Frankfurt report not found as a static official document in 2 searches; only hessenschau/IHK secondary reports.",
       "review": null
     },
     {
@@ -4408,6 +4408,598 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Fetched nuernberg.de page (curl) and read the sentence.",
+      "review": null
+    },
+    {
+      "id": "rent:naples",
+      "claim": "Average rent of new long-term ordinary leases registered in Naples in 2025: EUR 91.8/m2 a year (EUR 7.65/m2 a month).",
+      "value": {
+        "perM2": 7.65,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 91.8/m2 a year divided by 12 months",
+        "city": {
+          "name": "Naples",
+          "country": "Italy",
+          "lat": 40.8518,
+          "lon": 14.2681
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: NAPOLI 5.632 2,6% 423.196 75,1 38,9 91,8 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from the same PDF text as R3 Italian rents (printed page 77, Tabella 54).",
+      "review": null
+    },
+    {
+      "id": "rent:genoa",
+      "claim": "Average rent of new long-term ordinary leases registered in Genoa in 2025: EUR 87.1/m2 a year (EUR 7.26/m2 a month).",
+      "value": {
+        "perM2": 7.26,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 87.1/m2 a year divided by 12 months",
+        "city": {
+          "name": "Genoa",
+          "country": "Italy",
+          "lat": 44.4056,
+          "lon": 8.9463
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+        "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+        "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+      },
+      "quote": "Tabella 54 row: GENOVA 1.944 1,6% 154.776 79,6 13,5 87,1 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-05-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from the same PDF text as R3 Italian rents (printed page 77, Tabella 54).",
+      "review": null
+    },
+    {
+      "id": "price:naples",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "review": null
+    },
+    {
+      "id": "price:genoa",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "review": null
+    },
+    {
+      "id": "price:padua",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "review": null
+    },
+    {
+      "id": "price:verona",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "review": null
+    },
+    {
+      "id": "rent:padua",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 Tabella 54 covers only 8 principal cities (Rome, Milan, Naples, Turin, Palermo, Genoa, Bologna, Florence).",
+      "review": null
+    },
+    {
+      "id": "rent:verona",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 Tabella 54 covers only 8 principal cities (Rome, Milan, Naples, Turin, Palermo, Genoa, Bologna, Florence).",
+      "review": null
+    },
+    {
+      "id": "price:coimbra",
+      "claim": "Median sale value of flats in Coimbra municipality: EUR 2702/m2 (12 months to Q2 2026).",
+      "value": {
+        "perM2": 2702,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level).",
+        "city": {
+          "name": "Coimbra",
+          "country": "Portugal",
+          "lat": 40.2033,
+          "lon": -8.4103
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+      },
+      "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Coimbra: valor 2702",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-23",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE JSON API (varcd=0012235), same as R3 Portuguese cities.",
+      "review": null
+    },
+    {
+      "id": "rent:coimbra",
+      "claim": "Median rent of new lease agreements in Coimbra municipality: EUR 7.76/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 7.76,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Coimbra",
+          "country": "Portugal",
+          "lat": 40.2033,
+          "lon": -8.4103
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Coimbra: valor 7.76",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
+      "review": null
+    },
+    {
+      "id": "price:aveiro",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "INE indicator 0012235 (flat sale median per m2) has no value for Aveiro municipality.",
+      "review": null
+    },
+    {
+      "id": "rent:aveiro",
+      "claim": "Median rent of new lease agreements in Aveiro municipality: EUR 8.18/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 8.18,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Aveiro",
+          "country": "Portugal",
+          "lat": 40.6405,
+          "lon": -8.6538
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Aveiro: valor 8.18",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
+      "review": null
+    },
+    {
+      "id": "price:funchal",
+      "claim": "Median sale value of flats in Funchal municipality: EUR 4087/m2 (12 months to Q2 2026).",
+      "value": {
+        "perM2": 4087,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level).",
+        "city": {
+          "name": "Funchal",
+          "country": "Portugal",
+          "lat": 32.6669,
+          "lon": -16.9241
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+      },
+      "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Funchal: valor 4087",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-23",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE JSON API (varcd=0012235), same as R3 Portuguese cities.",
+      "review": null
+    },
+    {
+      "id": "rent:funchal",
+      "claim": "Median rent of new lease agreements in Funchal municipality: EUR 11.51/m2 a month (12 months to 2nd half of 2024).",
+      "value": {
+        "perM2": 11.51,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value",
+        "city": {
+          "name": "Funchal",
+          "country": "Portugal",
+          "lat": 32.6669,
+          "lon": -16.9241
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+      },
+      "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Funchal: valor 11.51",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-06-27",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via INE JSON API (varcd=0012598), same as R3 Portuguese cities.",
+      "review": null
+    },
+    {
+      "id": "price:ostrava",
+      "claim": "Average purchase price of flats in Ostrava-mesto district: CZK 49,373/m2 (2024).",
+      "value": {
+        "perM2": 49373,
+        "currency": "CZK",
+        "year": 2024,
+        "note": "Average purchase price of flats (byty), okres Ostrava-mesto, 2024 (CZSO; district, not city-only).",
+        "city": {
+          "name": "Ostrava",
+          "country": "Czechia",
+          "lat": 49.8209,
+          "lon": 18.2625
+        }
+      },
+      "source": {
+        "url": "https://csu.gov.cz/msk/ceny-nemovitosti-v-moravskoslezskem-kraji-v-letech-2022-az-2024",
+        "publisher": "CZSO (Czech Statistical Office)",
+        "title": "Ceny nemovitostí v Moravskoslezském kraji v letech 2022 až 2024"
+      },
+      "quote": "Mezi okresy Česka vykázalo nejvyšší průměrnou kupní cenu bytů ... okres Brno-město s cenou 88 333 Kč/m2 ... Průměrná kupní cena bytů v okrese Ostrava-město byla v uvedeném srovnání 28. nejvyšší (49 373 Kč/m2)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Fetched csu.gov.cz page (curl), text read. Passage compares 2024 district prices (same passage as Brno 88 333). The 2022-2024 average for Ostrava-mesto flats is 47 059.",
+      "review": null
+    },
+    {
+      "id": "rent:ostrava",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "CZSO publishes no city/district rent per m2.",
+      "review": null
+    },
+    {
+      "id": "rent:lodz",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "review": null
+    },
+    {
+      "id": "rent:katowice",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "review": null
+    },
+    {
+      "id": "rent:lublin",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "review": null
+    },
+    {
+      "id": "price:kosice",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No ŠÚ SR/NBS city- or district-level flat price per m2 found (only regional/national); not read from official table.",
+      "review": null
+    },
+    {
+      "id": "rent:kosice",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city rent per m2 found for Kosice.",
+      "review": null
+    },
+    {
+      "id": "price:split",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka.",
+      "review": null
+    },
+    {
+      "id": "rent:split",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city rent per m2 found.",
+      "review": null
+    },
+    {
+      "id": "price:rijeka",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka.",
+      "review": null
+    },
+    {
+      "id": "rent:rijeka",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city rent per m2 found.",
+      "review": null
+    },
+    {
+      "id": "price:aarhus",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "DST publishes price indices (EJ56) for regions, not a kr/m2 level for Aarhus; only private Boligsiden figures found.",
+      "review": null
+    },
+    {
+      "id": "rent:aarhus",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "DST rent data (HUS1/LABY32) are indices, not kr/m2 for Aarhus.",
+      "review": null
+    },
+    {
+      "id": "rent:leipzig",
+      "claim": "Median net cold rent of existing tenancies in Leipzig (rent index survey, 1 Oct 2024): EUR 6.56/m2 a month.",
+      "value": {
+        "perM2": 6.56,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median net cold rent (nettokalt) of all existing tenancies in the 2024 Mietspiegel survey, reference date 1 October 2024; monthly; new-lease median over the last 6 years is 7.50",
+        "city": {
+          "name": "Leipzig",
+          "country": "Germany",
+          "lat": 51.3397,
+          "lon": 12.3731
+        }
+      },
+      "source": {
+        "url": "https://static.leipzig.de/fileadmin/mediendatenbank/leipzig-de/Stadt/02.6_Dez6_Stadtentwicklung_Bau/61_Stadtplanungsamt/Stadtentwicklung/Monitoring/Monitoting_Wohnen/Monitoring_Wohnen_2025.pdf",
+        "publisher": "Stadt Leipzig, Stadtplanungsamt",
+        "title": "Monitoringbericht Wohnen 2025"
+      },
+      "quote": "Die gesamtstädtische Durchschnittsmiete betrug zum Erhebungsstichtag 1. Oktober 2024 6,56 €/m² (Median) nettokalt. Gegenüber der Mietspiegelerhebung 2020 ergab sich ein Anstieg von 11,4 %.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded report PDF and read text locally (printed page 37).",
+      "review": null
+    },
+    {
+      "id": "rent:dusseldorf",
+      "claim": "Median asking net cold rent for flats in multi-family buildings in Dusseldorf (2025): EUR 14/m2 a month.",
+      "value": {
+        "perM2": 14.0,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "median asking (advertised) net cold rent of flats in multi-family buildings in 2025, from 10,357 listings (VALUE market database) analysed by the city statistics office; not the Mietspiegel; monthly",
+        "city": {
+          "name": "Düsseldorf",
+          "country": "Germany",
+          "lat": 51.2277,
+          "lon": 6.7735
+        }
+      },
+      "source": {
+        "url": "https://www.duesseldorf.de/medienportal/pressedienst-einzelansicht/pld/angebotsmieten-in-duesseldorf-2025-gestiegen",
+        "publisher": "Landeshauptstadt Duesseldorf, Amt fuer Statistik und Wahlen",
+        "title": "Angebotsmieten in Düsseldorf 2025 gestiegen"
+      },
+      "quote": "Der Median der Nettokaltmiete für Wohnungen in Mehrfamilienhäusern liegt bei 14 Euro je Quadratmeter.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-07-28",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Fetched duesseldorf.de press release (curl, 28.07.2026) and read the sentence. Asking rents from listings data, labelled as such.",
+      "review": null
+    },
+    {
+      "id": "price:dusseldorf",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Gutachterausschuss Duesseldorf Grundstuecksmarktbericht 2025 gives only zone price ranges (Immobilienrichtwerte), no city-wide average EUR/m2 for flats.",
+      "review": null
+    },
+    {
+      "id": "price:stuttgart",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "review": null
+    },
+    {
+      "id": "price:leipzig",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "review": null
+    },
+    {
+      "id": "price:dresden",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "review": null
+    },
+    {
+      "id": "price:nuremberg",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
       "review": null
     }
   ]
