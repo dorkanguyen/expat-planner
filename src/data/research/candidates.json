@@ -1241,6 +1241,84 @@
    "note": "Only crowd-sourced figure found"
   },
   {
+   "id": "price:verona",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2158,
+      "alt_simple_mean_table8": 2229,
+      "currency": "EUR",
+      "year": 2025,
+      "scope": "Verona capoluogo, OMI quotation (valuation, not transactions), zone-weighted"
+     },
+     "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
+     "publisher": "Agenzia delle Entrate - OMI",
+     "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)",
+     "quote": "Table 8 VERONA 2.229 (simple mean); Table 38 p45 city total 2.158 weighted by zone (per the staging reviewer note)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official; fails only on a basis label. 2,158 comes from the reviewer note and was not re-read by me."
+    },
+    {
+     "value": {
+      "perM2": 2933,
+      "currency": "EUR",
+      "scope": "Verona municipality, Oct 2026, sale"
+     },
+     "url": "https://www.immobiliare.it/mercato-immobiliare/veneto/verona/",
+     "publisher": "Immobiliare.it (portal) market page",
+     "title": "Quotazioni immobiliari nel comune di Verona",
+     "quote": "Vendita 2.933 EUR/m2, da 1.991 a 4.217 EUR/m2 (Oct 2026)",
+     "date": "2026-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large property portal, asking prices of listings with a published method; not transactions."
+    }
+   ],
+   "best": 0,
+   "note": "Numbeo not fetched (rate limit 429)."
+  },
+  {
+   "id": "price:padua",
+   "sources": [
+    {
+     "value": {
+      "perM2": 1659,
+      "alt_simple_mean_table8": 1598,
+      "currency": "EUR",
+      "year": 2025,
+      "scope": "Padova capoluogo, OMI quotation (valuation, not transactions), zone-weighted"
+     },
+     "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf",
+     "publisher": "Agenzia delle Entrate - OMI",
+     "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)",
+     "quote": "Table 8 PADOVA 1.598 (simple mean of zone mid-values); zone table p30 gives stock-weighted 1.659 (per the staging reviewer note)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official; the earlier entry failed only on a basis label (simple mean vs weighted). 1,659 comes from the reviewer note in staging.json and was not re-read by me."
+    },
+    {
+     "value": {
+      "perM2": 2433,
+      "currency": "EUR",
+      "scope": "Padua, Jul 2026"
+     },
+     "url": "https://www.realadvisor.it/it/mercato-immobiliare/comune-padova-it/",
+     "publisher": "RealAdvisor",
+     "title": "Mercato immobiliare a Padova",
+     "quote": "Il prezzo medio degli immobili a Padova e di 2433 EUR/m2 a luglio 2026",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal/model-based average of listings, method not verified; the earlier staging entry (OMI 1,598 EUR/m2 for Padua) failed review."
+    }
+   ],
+   "best": 0,
+   "note": "Numbeo not fetched (rate limit 429)."
+  },
+  {
    "id": "visa:schengen-annex",
    "sources": [
     {
@@ -1550,6 +1628,750 @@
    ],
    "best": 0,
    "note": "Only commercial estimates; no government or statistics-office figure found."
+  },
+  {
+   "id": "rent:krakow",
+   "sources": [
+    {
+     "value": {
+      "perM2": 65,
+      "currency": "PLN",
+      "period": "month",
+      "note": "approximate, read from search summary"
+     },
+     "url": "https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-ceny-najmu-luty-2026-r",
+     "publisher": "Rankomat.pl / Rentier.io",
+     "title": "Raport Rankomat.pl i Rentier.io - ceny najmu 2026-02",
+     "quote": "stawki za m2 (summary text) - see value",
+     "date": "2026-02",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Monthly report from a finance portal + rental-yield service built on listing (asking) rents of many offers; not official, NBP/GUS series unavailable (NBP PDFs behind bot protection, not accessed)."
+    },
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 3145,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "krakow: 3145 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "No official GUS/NBP series reachable; best is the portal-based Rankomat per-m2 report."
+  },
+  {
+   "id": "rent:wroclaw",
+   "sources": [
+    {
+     "value": {
+      "perM2": 64,
+      "currency": "PLN",
+      "period": "month",
+      "note": "approximate, read from search summary"
+     },
+     "url": "https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-ceny-najmu-luty-2026-r",
+     "publisher": "Rankomat.pl / Rentier.io",
+     "title": "Raport Rankomat.pl i Rentier.io - ceny najmu 2026-02",
+     "quote": "stawki za m2 (summary text) - see value",
+     "date": "2026-02",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Monthly report from a finance portal + rental-yield service built on listing (asking) rents of many offers; not official, NBP/GUS series unavailable (NBP PDFs behind bot protection, not accessed)."
+    },
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 3037,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "wroclaw: 3037 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "No official GUS/NBP series reachable; best is the portal-based Rankomat per-m2 report."
+  },
+  {
+   "id": "rent:gdansk",
+   "sources": [
+    {
+     "value": {
+      "perM2": 65.5,
+      "currency": "PLN",
+      "period": "month",
+      "note": "approximate, read from search summary; Gdansk given as 65-66 range"
+     },
+     "url": "https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-ceny-najmu-marzec-2026-r",
+     "publisher": "Rankomat.pl / Rentier.io",
+     "title": "Raport Rankomat.pl i Rentier.io - ceny najmu 2026-03",
+     "quote": "stawki za m2 (summary text) - see value",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Monthly report from a finance portal + rental-yield service built on listing (asking) rents of many offers; not official, NBP/GUS series unavailable (NBP PDFs behind bot protection, not accessed)."
+    }
+   ],
+   "best": 0,
+   "note": "No official GUS/NBP series reachable; best is the portal-based Rankomat per-m2 report."
+  },
+  {
+   "id": "rent:poznan",
+   "sources": [
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 2618,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "poznan: 2618 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "Only a per-flat monthly asking rent found; per-m2 missing."
+  },
+  {
+   "id": "rent:lodz",
+   "sources": [
+    {
+     "value": {
+      "perM2": 50,
+      "currency": "PLN",
+      "period": "month",
+      "note": "approximate, read from search summary"
+     },
+     "url": "https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-ceny-najmu-marzec-2026-r",
+     "publisher": "Rankomat.pl / Rentier.io",
+     "title": "Raport Rankomat.pl i Rentier.io - ceny najmu 2026-03",
+     "quote": "stawki za m2 (summary text) - see value",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Monthly report from a finance portal + rental-yield service built on listing (asking) rents of many offers; not official, NBP/GUS series unavailable (NBP PDFs behind bot protection, not accessed)."
+    },
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 2248,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "lodz: 2248 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "No official GUS/NBP series reachable; best is the portal-based Rankomat per-m2 report."
+  },
+  {
+   "id": "rent:katowice",
+   "sources": [
+    {
+     "value": {
+      "perM2": 50,
+      "currency": "PLN",
+      "period": "month",
+      "note": "approximate, read from search summary"
+     },
+     "url": "https://rankomat.pl/o-nas/biuro-prasowe/raport-rankomat-pl-i-rentier-io-ceny-najmu-marzec-2026-r",
+     "publisher": "Rankomat.pl / Rentier.io",
+     "title": "Raport Rankomat.pl i Rentier.io - ceny najmu 2026-03",
+     "quote": "stawki za m2 (summary text) - see value",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Monthly report from a finance portal + rental-yield service built on listing (asking) rents of many offers; not official, NBP/GUS series unavailable (NBP PDFs behind bot protection, not accessed)."
+    },
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 2342,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "katowice: 2342 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "No official GUS/NBP series reachable; best is the portal-based Rankomat per-m2 report."
+  },
+  {
+   "id": "rent:lublin",
+   "sources": [
+    {
+     "value": {
+      "monthlyTotalRentPerFlat": 2529,
+      "currency": "PLN",
+      "note": "whole flat per month, NOT per m2"
+     },
+     "url": "https://www.otodom.pl/wiadomosci/wp-content/uploads/2026/08/OTO_RZRN_lip2026.pdf",
+     "publisher": "Otodom (portal)",
+     "title": "Raport z rynku najmu lipiec 2026",
+     "quote": "lublin: 2529 zl per month (as read via search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Largest Polish portal, asking rents per whole flat; per-m2 not given so not usable directly."
+    }
+   ],
+   "best": 0,
+   "note": "Only a per-flat monthly asking rent found; per-m2 missing."
+  },
+  {
+   "id": "rent:debrecen",
+   "sources": [
+    {
+     "value": {
+      "medianMonthlyRent": 220000,
+      "currency": "HUF",
+      "note": "whole flat, NOT per m2, May 2026"
+     },
+     "url": "https://telex.hu/gazdasag/2026/02/16/alberlet-otthon-start-berleti-arak-ingatlan-lakas",
+     "publisher": "KSH-ingatlan.com lakberindex (reported by Hungarian media)",
+     "title": "KSH-ingatlan.com lakberindex",
+     "quote": "Debrecen remains the most expensive city outside Budapest, median rent 220 thousand forints (May 2026, via search summary of media reports)",
+     "date": "2026-05",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Joint index of the Hungarian statistics office (KSH) and the ingatlan.com portal built on advertised rents; reports medians per flat, not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "KSH-linked index gives only total rent per flat; no HUF/m2."
+  },
+  {
+   "id": "rent:szeged",
+   "sources": [
+    {
+     "value": {
+      "medianMonthlyRent": 200000,
+      "currency": "HUF",
+      "note": "whole flat, NOT per m2, May 2026"
+     },
+     "url": "https://telex.hu/gazdasag/2026/02/16/alberlet-otthon-start-berleti-arak-ingatlan-lakas",
+     "publisher": "KSH-ingatlan.com lakberindex (reported by Hungarian media)",
+     "title": "KSH-ingatlan.com lakberindex",
+     "quote": "Gyor and Szeged follow at 200 thousand each (May 2026, via search summary)",
+     "date": "2026-05",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "As Debrecen: advertised median per flat, not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "KSH-linked index gives only total rent per flat; no HUF/m2."
+  },
+  {
+   "id": "rent:brno",
+   "sources": [
+    {
+     "value": {
+      "perM2": 390,
+      "currency": "CZK",
+      "period": "month",
+      "note": "390 may be Q2 2026; Expats.cz says Brno rose almost 8% in Q3, so verify Q3 value"
+     },
+     "url": "https://www.deloitte.com/cz-sk/en/Industries/real-estate/collections/rent-index.html",
+     "publisher": "Deloitte Czech Republic",
+     "title": "Deloitte Rent Index",
+     "quote": "Nejdrazsim regionalnim trhem zustava Brno, kde prumerne najemne dosahuje 390 Kc/m2",
+     "date": "2026-Q2/Q3",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional-services firm index built from advertised rents with stated method; country-wide Q3 2026 352 CZK/m2. CZSO has no city rent."
+    }
+   ],
+   "best": 0,
+   "note": "Deloitte Rent Index is the best available; Brno quarter uncertain."
+  },
+  {
+   "id": "rent:ostrava",
+   "sources": [
+    {
+     "value": {
+      "perM2": 253,
+      "currency": "CZK",
+      "period": "month"
+     },
+     "url": "https://www.deloitte.com/cz-sk/en/Industries/real-estate/collections/rent-index.html",
+     "publisher": "Deloitte Czech Republic",
+     "title": "Deloitte Rent Index Q3 2026",
+     "quote": "V Ostrave se ceny snizily o 0,4 % na 253 Kc/m2",
+     "date": "2026-Q3",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Same index as Brno; advertised rents, quarterly."
+    }
+   ],
+   "best": 0,
+   "note": "Deloitte Rent Index; no CZSO city rent."
+  },
+  {
+   "id": "rent:rotterdam",
+   "sources": [
+    {
+     "value": {
+      "perM2": 19.67,
+      "currency": "EUR",
+      "period": "month",
+      "note": "new contracts, free-sector, Q2 2026; national average 19.32"
+     },
+     "url": "https://www.nvm.nl/media/2hsi0enf/20260730-analyse-nvm-vgmnl-huurontwikkelingen-q2-2026-def.pdf",
+     "publisher": "NVM and VGM Nederland (brokers and property managers associations)",
+     "title": "Huurontwikkelingen Q2 2026",
+     "quote": "Rotterdam EUR 19.67 per m2 (as read via search summary)",
+     "date": "2026-07-30",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry associations report rents of newly concluded contracts from member brokers; large sample, not a statistics office. A DutchNews item gives Rotterdam 22.35 (unconfirmed)."
+    }
+   ],
+   "best": 0,
+   "note": "NVM/VGM Q2 2026 per-m2 city rents; CBS has none per m2."
+  },
+  {
+   "id": "rent:utrecht",
+   "sources": [
+    {
+     "value": {
+      "perM2": 22.49,
+      "currency": "EUR",
+      "period": "month",
+      "note": "new contracts, free-sector, Q2 2026; national average 19.32"
+     },
+     "url": "https://www.nvm.nl/media/2hsi0enf/20260730-analyse-nvm-vgmnl-huurontwikkelingen-q2-2026-def.pdf",
+     "publisher": "NVM and VGM Nederland (brokers and property managers associations)",
+     "title": "Huurontwikkelingen Q2 2026",
+     "quote": "Utrecht EUR 22.49 per m2 (as read via search summary)",
+     "date": "2026-07-30",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry associations report rents of newly concluded contracts from member brokers; large sample, not a statistics office. A DutchNews item gives Rotterdam 22.35 (unconfirmed)."
+    }
+   ],
+   "best": 0,
+   "note": "NVM/VGM Q2 2026 per-m2 city rents; CBS has none per m2."
+  },
+  {
+   "id": "rent:thehague",
+   "sources": [
+    {
+     "value": {
+      "perM2": 20.82,
+      "currency": "EUR",
+      "period": "month",
+      "note": "new contracts, free-sector, Q2 2026; national average 19.32"
+     },
+     "url": "https://www.nvm.nl/media/2hsi0enf/20260730-analyse-nvm-vgmnl-huurontwikkelingen-q2-2026-def.pdf",
+     "publisher": "NVM and VGM Nederland (brokers and property managers associations)",
+     "title": "Huurontwikkelingen Q2 2026",
+     "quote": "Den Haag EUR 20.82 per m2 (as read via search summary)",
+     "date": "2026-07-30",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry associations report rents of newly concluded contracts from member brokers; large sample, not a statistics office. A DutchNews item gives Rotterdam 22.35 (unconfirmed)."
+    }
+   ],
+   "best": 0,
+   "note": "NVM/VGM Q2 2026 per-m2 city rents; CBS has none per m2."
+  },
+  {
+   "id": "rent:valencia",
+   "sources": [
+    {
+     "value": {
+      "perM2": 14.3,
+      "currency": "EUR",
+      "period": "month",
+      "note": "asking rents, June 2026"
+     },
+     "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/",
+     "publisher": "idealista (portal)",
+     "title": "Informe de precios en alquiler en Espana, June 2026",
+     "quote": "Valencia 14.3 EUR/m2 (via search summary)",
+     "date": "2026-06",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Spanish portal, asking rents from listings with published method; Brains RE gives Q3 2026 Malaga 16.79, Valencia 16.32, Sevilla 16.13. Official SERPAVI not reachable."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure reachable (SERPAVI interactive); idealista asking rent is best."
+  },
+  {
+   "id": "rent:malaga",
+   "sources": [
+    {
+     "value": {
+      "perM2": 16.5,
+      "currency": "EUR",
+      "period": "month",
+      "note": "asking rents, June 2026"
+     },
+     "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/",
+     "publisher": "idealista (portal)",
+     "title": "Informe de precios en alquiler en Espana, June 2026",
+     "quote": "Malaga city 16.5 EUR/m2 (via search summary)",
+     "date": "2026-06",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Spanish portal, asking rents from listings with published method; Brains RE gives Q3 2026 Malaga 16.79, Valencia 16.32, Sevilla 16.13. Official SERPAVI not reachable."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure reachable (SERPAVI interactive); idealista asking rent is best."
+  },
+  {
+   "id": "rent:seville",
+   "sources": [
+    {
+     "value": {
+      "perM2": 13.5,
+      "currency": "EUR",
+      "period": "month",
+      "note": "asking rents, June 2026"
+     },
+     "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/report/",
+     "publisher": "idealista (portal)",
+     "title": "Informe de precios en alquiler en Espana, June 2026",
+     "quote": "Sevilla city 13.5 EUR/m2 (via search summary)",
+     "date": "2026-06",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Spanish portal, asking rents from listings with published method; Brains RE gives Q3 2026 Malaga 16.79, Valencia 16.32, Sevilla 16.13. Official SERPAVI not reachable."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure reachable (SERPAVI interactive); idealista asking rent is best."
+  },
+  {
+   "id": "rent:verona",
+   "sources": [
+    {
+     "value": {
+      "perM2": 12.4,
+      "currency": "EUR",
+      "period": "month",
+      "note": "current level 12.4, forecast 13 at end 2026"
+     },
+     "url": "https://www.immobiliare.it/mercato-immobiliare/veneto/verona/",
+     "publisher": "Immobiliare.it Insights",
+     "title": "Affitti Verona (reported by Italian press)",
+     "quote": "il canone dovrebbe passare da 12,4 a 13 EUR/m2",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal-listing based; OMI zone rent quotations (official) exist only in the interactive portal."
+    }
+   ],
+   "best": 0,
+   "note": "Immobiliare.it figure; OMI interactive only."
+  },
+  {
+   "id": "rent:padua",
+   "sources": [],
+   "best": null,
+   "note": "No per-m2 rent found for Padua (only student single rooms ~496 EUR/month at Immobiliare.it Insights, Aug 2026); OMI rent table covers only 8 big cities."
+  },
+  {
+   "id": "rent:bergen",
+   "sources": [
+    {
+     "value": {
+      "perM2PerYear": 3200,
+      "currency": "NOK",
+      "period": "year",
+      "monthlyRentTwoRooms": 11870,
+      "dwellingType": "two-room dwellings only",
+      "year": 2025
+     },
+     "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+     "publisher": "Statistics Norway (SSB)",
+     "title": "Rental market survey, Table 1 (2025)",
+     "quote": "Bergen municipality 11 870 3 200 - average annual rent per sqm 3 200 NOK (2 rooms)",
+     "date": "2025",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official survey; table 1 covers two-room dwellings only (not all dwellings), annual rent per m2 so /12 for monthly would be a derived number (not done). Whole country 3,040."
+    }
+   ],
+   "best": 0,
+   "note": "Official but 2-room dwellings only; a new HIGH source with narrower scope than the app needs."
+  },
+  {
+   "id": "rent:trondheim",
+   "sources": [
+    {
+     "value": {
+      "perM2PerYear": 3190,
+      "currency": "NOK",
+      "period": "year",
+      "monthlyRentTwoRooms": 11850,
+      "dwellingType": "two-room dwellings only",
+      "year": 2025
+     },
+     "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+     "publisher": "Statistics Norway (SSB)",
+     "title": "Rental market survey, Table 1 (2025)",
+     "quote": "Trondheim municipality 11 850 3 190 - average annual rent per sqm 3 190 NOK (2 rooms)",
+     "date": "2025",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official survey; table 1 covers two-room dwellings only (not all dwellings), annual rent per m2 so /12 for monthly would be a derived number (not done). Whole country 3,040."
+    }
+   ],
+   "best": 0,
+   "note": "Official but 2-room dwellings only; a new HIGH source with narrower scope than the app needs."
+  },
+  {
+   "id": "rent:graz",
+   "sources": [
+    {
+     "value": {
+      "perM2": 15.15,
+      "currency": "EUR",
+      "period": "month",
+      "scope": "asking rents May 2026; WKO new-build net rent 9.95"
+     },
+     "url": "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/21-05-2026-landeshauptstaedte-miete.html",
+     "publisher": "ImmoScout24 Austria",
+     "title": "Landeshauptstaedte Miete, May 2026",
+     "quote": "Graz liegt bei 15,15 EUR/m2, +11% ggue. Vorjahr",
+     "date": "2026-05-21",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking rents with press method; WKO Immobilienpreisspiegel 2026 (chamber of commerce) gives net rent of new flats 9.95 EUR/m2 without operating costs."
+    }
+   ],
+   "best": 0,
+   "note": "Statistik Austria has rents only by state."
+  },
+  {
+   "id": "rent:salzburg",
+   "sources": [
+    {
+     "value": {
+      "perM2": 21.96,
+      "currency": "EUR",
+      "period": "month",
+      "scope": "asking rents May 2026 (source text shows 22.17 and 21.96 -1%); WKO new-build net 14.12"
+     },
+     "url": "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/21-05-2026-landeshauptstaedte-miete.html",
+     "publisher": "ImmoScout24 Austria",
+     "title": "Landeshauptstaedte Miete, May 2026",
+     "quote": "Salzburg 22,17 / 21,96 (-1 %)",
+     "date": "2026-05-21",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking rents; ambiguity between 22.17 and 21.96 in the summary I saw."
+    }
+   ],
+   "best": 0,
+   "note": "Statistik Austria has rents only by state."
+  },
+  {
+   "id": "rent:linz",
+   "sources": [
+    {
+     "value": {
+      "perM2": 15.51,
+      "currency": "EUR",
+      "period": "month",
+      "scope": "asking rents May 2026; WKO new-build net 10.19"
+     },
+     "url": "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/21-05-2026-landeshauptstaedte-miete.html",
+     "publisher": "ImmoScout24 Austria",
+     "title": "Landeshauptstaedte Miete, May 2026",
+     "quote": "Linzer Wohnungen werden im Schnitt um 15,51 Euro pro Quadratmeter angeboten, rund 4 % weniger",
+     "date": "2026-05-21",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking rents."
+    }
+   ],
+   "best": 0,
+   "note": "Statistik Austria has rents only by state."
+  },
+  {
+   "id": "rent:cluj",
+   "sources": [
+    {
+     "value": {
+      "monthlyAverageRent": 570,
+      "currency": "EUR",
+      "note": "whole flat per month (studio 400, 2-room 550, 3-room 700), NOT per m2, May 2026"
+     },
+     "url": "https://evz.ro/schimbare-de-trend-pe-piata-imobiliara-bucurestiul-si-clujul-conduc-clasamentul-chiriilor.html",
+     "publisher": "Storia (portal) via Romanian media",
+     "title": "Chiriile din marile orase",
+     "quote": "chiria medie ... 570 de euro in Cluj-Napoca (mai 2026)",
+     "date": "2026-05",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal asking rents per flat; no per-m2 figure; retold by news."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 rent found."
+  },
+  {
+   "id": "rent:kosice",
+   "sources": [
+    {
+     "value": {
+      "sampleAsking": "42 m2 at 17.86 EUR/m2; 28 m2 at 18.93; 73 m2 at about 13.01",
+      "currency": "EUR",
+      "period": "month"
+     },
+     "url": "https://www.nehnutelnosti.sk/vysledky/byty/kosice/prenajom",
+     "publisher": "nehnutelnosti.sk listings",
+     "title": "Prenajom byty Kosice",
+     "quote": "2-room 42 m2 at 750 EUR/month, 17,86 EUR/m2",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Three individual listings, not an average. No NBS / statistics office rent figure exists."
+    }
+   ],
+   "best": 0,
+   "note": "Only single listings."
+  },
+  {
+   "id": "rent:split",
+   "sources": [
+    {
+     "value": {
+      "perM2": 12.1,
+      "currency": "EUR",
+      "period": "month",
+      "scope": "median, Split-Dalmatia county (not city), per staging note"
+     },
+     "url": "https://mpgi.gov.hr/",
+     "publisher": "Ministry of Physical Planning, Construction and State Assets (Croatia)",
+     "title": "Housing market review 2024/2025 (per staging researchNote)",
+     "quote": "median rent per m2 Split-Dalmatia 12.1 EUR/m2 (from staging.json researchNote R5, not re-read by me)",
+     "date": "2025",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official but county-level; URL is the ministry home page placeholder because the specific review URL is in staging.json only."
+    },
+    {
+     "value": {
+      "perM2": 16.37,
+      "currency": "EUR",
+      "period": "month",
+      "scope": "Centar district, March 2026"
+     },
+     "url": "https://www.nekretnine.hr/en/cijene-nekretnina/dalmacija/split/centar/",
+     "publisher": "nekretnine.hr (portal)",
+     "title": "Housing price in the Centar area, Split",
+     "quote": "Najam 16,37 EUR/m2 (March 2026)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal listing estimates, centre district only. GoHome medians 18-20 EUR/m2 (asking)."
+    }
+   ],
+   "best": 1,
+   "note": "County official 12.1 vs asking 16-20 in the city."
+  },
+  {
+   "id": "rent:marseille",
+   "sources": [
+    {
+     "value": {
+      "perM2": 13.3,
+      "currency": "EUR",
+      "period": "month",
+      "note": "median 690 EUR/month; reference year not stated"
+     },
+     "url": "https://www.anil.org/adil-13/toutes-nos-actualites/details/oll/",
+     "publisher": "ADIL 13 (Observatoire local des loyers, for the State) via ANIL",
+     "title": "Observatoire local des loyers du parc prive",
+     "quote": "A Marseille, le loyer median est de 13,3 EUR/m2, soit 690 euros mensuels (published 1 Oct 2026)",
+     "date": "2026-10-01",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Observatoire local des loyers run by a State-mandated association; failed review only because no data year is stated and publisher is not a statistics office."
+    }
+   ],
+   "best": 0,
+   "note": "Medium: state-mandated observatory, year unknown."
+  },
+  {
+   "id": "rent:copenhagen",
+   "sources": [
+    {
+     "value": {
+      "perM2": 1059,
+      "currency": "DKK",
+      "scope": "social housing (almene boliger) only, Copenhagen municipality, 2026; unit probably DKK per m2 per year (not confirmed)"
+     },
+     "url": "https://www.lbf.dk/media/fplnqrwm/huslejestatistik-2026.pdf",
+     "publisher": "Landsbyggefonden (national building fund for social housing)",
+     "title": "Huslejestatistik 2026",
+     "quote": "Koebenhavns Kommune 1.059 kr. pr. m2 (via search summary)",
+     "date": "2026",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Public-sector fund statistics, social housing only so not comparable to market rent. Copenhagen municipality housing report says the private rental sector is roughly 135 % dearer than social (not computed here)."
+    }
+   ],
+   "best": 0,
+   "note": "Only social-housing rent per m2; DST has indices only."
+  },
+  {
+   "id": "rent:aarhus",
+   "sources": [
+    {
+     "value": {
+      "perM2": 996,
+      "currency": "DKK",
+      "scope": "social housing (almene boliger) only, Aarhus municipality, 2026; unit probably per m2 per year"
+     },
+     "url": "https://www.lbf.dk/media/fplnqrwm/huslejestatistik-2026.pdf",
+     "publisher": "Landsbyggefonden",
+     "title": "Huslejestatistik 2026",
+     "quote": "Aarhus Kommune 996 kr. pr. m2 (via search summary)",
+     "date": "2026",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "As Copenhagen: social housing only."
+    }
+   ],
+   "best": 0,
+   "note": "Only social-housing rent per m2."
   }
  ]
 }
