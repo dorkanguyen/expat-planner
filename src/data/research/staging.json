@@ -4465,7 +4465,7 @@
         "perM2": 7.33,
         "currency": "EUR",
         "fxPerEur": null,
-        "basis": "average of the rents collected for the Dresden Mietspiegel 2025 (rents paid as of 1 April 2024, 4,051 data records), net cold rent, monthly",
+        "basis": "average of the rents collected for the Dresden Mietspiegel 2025 , net cold rent, monthly",
         "city": {
           "name": "Dresden",
           "country": "Germany",
