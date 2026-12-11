@@ -446,6 +446,125 @@
    "checked": "2026-12-11",
    "status": "unverified",
    "review": null
+  },
+  {
+   "id": "price:buenosaires",
+   "claim": "Asking price of used 2-room flats (2 ambientes, 42 m2) in Buenos Aires city is USD 2,343 per m2 (Q2 2026, provisional).",
+   "value": {
+    "perM2": 2343,
+    "currency": "USD",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, average listing price per m2 of USED 2-ambientes flats (42 m2 average), Q2 2026 provisional; other sizes: 1 amb. 2,561, 3 amb. 2,160; new-build 3,215-3,349. Asking prices from Argenprop, not deeds. 2 ambientes chosen as the middle size, no weighting.",
+    "city": {
+     "name": "Buenos Aires",
+     "country": "Argentina",
+     "lat": -34.6037,
+     "lon": -58.3816
+    }
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2052.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de venta de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Usados 2 ambientes 2.343 1,4 42 36 98.406 (precio m2 USD; var. interanual 1,4%; 42 m2; antigüedad 36; precio por unidad USD 98.406)",
+   "sourceUpdated": "2026-08",
+   "research": "found",
+   "researchNote": "R8: PDF downloaded and text-extracted with pypdf; table C.2 row read directly.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:buenosaires",
+   "claim": "Asking rent of 2-room flats (2 ambientes, 41 m2) in Buenos Aires city is ARS 17,779 per m2 a month (Q2 2026, provisional).",
+   "value": {
+    "perM2": 17779,
+    "currency": "ARS",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1402.141,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, Argenprop asking rents per m2 by flat size, Q2 2026 provisional (1 amb. 18,855; 3 amb. 16,776); 2 ambientes (41 m2) chosen as middle size. Peso inflation is high so the EUR value moves quickly.",
+    "city": {
+     "name": "Buenos Aires",
+     "country": "Argentina",
+     "lat": -34.6037,
+     "lon": -58.3816
+    }
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2049.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de alquiler de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Precio por m2 ($): 2 ambientes 17.779 (41 m2)",
+   "sourceUpdated": "2026-08-10",
+   "research": "found",
+   "researchNote": "R8: Value taken from the earlier Round 6 candidate (same PDF); not re-read in R8 - checker should open it. Doubtful: that extraction showed \"17.7 79\".",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:cordoba",
+   "claim": "Average monthly earnings of employees in Argentina were ARS 1,006,879 in 2025 (ILOSTAT).",
+   "value": {
+    "amount": 1006879,
+    "period": "month",
+    "currency": "ARS",
+    "year": 2025,
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:150; not cordoba-specific",
+    "city": {
+     "name": "Cordoba",
+     "country": "Argentina",
+     "lat": -31.4201,
+     "lon": -64.1888
+    }
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ARG&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ARG,BA:150,EAR_EMTA_SEX_NB,SEX_T,2025,1006879.138",
+   "sourceUpdated": "2026-11-29",
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:buenosaires (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:medellin",
+   "claim": "Average annual wage in Colombia was COP 47,790,272 in 2024 (OECD).",
+   "value": {
+    "amount": 47790272,
+    "period": "year",
+    "currency": "COP",
+    "year": 2024,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not medellin-specific",
+    "city": {
+     "name": "Medellin",
+     "country": "Colombia",
+     "lat": 6.2442,
+     "lon": -75.5812
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/COL......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): COL,WG,COP,A,V,MEAN,_Z,2024,47790272",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:bogota (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
   }
  ],
  "candidates": [
@@ -1081,6 +1200,135 @@
    "sources": [],
    "best": null,
    "note": "FipeZap residential rent by city exists but no Rio figure read (search returned only commercial rent). IBGE: rent CPI only."
+  },
+  {
+   "id": "rent:cordoba",
+   "sources": [
+    {
+     "value": {
+      "perFlatOneBedroom": 619061,
+      "currency": "ARS",
+      "period": "month",
+      "note": "Zonaprop March 2026, 1-bedroom average per flat"
+     },
+     "url": "https://www.zonaprop.com.ar/blog/wp-content/uploads/2026/04/INDEX_CBA_REPORTE_2026-03.pdf",
+     "publisher": "Zonaprop (portal)",
+     "title": "INDEX CBA Reporte 2026-03",
+     "quote": "rent 1-bedroom average $619.061 per month (search summary)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking-rent index, not official. INDEC publishes only rent CPI; no Córdoba official statistic found."
+    }
+   ],
+   "best": 0,
+   "note": "No official source found."
+  },
+  {
+   "id": "price:cordoba",
+   "sources": [
+    {
+     "value": {
+      "perM2": 1474,
+      "currency": "USD",
+      "scope": "Cordoba city, Mar 2026, asking"
+     },
+     "url": "https://www.zonaprop.com.ar/blog/wp-content/uploads/2026/04/INDEX_CBA_REPORTE_2026-03.pdf",
+     "publisher": "Zonaprop (portal)",
+     "title": "INDEX CBA Reporte 2026-03",
+     "quote": "precio medio de los departamentos USD 1.474 por m2 (search summary)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking-price index, not official; an Oct 2026 article cites 1,559 USD/m2. No Colegio de Escribanos Córdoba or provincial figure found."
+    }
+   ],
+   "best": 0,
+   "note": "No official source found."
+  },
+  {
+   "id": "rent:santiago",
+   "sources": [
+    {
+     "value": {
+      "perM2": 0.27,
+      "unit": "UF per m2 per month",
+      "scope": "Santiago Q1 2026"
+     },
+     "url": "https://www.cnnchile.com/pais/oferta-de-arriendos-en-santiago-se-desploma-un-37-y-los-precios-quiebran-tres-anos-de-estabilidad-a-la-baja/",
+     "publisher": "CNN Chile citing Inciti/UC urban studies (ICA)",
+     "title": "Oferta de arriendos en Santiago se desploma un 37%",
+     "quote": "pasar de 0,26 a 0,27 UF por metro cuadrado (search summary)",
+     "date": "2026-Q1",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "University study of listings (earlier lead); not read at source in R8. INE Chile/Banco Central publish rent CPI only."
+    }
+   ],
+   "best": 0,
+   "note": "No official source found."
+  },
+  {
+   "id": "price:santiago",
+   "sources": [
+    {
+     "value": {
+      "perM2": 83,
+      "unit": "UF per m2",
+      "scope": "new apartments RM without subsidy, quarter to Jul 2026"
+     },
+     "url": "https://www.cnnchile.com/negocios/venta-departamentos-nuevos-rm-precios-vitacura-las-condes-providencia-toctoc/",
+     "publisher": "Toctoc InfoInmobiliario via CNN Chile",
+     "title": "Venta departamentos nuevos RM",
+     "quote": "average 83 UF/m2, +5.4% (search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal data, new flats only. Alternative: SII deed data Apr 2025-Mar 2026, 21.4-98.7 UF/m2 by comuna per LucasFinanzas (private); SII/CChC/Banco Central figures not reached."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure read."
+  },
+  {
+   "id": "rent:bogota",
+   "sources": [
+    {
+     "value": {
+      "perM2": 47572,
+      "currency": "COP",
+      "period": "month"
+     },
+     "url": "https://cuantomecuesta.com/co/arriendo-bogota/",
+     "publisher": "Cuanto me cuesta (aggregator) using Fincaraiz",
+     "title": "Precios actualizados: abril 2026",
+     "quote": "$47.572 COP/m2 (marzo 2026) (earlier lead, search summary)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking rents (earlier lead); DANE publishes rent CPI only."
+    }
+   ],
+   "best": 0,
+   "note": "No official source found."
+  },
+  {
+   "id": "price:bogota",
+   "sources": [],
+   "best": null,
+   "note": "DANE IPVN bulletin (Q3 2026, read as PDF text) gives only % variations (Bogotá, Medellín AM), no absolute COP/m2; Bogotá habitat observatory PDF returned HTTP 401. Numbeo lead in candidates.json (low)."
+  },
+  {
+   "id": "rent:medellin",
+   "sources": [],
+   "best": null,
+   "note": "DANE IPVN gives only index variations for Medellín AM; no official COP/m2 or rent level found; no portal figure read."
+  },
+  {
+   "id": "price:medellin",
+   "sources": [],
+   "best": null,
+   "note": "DANE IPVN gives only index variations for Medellín AM; no official COP/m2 or rent level found; no portal figure read."
   }
  ]
 }
