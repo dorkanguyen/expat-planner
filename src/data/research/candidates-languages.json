@@ -6,6 +6,24 @@
    "sources": [
     {
      "value": {
+      "official": [
+       "Norwegian (national main language; bokmal and nynorsk equal written standards in public bodies)"
+      ],
+      "regional": [
+       "Sami"
+      ]
+     },
+     "url": "https://lovdata.no/dokument/NL/lov/2021-05-21-42",
+     "publisher": "Lovdata (official Norwegian legal database)",
+     "title": "Lov om språk (språklova), 2021, section 4",
+     "quote": "Norsk er det nasjonale hovudspråket i Noreg.",
+     "date": "2021",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Statute text read on lovdata.no. Says 'national main language', not literally 'official language'. Second quote: 'I offentlege organ er bokmål og nynorsk jamstilte skriftspråk.'"
+    },
+    {
+     "value": {
       "official": [],
       "regional": [
        "Sami"
@@ -22,7 +40,7 @@
     }
    ],
    "best": 0,
-   "note": "Only Sami protection confirmed; Norwegian as official/national language NOT confirmed from a read page. Doubtful."
+   "note": "Upgraded in pass 2: Language Act s.4 read on lovdata.no."
   },
   {
    "id": "lang:United Kingdom",
@@ -68,7 +86,7 @@
     }
    ],
    "best": 0,
-   "note": "No statutory official language; Japanese de facto. Low reliability, no primary text read."
+   "note": "No statutory official language; Japanese de facto. Low reliability, no primary text read. Pass 2: japaneselawtranslation.go.jp redirects automated fetches (303), so Courts Act Art. 74 could not be read."
   },
   {
    "id": "lang:Australia",
@@ -122,7 +140,7 @@
    "id": "lang:Chile",
    "sources": [],
    "best": null,
-   "note": "Constitute Project text of the 2012 Constitution of Chile (Bases of Institutionality to Art. 63 read) contains no official-language clause; rest of text (100k+ chars) not read. Spanish de facto. No source with a quote found."
+   "note": "Constitute Project text of the 2012 Constitution of Chile (Bases of Institutionality to Art. 63 read) contains no official-language clause; rest of text (100k+ chars) not read. Spanish de facto. No source with a quote found. Pass 2: bcn.cl (leychile) did not load for automated access (JavaScript loading page); still no source."
   },
   {
    "id": "lang:Argentina",
@@ -157,6 +175,24 @@
       ],
       "regional": []
      },
+     "url": "https://www.ohr.int/wp-content/uploads/2015/12/Constitution-of-RS.doc",
+     "publisher": "Office of the High Representative (OHR), English translation of the Republika Srpska Constitution",
+     "title": "Constitution of Republika Srpska, Art. 7 para 1 (Amendment LXXI)",
+     "quote": "The official languages of the Republika Srpska are: the language of the Serb people, the language of the Bosniak people and the language of the Croat people.",
+     "date": "amended text",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Document actually read this pass (OHR, official international body). Covers the Republika Srpska entity only and avoids naming the languages; state-level and Federation texts still not read. CoE rm.coe.int returned 403 on direct fetch (respected), so the 'three official languages, Bosnian, Croatian and Serbian' quote stays a search summary."
+    },
+    {
+     "value": {
+      "official": [
+       "Bosnian",
+       "Croatian",
+       "Serbian"
+      ],
+      "regional": []
+     },
      "url": "https://rm.coe.int/16806d2760",
      "publisher": "Council of Europe",
      "title": "European Charter for Regional or Minority Languages, Bosnia and Herzegovina report (search summary; page not fully read)",
@@ -168,7 +204,7 @@
     }
    ],
    "best": 0,
-   "note": "Three official languages widely stated; Federation constitution text not read."
+   "note": "Entity-level text read; state/Federation text and CoE report not read."
   },
   {
    "id": "lang:Moldova",
@@ -325,13 +361,13 @@
     }
    ],
    "best": 0,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Norway rank 8)."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Norway rank 8). Pass 2: no Statistics Norway/NAV/Hagstofa language-requirement series found; one local recruiter claim (JobZone: ~50% of its jobs need Norwegian, 2020) not recorded as it is a single site."
   },
   {
    "id": "lang-jobs:Iceland",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Not in EF EPI top 24; nothing else found."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Not in EF EPI top 24; nothing else found. Pass 2: no Statistics Norway/NAV/Hagstofa language-requirement series found; one local recruiter claim (JobZone: ~50% of its jobs need Norwegian, 2020) not recorded as it is a single site."
   },
   {
    "id": "lang-jobs:USA",
@@ -432,7 +468,7 @@
    "id": "lang-jobs:South Korea",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. JobKorea/Saramin reports on English requirement share not found."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. JobKorea/Saramin reports on English requirement share not found. Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:Australia",
@@ -450,7 +486,7 @@
    "id": "lang-jobs:Chile",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Laborum/Bumeran/Computrabajo studies on English not found."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Laborum/Bumeran/Computrabajo studies on English not found. Pass 2: IDB 'Demanda laboral en Chile' vacancy report returned 403 (respected); no language share seen. Robert Half/Randstad/Berlitz items found are employer-survey or other-country, not ad shares."
   },
   {
    "id": "lang-jobs:Israel",
@@ -479,7 +515,7 @@
     }
    ],
    "best": 0,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Serbia rank 22)."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Serbia rank 22). Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:Bosnia and Herzegovina",
@@ -521,7 +557,7 @@
    "id": "lang-jobs:Ukraine",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. An unsourced accounting-firm blog (buhgalter911.com) discusses English-requiring vacancies by sector but names no data source and was not read; not recorded."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. An unsourced accounting-firm blog (buhgalter911.com) discusses English-requiring vacancies by sector but names no data source and was not read; not recorded. Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:Brazil",
@@ -554,13 +590,13 @@
    "id": "lang-jobs:Argentina",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Pass 2: IDB 'Demanda laboral en Chile' vacancy report returned 403 (respected); no language share seen. Robert Half/Randstad/Berlitz items found are employer-survey or other-country, not ad shares."
   },
   {
    "id": "lang-jobs:India",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS survey (91% of employers say more competition raises English need) is employer opinion, not ad share; not recorded as a figure."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS survey (91% of employers say more competition raises English need) is employer opinion, not ad share; not recorded as a figure. Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:China",
@@ -589,11 +625,11 @@
      "date": "2016",
      "kind": "news",
      "reliability": "low",
-     "why": "NGO (Unison) study retold by news; SCMP returned 403 (respected) and the Unison PDF link 404, so figure comes only from a search summary. Roughly 10 years old."
+     "why": "NGO (Unison) study retold by news; SCMP returned 403 (respected) and the Unison PDF link 404, so figure comes only from a search summary. Roughly 10 years old. Pass 2: Unison primary PDF and exec summary both 404, SCMP 403 (respected). A search summary of the primary report says: 1,500 internet job ads from 16 Hong Kong job-search databases, April 2014 and December 2015; 39% inaccessible to non-Chinese-reading seekers; 49% explicitly required spoken Cantonese, 51% written Chinese, 26% spoken Putonghua. Still unverified from the page."
     }
    ],
    "best": 0,
-   "note": "Old, second-hand, unverified page."
+   "note": "Old, second-hand; primary report not reachable."
   },
   {
    "id": "lang-jobs:Singapore",
@@ -605,13 +641,13 @@
    "id": "lang-jobs:Thailand",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS/Nation Thailand items are employer surveys, not ad shares."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS/Nation Thailand items are employer surveys, not ad shares. Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:Vietnam",
    "sources": [],
    "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. VietnamWorks reports not found."
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. VietnamWorks reports not found. Pass 2: World Bank/ADB/IDB/OECD search found only the EU+UK OECD paper (English explicitly required in 22% of EU-27+UK vacancies, 2021) - not applicable here."
   },
   {
    "id": "lang-jobs:Malaysia",
@@ -771,13 +807,54 @@
   },
   {
    "id": "lang-jobs:Mexico",
-   "sources": [],
-   "best": null,
-   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Computrabajo result concerned AI skills, not language."
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 92
+       }
+      ],
+      "year": 2025,
+      "basis": "Share of job offers requiring spoken and written English, per Linguadom study; sample not stated"
+     },
+     "url": "https://www.milenio.com/negocios/mucho-requirement-poco-level-el-ingles-tropieza-en-mexico",
+     "publisher": "Milenio (newspaper), reporting Linguadom (language-training company)",
+     "title": "Mucho requisito, poco nivel: el inglés tropieza en México",
+     "quote": "92 por ciento de las ofertas de empleo exigen el dominio de este, tanto hablado como escrito.",
+     "date": "2025-05-17",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Newspaper retelling a language-school study presented on LinkedIn; no sample, method or date range; commercial interest; figure looks implausibly high for all ads."
+    }
+   ],
+   "best": 0,
+   "note": "Low reliability, likely overstated or a niche sample."
   },
   {
    "id": "lang-jobs:Colombia",
    "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English or another language (any language requirement)",
+        "pctOfAds": 5.74
+       }
+      ],
+      "year": 2024,
+      "basis": "1,890 of 32,950 vacancies in the Servicio Publico de Empleo system, week of 19-26 June 2024, required English or some other language (Anif analysis)"
+     },
+     "url": "https://www.portafolio.co/economia/empleo/hablar-ingles-que-tan-importante-es-para-conseguir-trabajo-en-colombia-610257",
+     "publisher": "Portafolio (newspaper), reporting Anif analysis of public employment service data",
+     "title": "Hablar ingles, que tan importante es para conseguir trabajo en Colombia",
+     "quote": "el 5,74% requerían conocimientos de inglés o algún otro idioma.",
+     "date": "2024-08-02",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Think tank analysis (Anif) of official SPE vacancy data, one week only, reported by a newspaper. Method clear and the base (national public employment service) is official; the SPE original bulletin was not found. CONFLICTS with Berlitz/Valora 55% (2019-2024), probably a different definition."
+    },
     {
      "value": {
       "shares": [
@@ -800,7 +877,7 @@
     }
    ],
    "best": 0,
-   "note": "Best Latin America hit; check underlying official SPE data."
+   "note": "Two Colombian figures conflict (5.74% vs ~55%); Anif has a stated base and week, Berlitz does not. SPE original not found."
   },
   {
    "id": "lang-jobs:Türkiye",
