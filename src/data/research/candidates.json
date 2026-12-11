@@ -1176,6 +1176,21 @@
    "sources": [
     {
      "value": {
+      "perM2": 48409,
+      "currency": "SEK",
+      "scope": "Greater Gothenburg, bostadsratter, Nov 2026; Central Goteborg 69,717"
+     },
+     "url": "https://placera.se/nyheter/priserna-pa-lagenheterna-i-stockholm-lyfter-het-som-julgloggen-2026-12-08",
+     "publisher": "Svensk Maklarstatistik (broker statistics) via Placera/TT",
+     "title": "Svensk Maklarstatistik November 2026",
+     "quote": "Central Goteborg 69 717; Stor-Goteborg 48 409 kr/kvm",
+     "date": "2026-12-08",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": " Closing prices of sold tenant-owned flats compiled by the broker industry body; seen via a news summary of the release."
+    },
+    {
+     "value": {
       "perM2CityCentre": 67147.4,
       "perM2OutsideCentre": 39160.0,
       "currency": "SEK",
@@ -2661,6 +2676,381 @@
    ],
    "best": 0,
    "note": "High source exists; needs extraction (class A-E by region)."
+  },
+  {
+   "id": "rent:seoul",
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRentApartment": 1480000,
+      "currency": "KRW",
+      "period": "month",
+      "note": "per apartment on monthly-rent (wolse) contracts, Dec 2025/Jan 2026 record; NOT per m2"
+     },
+     "url": "https://en.sedaily.com/finance/2026/01/07/seoul-apartment-monthly-rent-hits-record-high-at-148",
+     "publisher": "Seoul Economic Daily (news)",
+     "title": "Seoul Apartment Monthly Rent Hits Record High at 1.48 Million Won",
+     "quote": "Seoul Apartment Monthly Rent Hits Record High at 1.48 Million Won (headline)",
+     "date": "2026-01-07",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News report on KB/government data; per contract not per m2. KB Real Estate rent index (Seoul apartments monthly rent 131.2 in Dec 2025) exists but is an index."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 rent; R-ONE per-m2 series not reachable."
+  },
+  {
+   "id": "rent:telaviv",
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRent": 6338,
+      "currency": "ILS",
+      "scope": "Tel Aviv district, Q1 2026 (city of Tel Aviv 7,351; national 5,027)",
+      "note": "per dwelling, NOT per m2"
+     },
+     "url": "https://www.ynetnews.com/real-estate/article/hjekp6kgzx",
+     "publisher": "Ynetnews citing Israel Central Bureau of Statistics",
+     "title": "Israel rental prices kept rising in early 2026, with Tel Aviv still most expensive",
+     "quote": "Tel Aviv district averaged about 6,338 shekels a month, city of Tel Aviv 7,351 (via search summary, partial snippet)",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official CBS rent-index tables (cbs.gov.il Madad price06aa) are the underlying high source; figures here are the press retelling and were not checked in the CBS PDF."
+    }
+   ],
+   "best": 0,
+   "note": "CBS (official) dwelling rents exist; per-m2 not given."
+  },
+  {
+   "id": "rent:saopaulo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 65.78,
+      "currency": "BRL",
+      "period": "month",
+      "note": "asking rents, September 2026; April 64.20"
+     },
+     "url": "https://istoedinheiro.com.br/preco-do-aluguel-sobe-quase-o-dobro-da-inflacao-veja-valor-medio-do-m%C2%B2-nas-capitais",
+     "publisher": "Indice FipeZAP (FIPE + ZAP) via Istoe Dinheiro",
+     "title": "Preco do aluguel sobe quase o dobro da inflacao: valor medio do m2 nas capitais",
+     "quote": "Com R$ 65,78 por metro quadrado em setembro, Sao Paulo continua na lideranca (via search summary)",
+     "date": "2026-09",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Academic institute + portal asking-rent index with published method; primary FIPE PDF not opened."
+    }
+   ],
+   "best": 0,
+   "note": "FipeZAP rent per m2; asking not contract rents."
+  },
+  {
+   "id": "rent:istanbul",
+   "sources": [
+    {
+     "value": {
+      "perM2": 350,
+      "currency": "TRY",
+      "period": "month",
+      "note": "approx early 2026; other estimates 340-420; national Q4 2025 about 224.75"
+     },
+     "url": "https://investropa.com/blogs/news/average-rent-apartment-istanbul",
+     "publisher": "Investropa (blog) citing Endeksa",
+     "title": "Average rent apartment Istanbul",
+     "quote": "average rent per square meter in Istanbul is approximately TRY 350 (early 2026)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Blog citing a private valuation platform; dataset not stated. TurkiyeToday reports an appraisal-based national Q4 2025 average of 224.75 TRY/m2 (no Istanbul)."
+    }
+   ],
+   "best": 0,
+   "note": "No official Istanbul rent per m2; blog-level estimate only."
+  },
+  {
+   "id": "rent:newyork",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: NYC Housing and Vacancy Survey (city government/Census) gives median rents per dwelling; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:sanfrancisco",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: only market-tracker medians per flat found; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:seattle",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: only market-tracker medians per flat found; ACS city table not read. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:chisinau",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: no NBS rent figure; private portals only. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:santiago",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:mexicocity",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:bogota",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited); DANE publishes a rent CPI index only. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:buenosaires",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:dubai",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: Dubai Land Department / RERA rental index exists (government) but not reached. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:capetown",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:bangalore",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:kualalumpur",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: NAPIC (JPPH, government) rental data not reached. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:bangkok",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:hochiminh",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:shanghai",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: NBS publishes only price indices; not researched further. Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:nairobi",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:lagos",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:cairo",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "rent:casablanca",
+   "sources": [],
+   "best": null,
+   "note": "No source recorded this round: not researched beyond Numbeo (rate-limited). Numbeo cost-of-living page (crowd-sourced, rent for 1-bedroom, not per m2) returned HTTP 429 for every attempt and was not retried further."
+  },
+  {
+   "id": "price:malmo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 35797,
+      "currency": "SEK",
+      "scope": "Greater Malmo (Stor-Malmo), bostadsratter, Nov 2026; Central Malmo 39,057"
+     },
+     "url": "https://placera.se/nyheter/priserna-pa-lagenheterna-i-stockholm-lyfter-het-som-julgloggen-2026-12-08",
+     "publisher": "Svensk Maklarstatistik (broker statistics) via Placera/TT",
+     "title": "Svensk Maklarstatistik November 2026",
+     "quote": "Centrala Malmo 39 057; Stor-Malmo 35 797 kr/kvm",
+     "date": "2026-12-08",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": " Closing prices of sold tenant-owned flats compiled by the broker industry body; seen via a news summary of the release."
+    }
+   ],
+   "best": 0,
+   "note": "Broker-statistics figure; Numbeo not fetched (rate limit 429)."
+  },
+  {
+   "id": "price:dusseldorf",
+   "sources": [
+    {
+     "value": {
+      "perM2": 4537,
+      "currency": "EUR",
+      "scope": "flats, Q3 2026, +3.7% q/q"
+     },
+     "url": "https://www.immowelt.de/ratgeber/news/immobilienpreise-q3-2026-wohnungen-haeuser-kaufpreise",
+     "publisher": "Immowelt (portal)",
+     "title": "Immobilienpreise Q3 2026",
+     "quote": "Duesseldorf 4.537 EUR +3,7 % (via search summary; table without column headings)",
+     "date": "2026-Q3",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large portal, quarterly price index from listings with stated method (asking prices likely). Immoportal 4,775 (Aug 2026), ohne-makler.net 4,822. Official Gutachterausschuss report gives only zone ranges."
+    }
+   ],
+   "best": 0,
+   "note": "Immowelt Q3 2026 is the best broad figure; Gutachterausschuss has no city average."
+  },
+  {
+   "id": "price:nuremberg",
+   "sources": [
+    {
+     "value": {
+      "perM2": 3638,
+      "currency": "EUR",
+      "scope": "flats, Q3 2026, -0.3% q/q"
+     },
+     "url": "https://www.immowelt.de/ratgeber/news/immobilienpreise-q3-2026-wohnungen-haeuser-kaufpreise",
+     "publisher": "Immowelt (portal)",
+     "title": "Immobilienpreise Q3 2026",
+     "quote": "Nuernberg 3.638 EUR -0,3 % (via search summary)",
+     "date": "2026-Q3",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "As Duesseldorf. Immoportal 3,749 (Jul 2026); Von Poll 4,081 (date unclear)."
+    }
+   ],
+   "best": 0,
+   "note": "Immowelt Q3 2026; city press release gave only ranges."
+  },
+  {
+   "id": "price:strasbourg",
+   "sources": [
+    {
+     "value": {
+      "perM2": 3720,
+      "currency": "EUR",
+      "scope": "apartments, 1 July 2026; SeLoger (via Moneyvox) 3,740 Oct 2026; Efficity 3,540"
+     },
+     "url": "https://fr.foncia.com/estimer-son-bien/prix-m2/strasbourg-67",
+     "publisher": "Foncia (agency network)",
+     "title": "Prix immobilier m2 Strasbourg",
+     "quote": "au 1er juillet 2026, comptez 3 720 EUR/m2 pour un appartement (via search summary)",
+     "date": "2026-07-01",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Real-estate network estimate; Alsace-Moselle is not in the national DVF data, so the usual official source is missing. Notaires de France / Chambre des notaires du Bas-Rhin figures not reached."
+    }
+   ],
+   "best": 0,
+   "note": "No DVF for Alsace-Moselle; agency estimates 3,540-3,740."
+  },
+  {
+   "id": "price:seville",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2825,
+      "currency": "EUR",
+      "scope": "used housing, Sevilla capital, May 2026 asking price, +6.8% y/y"
+     },
+     "url": "https://www.que.es/2026/06/06/precio-vivienda-sevilla-mayo-2026-record/",
+     "publisher": "idealista (portal) via Que.es",
+     "title": "Precio de la vivienda en Sevilla en mayo 2026",
+     "quote": "el precio medio de la vivienda usada ... 2.825 euros por metro cuadrado (via search summary)",
+     "date": "2026-05",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking prices. Tinsa (appraisal firm) Q1 2026 2,565 EUR/m2; Brains RE Q2 2026 2,896; Fotocasa 2,933. MIVAU official municipal table unreachable."
+    },
+    {
+     "value": {
+      "perM2": 2565,
+      "currency": "EUR",
+      "scope": "Sevilla, Q1 2026, appraisal value"
+     },
+     "url": "https://www.tinsa.es/precio-vivienda/andalucia/sevilla",
+     "publisher": "Tinsa (valuation company)",
+     "title": "Precio vivienda Sevilla",
+     "quote": "Q1 2026 2.565 EUR/m2 (via search summary)",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Appraisal-based valuation values, not transactions."
+    }
+   ],
+   "best": 0,
+   "note": "No official figure reachable; spread 2,565-2,933 depending on method."
+  },
+  {
+   "id": "price:cluj",
+   "sources": [
+    {
+     "value": {
+      "perM2": 3316,
+      "currency": "EUR",
+      "scope": "apartments asking price per useful m2, Sept 2026 (Storia July 2026: 3,298)"
+     },
+     "url": "https://financiarul.ro/economie/pretul-cerut-pentru-50-mp-este-cu-50-200-de-euro-mai-mare-in-cluj-napoca-decat-in-bucuresti-dupa-mediile-din-septembrie-2026/",
+     "publisher": "Imobiliare.ro Index (portal) via Financiarul",
+     "title": "Pretul cerut pentru 50 mp ... septembrie 2026",
+     "quote": "asking price 3,316 euro per useful square metre in Cluj-Napoca, 2,312 in Bucharest (via search summary)",
+     "date": "2026-09",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Romanian portal index of asking prices; Storia reports 3,298 (gross m2 basis differs). No INS/ANCPI per-m2 series found."
+    }
+   ],
+   "best": 0,
+   "note": "Asking prices only; no official series."
+  },
+  {
+   "id": "price:aarhus",
+   "sources": [
+    {
+     "value": {
+      "perM2": 57242,
+      "currency": "DKK",
+      "scope": "area average on Boliga listing page for Mejlgade (Aarhus C), date unclear; other pages 57,103-60,759"
+     },
+     "url": "https://www.boliga.dk/adresse/mejlgade-97-2-8000-aarhus-c-559173625",
+     "publisher": "Boliga (portal)",
+     "title": "Mejlgade 97, Aarhus C (area average)",
+     "quote": "area average 57.242 kr/m2 (via search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Neighbourhood averages on listing pages, not a citywide figure; Bolius/Boligsiden municipality table not reached. Statistics Denmark has only indices."
+    }
+   ],
+   "best": 0,
+   "note": "No citywide figure; central-Aarhus neighbourhood averages only."
   }
  ]
 }
