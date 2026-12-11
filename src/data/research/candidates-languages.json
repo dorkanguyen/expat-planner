@@ -1,0 +1,837 @@
+{
+ "about": "Round 6 candidates for the not-found entries of staging-languages.json (12 lang:, 37 lang-jobs:). Any source kind; each source graded. Not used by the app; the app uses verified official data only. EF EPI entries are skill proxies, not ad shares.",
+ "candidates": [
+  {
+   "id": "lang:Norway",
+   "sources": [
+    {
+     "value": {
+      "official": [],
+      "regional": [
+       "Sami"
+      ]
+     },
+     "url": "https://www.constituteproject.org/constitution/Norway_2016",
+     "publisher": "Constitute Project (University of Texas), reproduces the constitution text",
+     "title": "Norway's Constitution of 1814 with Amendments through 2016",
+     "quote": "to preserve and develop its language, culture and way of life",
+     "date": "2016 text",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Constitution Art. 108 (Sami language duty on the state). Reproduced text, host is academic, not the government. Constitution does not name Norwegian as official in the text seen; Norwegian status comes from the Language Act 2021 (not read; regjeringen.no blocked, 403, respected)."
+    }
+   ],
+   "best": 0,
+   "note": "Only Sami protection confirmed; Norwegian as official/national language NOT confirmed from a read page. Doubtful."
+  },
+  {
+   "id": "lang:United Kingdom",
+   "sources": [
+    {
+     "value": {
+      "official": [],
+      "regional": [
+       "Welsh (official status in Wales)"
+      ]
+     },
+     "url": "https://www.legislation.gov.uk/mwa/2011/1/section/1",
+     "publisher": "UK legislation.gov.uk",
+     "title": "Welsh Language (Wales) Measure 2011, s.1",
+     "quote": "The Welsh language has official status in Wales.",
+     "date": "2011",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Statute text. Quote taken from the earlier staging-languages.json research note (not re-read this round). Applies to Wales only; no statute names an official language for the UK as a whole (English de facto)."
+    }
+   ],
+   "best": 0,
+   "note": "UK has no statutory official language; English de facto. Only Wales statute confirmed."
+  },
+  {
+   "id": "lang:Japan",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Japanese (de facto)"
+      ],
+      "regional": []
+     },
+     "url": "https://www.japantimes.co.jp/life/2025/03/22/language/official-languages-japanese",
+     "publisher": "The Japan Times",
+     "title": "Official languages of Japan (search-result summary; page not read)",
+     "quote": null,
+     "date": "2025",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Search summary says no law makes Japanese official; Courts Act requires Japanese in courts; School Education Act uses 'national language'. Primary law texts at japaneselawtranslation.go.jp not read."
+    }
+   ],
+   "best": 0,
+   "note": "No statutory official language; Japanese de facto. Low reliability, no primary text read."
+  },
+  {
+   "id": "lang:Australia",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "English (de facto)"
+      ],
+      "regional": []
+     },
+     "url": "https://www.abs.gov.au/statistics/standards/language-standards/2016",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Language Standards, 2016",
+     "quote": "Australia's main language is English.",
+     "date": "2016",
+     "kind": "official",
+     "reliability": "high",
+     "why": "National statistics office. States English is the main language; does NOT say it is legally official. No constitutional/statutory official language (known, not quoted from a read page)."
+    }
+   ],
+   "best": 0,
+   "note": "English main/de facto; no legal official language stated on a read page."
+  },
+  {
+   "id": "lang:New Zealand",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "English (per govt.nz)",
+       "Te reo Maori",
+       "New Zealand Sign Language"
+      ],
+      "regional": []
+     },
+     "url": "https://www.govt.nz/browse/history-culture-and-heritage/maori-language-culture-and-heritage/revitalising-te-reo-maori/",
+     "publisher": "New Zealand Government (govt.nz)",
+     "title": "Revitalising te reo Maori",
+     "quote": "Te reo Māori is 1 of 3 official languages in Aotearoa New Zealand, along with NZ sign language and English.",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Government portal. Other official pages (ethniccommunities.govt.nz) list only Maori and NZSL as official; statutes (Maori Language Act 2016 s5, NZSL Act 2006) cover those two; legislation.govt.nz blocked 403 earlier."
+    }
+   ],
+   "best": 0,
+   "note": "Maori + NZSL are statutory; English officially listed by govt.nz but not by statute. Government pages disagree."
+  },
+  {
+   "id": "lang:Chile",
+   "sources": [],
+   "best": null,
+   "note": "Constitute Project text of the 2012 Constitution of Chile (Bases of Institutionality to Art. 63 read) contains no official-language clause; rest of text (100k+ chars) not read. Spanish de facto. No source with a quote found."
+  },
+  {
+   "id": "lang:Argentina",
+   "sources": [
+    {
+     "value": {
+      "official": [],
+      "regional": []
+     },
+     "url": "https://www.constituteproject.org/constitution/Argentina_1994",
+     "publisher": "Constitute Project (University of Texas), reproduces the constitution text",
+     "title": "Argentina's Constitution of 1853 reinst. 1983, with amendments through 1994",
+     "quote": "guarantee respect for their identity and their right to bilingual and intercultural education",
+     "date": "1994 text",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Constitution names no official language (read via page summary); Art. 75(17) only guarantees bilingual intercultural education for indigenous peoples. Spanish is de facto."
+    }
+   ],
+   "best": 0,
+   "note": "Constitution has no official language; Spanish de facto. Evidence is absence of a clause."
+  },
+  {
+   "id": "lang:Bosnia and Herzegovina",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Bosnian",
+       "Croatian",
+       "Serbian"
+      ],
+      "regional": []
+     },
+     "url": "https://rm.coe.int/16806d2760",
+     "publisher": "Council of Europe",
+     "title": "European Charter for Regional or Minority Languages, Bosnia and Herzegovina report (search summary; page not fully read)",
+     "quote": "three official languages, namely Bosnian, Croatian and Serbian",
+     "date": "n/a",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Intergovernmental body. Quote from search result summary, not re-read. Republika Srpska constitution (OHR) says: 'The official languages of the Republika Srpska are: the language of the Serb people, the language of the Bosniak people and the language of the Croat people.'"
+    }
+   ],
+   "best": 0,
+   "note": "Three official languages widely stated; Federation constitution text not read."
+  },
+  {
+   "id": "lang:Moldova",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Moldovan (state language, Latin alphabet)"
+      ],
+      "regional": [
+       "Russian (right protected)"
+      ]
+     },
+     "url": "https://www.constituteproject.org/constitution/Moldova_2016",
+     "publisher": "Constitute Project (University of Texas), reproduces the constitution text",
+     "title": "Moldova's Constitution of 1994 with Amendments through 2016",
+     "quote": "The State language in the Republic of Moldova is the Moldavian language, and its writing is based on the Latin alphabet",
+     "date": "2016 text",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Art. 13 as reproduced. Note the 2013 Constitutional Court ruling and 2023 law make 'Romanian' the term used in practice; the constitution text itself still says Moldavian."
+    }
+   ],
+   "best": 0,
+   "note": "Constitution says Moldovan; practice since 2023 says Romanian. Doubtful wording."
+  },
+  {
+   "id": "lang:Thailand",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Thai"
+      ],
+      "regional": []
+     },
+     "url": "https://thailand.go.th/page/thai-language",
+     "publisher": "Royal Thai Government (thailand.go.th)",
+     "title": "The Thai language, the official language of Thailand",
+     "quote": "The Thai language is the official language of the country, which has been used for quite a long time, hundreds of years.",
+     "date": "n/a",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Government portal. Constitution has no language clause (Constitute 2017 text read to ~100k chars); Thai declared national language by State Convention No. 9 of 24 June 1940 per search summary."
+    }
+   ],
+   "best": 0,
+   "note": "Thai, from a government site; no constitutional clause."
+  },
+  {
+   "id": "lang:Malaysia",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Malay (national language)"
+      ],
+      "regional": []
+     },
+     "url": "https://www.constituteproject.org/constitution/Malaysia_2007",
+     "publisher": "Constitute Project (University of Texas), reproduces the constitution text",
+     "title": "Malaysia's Constitution of 1957 with Amendments through 2007",
+     "quote": "The national language shall be the Malay language and shall be in such script as Parliament may by law provide",
+     "date": "2007 text",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Art. 152(1) as reproduced; English kept for some official purposes under 152(2)-(5) 'until Parliament otherwise provides'. malaysia.gov.my blocked (403, respected)."
+    }
+   ],
+   "best": 0,
+   "note": "Malay national language, constitution Art. 152."
+  },
+  {
+   "id": "lang:Morocco",
+   "sources": [
+    {
+     "value": {
+      "official": [
+       "Arabic",
+       "Tamazight (Amazigh)"
+      ],
+      "regional": []
+     },
+     "url": "https://www.constituteproject.org/constitution/Morocco_2011",
+     "publisher": "Constitute Project (University of Texas), reproduces the constitution text",
+     "title": "Morocco's Constitution of 2011",
+     "quote": "Likewise, Tamazight [Berber/amazighe] constitutes an official language of the State,",
+     "date": "2011 text",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Art. 5 as reproduced: Arabic official language of the State; Tamazight also official, implemented by organic law."
+    }
+   ],
+   "best": 0,
+   "note": "Arabic and Tamazight, Art. 5."
+  },
+  {
+   "id": "lang-jobs:Switzerland",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "German",
+        "pctOfAds": 87
+       },
+       {
+        "language": "English",
+        "pctOfAds": 32
+       },
+       {
+        "language": "French",
+        "pctOfAds": 23
+       },
+       {
+        "language": "Italian",
+        "pctOfAds": 4
+       }
+      ],
+      "year": null,
+      "basis": "Share of Swiss job ads that mention knowledge of the language (Job Market Monitor, Univ. of Zurich), as cited by Adecco"
+     },
+     "url": "https://www.adeccogroup.com/en-ch/future-of-work/job-index/job-index-q1-2023/",
+     "publisher": "Adecco Group Switzerland, citing Swiss Job Market Monitor (University of Zurich)",
+     "title": "Job Index Q1 2023",
+     "quote": "English (32%) was the second most frequently mentioned language after German.",
+     "date": "2023",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Staffing firm quoting a university panel of ads (Job Market Monitor). Year of the ad sample not shown on page; publication Q1 2023. Per the page: German 87%, French 23%, Italian 4%."
+    }
+   ],
+   "best": 0,
+   "note": "Best non-EU hit. Reference year of the underlying ads unclear."
+  },
+  {
+   "id": "lang-jobs:Norway",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 603,
+      "rank": 8,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "8 | score 603",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Norway rank 8)."
+  },
+  {
+   "id": "lang-jobs:Iceland",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Not in EF EPI top 24; nothing else found."
+  },
+  {
+   "id": "lang-jobs:USA",
+   "sources": [
+    {
+     "value": {
+      "shares": [],
+      "bilingualTargetedPostings2015": 630000,
+      "bilingualTargetedPostings2010": 240000,
+      "basis": "Count of bilingual-targeted postings, not share of all ads"
+     },
+     "url": "https://www.americanimmigrationcouncil.org/research/not-lost-in-translation-the-growing-importance-of-foreign-language-skills-in-the-u-s-job-market/",
+     "publisher": "New American Economy / American Immigration Council (Burning Glass Technologies data)",
+     "title": "Not Lost in Translation: The Growing Importance of Foreign Language Skills in the U.S. Job Market",
+     "quote": null,
+     "date": "2017",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Advocacy think tank using Burning Glass scraped postings (~40,000 sources). Counts only (about 240k in 2010, 630k in 2015, per search summary; page not re-read), no national share. Lightcast current data not found."
+    }
+   ],
+   "best": 0,
+   "note": "No national percentage found; counts only, 2015 data."
+  },
+  {
+   "id": "lang-jobs:Canada",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "bilingual (any 2+ languages / EN+FR) overall",
+        "pctOfAds": 8
+       },
+       {
+        "language": "bilingual, Quebec",
+        "pctOfAds": 26
+       }
+      ],
+      "year": 2018,
+      "basis": "Indeed postings that require or prefer bilingualism, snapshot Oct 25 2018"
+     },
+     "url": "https://hiringlab.indeed.com/en-ca/?p=11746",
+     "publisher": "Indeed Hiring Lab Canada",
+     "title": "Bilingual jobs (Nov 8, 2018)",
+     "quote": "Overall, 8% of Canada-wide job postings are “bilingual jobs”",
+     "date": "2018-11-08",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large job board's own postings, keyword-based; single-day snapshot, 8 years old. Second quote: 'Some 26% of job postings in Quebec require or indicate a preference for bilingualism'."
+    },
+    {
+     "value": {
+      "share": 0.233,
+      "basis": "Share of establishments offering a bilingual service/activity (not job ads)"
+     },
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/230601/dq230601a-eng.htm",
+     "publisher": "Statistics Canada",
+     "title": "The Daily, 2023-06-01 (search summary; not re-read)",
+     "quote": null,
+     "date": "2023",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Different metric (23.3% of private establishments, 2022, do business in both languages). Official proxy only. Table 33-10-1082-01 gives employees required to be bilingual."
+    }
+   ],
+   "best": 0,
+   "note": "Indeed is the only ad-share figure, old; StatCan is a proxy."
+  },
+  {
+   "id": "lang-jobs:Japan",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English (academic job postings only)",
+        "pctOfAds": 57
+       }
+      ],
+      "year": 2022,
+      "basis": "Faculty positions on JREC-IN portal mentioning English proficiency, per Galloway & Ruegg (2022)"
+     },
+     "url": "https://jalt-publications.org/sites/default/files/pdf-article/jalt2022-pcp-001.pdf",
+     "publisher": "JALT Postconference Publication 2022 (citing Galloway & Ruegg 2022)",
+     "title": "JALT 2022 PCP",
+     "quote": null,
+     "date": "2022",
+     "kind": "semi-official",
+     "reliability": "low",
+     "why": "Academic journal, academic jobs only, second-hand citation from a search summary; not re-read. Not representative of all ads."
+    }
+   ],
+   "best": 0,
+   "note": "Only academic-post figure; not general labour market."
+  },
+  {
+   "id": "lang-jobs:South Korea",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. JobKorea/Saramin reports on English requirement share not found."
+  },
+  {
+   "id": "lang-jobs:Australia",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Indeed Hiring Lab AU pages found do not cover language; English is the working language, so share is not a meaningful metric."
+  },
+  {
+   "id": "lang-jobs:New Zealand",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. English-majority country; nothing found."
+  },
+  {
+   "id": "lang-jobs:Chile",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Laborum/Bumeran/Computrabajo studies on English not found."
+  },
+  {
+   "id": "lang-jobs:Israel",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Nothing found for AllJobs/JobMaster."
+  },
+  {
+   "id": "lang-jobs:Serbia",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 577,
+      "rank": 22,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "22 | score 577",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Serbia rank 22)."
+  },
+  {
+   "id": "lang-jobs:Bosnia and Herzegovina",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:Montenegro",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:North Macedonia",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:Albania",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:Kosovo",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:Moldova",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:Ukraine",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. An unsourced accounting-firm blog (buhgalter911.com) discusses English-requiring vacancies by sector but names no data source and was not read; not recorded."
+  },
+  {
+   "id": "lang-jobs:Brazil",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 60
+       }
+      ],
+      "year": null,
+      "basis": "Claim attributed to Page Personnel (recruiter), via a magazine article; no sample or year stated"
+     },
+     "url": "https://querobolsa.com.br/revista/por-que-aprender-ingles-pode-trazer-mais-chances-de-conseguir-um-emprego",
+     "publisher": "Quero Bolsa (education marketplace), citing Page Personnel",
+     "title": "Por que aprender ingles pode trazer mais chances de conseguir um emprego",
+     "quote": null,
+     "date": "n/a",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Second-hand marketing article from a search summary, page not read. Segundo a Page Personnel ... 60% das vagas ja exigem o idioma (paraphrase). No method, year or sample."
+    }
+   ],
+   "best": 0,
+   "note": "Weak. Do not use without checking Page Personnel original."
+  },
+  {
+   "id": "lang-jobs:Argentina",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country."
+  },
+  {
+   "id": "lang-jobs:India",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS survey (91% of employers say more competition raises English need) is employer opinion, not ad share; not recorded as a figure."
+  },
+  {
+   "id": "lang-jobs:China",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Zhaopin/Liepin nothing found."
+  },
+  {
+   "id": "lang-jobs:China (Hong Kong)",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "ads open to people who do not read Chinese / speak Cantonese or Putonghua",
+        "pctOfAds": 19
+       }
+      ],
+      "year": 2016,
+      "basis": "About 1,500 online job ads, collected Apr 2014 and Dec 2015"
+     },
+     "url": "https://scmp.com/news/hong-kong/education-community/article/1940573/only-one-five-hong-kong-job-adverts-cater-non",
+     "publisher": "South China Morning Post, reporting Unison Hong Kong study",
+     "title": "Only one in five Hong Kong job adverts cater to non-Chinese speakers",
+     "quote": null,
+     "date": "2016",
+     "kind": "news",
+     "reliability": "low",
+     "why": "NGO (Unison) study retold by news; SCMP returned 403 (respected) and the Unison PDF link 404, so figure comes only from a search summary. Roughly 10 years old."
+    }
+   ],
+   "best": 0,
+   "note": "Old, second-hand, unverified page."
+  },
+  {
+   "id": "lang-jobs:Singapore",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only anecdotes about Mandarin requirements (theindependent.sg); MOM/TAFEP pages give guidance, no shares."
+  },
+  {
+   "id": "lang-jobs:Thailand",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. ETS/Nation Thailand items are employer surveys, not ad shares."
+  },
+  {
+   "id": "lang-jobs:Vietnam",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. VietnamWorks reports not found."
+  },
+  {
+   "id": "lang-jobs:Malaysia",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 574,
+      "rank": 23,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "23 | score 574",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Malaysia rank 23). A World Bank paper analysed 500k+ Malaysian online ads (2016-2018) but no English share was visible in the snippet."
+  },
+  {
+   "id": "lang-jobs:United Arab Emirates",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 26.3
+       },
+       {
+        "language": "Arabic",
+        "pctOfAds": 16.5
+       }
+      ],
+      "year": 2026,
+      "basis": "4,706 LinkedIn UAE job ads posted 1 Aug - 29 Sep 2026; share naming the language (English 35.3% of entry-level ads)"
+     },
+     "url": "https://www.khaleejtimes.com/jobs/top-10-skills-uae-employers-want-the-most-new-study",
+     "publisher": "Khaleej Times, reporting UAE Skills Index by Informa Connect Academy",
+     "title": "UAE jobs: What skills do employers want most?",
+     "quote": "English was another important requirement, appearing in 35.3 per cent of entry-level listings.",
+     "date": "2026-11-12",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Training company's analysis of one platform (LinkedIn), 2 months, n=4,706, reported by a newspaper. 26.3% / 16.5% read from the article; another study (SkillDrift) reportedly gives English 21.3% / Arabic 7.4% in 7,025 ads but the article read did not show it."
+    }
+   ],
+   "best": 0,
+   "note": "Two studies disagree (26.3 vs 21.3 for English). Doubtful."
+  },
+  {
+   "id": "lang-jobs:South Africa",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 588,
+      "rank": 14,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "14 | score 588",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (South Africa rank 14); English is the main business language."
+  },
+  {
+   "id": "lang-jobs:Kenya",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 582,
+      "rank": 20,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "20 | score 582",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Kenya rank 20)."
+  },
+  {
+   "id": "lang-jobs:Nigeria",
+   "sources": [
+    {
+     "value": {
+      "efEpiScore": 578,
+      "rank": 21,
+      "edition": 2026,
+      "measures": "adult English skill test scores, NOT share of job ads"
+     },
+     "url": "https://www.ef.com/wwen/epi/",
+     "publisher": "EF Education First",
+     "title": "EF English Proficiency Index 2026",
+     "quote": "21 | score 578",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Proxy only. Private index from large online test takers (self-selected, not representative); it measures English skill level, not how many ads require English. Rank/score read from the top-24 table on the publisher page."
+    }
+   ],
+   "best": 0,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Only EF EPI proxy (Nigeria rank 21)."
+  },
+  {
+   "id": "lang-jobs:Egypt",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 14
+       }
+      ],
+      "year": null,
+      "basis": "Share of open Egyptian jobs listing English as a skill on a job-board snapshot"
+     },
+     "url": "https://jobrise.io/en/skills/egypt/",
+     "publisher": "Jobrise (commercial job aggregator)",
+     "title": "Most wanted skills in Egypt",
+     "quote": null,
+     "date": "n/a",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Search summary only (row 'English | Languages | 93 | 228 | 14%'); page not read, no method or date known."
+    }
+   ],
+   "best": 0,
+   "note": "Weak, unverified."
+  },
+  {
+   "id": "lang-jobs:Morocco",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Cambridge English Today article on Maghreb multilingualism is qualitative."
+  },
+  {
+   "id": "lang-jobs:Mexico",
+   "sources": [],
+   "best": null,
+   "note": "No job-ad language share found in 6 searches/6 reads; Eurostat-Cedefop OJA does not cover this country. Computrabajo result concerned AI skills, not language."
+  },
+  {
+   "id": "lang-jobs:Colombia",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 55
+       }
+      ],
+      "year": 2026,
+      "basis": "About 55% of job vacancies request English; attributed to Berlitz Colombia using Servicio Publico de Empleo data 2019-2024"
+     },
+     "url": "https://www.larepublica.co/alta-gerencia/cerca-de-55-de-las-vacantes-exigen-ingles-pero-solo-2-de-los-colombianos-tiene-el-nivel-4433461",
+     "publisher": "La Republica (newspaper), figures from Berlitz Colombia",
+     "title": "Cerca de 55% de las vacantes exigen ingles, pero solo 2% de los colombianos tiene el nivel",
+     "quote": "cerca de 55% de las ofertas de empleo solicita inglés, pero solamente 2% de los colombianos tiene el nivel requerido",
+     "date": "2026-07-10",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Newspaper retelling a language-school company (commercial interest); underlying data reportedly the public employment service (Servicio Publico de Empleo), which would be official but was not read. Verify with SPE."
+    }
+   ],
+   "best": 0,
+   "note": "Best Latin America hit; check underlying official SPE data."
+  },
+  {
+   "id": "lang-jobs:Türkiye",
+   "sources": [
+    {
+     "value": {
+      "shares": [
+       {
+        "language": "English",
+        "pctOfAds": 83
+       },
+       {
+        "language": "German",
+        "pctOfAds": 10
+       }
+      ],
+      "year": 2016,
+      "basis": "Among job ads that ask for a foreign language, share asking each language (NOT share of all ads). Kariyer.net analysis"
+     },
+     "url": "https://indigodergisi.com/2016/12/isverenler-yabanci-dil-bilgisi/",
+     "publisher": "Indigo Dergisi, reporting Kariyer.net survey",
+     "title": "Isverenler yabanci dil bilgisini ise alimda ne kadar onemsiyor?",
+     "quote": "en çok aranan dil olarak %83 oranıyla yine İngilizce karşımıza çıkıyor.",
+     "date": "2016-12-25",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Magazine retelling a job portal's analysis; sample size for the ad analysis not stated; 10 years old; Kariyer.net page returned 403 (respected). Share of all ads requiring a foreign language not given."
+    }
+   ],
+   "best": 0,
+   "note": "Shares among language-requiring ads only; old."
+  }
+ ]
+}
