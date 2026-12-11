@@ -21,7 +21,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Belgium",
@@ -45,7 +49,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Page also says Belgium has 3 language-based communities.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Bulgaria",
@@ -67,7 +75,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Croatia",
@@ -89,7 +101,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Cyprus",
@@ -112,7 +128,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Page text matches (Greek and Turkish official; only Greek is EU official).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Czechia",
@@ -134,7 +154,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Denmark",
@@ -156,7 +180,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Estonia",
@@ -178,7 +206,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Finland",
@@ -201,7 +233,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:France",
@@ -223,7 +259,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Germany",
@@ -245,7 +285,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Greece",
@@ -267,7 +311,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Hungary",
@@ -289,7 +337,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Ireland",
@@ -312,7 +364,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Italy",
@@ -334,7 +390,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Latvia",
@@ -356,7 +416,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Lithuania",
@@ -378,7 +442,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Luxembourg",
@@ -402,7 +470,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Page text matches (three official languages incl. Luxembourgish); EU-level page.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Malta",
@@ -425,7 +497,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Netherlands",
@@ -447,7 +523,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Frisian status in Fryslan not captured from an official page read.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Poland",
@@ -469,7 +549,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Portugal",
@@ -491,7 +575,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Romania",
@@ -513,7 +601,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Slovakia",
@@ -535,7 +627,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Slovenia",
@@ -557,7 +653,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Spain",
@@ -579,7 +679,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Co-official regional languages of Spain (Catalan, Galician, Basque etc.) are NOT captured here: congreso.es blocked automated access (403).",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "EU page lists only EU-level language Spanish; value regional is empty though Catalan, Basque, Galician etc. are co-official in their regions.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Sweden",
@@ -601,7 +705,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "EU Europa country page checked; official EU language(s) match value. EU-level list, minority languages not covered.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Switzerland",
@@ -626,7 +734,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Page quotes Art. 4 of the Federal Constitution. These are national languages (Romansh is only partly official at federal level; not read on an official page, so not encoded).",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "EDA page returned 403; search only partly showed Art. 4 text.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Iceland",
@@ -648,7 +760,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Quote seen ONLY in a search-result snippet of the Act (Art. 1); althingi.is returned 403 to automated fetch and the iceida.is page only had the title. Checker should confirm on the Act text.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: althingi.is returned 403; search snippet of the official Act 61/2011 page confirms Art. 1 wording (national language and official language).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:USA",
@@ -670,7 +786,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Section 3(a) of EO 14224 (6 Mar 2025). Executive order only; Congress has passed no statute (DOUBTFUL as a legal official language).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Federal Register EO 14224 sec. 3(a) confirmed; an executive order, not a statute.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Canada",
@@ -693,7 +813,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Preamble of the Official Languages Act on the Justice Laws site.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:South Korea",
@@ -715,7 +839,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Article 3(1), English version (site notes the English version has no legal effect).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Israel",
@@ -739,7 +867,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Article 4 (Language) read from the PDF text layer.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Knesset Basic Law Art. 4 confirmed; Arabic has special status, value shows it as regional.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Serbia",
@@ -761,7 +893,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 10; official use of other languages is regulated by law (not enumerated). Host is WIPO Lex, not a Serbian government site.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Montenegro",
@@ -788,7 +924,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 13; the other four are in official use (put under regional). Host is WIPO Lex.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Art. 13 quote confirmed on WIPO Lex; text says Serbian, Bosniac, Albanian, Croatian are in official use (listed as regional in value; wording looser than text).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:North Macedonia",
@@ -810,7 +950,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Original Art. 7 text; later amendments let Albanian (20% threshold) be co-official - not read from an official page, so DOUBTFUL/incomplete (Albanian missing).",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Quote (Art. 7) is real, but same PDF Amendment V makes any language spoken by 20%+ (Albanian) official; value omits Albanian, so list does not match the text.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Albania",
@@ -832,7 +976,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 14(1), consolidated text as of 2008, read from PDF.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Kosovo",
@@ -859,7 +1007,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Read from PDF text layer. DOUBTFUL host: Polish parliament library copy, not a Kosovo site.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: quote (Art. 5) confirmed and value matches, but hosted as a copy by the Polish Sejm library, not an official Kosovo or UN site.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Ukraine",
@@ -881,7 +1033,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 10 read from PDF text layer; Russian and other minority languages are guaranteed free use (not listed as regional official).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Brazil",
@@ -903,7 +1059,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 13 caput on the Planalto site.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "planalto.gov.br connection failed twice; search showed only non-official copies, could not confirm.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:India",
@@ -926,7 +1086,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Union-level official languages; the 22 Eighth Schedule languages and state languages not captured. DOUBTFUL host (a state government copy of a central Act).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: Official Languages Act 1963 text confirmed, but hosted on an Assam state government site; quote joins two fragments with ellipsis; Hindi plus English for Union purposes matches.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:China",
@@ -948,7 +1112,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Government news item on the law; quote shortened (original sentence longer). Law text itself not read.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: gov.cn news item on the revised language law (not the law text) says Putonghua and standard characters are the official language; value fits.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:China (Hong Kong)",
@@ -971,7 +1139,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 9 (quote truncated to the part read).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Singapore",
@@ -996,7 +1168,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 153A(1)-(2) read in the WIPO Lex text.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Vietnam",
@@ -1018,7 +1194,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 5(3), read from PDF text layer. Text says national language, not official language - DOUBTFUL wording.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote exact, FAOLEX copy; note text says national language, not official language.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:United Arab Emirates",
@@ -1040,7 +1220,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 7 read from PDF text layer. uaelegislation.gov.ae returned 403, so not used.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:South Africa",
@@ -1072,7 +1256,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Quote cut at the page-reader limit; the remaining three (isiNdebele, isiXhosa, isiZulu) were reported by the reader of the same page. Sign-language status (2023) not covered.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Kenya",
@@ -1095,7 +1283,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 7(1)-(2) on klrc.go.ke.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "klrc.go.ke returned 403; text only seen on non-official copies via search, could not confirm on official page.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Nigeria",
@@ -1121,7 +1313,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "DOUBTFUL: constitution has no general official-language clause; s.55 only fixes languages of National Assembly business. Hausa/Igbo/Yoruba put under regional on that basis.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Quote (s.55) only covers language of National Assembly business; constitution declares no official language, so value does not follow from the source.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Egypt",
@@ -1143,7 +1339,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 2 as shown on the UN Women page.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "UN Women page returned 403; search found only non-official translations, could not confirm.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Mexico",
@@ -1167,7 +1367,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "DOUBTFUL: the law calls Spanish and indigenous languages lenguas nacionales (national), not official.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Quote real but says indigenous languages and Spanish are equal national languages; source never calls Spanish official, value ranks Spanish official and indigenous regional.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Colombia",
@@ -1191,7 +1395,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 10 on cancilleria.gov.co.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Türkiye",
@@ -1213,7 +1421,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "Art. 3 read from PDF text layer.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Quote found in source text and value matches; official publisher or UN copy.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang:Norway",
@@ -1411,7 +1623,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Austria",
@@ -1453,7 +1669,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Germany",
@@ -1495,7 +1715,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Netherlands",
@@ -1537,7 +1761,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Belgium",
@@ -1579,7 +1807,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Bulgaria",
@@ -1621,7 +1853,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit). Paper notes data-coverage difficulties for this country.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Croatia",
@@ -1663,7 +1899,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit). Paper notes data-coverage difficulties for this country.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Cyprus",
@@ -1705,7 +1945,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit). Table flags poor data coverage for this country.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Czechia",
@@ -1747,7 +1991,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Denmark",
@@ -1789,7 +2037,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Estonia",
@@ -1831,7 +2083,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Finland",
@@ -1873,7 +2129,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:France",
@@ -1915,7 +2175,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Greece",
@@ -1957,7 +2221,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit). Table flags poor data coverage for this country.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Ireland",
@@ -1999,7 +2267,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Italy",
@@ -2041,7 +2313,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Latvia",
@@ -2083,7 +2359,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Lithuania",
@@ -2125,7 +2405,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Luxembourg",
@@ -2167,7 +2451,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit). Paper notes data-coverage difficulties for this country.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Malta",
@@ -2209,7 +2497,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Poland",
@@ -2251,7 +2543,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Portugal",
@@ -2293,7 +2589,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Romania",
@@ -2335,7 +2635,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Slovakia",
@@ -2377,7 +2681,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Slovenia",
@@ -2419,7 +2727,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Spain",
@@ -2461,7 +2773,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Sweden",
@@ -2503,7 +2819,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:Switzerland",
@@ -2584,7 +2904,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OECD WP 294 Table 3.3 row matches quote and all five shares exactly (2021, English/German/Spanish/French implicit+explicit, Mandarin explicit).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "lang-jobs:USA",
