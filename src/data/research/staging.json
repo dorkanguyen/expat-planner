@@ -3046,15 +3046,30 @@
     },
     {
       "id": "price:hamburg",
-      "claim": "price hamburg per m2",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "checked": "2026-12-10",
-      "sourceUpdated": null,
+      "claim": "Average price of resold owner-occupied flats (Eigentumswohnungen, not rented) in Hamburg: EUR 6283/m2 living area (2024 sales).",
+      "value": {
+        "perM2": 6283,
+        "currency": "EUR",
+        "year": 2024,
+        "note": "Mean (Mittelwert) price per m2 living area of owner-occupied flats sold in 2024 (sample 2,671 sales, mean age 50 years, mean size 77 m2), city of Hamburg; Gutachterausschuss Immobilienmarktbericht Hamburg 2025 table 3.3.",
+        "city": {
+          "name": "Hamburg",
+          "country": "Germany",
+          "lat": 53.5511,
+          "lon": 9.9937
+        }
+      },
+      "source": {
+        "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-stadtentwicklung-und-wohnen/aemter-und-landesbetrieb/landesbetrieb-geoinformation-und-vermessung/produkte-und-dienstleistungen/infos-ueber-grundstuecke/gutachterausschuss-fuer-grundstueckswerte/immobilienmarktbericht-hamburg-2023-1055506",
+        "publisher": "Gutachterausschuss fuer Grundstueckswerte in der Freien und Hansestadt Hamburg (LGV)",
+        "title": "Immobilienmarktbericht Hamburg 2025 (Berichtsjahr 2024), 3.3 Gesamtkaufpreise"
+      },
+      "quote": "Jahr 2024: Gesamtkaufpreis 520.000 Euro, Alter 50, Wohnflaeche 77 m2, Quadratmeterpreis 6.283 Euro, Groesse der Stichprobe 2.671 (Die folgenden Zahlen geben die Mittelwerte der in den jeweiligen Jahren verkauften Eigentumswohnungen an)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-05",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "Gutachterausschuss press release 2025 gives only new-build ~EUR 8,200/m2 and +2% change; resale average EUR/m2 not found in budget.",
+      "research": "found",
+      "researchNote": "Downloaded report PDF (linked from hamburg.de page; copy at dokumente.hamburg.de d-immobilienmarktbericht-2025-data.pdf) and read table 3.3 (report p.39). Newer 2026 report (2025 data) exists but was not read.",
       "review": null
     },
     {
@@ -3572,6 +3587,827 @@
       "status": "unverified",
       "research": "not-found",
       "researchNote": "R3: no official city rent per m2 located.",
+      "review": null
+    },
+    {
+      "id": "price:lodz",
+      "claim": "Average price of flats sold in market transactions in Łódź: PLN 8598/m2 (2025).",
+      "value": {
+        "perM2": 8598,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Łódź (GUS Local Data Bank).",
+        "city": {
+          "name": "Łódź",
+          "country": "Poland",
+          "lat": 51.7592,
+          "lon": 19.456
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
+      },
+      "quote": "BDL API data/by-unit/051011661000?var-id=633692: year 2025 val 8598 (zl)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-22",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
+      "review": null
+    },
+    {
+      "id": "price:katowice",
+      "claim": "Average price of flats sold in market transactions in Katowice: PLN 9350/m2 (2025).",
+      "value": {
+        "perM2": 9350,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Katowice (GUS Local Data Bank).",
+        "city": {
+          "name": "Katowice",
+          "country": "Poland",
+          "lat": 50.2649,
+          "lon": 19.0238
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
+      },
+      "quote": "BDL API data/by-unit/012414869000?var-id=633692: year 2025 val 9350 (zl)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-22",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
+      "review": null
+    },
+    {
+      "id": "price:lublin",
+      "claim": "Average price of flats sold in market transactions in Lublin: PLN 10184/m2 (2025).",
+      "value": {
+        "perM2": 10184,
+        "currency": "PLN",
+        "year": 2025,
+        "note": "Average price per m2 of dwellings sold in market transactions, all (primary + secondary), annual 2025, powiat m. Lublin (GUS Local Data Bank).",
+        "city": {
+          "name": "Lublin",
+          "country": "Poland",
+          "lat": 51.2465,
+          "lon": 22.5684
+        }
+      },
+      "source": {
+        "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
+        "publisher": "GUS (Statistics Poland), Local Data Bank",
+        "title": "Średnia cena za 1 m2 lokali mieszkalnych sprzedanych w ramach transakcji rynkowych (P3788), ogółem"
+      },
+      "quote": "BDL API data/by-unit/060611163000?var-id=633692: year 2025 val 10184 (zl)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-22",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from GUS BDL API (bdl.stat.gov.pl/api/v1/data/by-unit/<unit>?var-id=633692&year=2025).",
+      "review": null
+    },
+    {
+      "id": "price:espoo",
+      "claim": "Average price of old dwellings in housing companies in Espoo: EUR 3773/m2 (2025).",
+      "value": {
+        "perM2": 3773,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Espoo, 2025, 4094 sales (Statistics Finland, asset transfer tax data).",
+        "city": {
+          "name": "Espoo",
+          "country": "Finland",
+          "lat": 60.2055,
+          "lon": 24.6559
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+        "publisher": "Statistics Finland",
+        "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+      },
+      "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Espoo, Building types total, Price per square meter (EUR/m2) = 3773",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-05-19",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
+      "review": null
+    },
+    {
+      "id": "rent:espoo",
+      "claim": "Average rent per m2 in Espoo-Kauniainen (all rental dwellings, total): EUR 17.70 a month (2026Q3).",
+      "value": {
+        "perM2": 17.7,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Espoo-Kauniainen\" (69250 observations); monthly value ; area covers Espoo and Kauniainen together",
+        "city": {
+          "name": "Espoo",
+          "country": "Finland",
+          "lat": 60.2055,
+          "lon": 24.6559
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+        "publisher": "Statistics Finland",
+        "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+      },
+      "quote": "PxWeb API StatFin/asvu/15fa.px: Espoo-Kauniainen, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 17.7",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-15",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
+      "review": null
+    },
+    {
+      "id": "price:tampere",
+      "claim": "Average price of old dwellings in housing companies in Tampere: EUR 2979/m2 (2025).",
+      "value": {
+        "perM2": 2979,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Tampere, 2025, 4320 sales (Statistics Finland, asset transfer tax data).",
+        "city": {
+          "name": "Tampere",
+          "country": "Finland",
+          "lat": 61.4978,
+          "lon": 23.761
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+        "publisher": "Statistics Finland",
+        "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+      },
+      "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Tampere, Building types total, Price per square meter (EUR/m2) = 2979",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-05-19",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
+      "review": null
+    },
+    {
+      "id": "rent:tampere",
+      "claim": "Average rent per m2 in Tampere (all rental dwellings, total): EUR 16.30 a month (2026Q3).",
+      "value": {
+        "perM2": 16.3,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Tampere\" (27620 observations); monthly value",
+        "city": {
+          "name": "Tampere",
+          "country": "Finland",
+          "lat": 61.4978,
+          "lon": 23.761
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+        "publisher": "Statistics Finland",
+        "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+      },
+      "quote": "PxWeb API StatFin/asvu/15fa.px: Tampere, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 16.3",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-15",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
+      "review": null
+    },
+    {
+      "id": "price:turku",
+      "claim": "Average price of old dwellings in housing companies in Turku: EUR 2653/m2 (2025).",
+      "value": {
+        "perM2": 2653,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Turku, 2025, 3024 sales (Statistics Finland, asset transfer tax data).",
+        "city": {
+          "name": "Turku",
+          "country": "Finland",
+          "lat": 60.4518,
+          "lon": 22.2666
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+        "publisher": "Statistics Finland",
+        "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+      },
+      "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Turku, Building types total, Price per square meter (EUR/m2) = 2653",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-05-19",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2).",
+      "review": null
+    },
+    {
+      "id": "rent:turku",
+      "claim": "Average rent per m2 in Turku (all rental dwellings, total): EUR 15.13 a month (2026Q3).",
+      "value": {
+        "perM2": 15.13,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Turku\" (21793 observations); monthly value",
+        "city": {
+          "name": "Turku",
+          "country": "Finland",
+          "lat": 60.4518,
+          "lon": 22.2666
+        }
+      },
+      "source": {
+        "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+        "publisher": "Statistics Finland",
+        "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+      },
+      "quote": "PxWeb API StatFin/asvu/15fa.px: Turku, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 15.13",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-15",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via Statistics Finland PxWeb API (JSON-stat2); content asvu_keskineliovuokra.",
+      "review": null
+    },
+    {
+      "id": "price:bergen",
+      "claim": "Average price of freehold (selveier) flats in multi-dwelling buildings in Bergen: NOK 66048/m2 (2024).",
+      "value": {
+        "perM2": 66048,
+        "currency": "NOK",
+        "year": 2024,
+        "note": "Average price per m2 useful floor space, freehold (selveier) dwellings in multi-dwelling buildings, municipality Bergen, 2024, 2343 sales (SSB table 06035; English label says \"per km2\" but footnote says per square meter).",
+        "city": {
+          "name": "Bergen",
+          "country": "Norway",
+          "lat": 60.3913,
+          "lon": 5.3221
+        }
+      },
+      "source": {
+        "url": "https://www.ssb.no/en/statbank/table/06035",
+        "publisher": "Statistics Norway (SSB)",
+        "title": "06035: Freeholder, by region, type of dwelling, contents and year"
+      },
+      "quote": "SSB API table 06035: Bergen, Multi-dwelling, Freeholder per km2 (NOK) 2024 = 66048; number of sales 2343; footnote: Price is per square meter useful floor space",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-01-13",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via SSB PxWeb API (data.ssb.no/api/v0/en/table/06035).",
+      "review": null
+    },
+    {
+      "id": "rent:bergen",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining.",
+      "review": null
+    },
+    {
+      "id": "price:trondheim",
+      "claim": "Average price of freehold (selveier) flats in multi-dwelling buildings in Trondheim: NOK 65756/m2 (2024).",
+      "value": {
+        "perM2": 65756,
+        "currency": "NOK",
+        "year": 2024,
+        "note": "Average price per m2 useful floor space, freehold (selveier) dwellings in multi-dwelling buildings, municipality Trondheim, 2024, 2191 sales (SSB table 06035; English label says \"per km2\" but footnote says per square meter).",
+        "city": {
+          "name": "Trondheim",
+          "country": "Norway",
+          "lat": 63.4305,
+          "lon": 10.3951
+        }
+      },
+      "source": {
+        "url": "https://www.ssb.no/en/statbank/table/06035",
+        "publisher": "Statistics Norway (SSB)",
+        "title": "06035: Freeholder, by region, type of dwelling, contents and year"
+      },
+      "quote": "SSB API table 06035: Trondheim, Multi-dwelling, Freeholder per km2 (NOK) 2024 = 65756; number of sales 2191; footnote: Price is per square meter useful floor space",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-01-13",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via SSB PxWeb API (data.ssb.no/api/v0/en/table/06035).",
+      "review": null
+    },
+    {
+      "id": "rent:trondheim",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining.",
+      "review": null
+    },
+    {
+      "id": "rent:gothenburg",
+      "claim": "Average rent in rented dwellings in Gothenburg: SEK 133.5/m2 a month (2026).",
+      "value": {
+        "perM2": 133.5,
+        "currency": "SEK",
+        "fxPerEur": null,
+        "basis": "average annual rent per square metre of rented dwellings (SEK 1602/m2/year, all rented dwellings in the municipality, 2026, Statistics Sweden rent survey) divided by 12 for a monthly value",
+        "city": {
+          "name": "Gothenburg",
+          "country": "Sweden",
+          "lat": 57.7089,
+          "lon": 11.9746
+        }
+      },
+      "source": {
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0406__BO0406E/BO0406Tab01/",
+        "publisher": "Statistics Sweden (SCB)",
+        "title": "Rent in rented dwellings by region, rental data, observations and year"
+      },
+      "quote": "SCB API BO0406Tab01: region 1480 (Gothenburg), Annual rent per square metre (Ah_kvm), 2026, Average rent in rented dwelling = 1602",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-02",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via SCB PxWeb API; average annual rent per m2 / 12 (conversion stated in basis).",
+      "review": null
+    },
+    {
+      "id": "rent:malmo",
+      "claim": "Average rent in rented dwellings in Malmö: SEK 147.0/m2 a month (2026).",
+      "value": {
+        "perM2": 147.0,
+        "currency": "SEK",
+        "fxPerEur": null,
+        "basis": "average annual rent per square metre of rented dwellings (SEK 1764/m2/year, all rented dwellings in the municipality, 2026, Statistics Sweden rent survey) divided by 12 for a monthly value",
+        "city": {
+          "name": "Malmö",
+          "country": "Sweden",
+          "lat": 55.605,
+          "lon": 13.0038
+        }
+      },
+      "source": {
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0406__BO0406E/BO0406Tab01/",
+        "publisher": "Statistics Sweden (SCB)",
+        "title": "Rent in rented dwellings by region, rental data, observations and year"
+      },
+      "quote": "SCB API BO0406Tab01: region 1280 (Malmö), Annual rent per square metre (Ah_kvm), 2026, Average rent in rented dwelling = 1764",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-02",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read via SCB PxWeb API; average annual rent per m2 / 12 (conversion stated in basis).",
+      "review": null
+    },
+    {
+      "id": "price:gothenburg",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found.",
+      "review": null
+    },
+    {
+      "id": "price:malmo",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "SCB has no municipal flat price per m2 series (only houses/ owner-occupied transaction stats without per-m2); no official figure found.",
+      "review": null
+    },
+    {
+      "id": "price:nantes",
+      "claim": "Median price of flats sold in Nantes (DVF, last 10 semesters): EUR 3621/m2.",
+      "value": {
+        "perM2": 3621,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Nantes over the 10 most recent semesters of DVF data (files 2021-2025; 21119 sales); mean 3698. Single-property sales only.",
+        "city": {
+          "name": "Nantes",
+          "country": "France",
+          "lat": 47.2184,
+          "lon": -1.5536
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 44109, libelle_geo Nantes, echelle_geo commune: nb_ventes_whole_appartement 21119, moy_prix_m2_whole_appartement 3698, med_prix_m2_whole_appartement 3621",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:nantes",
+      "claim": "Predicted advertised rent for flats in Nantes (2025 Carte des loyers): EUR 14.50/m2 a month, charges included.",
+      "value": {
+        "perM2": 14.5,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Nantes",
+          "country": "France",
+          "lat": 47.2184,
+          "lon": -1.5536
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 44109 Nantes loypredm2 14,5041330064935",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "price:lille",
+      "claim": "Median price of flats sold in Lille (DVF, last 10 semesters): EUR 3777/m2.",
+      "value": {
+        "perM2": 3777,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Lille over the 10 most recent semesters of DVF data (files 2021-2025; 13809 sales); mean 3968. Single-property sales only.",
+        "city": {
+          "name": "Lille",
+          "country": "France",
+          "lat": 50.6292,
+          "lon": 3.0573
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 59350, libelle_geo Lille, echelle_geo commune: nb_ventes_whole_appartement 13809, moy_prix_m2_whole_appartement 3968, med_prix_m2_whole_appartement 3777",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:lille",
+      "claim": "Predicted advertised rent for flats in Lille (2025 Carte des loyers): EUR 15.76/m2 a month, charges included.",
+      "value": {
+        "perM2": 15.76,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Lille",
+          "country": "France",
+          "lat": 50.6292,
+          "lon": 3.0573
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 59350 Lille loypredm2 15,7602582798431",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "price:nice",
+      "claim": "Median price of flats sold in Nice (DVF, last 10 semesters): EUR 4638/m2.",
+      "value": {
+        "perM2": 4638,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Nice over the 10 most recent semesters of DVF data (files 2021-2025; 38321 sales); mean 4949. Single-property sales only.",
+        "city": {
+          "name": "Nice",
+          "country": "France",
+          "lat": 43.7102,
+          "lon": 7.262
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 06088, libelle_geo Nice, echelle_geo commune: nb_ventes_whole_appartement 38321, moy_prix_m2_whole_appartement 4949, med_prix_m2_whole_appartement 4638",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:nice",
+      "claim": "Predicted advertised rent for flats in Nice (2025 Carte des loyers): EUR 20.43/m2 a month, charges included.",
+      "value": {
+        "perM2": 20.43,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Nice",
+          "country": "France",
+          "lat": 43.7102,
+          "lon": 7.262
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 06088 Nice loypredm2 20,4317205286035",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "price:montpellier",
+      "claim": "Median price of flats sold in Montpellier (DVF, last 10 semesters): EUR 3351/m2.",
+      "value": {
+        "perM2": 3351,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Montpellier over the 10 most recent semesters of DVF data (files 2021-2025; 21819 sales); mean 3388. Single-property sales only.",
+        "city": {
+          "name": "Montpellier",
+          "country": "France",
+          "lat": 43.6108,
+          "lon": 3.8767
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 34172, libelle_geo Montpellier, echelle_geo commune: nb_ventes_whole_appartement 21819, moy_prix_m2_whole_appartement 3388, med_prix_m2_whole_appartement 3351",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:montpellier",
+      "claim": "Predicted advertised rent for flats in Montpellier (2025 Carte des loyers): EUR 15.49/m2 a month, charges included.",
+      "value": {
+        "perM2": 15.49,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Montpellier",
+          "country": "France",
+          "lat": 43.6108,
+          "lon": 3.8767
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 34172 Montpellier loypredm2 15,4920785504736",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "price:rennes",
+      "claim": "Median price of flats sold in Rennes (DVF, last 10 semesters): EUR 3719/m2.",
+      "value": {
+        "perM2": 3719,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of apartment sales (ventes) in commune Rennes over the 10 most recent semesters of DVF data (files 2021-2025; 14895 sales); mean 3852. Single-property sales only.",
+        "city": {
+          "name": "Rennes",
+          "country": "France",
+          "lat": 48.1173,
+          "lon": -1.6778
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+        "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+        "title": "Statistiques DVF (stats_whole_period.csv)"
+      },
+      "quote": "code_geo 35238, libelle_geo Rennes, echelle_geo commune: nb_ventes_whole_appartement 14895, moy_prix_m2_whole_appartement 3852, med_prix_m2_whole_appartement 3719",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-10-21",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded stats_whole_period.csv (same file as R3 French cities) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:rennes",
+      "claim": "Predicted advertised rent for flats in Rennes (2025 Carte des loyers): EUR 14.87/m2 a month, charges included.",
+      "value": {
+        "perM2": 14.87,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Rennes",
+          "country": "France",
+          "lat": 48.1173,
+          "lon": -1.6778
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 35238 Rennes loypredm2 14,869841695969",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "price:strasbourg",
+      "claim": "",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "DVF stats_whole_period.csv has an empty row for Strasbourg: Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle) is not covered by DVF.",
+      "review": null
+    },
+    {
+      "id": "rent:strasbourg",
+      "claim": "Predicted advertised rent for flats in Strasbourg (2025 Carte des loyers): EUR 15.57/m2 a month, charges included.",
+      "value": {
+        "perM2": 15.57,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly",
+        "city": {
+          "name": "Strasbourg",
+          "country": "France",
+          "lat": 48.5734,
+          "lon": 7.7521
+        }
+      },
+      "source": {
+        "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+        "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+        "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+      },
+      "quote": "pred-app-mef-dhup.csv row: 67482 Strasbourg loypredm2 15,5671539750531",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2025-12-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Downloaded CSV (same as R3) and read the commune row.",
+      "review": null
+    },
+    {
+      "id": "rent:stuttgart",
+      "claim": "Average net cold rent in the Stuttgart rent index: EUR 11.83/m2 a month.",
+      "value": {
+        "perM2": 11.83,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average local comparative rent (ortsuebliche Vergleichsmiete), net cold rent excluding utilities, from the Mietspiegel 2027/2028 survey (qualified rent index), monthly",
+        "city": {
+          "name": "Stuttgart",
+          "country": "Germany",
+          "lat": 48.7758,
+          "lon": 9.1829
+        }
+      },
+      "source": {
+        "url": "https://www.stuttgart.de/service/aktuelle-meldungen/2026/november/neuer-stuttgarter-mietspiegel-2027-2028-liegt-vor-mieten-in-den-vergangenen-zwei-jahren-um-6-1-prozent-gestiegen.php",
+        "publisher": "Landeshauptstadt Stuttgart",
+        "title": "Neuer Stuttgarter Mietspiegel 2027/2028 liegt vor"
+      },
+      "quote": "Die durchschnittliche ortsübliche Vergleichsmiete liegt jetzt bei 11,83 Euro kalt für den Quadratmeter.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Fetched stuttgart.de press release (curl) and read the sentence.",
+      "review": null
+    },
+    {
+      "id": "rent:dresden",
+      "claim": "Average net cold rent in the Dresden rent index: EUR 7.33/m2 a month.",
+      "value": {
+        "perM2": 7.33,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average of the rents collected for the Dresden Mietspiegel 2025 (rents paid as of 1 April 2024, 4,051 data records), net cold rent, monthly",
+        "city": {
+          "name": "Dresden",
+          "country": "Germany",
+          "lat": 51.0504,
+          "lon": 13.7373
+        }
+      },
+      "source": {
+        "url": "https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/2024/11/pm_075.php",
+        "publisher": "Landeshauptstadt Dresden",
+        "title": "Pressemitteilung: Dresdner Mietspiegel 2025"
+      },
+      "quote": "Die durchschnittliche Miete der erhobenen Daten liegt bei 7,33 Euro pro Quadratmeter.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2024-11",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Fetched dresden.de press release (curl) and read the sentence.",
+      "review": null
+    },
+    {
+      "id": "rent:nuremberg",
+      "claim": "Average net cold rent in the Nuremberg rent index: EUR 10.33/m2 a month.",
+      "value": {
+        "perM2": 10.33,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average net cold rent of all rents entering the Nuremberg Mietenspiegel 2026 calculation, regardless of size, age and equipment, monthly",
+        "city": {
+          "name": "Nuremberg",
+          "country": "Germany",
+          "lat": 49.4521,
+          "lon": 11.0767
+        }
+      },
+      "source": {
+        "url": "https://www.nuernberg.de/internet/stadtportal/mietenspiegel_nuernberg.html",
+        "publisher": "Stadt Nuernberg",
+        "title": "Nuernberger Mietenspiegel"
+      },
+      "quote": "Der Nürnberger Mietenspiegel 2026 zeigt: Die durchschnittliche Nettokaltmiete liegt bei 10,33 Euro pro Quadratmeter und damit 5,4 Prozent höher als vor zwei Jahren.",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Fetched nuernberg.de page (curl) and read the sentence.",
       "review": null
     }
   ]
