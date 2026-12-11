@@ -1,0 +1,162 @@
+{
+  "about": "Candidate seed notes for the Community tab (type Note in src/lib/data/community.ts). Paraphrased from public expat guides and official pages; each tip is backed by 2+ independent sources or an official guide. Not used by the app until approved. postDate is null where the page shows no date. Cities not listed had too little checkable advice in this round (Vienna already has seed notes).",
+  "notes": [
+    {
+      "id": "budapest-lease",
+      "city": "budapest",
+      "topic": "housing",
+      "text": "Get a signed written lease; a verbal deal isn't legally binding in Hungary. Bills (utilities, heating, building fees) come on top of the rent, so ask what they cost before you sign.",
+      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html" },
+      "agreeing": [
+        "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html",
+        "https://dailynewshungary.com/renting-in-hungary-important-things"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-04"
+    },
+    {
+      "id": "budapest-address-card",
+      "city": "budapest",
+      "topic": "papers",
+      "text": "Before you sign, check that the landlord agrees to sign your address-card registration form. You need the address card for things like a bank account and health insurance.",
+      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html" },
+      "agreeing": [
+        "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html",
+        "https://dailynewshungary.com/renting-in-hungary-important-things",
+        "https://dailynewshungary.com/moving-to-budapest-2026-what-to-arrange-first/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-04"
+    },
+    {
+      "id": "amsterdam-registration",
+      "city": "amsterdam",
+      "topic": "papers",
+      "text": "Book the municipality registration appointment as soon as you have a rental contract; waits can run to several weeks. The BSN you get after it unlocks your job, bank account and more, so a delay holds up everything else.",
+      "source": { "label": "HousingAnywhere arrival checklist", "url": "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands" },
+      "agreeing": [
+        "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands",
+        "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "amsterdam-housing",
+      "city": "amsterdam",
+      "topic": "housing",
+      "text": "Start the search early and plan temporary housing so you aren't forced into a bad flat. Check that the place allows you to register your address, because some rentals don't.",
+      "source": { "label": "IamExpat", "url": "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong" },
+      "agreeing": [
+        "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong",
+        "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "amsterdam-friends",
+      "city": "amsterdam",
+      "topic": "friends",
+      "text": "Most people find friends through work, a sports club, volunteering or a school group. Saying hello to your neighbours when you move in is an easy first step.",
+      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "agreeing": [
+        "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international",
+        "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "amsterdam-language",
+      "city": "amsterdam",
+      "topic": "language",
+      "text": "Tell people you're learning Dutch so they don't switch to English straight away, and practise at a language café (taalcafé).",
+      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "agreeing": [
+        "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "amsterdam-work",
+      "city": "amsterdam",
+      "topic": "work",
+      "text": "Many jobs are found through contacts, so tell the people you meet what kind of work you want.",
+      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "agreeing": [
+        "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "munich-anmeldung",
+      "city": "munich",
+      "topic": "papers",
+      "text": "Book the address registration appointment before you move; slots can be weeks away. Get the landlord's signed move-in confirmation first, because a missing one is the most common reason visits fail. Hostels and short-stay hosts often can't give it.",
+      "source": { "label": "HousingAnywhere guide", "url": "https://housinganywhere.com/blog/living/city-registration-munich" },
+      "agreeing": [
+        "https://housinganywhere.com/blog/living/city-registration-munich",
+        "https://n26.com/en-eu/blog/being-an-expat-in-munich",
+        "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "munich-viewing",
+      "city": "munich",
+      "topic": "housing",
+      "text": "Have a viewing folder ready: your ID, the last three payslips and a credit report (Schufa). Be ready to respond fast and to attend viewings during working hours.",
+      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/germany/munich/11561-accommodation-in-munich.html" },
+      "agreeing": [
+        "https://www.expat.com/en/guide/europe/germany/munich/11561-accommodation-in-munich.html",
+        "https://www.iamexpat.de/housing/real-estate-news/securing-apartment-germany-step-step-rental-guide-expats"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-03"
+    },
+    {
+      "id": "munich-vhs",
+      "city": "munich",
+      "topic": "language",
+      "text": "The adult-education school (VHS) runs low-cost German courses. It's also a good place to meet people with the same interests.",
+      "source": { "label": "Wunderflats guide", "url": "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/" },
+      "agreeing": [
+        "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/",
+        "https://www.simplegermany.com/how-to-make-friends-in-germany/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-05"
+    },
+    {
+      "id": "munich-friends",
+      "city": "munich",
+      "topic": "friends",
+      "text": "Beer gardens, hobby clubs (Vereine) and the expat groups on InterNations are the usual ways in. Locals warm up slowly, so expect a few months before an acquaintance becomes a friend.",
+      "source": { "label": "Simple Germany", "url": "https://www.simplegermany.com/how-to-make-friends-in-germany/" },
+      "agreeing": [
+        "https://www.simplegermany.com/how-to-make-friends-in-germany/",
+        "https://n26.com/en-eu/blog/being-an-expat-in-munich",
+        "https://housinganywhere.com/blog/moving/expat-life-munich"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-05"
+    },
+    {
+      "id": "zurich-register",
+      "city": "zurich",
+      "topic": "papers",
+      "text": "Register at your new address within 14 days of moving in. You have three months to take out Swiss health insurance, but bring the policy copy if you can't show proof at registration.",
+      "source": { "label": "Canton of Zurich", "url": "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html" },
+      "agreeing": [
+        "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html",
+        "https://www.internationals.uzh.ch/en/living-in-zurich/moving.html"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    }
+  ]
+}
