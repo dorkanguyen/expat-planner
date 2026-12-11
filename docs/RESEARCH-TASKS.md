@@ -129,3 +129,21 @@ Same rules and format. Budget 5 searches + 5 page reads per task, overall cap ~1
 - Croatia (DZS €/m²): split, rijeka
 - Czechia (CZSO): ostrava
 New-city entries carry value.city {name, country, lat, lon}.
+
+## Round 5 (2026-12-11): hard retries, bigger budget
+
+Same rules and format; official sources only, never a guess or own estimate. Retry `not-found` entries only (never touch `pass` entries). **Budget raised: 10 searches + 10 page reads per task, overall cap ~250 page reads.** Append to `researchNote` with an `R5:` prefix.
+
+Try harder than before:
+- When a site blocks the fetcher (e.g. nbp.pl Incapsula), try via Bash `curl -sL -A "Mozilla/5.0"`, a mirror on the same official domain, the English version, or an official open-data API (JSON/CSV/PX-Web).
+- Use official APIs/data portals: Eurostat, OECD, ISTAT/OMI open data, INE Spain (API + MIVAU "valor tasado" €/m² by municipality), CBS StatLine, Statistik Austria / city statistics, Destatis + Gutachterausschuss reports, SCB/SSB/DST PX-Web, GUS BDL, KSH STADAT, CZSO, Statistics Canada, ABS, US Census/HUD, ONS, e-Stat Japan, HK Rating and Valuation Dept, Singapore URA/HDB, etc.
+- A figure for the official municipality (not the metro) is best; a city-district average is allowed only if the source itself gives a city-wide figure.
+
+**R5-A. Half-done cities (highest priority)**
+- rent: krakow, wroclaw, gdansk, poznan, lodz, lublin, katowice (NBP rent per m² for big cities), debrecen, szeged (KSH), brno, ostrava (CZSO / city), lyon, marseille (OLL / Carte des loyers), chisinau, copenhagen, bergen, trondheim, aarhus.
+- price: rome, turin, bologna, florence, naples, genoa, padua, verona (OMI), frankfurt, stuttgart, dusseldorf, dresden, leipzig, nuremberg (Gutachterausschuss), stockholm, gothenburg, malmo, aarhus, riga, vilnius, sofia, valletta, reykjavik.
+
+**R5-B. Spain, Netherlands, Austria, others (both halves)**
+- barcelona, valencia, seville, malaga; utrecht, rotterdam, thehague; graz, linz, salzburg; cluj, split, rijeka, kosice, aveiro, strasbourg.
+
+**R5-C. World cities (only if budget is left)** — rent + price from national statistics/housing agencies: newyork, sanfrancisco, seattle, toronto, vancouver, sydney, melbourne, auckland, tokyo, seoul, singapore, hongkong. Plus wages: kyiv, dubai, shanghai, kualalumpur (national official figures).
