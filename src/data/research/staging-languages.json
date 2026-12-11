@@ -1,0 +1,3032 @@
+{
+  "about": "Language research candidates (official languages + job-ad language demand). Official sources only. Not used by the app until checked and approved.",
+  "facts": [
+    {
+      "id": "lang:Austria",
+      "claim": "Official language(s) of Austria: German.",
+      "value": {
+        "official": [
+          "German"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/austria_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Austria"
+      },
+      "quote": "Official EU language(s): German",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Belgium",
+      "claim": "Official language(s) of Belgium: Dutch, French, German.",
+      "value": {
+        "official": [
+          "Dutch",
+          "French",
+          "German"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/belgium_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Belgium"
+      },
+      "quote": "Official EU language(s): Dutch, French, German",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Page also says Belgium has 3 language-based communities.",
+      "review": null
+    },
+    {
+      "id": "lang:Bulgaria",
+      "claim": "Official language(s) of Bulgaria: Bulgarian.",
+      "value": {
+        "official": [
+          "Bulgarian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/bulgaria_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Bulgaria"
+      },
+      "quote": "Official EU language(s): Bulgarian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Croatia",
+      "claim": "Official language(s) of Croatia: Croatian.",
+      "value": {
+        "official": [
+          "Croatian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/croatia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Croatia"
+      },
+      "quote": "Official EU language(s): Croatian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Cyprus",
+      "claim": "Official language(s) of Cyprus: Greek, Turkish.",
+      "value": {
+        "official": [
+          "Greek",
+          "Turkish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Cyprus"
+      },
+      "quote": "Cyprus has two official languages: Greek and Turkish; only Greek is an official EU language.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Czechia",
+      "claim": "Official language(s) of Czechia: Czech.",
+      "value": {
+        "official": [
+          "Czech"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/czechia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Czechia"
+      },
+      "quote": "Official EU language(s): Czech",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Denmark",
+      "claim": "Official language(s) of Denmark: Danish.",
+      "value": {
+        "official": [
+          "Danish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/denmark_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Denmark"
+      },
+      "quote": "Official EU language(s): Danish",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Estonia",
+      "claim": "Official language(s) of Estonia: Estonian.",
+      "value": {
+        "official": [
+          "Estonian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/estonia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Estonia"
+      },
+      "quote": "Official EU language(s): Estonian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Finland",
+      "claim": "Official language(s) of Finland: Finnish, Swedish.",
+      "value": {
+        "official": [
+          "Finnish",
+          "Swedish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/finland_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Finland"
+      },
+      "quote": "Official EU language(s): Finnish, Swedish",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:France",
+      "claim": "Official language(s) of France: French.",
+      "value": {
+        "official": [
+          "French"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/france_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: France"
+      },
+      "quote": "Official EU language(s): French",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Germany",
+      "claim": "Official language(s) of Germany: German.",
+      "value": {
+        "official": [
+          "German"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/germany_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Germany"
+      },
+      "quote": "Official EU language(s): German",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Greece",
+      "claim": "Official language(s) of Greece: Greek.",
+      "value": {
+        "official": [
+          "Greek"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/greece_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Greece"
+      },
+      "quote": "Official EU language(s): Greek",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Hungary",
+      "claim": "Official language(s) of Hungary: Hungarian.",
+      "value": {
+        "official": [
+          "Hungarian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/hungary_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Hungary"
+      },
+      "quote": "Official EU language(s): Hungarian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Ireland",
+      "claim": "Official language(s) of Ireland: Irish, English.",
+      "value": {
+        "official": [
+          "Irish",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/ireland_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Ireland"
+      },
+      "quote": "Official EU language(s): Irish, English",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Italy",
+      "claim": "Official language(s) of Italy: Italian.",
+      "value": {
+        "official": [
+          "Italian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/italy_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Italy"
+      },
+      "quote": "Official EU language(s): Italian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Latvia",
+      "claim": "Official language(s) of Latvia: Latvian.",
+      "value": {
+        "official": [
+          "Latvian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Latvia"
+      },
+      "quote": "Official EU language(s): Latvian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Lithuania",
+      "claim": "Official language(s) of Lithuania: Lithuanian.",
+      "value": {
+        "official": [
+          "Lithuanian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/lithuania_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Lithuania"
+      },
+      "quote": "Official EU language(s): Lithuanian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Luxembourg",
+      "claim": "Official language(s) of Luxembourg: Luxembourgish, French, German.",
+      "value": {
+        "official": [
+          "Luxembourgish",
+          "French",
+          "German"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/luxembourg_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Luxembourg"
+      },
+      "quote": "Luxembourg has three official languages: French, German and Luxemburgish. The first two are official EU languages.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Malta",
+      "claim": "Official language(s) of Malta: Maltese, English.",
+      "value": {
+        "official": [
+          "Maltese",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Malta"
+      },
+      "quote": "Official EU language(s): Maltese, English",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Netherlands",
+      "claim": "Official language(s) of Netherlands: Dutch.",
+      "value": {
+        "official": [
+          "Dutch"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/netherlands_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Netherlands"
+      },
+      "quote": "Official EU language(s): Dutch",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Frisian status in Fryslan not captured from an official page read.",
+      "review": null
+    },
+    {
+      "id": "lang:Poland",
+      "claim": "Official language(s) of Poland: Polish.",
+      "value": {
+        "official": [
+          "Polish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/poland_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Poland"
+      },
+      "quote": "Official EU language(s): Polish",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Portugal",
+      "claim": "Official language(s) of Portugal: Portuguese.",
+      "value": {
+        "official": [
+          "Portuguese"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/portugal_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Portugal"
+      },
+      "quote": "Official EU language(s): Portuguese",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Romania",
+      "claim": "Official language(s) of Romania: Romanian.",
+      "value": {
+        "official": [
+          "Romanian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/romania_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Romania"
+      },
+      "quote": "Official EU language(s): Romanian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Slovakia",
+      "claim": "Official language(s) of Slovakia: Slovak.",
+      "value": {
+        "official": [
+          "Slovak"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/slovakia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Slovakia"
+      },
+      "quote": "Official EU language(s): Slovak",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Slovenia",
+      "claim": "Official language(s) of Slovenia: Slovenian.",
+      "value": {
+        "official": [
+          "Slovenian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/slovenia_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Slovenia"
+      },
+      "quote": "Official EU language(s): Slovenian",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Spain",
+      "claim": "Official language(s) of Spain: Spanish.",
+      "value": {
+        "official": [
+          "Spanish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/spain_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Spain"
+      },
+      "quote": "Official EU language(s): Spanish",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty. Co-official regional languages of Spain (Catalan, Galician, Basque etc.) are NOT captured here: congreso.es blocked automated access (403).",
+      "review": null
+    },
+    {
+      "id": "lang:Sweden",
+      "claim": "Official language(s) of Sweden: Swedish.",
+      "value": {
+        "official": [
+          "Swedish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/sweden_en",
+        "publisher": "European Union (european-union.europa.eu)",
+        "title": "EU countries: Sweden"
+      },
+      "quote": "Official EU language(s): Swedish",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Country page Overview line on the official EU portal; national official languages as stated there. Regional/minority languages are not on that page, so regional is left empty.",
+      "review": null
+    },
+    {
+      "id": "lang:Switzerland",
+      "claim": "Official language(s) of Switzerland: German, French, Italian, Romansh.",
+      "value": {
+        "official": [
+          "German",
+          "French",
+          "Italian",
+          "Romansh"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.eda.admin.ch/en/four-languages-four-cultures-one-country",
+        "publisher": "Federal Department of Foreign Affairs (EDA)",
+        "title": "Four languages, four cultures, one country"
+      },
+      "quote": "The National Languages are German, French, Italian, and Romansh.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Page quotes Art. 4 of the Federal Constitution. These are national languages (Romansh is only partly official at federal level; not read on an official page, so not encoded).",
+      "review": null
+    },
+    {
+      "id": "lang:Iceland",
+      "claim": "Official language(s) of Iceland: Icelandic.",
+      "value": {
+        "official": [
+          "Icelandic"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.althingi.is/lagas/157a/2011061.html",
+        "publisher": "Althingi (Icelandic Parliament)",
+        "title": "Act No. 61/2011 on the status of the Icelandic language and Icelandic sign language"
+      },
+      "quote": "Icelandic is the national language of the Icelandic people and the official language in Iceland.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Quote seen ONLY in a search-result snippet of the Act (Art. 1); althingi.is returned 403 to automated fetch and the iceida.is page only had the title. Checker should confirm on the Act text.",
+      "review": null
+    },
+    {
+      "id": "lang:USA",
+      "claim": "Official language(s) of USA: English.",
+      "value": {
+        "official": [
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-06/html/2025-03694.htm",
+        "publisher": "Federal Register / GovInfo (US Government Publishing Office)",
+        "title": "Executive Order 14224, Designating English as the Official Language of the United States"
+      },
+      "quote": "English is the official language of the United States.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Section 3(a) of EO 14224 (6 Mar 2025). Executive order only; Congress has passed no statute (DOUBTFUL as a legal official language).",
+      "review": null
+    },
+    {
+      "id": "lang:Canada",
+      "claim": "Official language(s) of Canada: English, French.",
+      "value": {
+        "official": [
+          "English",
+          "French"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/o-3.01/page-1.html",
+        "publisher": "Department of Justice Canada",
+        "title": "Official Languages Act (R.S.C., 1985, c. 31 (4th Supp.))"
+      },
+      "quote": "English and French are the official languages of Canada and have equality of status and equal rights and privileges",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Preamble of the Official Languages Act on the Justice Laws site.",
+      "review": null
+    },
+    {
+      "id": "lang:South Korea",
+      "claim": "Official language(s) of South Korea: Korean.",
+      "value": {
+        "official": [
+          "Korean"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.law.go.kr/LSW/eng/engLsInfoR.do?lsiSeq=270587",
+        "publisher": "Ministry of Government Legislation (law.go.kr)",
+        "title": "Framework Act on the Korean Language"
+      },
+      "quote": "The term \"Korean language\" means Korean as the official language of the Republic of Korea;",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Article 3(1), English version (site notes the English version has no legal effect).",
+      "review": null
+    },
+    {
+      "id": "lang:Israel",
+      "claim": "Official language(s) of Israel: Hebrew.",
+      "value": {
+        "official": [
+          "Hebrew"
+        ],
+        "regional": [
+          "Arabic (special status)"
+        ]
+      },
+      "source": {
+        "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawNationState.pdf",
+        "publisher": "Knesset",
+        "title": "Basic Law: Israel - The Nation State of the Jewish People"
+      },
+      "quote": "Hebrew is the language of the State. Arabic has a special status in the State.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Article 4 (Language) read from the PDF text layer.",
+      "review": null
+    },
+    {
+      "id": "lang:Serbia",
+      "claim": "Official language(s) of Serbia: Serbian.",
+      "value": {
+        "official": [
+          "Serbian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.wipo.int/wipolex/en/text/191259",
+        "publisher": "WIPO Lex (UN agency) hosting the Constitution of Serbia",
+        "title": "Constitution of the Republic of Serbia, Article 10"
+      },
+      "quote": "Serbian language and Cyrillic script shall be in official use in the Republic of Serbia.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 10; official use of other languages is regulated by law (not enumerated). Host is WIPO Lex, not a Serbian government site.",
+      "review": null
+    },
+    {
+      "id": "lang:Montenegro",
+      "claim": "Official language(s) of Montenegro: Montenegrin.",
+      "value": {
+        "official": [
+          "Montenegrin"
+        ],
+        "regional": [
+          "Serbian",
+          "Bosnian",
+          "Albanian",
+          "Croatian"
+        ]
+      },
+      "source": {
+        "url": "https://www.wipo.int/wipolex/en/text/187544",
+        "publisher": "WIPO Lex (UN agency) hosting the Constitution of Montenegro",
+        "title": "Constitution of Montenegro, Article 13"
+      },
+      "quote": "The official language in Montenegro shall be Montenegrin. Cyrillic and Latin alphabet shall be equal. Serbian, Bosniac, Albanian and Croatian shall also be in the official use.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 13; the other four are in official use (put under regional). Host is WIPO Lex.",
+      "review": null
+    },
+    {
+      "id": "lang:North Macedonia",
+      "claim": "Official language(s) of North Macedonia: Macedonian.",
+      "value": {
+        "official": [
+          "Macedonian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/en/mk/mk014en.pdf",
+        "publisher": "WIPO Lex (UN agency) hosting the Constitution",
+        "title": "Constitution of the Republic of Macedonia, Article 7"
+      },
+      "quote": "The Macedonian language, written using its Cyrillic alphabet, is the official language in the Republic of Macedonia.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Original Art. 7 text; later amendments let Albanian (20% threshold) be co-official - not read from an official page, so DOUBTFUL/incomplete (Albanian missing).",
+      "review": null
+    },
+    {
+      "id": "lang:Albania",
+      "claim": "Official language(s) of Albania: Albanian.",
+      "value": {
+        "official": [
+          "Albanian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://sherloc.unodc.org/cld/uploads/res/document/alb/1998/albanian_constitution_html/Albania_Constitution_as_of_2008.pdf",
+        "publisher": "UNODC SHERLOC (UN agency) hosting the Constitution",
+        "title": "Constitution of the Republic of Albania, Article 14"
+      },
+      "quote": "The official language in the Republic of Albania is Albanian.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 14(1), consolidated text as of 2008, read from PDF.",
+      "review": null
+    },
+    {
+      "id": "lang:Kosovo",
+      "claim": "Official language(s) of Kosovo: Albanian, Serbian.",
+      "value": {
+        "official": [
+          "Albanian",
+          "Serbian"
+        ],
+        "regional": [
+          "Turkish",
+          "Bosnian",
+          "Roma"
+        ]
+      },
+      "source": {
+        "url": "https://biblioteka.sejm.gov.pl/wp-content/uploads/2017/05/Kosowo_ang_010117.pdf",
+        "publisher": "Library of the Polish Sejm hosting English text of the Constitution of Kosovo",
+        "title": "Constitution of Kosovo, Article 5 [Languages]"
+      },
+      "quote": "The official languages in the Republic of Kosovo are Albanian and Serbian. Turkish, Bosnian and Roma languages have the status of official languages at the municipal level or will be in official use at all levels as provided by law.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Read from PDF text layer. DOUBTFUL host: Polish parliament library copy, not a Kosovo site.",
+      "review": null
+    },
+    {
+      "id": "lang:Ukraine",
+      "claim": "Official language(s) of Ukraine: Ukrainian.",
+      "value": {
+        "official": [
+          "Ukrainian"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://zakonst.rada.gov.ua/docs/en/constitution.pdf",
+        "publisher": "Verkhovna Rada of Ukraine",
+        "title": "Constitution of Ukraine, Article 10"
+      },
+      "quote": "The State language in Ukraine is the Ukrainian language.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 10 read from PDF text layer; Russian and other minority languages are guaranteed free use (not listed as regional official).",
+      "review": null
+    },
+    {
+      "id": "lang:Brazil",
+      "claim": "Official language(s) of Brazil: Portuguese.",
+      "value": {
+        "official": [
+          "Portuguese"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+        "publisher": "Presidency of Brazil (Planalto)",
+        "title": "Constituicao da Republica Federativa do Brasil, Art. 13"
+      },
+      "quote": "A língua portuguesa é o idioma oficial da República Federativa do Brasil.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 13 caput on the Planalto site.",
+      "review": null
+    },
+    {
+      "id": "lang:India",
+      "claim": "Official language(s) of India: Hindi, English.",
+      "value": {
+        "official": [
+          "Hindi",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://socialjustice.assam.gov.in/sites/default/files/public_utility/The%20Official%20Languages%20Act%2C%201963.pdf",
+        "publisher": "Government of Assam (Official Languages Act 1963 PDF)",
+        "title": "Official Languages Act, 1963"
+      },
+      "quote": "\"Hindi\" means Hindi in Devanagari Script. ... the English language may, as from the appointed day, continue to be used in addition to Hindi, a. for all the official purposes of the Union",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Union-level official languages; the 22 Eighth Schedule languages and state languages not captured. DOUBTFUL host (a state government copy of a central Act).",
+      "review": null
+    },
+    {
+      "id": "lang:China",
+      "claim": "Official language(s) of China: Standard Chinese (Putonghua).",
+      "value": {
+        "official": [
+          "Standard Chinese (Putonghua)"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://english.www.gov.cn/news/202512/27/content_WS694f530ac6d00ca5f9a084bb.html",
+        "publisher": "Chinese central government (english.www.gov.cn)",
+        "title": "China adopts revised Law on the Standard Spoken and Written Chinese Language (27 Dec 2025)"
+      },
+      "quote": "sets Putonghua, or Mandarin, and standardized Chinese characters as the standard spoken and written forms of Chinese and China's official language",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Government news item on the law; quote shortened (original sentence longer). Law text itself not read.",
+      "review": null
+    },
+    {
+      "id": "lang:China (Hong Kong)",
+      "claim": "Official language(s) of China (Hong Kong): Chinese, English.",
+      "value": {
+        "official": [
+          "Chinese",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.wipo.int/wipolex/es/text/187158",
+        "publisher": "WIPO Lex (UN agency) hosting the Hong Kong Basic Law",
+        "title": "Basic Law of the Hong Kong SAR, Article 9"
+      },
+      "quote": "In addition to the Chinese language, English may also be used as an official language",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 9 (quote truncated to the part read).",
+      "review": null
+    },
+    {
+      "id": "lang:Singapore",
+      "claim": "Official language(s) of Singapore: Malay, Mandarin, Tamil, English.",
+      "value": {
+        "official": [
+          "Malay",
+          "Mandarin",
+          "Tamil",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.wipo.int/wipolex/zh/text/188429",
+        "publisher": "WIPO Lex (UN agency) hosting the Constitution of Singapore",
+        "title": "Constitution of the Republic of Singapore, Article 153A"
+      },
+      "quote": "Malay, Mandarin, Tamil and English shall be the 4 official languages in Singapore. The national language shall be the Malay language and shall be in the Roman script",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 153A(1)-(2) read in the WIPO Lex text.",
+      "review": null
+    },
+    {
+      "id": "lang:Vietnam",
+      "claim": "Official language(s) of Vietnam: Vietnamese.",
+      "value": {
+        "official": [
+          "Vietnamese"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://faolex.fao.org/docs/pdf/vie127527.pdf",
+        "publisher": "FAOLEX (FAO, UN agency) hosting the Constitution",
+        "title": "Constitution of Viet Nam 2013, Article 5"
+      },
+      "quote": "The national language is Vietnamese.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 5(3), read from PDF text layer. Text says national language, not official language - DOUBTFUL wording.",
+      "review": null
+    },
+    {
+      "id": "lang:United Arab Emirates",
+      "claim": "Official language(s) of United Arab Emirates: Arabic.",
+      "value": {
+        "official": [
+          "Arabic"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://faolex.fao.org/docs/pdf/uae128750E.pdf",
+        "publisher": "FAOLEX (FAO, UN agency) hosting the Constitution",
+        "title": "Constitution of the United Arab Emirates, Article 7"
+      },
+      "quote": "The official language of the Union is Arabic.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 7 read from PDF text layer. uaelegislation.gov.ae returned 403, so not used.",
+      "review": null
+    },
+    {
+      "id": "lang:South Africa",
+      "claim": "Official language(s) of South Africa: Afrikaans, English, isiNdebele, isiXhosa, isiZulu, Sepedi, Sesotho, Setswana, siSwati, Tshivenda, Xitsonga.",
+      "value": {
+        "official": [
+          "Afrikaans",
+          "English",
+          "isiNdebele",
+          "isiXhosa",
+          "isiZulu",
+          "Sepedi",
+          "Sesotho",
+          "Setswana",
+          "siSwati",
+          "Tshivenda",
+          "Xitsonga"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.gov.za/documents/constitution/chapter-1-founding-provisions",
+        "publisher": "Government of South Africa",
+        "title": "Constitution, Chapter 1 Founding Provisions, section 6(1)"
+      },
+      "quote": "The official languages of the Republic are Sepedi, Sesotho, Setswana, siSwati, Tshivenda, Xitsonga, Afrikaans, English,",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Quote cut at the page-reader limit; the remaining three (isiNdebele, isiXhosa, isiZulu) were reported by the reader of the same page. Sign-language status (2023) not covered.",
+      "review": null
+    },
+    {
+      "id": "lang:Kenya",
+      "claim": "Official language(s) of Kenya: Kiswahili, English.",
+      "value": {
+        "official": [
+          "Kiswahili",
+          "English"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://www.klrc.go.ke/index.php/constitution-of-kenya/108-chapter-two-the-republic/173-7-",
+        "publisher": "Kenya Law Reform Commission",
+        "title": "Constitution of Kenya 2010, Article 7"
+      },
+      "quote": "The national language of the Republic is Kiswahili. The official languages of the Republic are Kiswahili and English.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 7(1)-(2) on klrc.go.ke.",
+      "review": null
+    },
+    {
+      "id": "lang:Nigeria",
+      "claim": "Official language(s) of Nigeria: English.",
+      "value": {
+        "official": [
+          "English"
+        ],
+        "regional": [
+          "Hausa",
+          "Igbo",
+          "Yoruba"
+        ]
+      },
+      "source": {
+        "url": "https://faolex.fao.org/docs/pdf/nig164561.pdf",
+        "publisher": "FAOLEX (FAO, UN agency) hosting the Constitution",
+        "title": "Constitution of the Federal Republic of Nigeria, section 55"
+      },
+      "quote": "The business of the National Assembly shall be conducted in English, and in Hausa, Igbo and Yoruba when adequate arrangements have been made therefor.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "DOUBTFUL: constitution has no general official-language clause; s.55 only fixes languages of National Assembly business. Hausa/Igbo/Yoruba put under regional on that basis.",
+      "review": null
+    },
+    {
+      "id": "lang:Egypt",
+      "claim": "Official language(s) of Egypt: Arabic.",
+      "value": {
+        "official": [
+          "Arabic"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://constitutions.unwomen.org/en/countries/africa/egypt",
+        "publisher": "UN Women (UN agency) constitutions database",
+        "title": "Constitution of the Arab Republic of Egypt 2014, as amended to 2019, Article 2"
+      },
+      "quote": "Islam is the religion of the State and Arabic is its official language.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 2 as shown on the UN Women page.",
+      "review": null
+    },
+    {
+      "id": "lang:Mexico",
+      "claim": "Official language(s) of Mexico: Spanish.",
+      "value": {
+        "official": [
+          "Spanish"
+        ],
+        "regional": [
+          "Indigenous languages recognised under the General Law (national languages)"
+        ]
+      },
+      "source": {
+        "url": "https://ordenjuridico.gob.mx/Documentos/Federal/html/wo108985.html",
+        "publisher": "Secretaria de Gobernacion (Orden Juridico Nacional)",
+        "title": "Ley General de Derechos Linguisticos de los Pueblos Indigenas, Art. 4"
+      },
+      "quote": "Las lenguas indígenas que se reconozcan en los términos de la presente Ley y el español son lenguas nacionales por su origen histórico y tendrán la misma validez",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "DOUBTFUL: the law calls Spanish and indigenous languages lenguas nacionales (national), not official.",
+      "review": null
+    },
+    {
+      "id": "lang:Colombia",
+      "claim": "Official language(s) of Colombia: Spanish.",
+      "value": {
+        "official": [
+          "Spanish"
+        ],
+        "regional": [
+          "Languages and dialects of ethnic groups (official in their territories)"
+        ]
+      },
+      "source": {
+        "url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/constitucion_politica_1991.htm",
+        "publisher": "Ministerio de Relaciones Exteriores de Colombia",
+        "title": "Constitucion Politica de Colombia, Art. 10"
+      },
+      "quote": "El castellano es el idioma oficial de Colombia. Las lenguas y dialectos de los grupos étnicos son también oficiales en sus territorios.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 10 on cancilleria.gov.co.",
+      "review": null
+    },
+    {
+      "id": "lang:Türkiye",
+      "claim": "Official language(s) of Türkiye: Turkish.",
+      "value": {
+        "official": [
+          "Turkish"
+        ],
+        "regional": []
+      },
+      "source": {
+        "url": "https://faolex.fao.org/docs/pdf/tur117336e.pdf",
+        "publisher": "FAOLEX (FAO, UN agency) hosting the Constitution",
+        "title": "Constitution of the Republic of Turkey, Article 3"
+      },
+      "quote": "Its language is Turkish.",
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "Art. 3 read from PDF text layer.",
+      "review": null
+    },
+    {
+      "id": "lang:Norway",
+      "claim": "Official language(s) of Norway not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "regjeringen.no returned 403 to automated access (respected); no other official page read. Official proxy: Language Act 2021 and Sami Act (lovdata.no, regjeringen.no).",
+      "review": null
+    },
+    {
+      "id": "lang:United Kingdom",
+      "claim": "Official language(s) of United Kingdom not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No statute names an official language for the whole UK. legislation.gov.uk (Welsh Language (Wales) Measure 2011 s.1) says: The Welsh language has official status in Wales. and: This Measure does not affect the status of the English language in Wales. Nothing official seen for England.",
+      "review": null
+    },
+    {
+      "id": "lang:Japan",
+      "claim": "Official language(s) of Japan not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No official-language statute located within budget (Courts Act Art. 74 sets Japanese in courts, not read).",
+      "review": null
+    },
+    {
+      "id": "lang:Australia",
+      "claim": "Official language(s) of Australia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No constitutional or statutory official language; English de facto. No official page read within budget.",
+      "review": null
+    },
+    {
+      "id": "lang:New Zealand",
+      "claim": "Official language(s) of New Zealand not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "legislation.govt.nz returned 403 to automated access (respected). Expected sources: Maori Language Act 2016 and NZ Sign Language Act 2006.",
+      "review": null
+    },
+    {
+      "id": "lang:Chile",
+      "claim": "Official language(s) of Chile not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Constitution has no official-language clause located; not searched in depth.",
+      "review": null
+    },
+    {
+      "id": "lang:Argentina",
+      "claim": "Official language(s) of Argentina not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Constitution has no official-language clause; not searched in depth.",
+      "review": null
+    },
+    {
+      "id": "lang:Bosnia and Herzegovina",
+      "claim": "Official language(s) of Bosnia and Herzegovina not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Not researched within budget (official languages set in entity constitutions / state law).",
+      "review": null
+    },
+    {
+      "id": "lang:Moldova",
+      "claim": "Official language(s) of Moldova not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Constitution Art. 13 text could not be read (loc.gov 403; refworld copy unreadable). Wording disputed (Moldovan vs Romanian after 2013 Constitutional Court ruling and 2023 law).",
+      "review": null
+    },
+    {
+      "id": "lang:Thailand",
+      "claim": "Official language(s) of Thailand not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "No constitutional official-language clause found; Thai declared national language by 1940 State Convention (search snippet only).",
+      "review": null
+    },
+    {
+      "id": "lang:Malaysia",
+      "claim": "Official language(s) of Malaysia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "malaysia.gov.my returned 403 (respected); WIPO Lex Constitution text too long to reach Art. 152 within page budget.",
+      "review": null
+    },
+    {
+      "id": "lang:Morocco",
+      "claim": "Official language(s) of Morocco not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Only Art. 5 first sentence (Arabic is the official language of the State) seen on UN Women page; Amazigh co-official status not confirmed from a read page.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Hungary",
+      "claim": "Share of online job ads in Hungary (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 42.24
+          },
+          {
+            "language": "German",
+            "pctOfAds": 6.53
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 1.47
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.29
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Hungary 42.24 6.53 1.47 0.00 0.29 29.73",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Austria",
+      "claim": "Share of online job ads in Austria (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 37.05
+          },
+          {
+            "language": "German",
+            "pctOfAds": 93.85
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 1.5
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.46
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.12
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Austria 37.05 93.85 1.50 0.46 0.12 32.73",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Germany",
+      "claim": "Share of online job ads in Germany (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 40.39
+          },
+          {
+            "language": "German",
+            "pctOfAds": 97.08
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 2.09
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 1.38
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.65
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Germany 40.39 97.08 2.09 1.38 0.65 38.73",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Netherlands",
+      "claim": "Share of online job ads in Netherlands (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 34.36
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.7
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.75
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.27
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.92
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Netherlands 34.36 1.70 0.75 0.27 0.92 26.96",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Belgium",
+      "claim": "Share of online job ads in Belgium (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 47.07
+          },
+          {
+            "language": "German",
+            "pctOfAds": 7.4
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 1.05
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.15
+          },
+          {
+            "language": "French",
+            "pctOfAds": 20.26
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Belgium 47.07 7.40 1.05 0.15 20.26 34.29",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Bulgaria",
+      "claim": "Share of online job ads in Bulgaria (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 18.54
+          },
+          {
+            "language": "German",
+            "pctOfAds": 5.67
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 2.46
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.29
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Bulgaria 18.54 5.67 2.46 0.00 0.29 6.50",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Croatia",
+      "claim": "Share of online job ads in Croatia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 33.95
+          },
+          {
+            "language": "German",
+            "pctOfAds": 15.18
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 15.01
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 15.1
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Croatia 33.95 15.18 15.01 0.00 15.10 31.68",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Cyprus",
+      "claim": "Share of online job ads in Cyprus (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 55.62
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.88
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.06
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.16
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Cyprus* 55.62 0.88 0.06 0.00 0.16 0.00",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Czechia",
+      "claim": "Share of online job ads in Czechia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 26.97
+          },
+          {
+            "language": "German",
+            "pctOfAds": 4.22
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.83
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.64
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Czech Republic 26.97 4.22 0.83 0.00 0.64 23.32",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Denmark",
+      "claim": "Share of online job ads in Denmark (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 39.82
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.3
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.02
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Denmark 39.82 0.30 0.00 0.00 0.02 36.36",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Estonia",
+      "claim": "Share of online job ads in Estonia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 13.62
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.6
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.02
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.01
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Estonia 13.62 0.60 0.02 0.00 0.01 4.92",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Finland",
+      "claim": "Share of online job ads in Finland (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 19.66
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.21
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.02
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.04
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Finland 19.66 0.21 0.02 0.00 0.04 1.28",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:France",
+      "claim": "Share of online job ads in France (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 47.23
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.24
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 1.21
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 1.59
+          },
+          {
+            "language": "French",
+            "pctOfAds": 98.38
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | France 47.23 1.24 1.21 1.59 98.38 48.03",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Greece",
+      "claim": "Share of online job ads in Greece (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 50.5
+          },
+          {
+            "language": "German",
+            "pctOfAds": 2.15
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.51
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.61
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Greece* 50.50 2.15 0.51 0.00 0.61 6.72",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Ireland",
+      "claim": "Share of online job ads in Ireland (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 99.54
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.39
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 1.79
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.88
+          },
+          {
+            "language": "French",
+            "pctOfAds": 1.3
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Ireland 99.54 1.39 1.79 0.88 1.30 5.11",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Italy",
+      "claim": "Share of online job ads in Italy (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 28.78
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.22
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.58
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.51
+          },
+          {
+            "language": "French",
+            "pctOfAds": 2.13
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Italy 28.78 1.22 0.58 0.51 2.13 27.28",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Latvia",
+      "claim": "Share of online job ads in Latvia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 11.41
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.97
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.0
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Latvia 11.41 0.97 0.00 0.00 0.00 7.92",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Lithuania",
+      "claim": "Share of online job ads in Lithuania (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 30.21
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.0
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.23
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.0
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Lithuania 30.21 1.00 0.23 0.00 0.00 17.95",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Luxembourg",
+      "claim": "Share of online job ads in Luxembourg (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 66.49
+          },
+          {
+            "language": "German",
+            "pctOfAds": 17.69
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 7.81
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 53.9
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Luxembourg 66.49 17.69 7.81 0.00 53.90 29.61",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required. Paper warns data coverage was difficult for BG, HR, CY, GR, LU.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Malta",
+      "claim": "Share of online job ads in Malta (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 98.99
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.32
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.06
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.03
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Malta 98.99 0.32 0.06 0.00 0.03 0.00",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Poland",
+      "claim": "Share of online job ads in Poland (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 24.35
+          },
+          {
+            "language": "German",
+            "pctOfAds": 4.31
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 2.02
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.2
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.84
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Poland 24.35 4.31 2.02 0.20 0.84 20.41",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Portugal",
+      "claim": "Share of online job ads in Portugal (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 41.65
+          },
+          {
+            "language": "German",
+            "pctOfAds": 4.22
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 28.9
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.14
+          },
+          {
+            "language": "French",
+            "pctOfAds": 4.09
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Portugal 41.65 4.22 28.90 0.14 4.09 36.29",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Romania",
+      "claim": "Share of online job ads in Romania (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 56.97
+          },
+          {
+            "language": "German",
+            "pctOfAds": 2.08
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 2.2
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.11
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.98
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Romania 56.97 2.08 2.20 0.11 0.98 27.14",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Slovakia",
+      "claim": "Share of online job ads in Slovakia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 15.75
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.08
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.33
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.36
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Slovak Republic 15.75 1.08 0.33 0.00 0.36 8.74",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Slovenia",
+      "claim": "Share of online job ads in Slovenia (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 12.98
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.73
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.01
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Slovenia 12.98 0.73 0.00 0.00 0.01 9.35",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Spain",
+      "claim": "Share of online job ads in Spain (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 20.58
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.03
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 86.98
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.0
+          },
+          {
+            "language": "French",
+            "pctOfAds": 1.04
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Spain 20.58 1.03 86.98 0.00 1.04 12.62",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Sweden",
+      "claim": "Share of online job ads in Sweden (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 38.35
+          },
+          {
+            "language": "German",
+            "pctOfAds": 0.52
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.22
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 0.05
+          },
+          {
+            "language": "French",
+            "pctOfAds": 0.15
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | Sweden 38.35 0.52 0.22 0.05 0.15 29.44",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Switzerland",
+      "claim": "Share of job ads asking for each language in Switzerland not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Norway",
+      "claim": "Share of job ads asking for each language in Norway not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Iceland",
+      "claim": "Share of job ads asking for each language in Iceland not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:United Kingdom",
+      "claim": "Share of online job ads in United Kingdom (2021) requiring or written in each language.",
+      "value": {
+        "shares": [
+          {
+            "language": "English",
+            "pctOfAds": 99.26
+          },
+          {
+            "language": "German",
+            "pctOfAds": 1.43
+          },
+          {
+            "language": "Spanish",
+            "pctOfAds": 0.76
+          },
+          {
+            "language": "Mandarin Chinese",
+            "pctOfAds": 2.46
+          },
+          {
+            "language": "French",
+            "pctOfAds": 1.52
+          }
+        ],
+        "year": 2021,
+        "basis": "Percent of online job vacancies posted in 2021 that explicitly require the language in the ad text OR are written in it (implicit). Mandarin Chinese counts explicit requirements only. Eurostat/Cedefop OJA data analysed by OECD."
+      },
+      "source": {
+        "url": "https://www.oecd.org/docserver/e1a5abe0-en.pdf",
+        "publisher": "OECD (analysis of Eurostat/Cedefop Web Intelligence Hub OJA data)",
+        "title": "The demand for language skills in the European labour market (OECD, 2023), Table 3.3"
+      },
+      "quote": "Country English German Spanish Mandarin Chinese French At least one language explicitly required | United Kingdom 99.26 1.43 0.76 2.46 1.52 9.21",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2023",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "OECD Working Paper (Marconi, Vergolini, Borgonovi 2023), Table 3.3 (p.16-17): OECD analysis of the Eurostat/Cedefop Web Intelligence Hub Online Job Advertisement dataset (release 2021q4). Row copied from the PDF text layer; columns: English, German, Spanish, Mandarin Chinese, French, at least one language explicitly required.",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:USA",
+      "claim": "Share of job ads asking for each language in USA not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Canada",
+      "claim": "Share of job ads asking for each language in Canada not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Japan",
+      "claim": "Share of job ads asking for each language in Japan not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:South Korea",
+      "claim": "Share of job ads asking for each language in South Korea not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Australia",
+      "claim": "Share of job ads asking for each language in Australia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:New Zealand",
+      "claim": "Share of job ads asking for each language in New Zealand not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Chile",
+      "claim": "Share of job ads asking for each language in Chile not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Israel",
+      "claim": "Share of job ads asking for each language in Israel not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Serbia",
+      "claim": "Share of job ads asking for each language in Serbia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Bosnia and Herzegovina",
+      "claim": "Share of job ads asking for each language in Bosnia and Herzegovina not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Montenegro",
+      "claim": "Share of job ads asking for each language in Montenegro not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:North Macedonia",
+      "claim": "Share of job ads asking for each language in North Macedonia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Albania",
+      "claim": "Share of job ads asking for each language in Albania not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Kosovo",
+      "claim": "Share of job ads asking for each language in Kosovo not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Moldova",
+      "claim": "Share of job ads asking for each language in Moldova not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Ukraine",
+      "claim": "Share of job ads asking for each language in Ukraine not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Brazil",
+      "claim": "Share of job ads asking for each language in Brazil not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Argentina",
+      "claim": "Share of job ads asking for each language in Argentina not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:India",
+      "claim": "Share of job ads asking for each language in India not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:China",
+      "claim": "Share of job ads asking for each language in China not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:China (Hong Kong)",
+      "claim": "Share of job ads asking for each language in China (Hong Kong) not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Singapore",
+      "claim": "Share of job ads asking for each language in Singapore not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Thailand",
+      "claim": "Share of job ads asking for each language in Thailand not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Vietnam",
+      "claim": "Share of job ads asking for each language in Vietnam not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Malaysia",
+      "claim": "Share of job ads asking for each language in Malaysia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:United Arab Emirates",
+      "claim": "Share of job ads asking for each language in United Arab Emirates not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:South Africa",
+      "claim": "Share of job ads asking for each language in South Africa not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Kenya",
+      "claim": "Share of job ads asking for each language in Kenya not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Nigeria",
+      "claim": "Share of job ads asking for each language in Nigeria not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Egypt",
+      "claim": "Share of job ads asking for each language in Egypt not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Morocco",
+      "claim": "Share of job ads asking for each language in Morocco not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Mexico",
+      "claim": "Share of job ads asking for each language in Mexico not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Colombia",
+      "claim": "Share of job ads asking for each language in Colombia not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    },
+    {
+      "id": "lang-jobs:Türkiye",
+      "claim": "Share of job ads asking for each language in Türkiye not established from an official source.",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-11",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "Outside the EU/UK coverage of the Eurostat-Cedefop OJA dataset; no national public employment service or Cedefop figure on language requirements located within budget (the Skills-OVATE dashboard is interactive, not readable by fetch).",
+      "review": null
+    }
+  ]
+}
