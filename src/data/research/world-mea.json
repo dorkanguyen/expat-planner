@@ -1,0 +1,1181 @@
+{
+ "about": "Round 8, region mea. facts = national official wages reused for extra cities (unreviewed); candidates = best available sources with reliability. Dubai price/rent and wages for telaviv/istanbul/cairo/lagos/capetown already passed in staging.json.",
+ "facts": [
+  {
+   "id": "wage:jerusalem",
+   "claim": "Average annual wage in Israel was ILS 209,935 in 2025 (OECD). National figure, used for Jerusalem.",
+   "value": {
+    "amount": 209935,
+    "period": "year",
+    "currency": "ILS",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not telaviv-specific",
+    "city": {
+     "name": "Jerusalem",
+     "country": "Israel",
+     "lat": 31.7683,
+     "lon": 35.2137
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/ISR......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): ISR,WG,ILS,A,V,MEAN,_Z,2025,209935.17",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: same national official figure as wage:telaviv (passed); national wage reused for Jerusalem.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:ankara",
+   "claim": "Average annual wage in Turkiye was TRY 742,961 in 2024 (OECD). National figure, used for Ankara.",
+   "value": {
+    "amount": 742961,
+    "period": "year",
+    "currency": "TRY",
+    "year": 2024,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not istanbul-specific",
+    "city": {
+     "name": "Ankara",
+     "country": "Turkiye",
+     "lat": 39.9334,
+     "lon": 32.8597
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/TUR......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): TUR,WG,TRY,A,V,MEAN,_Z,2024,742960.89",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: same national official figure as wage:istanbul (passed); national wage reused for Ankara.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:izmir",
+   "claim": "Average annual wage in Turkiye was TRY 742,961 in 2024 (OECD). National figure, used for Izmir.",
+   "value": {
+    "amount": 742961,
+    "period": "year",
+    "currency": "TRY",
+    "year": 2024,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not istanbul-specific",
+    "city": {
+     "name": "Izmir",
+     "country": "Turkiye",
+     "lat": 38.4237,
+     "lon": 27.1428
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/TUR......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): TUR,WG,TRY,A,V,MEAN,_Z,2024,742960.89",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: same national official figure as wage:istanbul (passed); national wage reused for Izmir.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:johannesburg",
+   "claim": "Average monthly earnings of employees in South Africa were ZAR 7,980 in 2020 (ILOSTAT). National figure, used for Johannesburg.",
+   "value": {
+    "amount": 7980,
+    "period": "month",
+    "currency": "ZAR",
+    "year": 2020,
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BB:16198; not capetown-specific; latest year available is old",
+    "city": {
+     "name": "Johannesburg",
+     "country": "South Africa",
+     "lat": -26.2041,
+     "lon": 28.0473
+    }
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ZAF&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ZAF,BB:16198,EAR_EMTA_SEX_NB,SEX_T,2020,7980.252",
+   "sourceUpdated": "2026-11-29",
+   "research": "found",
+   "researchNote": "R8: same national official figure as wage:capetown (passed); national wage reused for Johannesburg.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:abuja",
+   "claim": "Average monthly earnings of employees in Nigeria were NGN 76,489 in 2024 (ILOSTAT). National figure, used for Abuja.",
+   "value": {
+    "amount": 76489,
+    "period": "month",
+    "currency": "NGN",
+    "year": 2024,
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BX:7338; not lagos-specific",
+    "city": {
+     "name": "Abuja",
+     "country": "Nigeria",
+     "lat": 9.0765,
+     "lon": 7.3986
+    }
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=NGA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): NGA,BX:7338,EAR_EMTA_SEX_NB,SEX_T,2024,76488.787",
+   "sourceUpdated": "2026-11-29",
+   "research": "found",
+   "researchNote": "R8: same national official figure as wage:lagos (passed); national wage reused for Abuja.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  }
+ ],
+ "candidates": [
+  {
+   "sources": [
+    {
+     "value": {
+      "perM2": 17394,
+      "currency": "AED",
+      "period": "Q3 2025",
+      "basis": "average residential sales price per sq m"
+     },
+     "url": "https://en.aletihad.ae/news/business/4622284/abu-dhabi-real-estate-prices-and-transactions-surge-in-q3-20",
+     "publisher": "Savills (research) via Aletihad News Center",
+     "title": "Abu Dhabi real estate prices and transactions surge in Q3 2025: Savills report",
+     "quote": "average residential sales prices rose 16% year-on-year, from Dh14,485 per square metre in Q3 2024 to Dh17,394 in Q3 2025",
+     "date": "2025-11-16",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Savills research on tracked villa and apartment communities, press retelling of the report; Abu Dhabi DMT / ADREC official per-m2 figure not found."
+    },
+    {
+     "value": {
+      "perM2": 17145,
+      "currency": "AED",
+      "year": 2025,
+      "basis": "average residential sales rate, Abu Dhabi City"
+     },
+     "url": "https://pdf.euro.savills.co.uk/uae/dubai/savills-me--abu-dhabi-residential-mim-q4-2025.pdf",
+     "publisher": "Savills Middle East Research (data: ADREC)",
+     "title": "Abu Dhabi Residential Market - Q4 2025",
+     "quote": "Strong demand has resulted in higher average sales rates across the Abu Dhabi market, increasing 15% year-on-year from AED 14,739 per sq. m at the end of 2024 to AED 17,145 for 2025. (chart footers: SOURCE: ADREC, SAVILLS RESEARCH)",
+     "date": "2026-02-04",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Read the Savills PDF directly (not a press retelling). Underlying data is ADREC (Abu Dhabi Real Estate Centre, government) registered transactions, 70% off-plan so rates include off-plan sales. ADREC own per-m2 publication not found. Other figures seen disagree: ValuStrat-via-blog about AED 10,226/m2 (low)."
+    },
+    {
+     "value": {
+      "perSqft": 1230,
+      "currency": "AED",
+      "period": "Q2 2025",
+      "apartments": 1296,
+      "villas": 1103
+     },
+     "url": "https://www.knightfrank.ae/newsroom/article/2025/8/abu-dhabi-residential-market-review-h1-2025",
+     "publisher": "Knight Frank UAE",
+     "title": "Abu Dhabi Residential Market Review H1 2025",
+     "quote": "average prices rising by 6.4% quarter-on-quarter to AED 1,230 per sqft.",
+     "date": "2025-08-04",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional research house, press release read directly; method (sample/weighting) not explained on the page; page also says about 1,250 psf elsewhere. Per sq ft, not converted."
+    }
+   ],
+   "best": 1,
+   "note": "Best: Savills Q4 2025 (ADREC data). Knight Frank H1 2025 gives AED 1,230 per sq ft (about the same order), method not stated.",
+   "id": "price:abudhabi"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "Searched Abu Dhabi DMT/ADREC rent statistics: nothing with a per-m2 or average-rent figure found.",
+   "id": "rent:abudhabi"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "amount": 15234,
+      "period": "month",
+      "currency": "AED",
+      "scope": "UAE mean, workers in regular households, UAE Labour Force Survey (median 8,926)"
+     },
+     "url": "https://wealthdashboarduae.com/average-salary-in-dubai.html",
+     "publisher": "Wealth Dashboard UAE (blog) citing UAE Labour Force Survey",
+     "title": "Average Salary in Dubai 2026",
+     "quote": "About AED 15,234 per month as a mean for workers living in regular households, per the UAE Labour Force Survey frame. The median for that group is AED 8,926.",
+     "date": "2026",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Cannot confirm against FCSC. A 2026 guide says there is no official Dubai average wage; FCSC/MOHRE/Dubai Statistics Center releases not reachable."
+    }
+   ],
+   "best": 0,
+   "note": "UAE has no official average wage found; see wage:dubai candidate (survey estimate, low).",
+   "id": "wage:abudhabi"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "avgTransactionPrice": 4560000,
+      "currency": "ILS",
+      "period": "Q1 2026",
+      "note": "average price per apartment sold in Tel Aviv, NOT per m2"
+     },
+     "url": "https://blogs.timesofisrael.com/what-1-million-buys-in-5-israeli-cities/",
+     "publisher": "Times of Israel (blog) citing CBS via Ynet",
+     "title": "What $1 million buys in 5 Israeli cities",
+     "quote": "According to the Central Bureau of Statistics figures for the first quarter of 2026, reported by Ynet in May, the average apartment sold in Tel Aviv went for ₪4.56 million.",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Underlying data is official CBS; blog retelling, per dwelling not per m2. Per-m2 figures seen (Tax Authority median NIS 56,000 in 2025; Sands of Wealth NIS 60-65k) are not CBS and conflict."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 66490.0,
+      "perM2OutsideCentre": 43044.44,
+      "currency": "ILS",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Tel-Aviv-Yafo",
+     "publisher": "Numbeo",
+     "title": "Property prices in Tel Aviv Yafo",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 66490.00 ILS; Outside of Centre 43044.44 ILS (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (132 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    },
+    {
+     "value": {
+      "perM2": 56000,
+      "currency": "ILS",
+      "year": 2025,
+      "basis": "median price per m2 of whole-home sales reported to Israel Tax Authority"
+     },
+     "url": "https://blogs.timesofisrael.com/what-1-million-buys-in-5-israeli-cities/",
+     "publisher": "Israel Tax Authority data via search summary",
+     "title": "Tel Aviv per-m2 (search summary)",
+     "quote": "median price per m2 of whole-home sales in Tel Aviv-Yafo reported to the Israel Tax Authority in 2025 was NIS 56,000 (search summary, page not read for this figure)",
+     "date": "2025",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Government registry (Tax Authority) is the origin, but only seen in a search summary; other sites claim 37,800 (CBS?) and 60-65k. Needs checking at Tax Authority / CBS."
+    }
+   ],
+   "best": 0,
+   "note": "CBS per-m2 table not found (CBS page tried was a not-found page).",
+   "id": "price:telaviv"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "avgTransactionPrice": 3090000,
+      "currency": "ILS",
+      "period": "Q1 2026",
+      "note": "average price per apartment sold in Jerusalem, NOT per m2"
+     },
+     "url": "https://blogs.timesofisrael.com/what-1-million-buys-in-5-israeli-cities/",
+     "publisher": "Times of Israel (blog) citing CBS via Ynet",
+     "title": "What $1 million buys in 5 Israeli cities",
+     "quote": "Jerusalem's Q1 average was ₪3.09 million",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Underlying data is official CBS; blog retelling, per dwelling not per m2."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 official figure found.",
+   "id": "price:jerusalem"
+  },
+  {
+   "id": "rent:telaviv",
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRent": 6338,
+      "currency": "ILS",
+      "scope": "Tel Aviv district, Q1 2026 (city of Tel Aviv 7,351; national 5,027)",
+      "note": "per dwelling, NOT per m2"
+     },
+     "url": "https://www.ynetnews.com/real-estate/article/hjekp6kgzx",
+     "publisher": "Ynetnews citing Israel Central Bureau of Statistics",
+     "title": "Israel rental prices kept rising in early 2026, with Tel Aviv still most expensive",
+     "quote": "Tel Aviv district averaged about 6,338 shekels a month, city of Tel Aviv 7,351 (via search summary, partial snippet)",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official CBS rent-index tables (cbs.gov.il Madad price06aa) are the underlying high source; figures here are the press retelling and were not checked in the CBS PDF."
+    },
+    {
+     "value": {
+      "averageMonthlyRent": 7488,
+      "currency": "ILS",
+      "period": "Q3 2026",
+      "note": "city of Tel Aviv, per dwelling NOT per m2; national 5,132"
+     },
+     "url": "https://www.wireisrael.com/news/israel-rent-cbs-data-26",
+     "publisher": "Wire Israel (news) citing CBS",
+     "title": "Israel Average Monthly Rent Rises 3.6% to 5,132 Shekels in Q3 2026",
+     "quote": "Tel Aviv remains the most expensive city for renters, commanding an average monthly rent of 7,488 shekels. (According to Central Bureau of Statistics figures for the third quarter of 2026)",
+     "date": "2026-Q3",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Official CBS rent survey retold by a news site; CBS table not opened; per dwelling, mixed sizes."
+    },
+    {
+     "value": {
+      "averageMonthlyRent": 7351,
+      "currency": "ILS",
+      "period": "Q1 2026",
+      "note": "Tel Aviv city, per dwelling; 4.5-6 room units 11,220; national 5,027"
+     },
+     "url": "https://www.ynetnews.com/real-estate/article/hjekp6kgzx",
+     "publisher": "Ynetnews (news) citing Central Bureau of Statistics data",
+     "title": "Israel rental prices kept rising in early 2026, with Tel Aviv still most expensive",
+     "quote": "Tel Aviv, where average monthly rent reached 7,351 shekels ($2,544)",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Page read; same attribution caveat as rent:jerusalem. Gives room-count basis only for 4.5-6 room units."
+    }
+   ],
+   "best": 1,
+   "note": "CBS (official) dwelling rents exist; per-m2 not given."
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRent": 5280,
+      "currency": "ILS",
+      "period": "Q1 2026",
+      "note": "Jerusalem city, per dwelling NOT per m2"
+     },
+     "url": "https://www.immobilier.co.il/en/blog/rental-yield-at-3-05-lower-than-the-bank-of-israel-rate",
+     "publisher": "Aggregator/search summary of CBS-based figures",
+     "title": "Israel rental prices Q1 2026",
+     "quote": "Jerusalem city 5,280 (search summary; page not opened)",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Aggregator retelling of CBS data, not checked against CBS."
+    },
+    {
+     "value": {
+      "averageMonthlyRent": 5280,
+      "currency": "ILS",
+      "period": "Q1 2026",
+      "note": "Jerusalem city, per dwelling, all sizes, NOT per m2"
+     },
+     "url": "https://www.ynetnews.com/real-estate/article/hjekp6kgzx",
+     "publisher": "Ynetnews (news) citing Central Bureau of Statistics data",
+     "title": "Israel rental prices kept rising in early 2026, with Tel Aviv still most expensive",
+     "quote": "Jerusalem, at 5,280 shekels ($1,827)",
+     "date": "2026-Q1",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Page read. National 5,027 is attributed to CBS; the city list is attributed to \"a ynet review\", so CBS city table not confirmed. CBS website pages tried returned not-found."
+    }
+   ],
+   "best": 1,
+   "note": "Official CBS rent survey is underlying; CBS city table not reachable by fetch. A second site claims CBS Q1 figure was later revised to 5,051.7 nationally (unverified).",
+   "id": "rent:jerusalem"
+  },
+  {
+   "id": "price:istanbul",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 149228.43,
+      "perM2OutsideCentre": 88846.15,
+      "currency": "TRY",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Istanbul",
+     "publisher": "Numbeo",
+     "title": "Property prices in Istanbul",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 149228.43 TRY; Outside of Centre 88846.15 TRY (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (313 / 57 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    },
+    {
+     "value": {
+      "perM2": 74153,
+      "currency": "TRY",
+      "period": "Q4 2025",
+      "basis": "TCMB average housing unit price per press"
+     },
+     "url": "https://www.sabah.com.tr/trend/galeri/ekonomi/konut-fiyatlari-dibi-gordu-istanbul-ankara-ve-izmirde-ev-fiyatlari-ne-kadar-oldu",
+     "publisher": "Sabah (news) citing TCMB",
+     "title": "Konut fiyatlari dibi gordu: Istanbul, Ankara ve Izmir m2 fiyatlari",
+     "quote": "TCMB verilerine göre, 2025'in son çeyreğinde Türkiye genelinde ortalama konut birim fiyatı 45 bin 457 TL oldu. ... İstanbul'da 74 bin 153 TL",
+     "date": "2025-Q4",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "TCMB publishes TL/m2 unit prices in EVDS (appraisal-based); this is a press retelling, EVDS not reachable. The TCMB KFE bulletin Oct 2026 was opened: index only (2023=100), no TL/m2."
+    },
+    {
+     "value": {
+      "perM2": 90843.5,
+      "currency": "TRY",
+      "note": "median, Q3 per search summary; other articles give 79,305 (Q1) and 87,301 (Q2)"
+     },
+     "url": "https://emsal.com/tcmb-konut-fiyatlari-gecen-yila-gore-yuzde-34-artti/",
+     "publisher": "Press/portal citing TCMB",
+     "title": "TCMB: Konut fiyatlari gecen yila gore yuzde 34 artti",
+     "quote": "Istanbul median m2 price 90,843.50 TL (search summary, not opened)",
+     "date": "2026",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Several different Istanbul TL/m2 values circulate; EVDS series is the way to settle it. TCMB bulletin read directly has index only."
+    }
+   ],
+   "best": 1,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "perM2": 49584.5,
+      "currency": "TRY",
+      "period": "Q4 2025"
+     },
+     "url": "https://www.sabah.com.tr/trend/galeri/ekonomi/konut-fiyatlari-dibi-gordu-istanbul-ankara-ve-izmirde-ev-fiyatlari-ne-kadar-oldu",
+     "publisher": "Sabah (news) citing TCMB",
+     "title": "Konut fiyatlari dibi gordu: Istanbul, Ankara ve Izmir m2 fiyatlari",
+     "quote": "İzmir'de 49 bin 584,5 TL",
+     "date": "2025-Q4",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "TCMB unit price retold by press; EVDS is the official place. A search summary gave Q1 2026 Izmir 52,510 TL/m2 (research report, not opened)."
+    },
+    {
+     "value": {
+      "perM2": 53974,
+      "currency": "TRY",
+      "period": "July 2026"
+     },
+     "url": "https://www.iscihaber.net/gundem/istanbul-ankara-ve-izmirde-konut-fiyatlarinda-son-durum-nedir/205591",
+     "publisher": "Emlakjet/Endeksa (portal index) via news",
+     "title": "Istanbul, Ankara ve Izmir konut fiyatlari",
+     "quote": "July 2026: Istanbul 65,078 TL/m2, Izmir 53,974 TL/m2, Ankara 38,674 TL/m2 (search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Listing-based portal index, not TCMB; asking prices."
+    }
+   ],
+   "best": 0,
+   "note": "Official TCMB EVDS series exists but not reachable.",
+   "id": "price:izmir"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "perM2": 44105,
+      "currency": "TRY",
+      "period": "Q1 2026"
+     },
+     "url": "https://www.bmd.com.tr/application/files/4617/7633/0679/Konut_Fiyat_Endeksi_-_Mart_2026.pdf",
+     "publisher": "BMD Arastirma (brokerage research)",
+     "title": "Konut Fiyat Endeksi - Mart 2026",
+     "quote": "Istanbul, Ankara, Izmir 79,396 / 44,105 / 52,510 TL (search summary; PDF not opened)",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Search summary only, PDF not opened; claims TCMB data. Verify in TCMB EVDS."
+    },
+    {
+     "value": {
+      "perM2": 38674,
+      "currency": "TRY",
+      "period": "July 2026"
+     },
+     "url": "https://www.iscihaber.net/gundem/istanbul-ankara-ve-izmirde-konut-fiyatlarinda-son-durum-nedir/205591",
+     "publisher": "Emlakjet/Endeksa (portal index) via news",
+     "title": "Istanbul, Ankara ve Izmir konut fiyatlari",
+     "quote": "July 2026: Ankara 38,674 TL/m2 (search summary)",
+     "date": "2026-07",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Listing-based portal index; BMD 44,105 (Q1 2026) is TCMB-claimed but PDF not opened."
+    }
+   ],
+   "best": 0,
+   "note": "Official TCMB EVDS series is the lead.",
+   "id": "price:ankara"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "TCMB new-tenant rent is an INDEX only (Oct 2026 bulletin opened); no TL/m2 rent. See rent:istanbul candidate.",
+   "id": "rent:ankara"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "TCMB new-tenant rent is an INDEX only (Oct 2026 bulletin opened); no TL/m2 rent. See rent:istanbul candidate.",
+   "id": "rent:izmir"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "perM2": 14000,
+      "currency": "MAD",
+      "note": "average new-apartment price 2026"
+     },
+     "url": "https://www.affairemaroc.com/articles/prix-immobilier-maroc-villes/",
+     "publisher": "Affairemaroc (property portal)",
+     "title": "Prix de l immobilier au Maroc 2026 par ville",
+     "quote": "about 14,000 DH/m2 in Rabat (search summary; page not opened)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal figure, private sources disagree. Bank Al-Maghrib IPAI is an index only (2006=100)."
+    }
+   ],
+   "best": 0,
+   "note": "Official BAM/ANCFCC IPAI is index only.",
+   "id": "price:rabat"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "perM2": 13000,
+      "currency": "MAD",
+      "note": "average new-apartment price 2026"
+     },
+     "url": "https://www.affairemaroc.com/articles/prix-immobilier-maroc-villes/",
+     "publisher": "Affairemaroc (property portal)",
+     "title": "Prix de l immobilier au Maroc 2026 par ville",
+     "quote": "about 13,000 DH/m2 in Marrakech (search summary; page not opened)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal figure; another site gives 8,885 MAD/m2 for Marrakech apartments."
+    }
+   ],
+   "best": 0,
+   "note": "Conflicting private figures.",
+   "id": "price:marrakech"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "No rent source found this round.",
+   "id": "rent:rabat"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "No rent source found this round.",
+   "id": "rent:marrakech"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "amount": 6149,
+      "period": "month",
+      "currency": "MAD",
+      "year": 2025,
+      "scope": "NATIONAL average declared monthly wage, formal private sector (CNSS); median 3,363"
+     },
+     "url": "https://www.jobsquare.ma/blog/salaire-moyen-maroc/",
+     "publisher": "CNSS (public social security fund) annual report 2025, via JobSquare/TelQuel",
+     "title": "Salaire moyen au Maroc : ce que disent la CNSS et le HCP",
+     "quote": "le salaire mensuel moyen declare dans le secteur prive formel s elevait a 6 149 DH en 2025",
+     "date": "2025",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Page read. CNSS is a public body but the report itself was not opened; formal private sector only. HCP only has a 2019 household-survey figure of 3,800 DH (all employees incl. informal)."
+    }
+   ],
+   "best": 0,
+   "note": "National figure only. CNSS annual report 2025 is the lead for official check; HCP 2019 survey 3,800 DH is older.",
+   "id": "wage:rabat"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "amount": 6149,
+      "period": "month",
+      "currency": "MAD",
+      "year": 2025,
+      "scope": "NATIONAL average declared monthly wage, formal private sector (CNSS); median 3,363"
+     },
+     "url": "https://www.jobsquare.ma/blog/salaire-moyen-maroc/",
+     "publisher": "CNSS (public social security fund) annual report 2025, via JobSquare/TelQuel",
+     "title": "Salaire moyen au Maroc : ce que disent la CNSS et le HCP",
+     "quote": "le salaire mensuel moyen declare dans le secteur prive formel s elevait a 6 149 DH en 2025",
+     "date": "2025",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Page read. CNSS is a public body but the report itself was not opened; formal private sector only. HCP only has a 2019 household-survey figure of 3,800 DH (all employees incl. informal)."
+    }
+   ],
+   "best": 0,
+   "note": "National figure only. CNSS annual report 2025 is the lead for official check; HCP 2019 survey 3,800 DH is older.",
+   "id": "wage:marrakech"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "Stats SA P0160 gives price INDEX only (Johannesburg +4.9% y/y, June 2026); no level found.",
+   "id": "price:johannesburg"
+  },
+  {
+   "sources": [
+    {
+     "value": {
+      "oneBedCityCentre": 8620,
+      "currency": "ZAR",
+      "period": "month",
+      "month": "June 2026"
+     },
+     "url": "https://thestar.co.za/city-watch/2026-11-08-johannesburg-property-prices-rise-49-as-cape-town-rents-nearly-double/",
+     "publisher": "The Star (news) citing Numbeo",
+     "title": "Johannesburg property prices rise 4.9% as Cape Town rents nearly double",
+     "quote": "compared with R8 620 in Johannesburg ... They are estimates rather than official property valuations or verified rental transaction prices.",
+     "date": "2026-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Numbeo crowd-sourced estimate; 1-bed city centre, per dwelling not per m2."
+    },
+    {
+     "value": {
+      "averageMonthlyRent": 9462,
+      "currency": "ZAR",
+      "note": "NATIONAL average, PayProp Rental Index"
+     },
+     "url": "https://scrolla.africa/r9462-rent-r6500-income-the-maths-that-doesnt-add-up/",
+     "publisher": "PayProp via Scrolla",
+     "title": "R9,462 rent, R6,500 income",
+     "quote": "PayProp Rental Index puts South Africa average monthly rent at R9,462 (search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "National average from rent transactions, not Johannesburg specifically."
+    }
+   ],
+   "best": 1,
+   "note": "No official rent source.",
+   "id": "rent:johannesburg"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "No official or reputable level found.",
+   "id": "price:abuja"
+  },
+  {
+   "sources": [],
+   "best": null,
+   "note": "Nothing found; see rent:lagos candidate (listing medians).",
+   "id": "rent:abuja"
+  },
+  {
+   "id": "price:capetown",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 40039.53,
+      "perM2OutsideCentre": 26499.46,
+      "currency": "ZAR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Cape-Town",
+     "publisher": "Numbeo",
+     "title": "Property prices in Cape Town",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 40039.53 ZAR; Outside of Centre 26499.46 ZAR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (176 / 26 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:nairobi",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 154325.2,
+      "perM2OutsideCentre": 98133.33,
+      "currency": "KES",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Nairobi",
+     "publisher": "Numbeo",
+     "title": "Property prices in Nairobi",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 154325.20 KES; Outside of Centre 98133.33 KES (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (132 / 24 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    },
+    {
+     "value": {
+      "perM2": 171254,
+      "currency": "KES",
+      "note": "Westlands only (prime suburb), H1 2026; South C 120,317; Ruaka 117,094"
+     },
+     "url": "https://www.nommadj.com/nairobi-real-estate-market/",
+     "publisher": "Cytonn Investments (research) via Nommadj",
+     "title": "Nairobi Real Estate Market 2026",
+     "quote": "Westlands averaged about KSh 171,254 per sqm (Cytonn H1 2026, as given in search summary)",
+     "date": "2026-H1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Cytonn publishes a periodic market report with method notes; seen only through a secondary site and only for single suburbs, not a city average."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:lagos",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 4398288.71,
+      "perM2OutsideCentre": 2216419.2,
+      "currency": "NGN",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Lagos",
+     "publisher": "Numbeo",
+     "title": "Property prices in Lagos",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 4398288.71 NGN; Outside of Centre 2216419.20 NGN (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (64 / 16 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    },
+    {
+     "value": {
+      "perM2Range": "3.8-5.2 million NGN, Ikoyi/Banana Island",
+      "currency": "NGN",
+      "period": "Q1 2026"
+     },
+     "url": "https://nigeriarealestateblog.com/lagos-average-apartment-prices-q1-2026-estate-intel/",
+     "publisher": "Estate Intel (Nigerian property data firm) via blog",
+     "title": "Lagos Average Apartment Prices Q1 2026",
+     "quote": "Estate Intel Q1 2026 apartment index, zone-level price per sqm (search summary)",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Original Estate Intel report not reached; blog retelling; no citywide average. Lagos has no official price index found."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:cairo",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 52222.22,
+      "perM2OutsideCentre": 27368.42,
+      "currency": "EGP",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Cairo-Egypt",
+     "publisher": "Numbeo",
+     "title": "Property prices in Cairo Egypt",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 52222.22 EGP; Outside of Centre 27368.42 EGP (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (168 / 28 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:casablanca",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 20795.05,
+      "perM2OutsideCentre": 11800.67,
+      "currency": "MAD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Casablanca",
+     "publisher": "Numbeo",
+     "title": "Property prices in Casablanca",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 20795.05 MAD; Outside of Centre 11800.67 MAD (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (124 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "wage:nairobi",
+   "sources": [
+    {
+     "value": {
+      "amount": 694253,
+      "period": "year",
+      "currency": "KES",
+      "year": 2025,
+      "scope": "NATIONAL nominal average earnings per employee (not Nairobi), Economic Survey 2026"
+     },
+     "url": "https://allafrica.com/stories/202604300121.html",
+     "publisher": "AllAfrica (news) citing Kenya National Bureau of Statistics Economic Survey 2026",
+     "title": "Kenyan Workers Post First Real Wage Growth Since 2020",
+     "quote": "Nominal annual earnings were Sh694,253.3 in 2025 from Sh665,529.4 in 2024",
+     "date": "2026-04-30",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of the official KNBS Economic Survey; national figure only, no Nairobi table found. One commercial guide cites KSh 988,200/yr which conflicts, so verify in the KNBS PDF."
+    }
+   ],
+   "best": 0,
+   "note": "KNBS national only; Nairobi-specific table (if any) is inside the Economic Survey PDF, not read."
+  },
+  {
+   "id": "wage:casablanca",
+   "sources": [
+    {
+     "value": {
+      "amount": 6149,
+      "period": "month",
+      "currency": "MAD",
+      "year": 2025,
+      "scope": "NATIONAL average declared monthly wage of CNSS-registered employees; 2024: 5,871"
+     },
+     "url": "https://telquel.ma/instant-t/2026/09/10/cnss-en-2025-57-des-salaries-declares-percevaient-un-salaire-inferieur-ou-egal-a-4-000-dirhams_2006947/",
+     "publisher": "TelQuel (news) citing CNSS annual report",
+     "title": "CNSS: en 2025, 57% des salaries declares percevaient un salaire inferieur ou egal a 4 000 dirhams",
+     "quote": "le salaire mensuel declare atteignait 6 149 dirhams, en progression de 4,8 % (summary of article)",
+     "date": "2026-09-10",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Social-security institution data (formal-sector employees only), national not Casablanca-Settat (region holds 32.2% of declared jobs). Medium because retold by press."
+    },
+    {
+     "value": {
+      "amount": 6149,
+      "period": "month",
+      "currency": "MAD",
+      "year": 2025,
+      "scope": "NATIONAL average declared monthly wage, formal private sector (CNSS); median 3,363"
+     },
+     "url": "https://www.jobsquare.ma/blog/salaire-moyen-maroc/",
+     "publisher": "CNSS (public social security fund) annual report 2025, via JobSquare/TelQuel",
+     "title": "Salaire moyen au Maroc : ce que disent la CNSS et le HCP",
+     "quote": "le salaire mensuel moyen declare dans le secteur prive formel s elevait a 6 149 DH en 2025",
+     "date": "2025",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Page read. CNSS is a public body but the report itself was not opened; formal private sector only. HCP only has a 2019 household-survey figure of 3,800 DH (all employees incl. informal)."
+    }
+   ],
+   "best": 1,
+   "note": "National figure only. CNSS annual report 2025 is the lead for official check; HCP 2019 survey 3,800 DH is older."
+  },
+  {
+   "id": "wage:dubai",
+   "sources": [
+    {
+     "value": {
+      "amount": 16000,
+      "period": "month",
+      "currency": "AED",
+      "scope": "UAE-wide mean, attributed to FCSC Labour Force Survey 2024 by Expatica; unverified"
+     },
+     "url": "https://www.expatica.com/ae/working/employment-law/average-wages-and-salaries-in-the-united-arab-emirates-71497/",
+     "publisher": "Expatica (expat guide) citing FCSC",
+     "title": "Minimum wage and average salary",
+     "quote": "average gross monthly salary of AED 16,000, median AED 10,000 (via search summary); a review could not find it in the FCSC release",
+     "date": "2024",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Unverified attribution; Gulf Talent survey estimates AED 15,000-17,000. Dubai Statistics Center publishes no official average wage (2017 wage-band table only)."
+    },
+    {
+     "value": {
+      "amount": 15234,
+      "period": "month",
+      "currency": "AED",
+      "scope": "UAE mean, workers in regular households, UAE Labour Force Survey (median 8,926)"
+     },
+     "url": "https://wealthdashboarduae.com/average-salary-in-dubai.html",
+     "publisher": "Wealth Dashboard UAE (blog) citing UAE Labour Force Survey",
+     "title": "Average Salary in Dubai 2026",
+     "quote": "About AED 15,234 per month as a mean for workers living in regular households, per the UAE Labour Force Survey frame. The median for that group is AED 8,926.",
+     "date": "2026",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Cannot confirm against FCSC. A 2026 guide says there is no official Dubai average wage; FCSC/MOHRE/Dubai Statistics Center releases not reachable."
+    }
+   ],
+   "best": 0,
+   "note": "No official Dubai/UAE average wage found; only survey estimates."
+  },
+  {
+   "id": "rent:istanbul",
+   "sources": [
+    {
+     "value": {
+      "perM2": 350,
+      "currency": "TRY",
+      "period": "month",
+      "note": "approx early 2026; other estimates 340-420; national Q4 2025 about 224.75"
+     },
+     "url": "https://investropa.com/blogs/news/average-rent-apartment-istanbul",
+     "publisher": "Investropa (blog) citing Endeksa",
+     "title": "Average rent apartment Istanbul",
+     "quote": "average rent per square meter in Istanbul is approximately TRY 350 (early 2026)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Blog citing a private valuation platform; dataset not stated. TurkiyeToday reports an appraisal-based national Q4 2025 average of 224.75 TRY/m2 (no Istanbul)."
+    },
+    {
+     "value": {
+      "perM2": 367.86,
+      "currency": "TRY",
+      "period": "month",
+      "note": "TCMB series \"Degerlemesi Yapilan Konutlarin Birim Kiralari\", Istanbul"
+     },
+     "url": "https://www.gazetepencere.com/ekonomi/tcmb-raporu-acikladi-istanbulda-kiralar-enflasyonu-solladi-100-metrekare-evin-709024h",
+     "publisher": "Gazete Pencere (news) citing TCMB",
+     "title": "TCMB raporu: Istanbul kira",
+     "quote": "Istanbul 367.86 TL per m2 (36,786 TL a month for 100 m2) -- from search summary; page returned 403",
+     "date": "2026",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Series exists officially at TCMB (appraisal-based unit rents), but only seen in a search summary of a press page I could not open (403). Date not confirmed. Verify in TCMB EVDS."
+    }
+   ],
+   "best": 1,
+   "note": "No official Istanbul rent per m2; blog-level estimate only."
+  },
+  {
+   "id": "rent:dubai",
+   "sources": [
+    {
+     "value": {
+      "averageAnnualRent": {
+       "studio": 41173,
+       "oneBedroom": 61984
+      },
+      "currency": "AED",
+      "period": "year",
+      "note": "Dubai-wide averages as of 17 May 2026 (Property Monitor data), per flat, NOT per m2"
+     },
+     "url": "https://www.engelvoelkers.com/ae/en/resources/what-is-the-average-apartment-rental-in-dubai",
+     "publisher": "Engel & Voelkers Dubai (using Property Monitor data)",
+     "title": "What is the average apartment rental in Dubai",
+     "quote": "average yearly rents AED 41,173 studio and AED 61,984 1-bedroom (via search summary)",
+     "date": "2026-05-17",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Broker publication using a property-data provider built partly on registered contracts."
+    },
+    {
+     "value": {
+      "note": "registered tenancy contracts 2025: 1.38 million, total value AED 126.4 billion; no per-m2 rent"
+     },
+     "url": "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
+     "publisher": "Dubai Land Department",
+     "title": "Dubai real estate market annual data review 2025",
+     "quote": "1.38 million contracts with a total value of AED126.4 billion for 2025 (via search summary)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official totals only; the PDF may hold per-area rents but was not read."
+    }
+   ],
+   "best": 0,
+   "note": "DLD is official but gave no per-m2 or average-rent value in what I read."
+  },
+  {
+   "id": "rent:capetown",
+   "sources": [
+    {
+     "value": {
+      "averageMonthlyRent": 12561,
+      "currency": "ZAR",
+      "period": "month",
+      "scope": "Cape Town, Q2 2026, +9.7% y/y; per dwelling, NOT per m2"
+     },
+     "url": "https://www.ewn.co.za/cape-town-rents-jump-by-more-than-r1-100-in-a-year/",
+     "publisher": "PayProp (rental-payment platform) via EWN",
+     "title": "Cape Town rents jump by more than R1,100 in a year",
+     "quote": "PayProp index puts the average monthly rent at R12,561 (via search summary)",
+     "date": "2026-09-18",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Index built from actual rent payments processed by a property-management software platform; per dwelling."
+    },
+    {
+     "value": {
+      "averageMonthlyRent": 9462,
+      "currency": "ZAR",
+      "note": "NATIONAL average, PayProp Rental Index"
+     },
+     "url": "https://scrolla.africa/r9462-rent-r6500-income-the-maths-that-doesnt-add-up/",
+     "publisher": "PayProp (rental-payments platform) via Scrolla",
+     "title": "R9,462 rent, R6,500 income",
+     "quote": "PayProp Rental Index puts South Africa average monthly rent at R9,462, based on formal rental transactions (search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Real rent-payment transactions on PayProp platform, national not city; not opened; Cape Town figure already in candidate (PayProp Q2 2026)."
+    }
+   ],
+   "best": 0,
+   "note": "Per-dwelling average only."
+  },
+  {
+   "id": "rent:nairobi",
+   "sources": [
+    {
+     "value": {
+      "medianMonthlyRent": 147100,
+      "currency": "KES",
+      "period": "month",
+      "scope": "flats and houses of all sizes, Sept 2026; apartments average asking May 2026 116,500; per dwelling, NOT per m2"
+     },
+     "url": "https://kenyapropertycentre.com/market-trends/average-prices/for-rent/nairobi",
+     "publisher": "Kenya Property Centre (portal)",
+     "title": "Average property prices - rent - Nairobi",
+     "quote": "Median monthly rent September 2026 KSh 147.1K /month, typical 93.6K-244.8K (via search summary)",
+     "date": "2026-09",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal asking rents; KNBS/Hass index not reached."
+    },
+    {
+     "value": {
+      "perM2": 952,
+      "currency": "KES",
+      "period": "month",
+      "note": "Westlands only, H1 2026 (Cytonn), yield 7.4%"
+     },
+     "url": "https://www.nommadj.com/nairobi-real-estate-market/",
+     "publisher": "Cytonn Investments (research) via Nommadj",
+     "title": "Nairobi Real Estate Market 2026",
+     "quote": "rent near KSh 952 per sqm (search summary)",
+     "date": "2026-H1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Same caveat: one prime suburb, secondary retelling. KNBS publishes only an index (apartment index 91.93 Q2 2026 per blog, unchecked)."
+    }
+   ],
+   "best": 0,
+   "note": "Portal median per dwelling only."
+  },
+  {
+   "id": "rent:lagos",
+   "sources": [
+    {
+     "value": {
+      "median2BedFlatPerYear": 9300000,
+      "median1BedPerYear": 3600000,
+      "currency": "NGN",
+      "period": "year",
+      "note": "per flat, NOT per m2; Oct 2026"
+     },
+     "url": "https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/lagos",
+     "publisher": "Nigeria Property Centre (portal rent index)",
+     "title": "Average prices for rent - Lagos",
+     "quote": "Lagos median about N9.3M a year for a 2-bed flat and N18.1M for a 3-bed, 1-bed N3.6M (via search summary)",
+     "date": "2026-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Largest Nigerian portal, medians of asking rents with a published licence and method; asking not contract rents."
+    }
+   ],
+   "best": 0,
+   "note": "Portal median per flat; no official source."
+  },
+  {
+   "id": "rent:cairo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 80,
+      "currency": "EGP",
+      "period": "month",
+      "scope": "median, Q3 2026 (range 36 Al-Marg to 426 Zamalek); median rent 10,000 EGP"
+     },
+     "url": "https://marsadomran.info/en/2026/07/4430/",
+     "publisher": "Marsad Omran (Cairo Rent Price Index)",
+     "title": "Cairo Rent Price Index",
+     "quote": "median ... monthly rent was LE 80 per sq m; 36 in Al-Marg to 426 in Zamalek (via search summary)",
+     "date": "2026-Q3",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Housing-observatory style index of listings; publisher type and method not verified. CAPMAS publishes no per-m2 rent."
+    }
+   ],
+   "best": 0,
+   "note": "Listing-based index only."
+  },
+  {
+   "id": "rent:casablanca",
+   "sources": [
+    {
+     "value": {
+      "perM2Range": "100-140 MAD/m2 per month (Anfa Superieur / Ain Diab); 95-135 (CFC); table does not clearly say rent or price",
+      "currency": "MAD"
+     },
+     "url": "https://reaconsult.ma/rapport/guide-prix-immobilier-casablanca-2026",
+     "publisher": "Reaconsult (real-estate consultancy)",
+     "title": "Guide prix immobilier Casablanca 2026",
+     "quote": "Anfa Superieur / Ain Diab 100 a 140 MAD/m2 par mois (via search summary)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Consultancy guide, unclear whether rent; blog averages: T1 about 8,500 MAD/month. Bank Al-Maghrib/HCP rent index not reached."
+    }
+   ],
+   "best": 0,
+   "note": "Weak: unclear basis."
+  }
+ ]
+}
