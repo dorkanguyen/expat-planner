@@ -2904,6 +2904,1352 @@
    "checked": "2026-12-05",
    "status": "unverified",
    "sourceUpdated": "5 December 2026"
+  },
+  {
+   "id": "rent:porto",
+   "claim": "Median rent of new lease agreements in Porto municipality: EUR 12.58/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 12.58,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Porto: valor 12.58",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024"
+   }
+  },
+  {
+   "id": "price:porto",
+   "claim": "Median sale value of flats in Porto municipality: EUR 3737/m2 (12 months to Q2 2026).",
+   "value": {
+    "perM2": 3737,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level)."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+   },
+   "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Porto: valor 3737",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months"
+   }
+  },
+  {
+   "id": "rent:braga",
+   "claim": "Median rent of new lease agreements in Braga municipality: EUR 7.69/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 7.69,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Braga: valor 7.69",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024"
+   }
+  },
+  {
+   "id": "price:braga",
+   "claim": "Median sale value of flats in Braga municipality: EUR 2323/m2 (12 months to Q2 2026).",
+   "value": {
+    "perM2": 2323,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level)."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+   },
+   "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Braga: valor 2323",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months"
+   }
+  },
+  {
+   "id": "rent:coimbra",
+   "claim": "Median rent of new lease agreements in Coimbra municipality: EUR 7.76/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 7.76,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Coimbra: valor 7.76",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 Coimbra = 7.76 median new leases confirmed"
+   }
+  },
+  {
+   "id": "price:coimbra",
+   "claim": "Median sale value of flats in Coimbra municipality: EUR 2702/m2 (12 months to Q2 2026).",
+   "value": {
+    "perM2": 2702,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level)."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+   },
+   "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Coimbra: valor 2702",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012235 Q2 2026 Coimbra = 2702 median flats, 12 months confirmed"
+   }
+  },
+  {
+   "id": "rent:faro",
+   "claim": "Median rent of new lease agreements in Faro municipality: EUR 8.33/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 8.33,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Faro: valor 8.33",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 median new-lease rent EUR/m2 matches; labelled H2 2024"
+   }
+  },
+  {
+   "id": "price:faro",
+   "claim": "Median sale value of flats in Faro municipality: EUR 3324/m2 (12 months to Q2 2026).",
+   "value": {
+    "perM2": 3324,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level)."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+   },
+   "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Faro: valor 3324",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012235 Q2 2026 median EUR/m2 matches; indicator is median flat sales, 12 months"
+   }
+  },
+  {
+   "id": "rent:funchal",
+   "claim": "Median rent of new lease agreements in Funchal municipality: EUR 11.51/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 11.51,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Funchal: valor 11.51",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 Funchal = 11.51 median new leases confirmed"
+   }
+  },
+  {
+   "id": "price:funchal",
+   "claim": "Median sale value of flats in Funchal municipality: EUR 4087/m2 (12 months to Q2 2026).",
+   "value": {
+    "perM2": 4087,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of flat sales in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level)."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012235&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in flats in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024); Quarterly"
+   },
+   "quote": "Indicator 0012235, 2nd Quarter 2026, geodsg Funchal: valor 4087",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012235 Q2 2026 Funchal = 4087 median flats confirmed"
+   }
+  },
+  {
+   "id": "rent:aveiro",
+   "claim": "Median rent of new lease agreements in Aveiro municipality: EUR 8.18/m2 a month (12 months to 2nd half of 2024).",
+   "value": {
+    "perM2": 8.18,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of new lease agreements of dwellings in the last 12 months, 2nd semester 2024, municipality level (INE house rental statistics at local level); monthly value"
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012598&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median house rental value of new lease agreements of dwellings in the last 12 months (2021 Methodology - EUR/m2) by Geographic localization (NUTS-2024); Semi-annual"
+   },
+   "quote": "Indicator 0012598, 2nd Semi-annual 2024, geodsg Aveiro: valor 8.18",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-06-27",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API 0012598 2nd semester 2024 Aveiro = 8.18 median new leases confirmed"
+   }
+  },
+  {
+   "id": "price:aveiro",
+   "claim": "Aveiro: median value of dwelling sales EUR 2,391/m2 (last 12 months to Q2 2026, all dwellings).",
+   "value": {
+    "perM2": 2391,
+    "currency": "EUR",
+    "year": 2026,
+    "note": "Median value of dwelling sales (all dwelling categories: new and existing, flats and houses) in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level). Flat-only indicator 0012235 has no value for Aveiro municipality; existing dwellings alone: 2,183; new: 3,103."
+   },
+   "source": {
+    "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012234&lingua=EN",
+    "publisher": "INE Portugal (Statistics Portugal)",
+    "title": "Median value of dwellings sales in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024) and Category of housing unit; Quarterly"
+   },
+   "quote": "Indicator 0012234, 2nd Quarter 2026, geodsg Aveiro (geocod 1910105), category Total: valor 2391",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-23",
+   "review": {
+    "by": "data-checker",
+    "note": "INE API indicator 0012234, 2nd Q 2026, Aveiro Total = 2391 (existing 2183, new 3103) confirmed; median of all dwellings sold, not flats only."
+   }
+  },
+  {
+   "id": "rent:rome",
+   "claim": "Average rent of new long-term ordinary leases registered in Rome in 2025: EUR 162.2/m2 a year (EUR 13.52/m2 a month).",
+   "value": {
+    "perM2": 13.52,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 162.2/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: ROMA 10.818 2,0% 866.644 80,1 140,5 162,2 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion"
+   }
+  },
+  {
+   "id": "price:rome",
+   "claim": "Rome average residential quotation (OMI, municipality): about EUR 3062/m2 in 2025.",
+   "value": {
+    "perM2": 3062,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Roma (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_LAZIO.pdf/7f69a843-2b7f-c36f-6bd6-0b8108ab0817?t=1780658588073",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Lazio (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali LAZIO, page 21 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): Tabella 14: Quotazione media, variazione annua e differenziale per macroarea urbana, 'ROMA 3.062 3,9%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total row ROMA 3.062 (p21) and text \"quotazione media comunale 3.062\" confirmed; stock-weighted city-wide OMI quotation, not transactions (Table 8 3.062 vs 2.886 is a simple zone mean, so Table 14 is the right city figure)."
+   }
+  },
+  {
+   "id": "rent:turin",
+   "claim": "Average rent of new long-term ordinary leases registered in Turin in 2025: EUR 113.3/m2 a year (EUR 9.44/m2 a month).",
+   "value": {
+    "perM2": 9.44,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 113.3/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: TORINO 14.125 6,4% 953.610 67,5 108,0 113,3 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion"
+   }
+  },
+  {
+   "id": "price:turin",
+   "claim": "Turin average residential quotation (OMI, municipality): about EUR 1932/m2 in 2025.",
+   "value": {
+    "perM2": 1932,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Torino (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_PIEMONTE.pdf/96dd9c77-e534-b6ab-8f7d-9f5c44aaa822?t=1780658598080",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Piemonte (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali PIEMONTE, page 20 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'TORINO 1.932 1,7%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total TORINO 1.932 (p20) confirmed; PDF p19 says Table 14 is stock-weighted, Table 8/11 is a simple zone mean, so Table 14 is the city-wide figure; OMI valuation quotation."
+   }
+  },
+  {
+   "id": "rent:bologna",
+   "claim": "Average rent of new long-term ordinary leases registered in Bologna in 2025: EUR 156.3/m2 a year (EUR 13.03/m2 a month).",
+   "value": {
+    "perM2": 13.03,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 156.3/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: BOLOGNA 7.863 7,4% 552.992 70,3 86,4 156,3 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion"
+   }
+  },
+  {
+   "id": "price:bologna",
+   "claim": "Bologna average residential quotation (OMI, municipality): about EUR 3003/m2 in 2025.",
+   "value": {
+    "perM2": 3003,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Bologna (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_EMILIA_ROMAGNA.pdf/6cb3f570-5e0a-8cf9-1b2a-34f555c6ed0d?t=1780658580090",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Emilia-Romagna (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali EMILIA-ROMAGNA, page 19 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'BOLOGNA 3.003 3,2%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total BOLOGNA 3.003 (p19) and text \"intero Comune di Bologna 3.003 EUR/m2\" confirmed; weighted city-wide OMI quotation."
+   }
+  },
+  {
+   "id": "rent:florence",
+   "claim": "Average rent of new long-term ordinary leases registered in Florence in 2025: EUR 167.0/m2 a year (EUR 13.92/m2 a month).",
+   "value": {
+    "perM2": 13.92,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 167.0/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: FIRENZE 4.232 4,9% 346.306 81,8 57,8 167,0 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 (p.77) row matches; annual EUR/m2 /12 is simple conversion"
+   }
+  },
+  {
+   "id": "price:florence",
+   "claim": "Florence average residential quotation (OMI, municipality): about EUR 2905/m2 in 2025.",
+   "value": {
+    "perM2": 2905,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Firenze (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_TOSCANA.pdf/afc7c5f8-e23a-8873-66c8-45d4a15801d0?t=1780658606088",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Toscana (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali TOSCANA, page 19 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'FIRENZE 2.905 2,5%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total FIRENZE 2.905 (p19) and text \"valore medio comunale 2.905\" confirmed; weighted city-wide OMI quotation."
+   }
+  },
+  {
+   "id": "rent:naples",
+   "claim": "Average rent of new long-term ordinary leases registered in Naples in 2025: EUR 91.8/m2 a year (EUR 7.65/m2 a month).",
+   "value": {
+    "perM2": 7.65,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 91.8/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: NAPOLI 5.632 2,6% 423.196 75,1 38,9 91,8 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 NAPOLI 91,8 EUR/m2/yr confirmed; 7.65/month ok; new ORD_L leases, labelled"
+   }
+  },
+  {
+   "id": "price:naples",
+   "claim": "Naples average residential quotation (OMI, municipality): about EUR 2171/m2 in 2025.",
+   "value": {
+    "perM2": 2171,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Napoli (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_CAMPANIA.pdf/d2bba606-78d0-5edf-aec4-88315668479d?t=1780658578083",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Campania (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali CAMPANIA, page 25 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'NAPOLI 2.171 0,3%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total NAPOLI 2.171 (p25) and text \"quotazione media comunale 2.171\" confirmed; weighted city-wide OMI quotation (Table 8 gives 2.109 simple mean)."
+   }
+  },
+  {
+   "id": "rent:genoa",
+   "claim": "Average rent of new long-term ordinary leases registered in Genoa in 2025: EUR 87.1/m2 a year (EUR 7.26/m2 a month).",
+   "value": {
+    "perM2": 7.26,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average annual rent per m2 of new ordinary long-term (ORD_L) leases registered in 2025, EUR 87.1/m2 a year divided by 12 months"
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/263076/RI2026_Residenziale20260521.pdf",
+    "publisher": "Agenzia delle Entrate, OMI (Rapporto Immobiliare 2026 - settore residenziale)",
+    "title": "Rapporto Immobiliare 2026, Tabella 54: Mercato ordinario lungo periodo - Dati nelle principali citta"
+   },
+   "quote": "Tabella 54 row: GENOVA 1.944 1,6% 154.776 79,6 13,5 87,1 (columns: abitazioni locate, IML, superficie complessiva, superficie media, canone annuo complessivo, canone annuo medio EUR/m2)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-05-21",
+   "review": {
+    "by": "data-checker",
+    "note": "OMI Rapporto Immobiliare 2026 Tabella 54 GENOVA 87,1 EUR/m2/yr confirmed; 7.26/month ok; new ORD_L leases, labelled"
+   }
+  },
+  {
+   "id": "price:genoa",
+   "claim": "Genoa average residential quotation (OMI, municipality): about EUR 1835/m2 in 2025.",
+   "value": {
+    "perM2": 1835,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Genova (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price."
+   },
+   "source": {
+    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_LIGURIA.pdf/aeb622d6-d4b7-6e83-e21c-5764b34142b9?t=1780658590070",
+    "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+    "title": "Statistiche regionali 2026 - Liguria (residential, data year 2025)"
+   },
+   "quote": "Statistiche regionali LIGURIA, page 18 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'GENOVA 1.835 0,3%'",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-06",
+   "review": {
+    "by": "data-checker",
+    "note": "Table 14 total GENOVA 1.835 (p18) confirmed; weighted city-wide OMI quotation (Table 8 gives 1.924 simple mean)."
+   }
+  },
+  {
+   "id": "rent:lyon",
+   "claim": "Lyon median rent in the private rental stock: EUR 13.70/m2 a month (OLL data 2024).",
+   "value": {
+    "perM2": 13.7,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "median rent per m2 of the private rental stock (all leases, incl. existing tenancies), commune of Lyon, Observatoire local des loyers de l'agglomeration lyonnaise, data year 2024; monthly value"
+   },
+   "source": {
+    "url": "https://www.urbalyon.org/sites/default/storage_files/productions/2025-10/Les%20loyers%20dans%20le%20parc%20priv%C3%A9%202024.pdf",
+    "publisher": "Urbalyon (Agence d'urbanisme de l'aire metropolitaine lyonnaise) - Observatoire local des loyers (OLL, state-approved network)",
+    "title": "Les loyers dans le parc prive 2024 (Observatoire local des loyers, octobre 2025)"
+   },
+   "quote": "En 2024, le loyer median atteint 13,60 EUR/m2 dans le secteur Lyon/Villeurbanne (contre 13,00 EUR/m2 en 2023), avec 13,70 EUR/m2 a Lyon et 13,20 EUR/m2 a Villeurbanne.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-10",
+   "review": {
+    "by": "data-checker",
+    "note": "PDF p8 text confirmed: \"13,70 EUR/m2 a Lyon\" median, data 2024, OLL Oct 2025 (all leases, stock+market, apartments ~99%). Publisher Urbalyon is a public planning agency running the state-approved OLL; borderline official but data are the OLL national-network output."
+   }
+  },
+  {
+   "id": "price:lyon",
+   "claim": "Median price of flats sold in Lyon (DVF, last 10 semesters): EUR 4768/m2.",
+   "value": {
+    "perM2": 4768,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Lyon over the 10 most recent semesters of DVF data (files 2021-2025; 36041 sales); mean 4962. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 69123, libelle_geo Lyon, echelle_geo commune: nb_ventes_whole_appartement 36041, moy_prix_m2_whole_appartement 4962, med_prix_m2_whole_appartement 4768",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP"
+   }
+  },
+  {
+   "id": "rent:toulouse",
+   "claim": "Predicted advertised rent for flats in Toulouse (2025 Carte des loyers): EUR 13.98/m2 a month, charges included.",
+   "value": {
+    "perM2": 13.98,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 31555 Toulouse loypredm2 13,9839274240567 (lwr 11,17 upr 17,51)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 CSV loypredm2 matches; honestly labelled as model-predicted advertised rent, charges included"
+   }
+  },
+  {
+   "id": "price:toulouse",
+   "claim": "Median price of flats sold in Toulouse (DVF, last 10 semesters): EUR 3295/m2.",
+   "value": {
+    "perM2": 3295,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Toulouse over the 10 most recent semesters of DVF data (files 2021-2025; 35348 sales); mean 3485. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 31555, libelle_geo Toulouse, echelle_geo commune: nb_ventes_whole_appartement 35348, moy_prix_m2_whole_appartement 3485, med_prix_m2_whole_appartement 3295",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP"
+   }
+  },
+  {
+   "id": "rent:bordeaux",
+   "claim": "Predicted advertised rent for flats in Bordeaux (2025 Carte des loyers): EUR 15.99/m2 a month, charges included.",
+   "value": {
+    "perM2": 15.99,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 33063 Bordeaux loypredm2 15,9931995588236 (lwr 12,27 upr 20,84)",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 CSV loypredm2 matches; honestly labelled as model-predicted advertised rent, charges included"
+   }
+  },
+  {
+   "id": "price:bordeaux",
+   "claim": "Median price of flats sold in Bordeaux (DVF, last 10 semesters): EUR 4375/m2.",
+   "value": {
+    "perM2": 4375,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Bordeaux over the 10 most recent semesters of DVF data (files 2021-2025; 17652 sales); mean 4541. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 33063, libelle_geo Bordeaux, echelle_geo commune: nb_ventes_whole_appartement 17652, moy_prix_m2_whole_appartement 4541, med_prix_m2_whole_appartement 4375",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv row matches (median/mean/count); 10-semester window labelled; data.gouv.fr/Etalab from DGFiP"
+   }
+  },
+  {
+   "id": "rent:nantes",
+   "claim": "Predicted advertised rent for flats in Nantes (2025 Carte des loyers): EUR 14.50/m2 a month, charges included.",
+   "value": {
+    "perM2": 14.5,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 44109 Nantes loypredm2 14,5041330064935",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 pred-app csv 44109 loypredm2 14.504 confirmed; labelled as modelled advertised rent"
+   }
+  },
+  {
+   "id": "price:nantes",
+   "claim": "Median price of flats sold in Nantes (DVF, last 10 semesters): EUR 3621/m2.",
+   "value": {
+    "perM2": 3621,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Nantes over the 10 most recent semesters of DVF data (files 2021-2025; 21119 sales); mean 3698. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 44109, libelle_geo Nantes, echelle_geo commune: nb_ventes_whole_appartement 21119, moy_prix_m2_whole_appartement 3698, med_prix_m2_whole_appartement 3621",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv commune 44109: median 3621, mean 3698, 21119 apt sales confirmed; 10-semester window, labelled"
+   }
+  },
+  {
+   "id": "rent:lille",
+   "claim": "Predicted advertised rent for flats in Lille (2025 Carte des loyers): EUR 15.76/m2 a month, charges included.",
+   "value": {
+    "perM2": 15.76,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 59350 Lille loypredm2 15,7602582798431",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 csv 59350 loypredm2 15.760 confirmed; labelled as modelled"
+   }
+  },
+  {
+   "id": "price:lille",
+   "claim": "Median price of flats sold in Lille (DVF, last 10 semesters): EUR 3777/m2.",
+   "value": {
+    "perM2": 3777,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Lille over the 10 most recent semesters of DVF data (files 2021-2025; 13809 sales); mean 3968. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 59350, libelle_geo Lille, echelle_geo commune: nb_ventes_whole_appartement 13809, moy_prix_m2_whole_appartement 3968, med_prix_m2_whole_appartement 3777",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv commune 59350: median 3777, mean 3968, 13809 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:nice",
+   "claim": "Predicted advertised rent for flats in Nice (2025 Carte des loyers): EUR 20.43/m2 a month, charges included.",
+   "value": {
+    "perM2": 20.43,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 06088 Nice loypredm2 20,4317205286035",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 csv 06088 loypredm2 20.432 confirmed; labelled as modelled"
+   }
+  },
+  {
+   "id": "price:nice",
+   "claim": "Median price of flats sold in Nice (DVF, last 10 semesters): EUR 4638/m2.",
+   "value": {
+    "perM2": 4638,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Nice over the 10 most recent semesters of DVF data (files 2021-2025; 38321 sales); mean 4949. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 06088, libelle_geo Nice, echelle_geo commune: nb_ventes_whole_appartement 38321, moy_prix_m2_whole_appartement 4949, med_prix_m2_whole_appartement 4638",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv commune 06088: median 4638, mean 4949, 38321 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:montpellier",
+   "claim": "Predicted advertised rent for flats in Montpellier (2025 Carte des loyers): EUR 15.49/m2 a month, charges included.",
+   "value": {
+    "perM2": 15.49,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 34172 Montpellier loypredm2 15,4920785504736",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 csv 34172 loypredm2 15.492 confirmed; labelled as modelled"
+   }
+  },
+  {
+   "id": "price:montpellier",
+   "claim": "Median price of flats sold in Montpellier (DVF, last 10 semesters): EUR 3351/m2.",
+   "value": {
+    "perM2": 3351,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Montpellier over the 10 most recent semesters of DVF data (files 2021-2025; 21819 sales); mean 3388. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 34172, libelle_geo Montpellier, echelle_geo commune: nb_ventes_whole_appartement 21819, moy_prix_m2_whole_appartement 3388, med_prix_m2_whole_appartement 3351",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv commune 34172: median 3351, mean 3388, 21819 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:rennes",
+   "claim": "Predicted advertised rent for flats in Rennes (2025 Carte des loyers): EUR 14.87/m2 a month, charges included.",
+   "value": {
+    "perM2": 14.87,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "'Carte des loyers' 2025 indicator for apartments (loypredm2): model-predicted advertised rent per m2, charges included, vacant units listed Q3 2025; not a median or average; monthly"
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/693aa2feed1bf4da603faa49/",
+    "publisher": "Ministere de la Transition ecologique (data.gouv.fr)",
+    "title": "Carte des loyers - Indicateurs de loyers d'annonce par commune en 2025 (pred-app-mef-dhup.csv)"
+   },
+   "quote": "pred-app-mef-dhup.csv row: 35238 Rennes loypredm2 14,869841695969",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-11",
+   "review": {
+    "by": "data-checker",
+    "note": "Carte des loyers 2025 csv 35238 loypredm2 14.870 confirmed; labelled as modelled"
+   }
+  },
+  {
+   "id": "price:rennes",
+   "claim": "Median price of flats sold in Rennes (DVF, last 10 semesters): EUR 3719/m2.",
+   "value": {
+    "perM2": 3719,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Median price per m2 of apartment sales (ventes) in commune Rennes over the 10 most recent semesters of DVF data (files 2021-2025; 14895 sales); mean 3852. Single-property sales only."
+   },
+   "source": {
+    "url": "https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15/",
+    "publisher": "data.gouv.fr (Etalab) - Statistiques DVF, from DGFiP Demandes de valeurs foncieres",
+    "title": "Statistiques DVF (stats_whole_period.csv)"
+   },
+   "quote": "code_geo 35238, libelle_geo Rennes, echelle_geo commune: nb_ventes_whole_appartement 14895, moy_prix_m2_whole_appartement 3852, med_prix_m2_whole_appartement 3719",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-21",
+   "review": {
+    "by": "data-checker",
+    "note": "DVF stats_whole_period.csv commune 35238: median 3719, mean 3852, 14895 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:cologne",
+   "claim": "Median asking rent (net cold) in Cologne 2025: EUR 14.70/m2 a month.",
+   "value": {
+    "perM2": 14.7,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "mittlere Angebotsmiete (Nettokaltmiete pro Quadratmeter), 2025, advertised flats, city statistics office; monthly"
+   },
+   "source": {
+    "url": "https://www.stadt-koeln.de/mediaasset/content/pdf15/statistik-bauen-und-wohnen/ksn_9_2026_das_mietwohnungsangebot_in_koeln_2025.pdf",
+    "publisher": "Stadt Koeln, Amt fuer Stadtentwicklung und Statistik",
+    "title": "Kölner Statistische Nachrichten 9/2026: Das Mietwohnungsangebot in Köln 2025"
+   },
+   "quote": "Angebotsmiete (Nettokaltmiete pro Quadratmeter) ist 2025 gegenüber dem Vorjahr um +4,8 Prozent von 14 Euro auf 14,70 Euro (+0,70 €) gestiegen.",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026",
+   "review": {
+    "by": "data-checker",
+    "note": "PDF p.5 confirmed 14,70 EUR/m2 mittlere Angebotsmiete (Median) 2025; labelled asking rent"
+   }
+  },
+  {
+   "id": "price:cologne",
+   "claim": "Average price of used flats sold in Cologne 2023: about EUR 4,160/m2.",
+   "value": {
+    "perM2": 4160,
+    "currency": "EUR",
+    "year": 2023,
+    "note": "Average price of used (resale) condominiums, 2023 transactions, Gutachterausschuss Koeln; new-build average was EUR 7,150/m2."
+   },
+   "source": {
+    "url": "https://www.stadt-koeln.de/mediaasset/content/pdf13/medienmitteilung_gutachterausschuss_k%C3%B6ln.pdf",
+    "publisher": "Gutachterausschuss fuer Grundstueckswerte in der Stadt Koeln",
+    "title": "Medienmitteilung: Sinkende Kaufpreise für Immobilien in Köln (Grundstücksmarktbericht 2024, Berichtsjahr 2023)"
+   },
+   "quote": "Eine gebrauchte Eigentumswohnung wurde im Durchschnitt für rd. 4.160 €/m² Wohnfläche verkauft",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2024",
+   "review": {
+    "by": "data-checker",
+    "note": "Gutachterausschuss PDF confirmed: used condos avg ca. 4.160 EUR/m2 in 2023, new 7.150"
+   }
+  },
+  {
+   "id": "rent:stuttgart",
+   "claim": "Average net cold rent in the Stuttgart rent index: EUR 11.83/m2 a month.",
+   "value": {
+    "perM2": 11.83,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average local comparative rent (ortsuebliche Vergleichsmiete), net cold rent excluding utilities, from the Mietspiegel 2027/2028 survey (qualified rent index), monthly"
+   },
+   "source": {
+    "url": "https://www.stuttgart.de/service/aktuelle-meldungen/2026/november/neuer-stuttgarter-mietspiegel-2027-2028-liegt-vor-mieten-in-den-vergangenen-zwei-jahren-um-6-1-prozent-gestiegen.php",
+    "publisher": "Landeshauptstadt Stuttgart",
+    "title": "Neuer Stuttgarter Mietspiegel 2027/2028 liegt vor"
+   },
+   "quote": "Die durchschnittliche ortsübliche Vergleichsmiete liegt jetzt bei 11,83 Euro kalt für den Quadratmeter.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-11",
+   "review": {
+    "by": "data-checker",
+    "note": "stuttgart.de press release says average local comparative rent 11,83 EUR/m2 kalt; confirmed (quote is a close paraphrase of two sentences)"
+   }
+  },
+  {
+   "id": "price:stuttgart",
+   "claim": "Stuttgart resold condominiums: about EUR 4,250/m2 on average in 2025.",
+   "value": {
+    "perM2": 4250,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average price of a resold condominium (Eigentumswohnung im Wiederverkauf) per m2, city of Stuttgart, 2025 (Gutachterausschuss); new-build condominiums averaged EUR 8,055/m2 in 2025."
+   },
+   "source": {
+    "url": "https://www.stuttgart.de/service/aktuelle-meldungen/2026/februar/stuttgarter-immobilienmarkt-weiterhin-im-aufwind-gutachterausschuss-stellt-neue-auswertung-vor",
+    "publisher": "Landeshauptstadt Stuttgart (Gutachterausschuss, Pressemitteilung 10.02.2026)",
+    "title": "Stuttgarter Immobilienmarkt weiterhin im Aufwind - Gutachterausschuss stellt neue Auswertung vor"
+   },
+   "quote": "Der Durchschnittspreis für eine Eigentumswohnung im Wiederverkauf lag bei rund 4.250 Euro pro Quadratmeter.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-02-10",
+   "review": {
+    "by": "data-checker",
+    "note": "City press release body text confirmed: \"Durchschnittspreis ... Wiederverkauf rund 4.250 Euro pro Quadratmeter\", new-build 8.055; release says price analyses not final (preliminary), 2025."
+   }
+  },
+  {
+   "id": "rent:dresden",
+   "claim": "Average net cold rent in the Dresden rent index: EUR 7.33/m2 a month.",
+   "value": {
+    "perM2": 7.33,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average of the rents collected for the Dresden Mietspiegel 2025 , net cold rent, monthly"
+   },
+   "source": {
+    "url": "https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/2024/11/pm_075.php",
+    "publisher": "Landeshauptstadt Dresden",
+    "title": "Pressemitteilung: Dresdner Mietspiegel 2025"
+   },
+   "quote": "Die durchschnittliche Miete der erhobenen Daten liegt bei 7,33 Euro pro Quadratmeter.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2024-11",
+   "review": {
+    "by": "data-checker",
+    "note": "dresden.de press release (26.11.2024) states 7,33 EUR/m2 average of surveyed rents; confirmed, but basis detail (4,051 records, 1 Apr 2024) not on that page"
+   }
+  },
+  {
+   "id": "price:dresden",
+   "claim": "Dresden resold condominiums: about EUR 2,705/m2 on average in 2025.",
+   "value": {
+    "perM2": 2705,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average purchase price of resold (weiterverkauftes) Wohnungseigentum per m2 living area, city of Dresden, 2025 (Gutachterausschuss); new-build first sales were priced separately (EUR 6,460/m2 per the same release)."
+   },
+   "source": {
+    "url": "https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/2026/02/pm_050.php",
+    "publisher": "Landeshauptstadt Dresden (Gutachterausschuss, Pressemitteilung)",
+    "title": "Immobilienmarkt 2025: Nachfrage deutlich gestiegen"
+   },
+   "quote": "Wohnungseigentum: Der durchschnittliche Kaufpreis weiterverkauften Wohnungseigentums lag 2025 bei rund 2.705 Euro pro Quadratmeter und damit rund vier Prozent über dem Vorjahreswert von 2.610 Euro pro Quadratmeter Wohnfläche.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-02",
+   "review": {
+    "by": "data-checker",
+    "note": "City press release confirmed: resold Wohnungseigentum rund 2.705 EUR/m2 in 2025 (2.610 in 2024), new 6.460; Gutachterausschuss \"vorlaeufige Eckdaten\" (preliminary)."
+   }
+  },
+  {
+   "id": "rent:espoo",
+   "claim": "Average rent per m2 in Espoo-Kauniainen (all rental dwellings, total): EUR 17.70 a month (2026Q3).",
+   "value": {
+    "perM2": 17.7,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Espoo-Kauniainen\" (25037 observations); monthly value ; area covers Espoo and Kauniainen together"
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+    "publisher": "Statistics Finland",
+    "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+   },
+   "quote": "PxWeb API StatFin/asvu/15fa.px: Espoo-Kauniainen, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 17.7",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-15",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland 15fa 2026Q3 Espoo-Kauniainen = 17.70 confirmed; basis obs count 69250 is wrong (API shows 25037) but value/labels OK"
+   }
+  },
+  {
+   "id": "price:espoo",
+   "claim": "Average price of old dwellings in housing companies in Espoo: EUR 3773/m2 (2025).",
+   "value": {
+    "perM2": 3773,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Espoo, 2025, 4094 sales (Statistics Finland, asset transfer tax data)."
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+    "publisher": "Statistics Finland",
+    "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+   },
+   "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Espoo, Building types total, Price per square meter (EUR/m2) = 3773",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-05-19",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland PxWeb 13mx 2025 Espoo total = 3773 EUR/m2, 4094 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:tampere",
+   "claim": "Average rent per m2 in Tampere (all rental dwellings, total): EUR 16.30 a month (2026Q3).",
+   "value": {
+    "perM2": 16.3,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Tampere\" (27620 observations); monthly value"
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+    "publisher": "Statistics Finland",
+    "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+   },
+   "quote": "PxWeb API StatFin/asvu/15fa.px: Tampere, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 16.3",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-15",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland 15fa 2026Q3 Tampere = 16.30, 27620 obs confirmed"
+   }
+  },
+  {
+   "id": "price:tampere",
+   "claim": "Average price of old dwellings in housing companies in Tampere: EUR 2979/m2 (2025).",
+   "value": {
+    "perM2": 2979,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Tampere, 2025, 4320 sales (Statistics Finland, asset transfer tax data)."
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+    "publisher": "Statistics Finland",
+    "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+   },
+   "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Tampere, Building types total, Price per square meter (EUR/m2) = 2979",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-05-19",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland PxWeb 13mx 2025 Tampere total = 2979 EUR/m2, 4320 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:turku",
+   "claim": "Average rent per m2 in Turku (all rental dwellings, total): EUR 15.13 a month (2026Q3).",
+   "value": {
+    "perM2": 15.13,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average rent per square metre, all rental dwellings (free-market and subsidised, all room counts), 2026 Q3, area \"Turku\" (21793 observations); monthly value"
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__asvu/statfin_asvu_pxt_15fa.px/",
+    "publisher": "Statistics Finland",
+    "title": "15fa -- Rent index (2025=100) and average rents per square meter, quarterly"
+   },
+   "quote": "PxWeb API StatFin/asvu/15fa.px: Turku, Total funding, Total rooms, 2026Q3, Average rent per square metre (EUR/m²) = 15.13",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-10-15",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland 15fa 2026Q3 Turku = 15.13, 21793 obs confirmed"
+   }
+  },
+  {
+   "id": "price:turku",
+   "claim": "Average price of old dwellings in housing companies in Turku: EUR 2653/m2 (2025).",
+   "value": {
+    "perM2": 2653,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average (arithmetic) price per m2 of old dwellings in housing companies, all building types, municipality Turku, 2025, 3024 sales (Statistics Finland, asset transfer tax data)."
+   },
+   "source": {
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ashi/statfin_ashi_pxt_13mx.px/",
+    "publisher": "Statistics Finland",
+    "title": "13mx -- Prices per square meter of old dwellings in housing companies and numbers of transactions by municipality, yearly"
+   },
+   "quote": "PxWeb API StatFin/ashi/13mx.px: 2025, Turku, Building types total, Price per square meter (EUR/m2) = 2653",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-05-19",
+   "review": {
+    "by": "data-checker",
+    "note": "Statistics Finland PxWeb 13mx 2025 Turku total = 2653 EUR/m2, 3024 sales confirmed"
+   }
+  },
+  {
+   "id": "rent:bergen",
+   "claim": "Average annual rent per m2 for 2-room flats in Bergen: 3200 kr (2025), i.e. 267 kr/m2 a month.",
+   "value": {
+    "perM2": 266.6666666666667,
+    "currency": "NOK",
+    "basis": "average rent of 2-room flats (Statistics Norway rental survey Table 1, 2025); annual 3200 NOK/m2 divided by 12; same basis as rent:oslo",
+    "fxPerEur": 11.7172878431373,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "Rental market survey, Table 1: Average monthly rents and annual rents per sqm, for dwellings with two rooms (2025)"
+   },
+   "quote": "Bergen municipality 11 870 3 200 (columns: average monthly rent, average annual rent per sqm; two-room dwellings, 2025)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-22",
+   "review": {
+    "by": "data-checker",
+    "note": "SSB rental survey Table 1 (two-room dwellings, 2025): Bergen 11 870 monthly, 3 200 annual per sqm confirmed; two-room basis stated."
+   }
+  },
+  {
+   "id": "price:bergen",
+   "claim": "Average price of freehold (selveier) flats in multi-dwelling buildings in Bergen: NOK 66048/m2 (2024).",
+   "value": {
+    "perM2": 5637,
+    "currency": "EUR",
+    "year": 2024,
+    "note": "Average price per m2 useful floor space, freehold (selveier) dwellings in multi-dwelling buildings, municipality Bergen, 2024, 2343 sales (SSB table 06035; English label says \"per km2\" but footnote says per square meter). Converted from 66048 NOK/m2 at 11.7172878431373 per EUR (ECB 2025 annual average (same rate as rent:oslo)).",
+    "local": {
+     "perM2": 66048,
+     "currency": "NOK",
+     "fxPerEur": 11.7172878431373
+    }
+   },
+   "source": {
+    "url": "https://www.ssb.no/en/statbank/table/06035",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "06035: Freeholder, by region, type of dwelling, contents and year"
+   },
+   "quote": "SSB API table 06035: Bergen, Multi-dwelling, Freeholder per km2 (NOK) 2024 = 66048; number of sales 2343; footnote: Price is per square meter useful floor space",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-01-13",
+   "review": {
+    "by": "data-checker",
+    "note": "SSB 06035 API: Bergen multi-dwelling 2024 = 66048, 2343 sales; plausible NOK/m2 (label says km2, entry explains it as per m2)"
+   }
+  },
+  {
+   "id": "rent:trondheim",
+   "claim": "Average annual rent per m2 for 2-room flats in Trondheim: 3190 kr (2025), i.e. 266 kr/m2 a month.",
+   "value": {
+    "perM2": 265.8333333333333,
+    "currency": "NOK",
+    "basis": "average rent of 2-room flats (Statistics Norway rental survey Table 1, 2025); annual 3190 NOK/m2 divided by 12; same basis as rent:oslo",
+    "fxPerEur": 11.7172878431373,
+    "fxSource": "ECB 2025 annual average"
+   },
+   "source": {
+    "url": "https://www.ssb.no/en/priser-og-prisindekser/boligpriser-og-boligprisindekser/statistikk/leiemarkedsundersokelsen",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "Rental market survey, Table 1: Average monthly rents and annual rents per sqm, for dwellings with two rooms (2025)"
+   },
+   "quote": "Trondheim municipality 11 850 3 190 (columns: average monthly rent, average annual rent per sqm; two-room dwellings, 2025)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-22",
+   "review": {
+    "by": "data-checker",
+    "note": "SSB rental survey Table 1 (two-room dwellings, 2025): Trondheim 11 850 monthly, 3 190 annual per sqm confirmed; two-room basis stated."
+   }
+  },
+  {
+   "id": "price:trondheim",
+   "claim": "Average price of freehold (selveier) flats in multi-dwelling buildings in Trondheim: NOK 65756/m2 (2024).",
+   "value": {
+    "perM2": 5612,
+    "currency": "EUR",
+    "year": 2024,
+    "note": "Average price per m2 useful floor space, freehold (selveier) dwellings in multi-dwelling buildings, municipality Trondheim, 2024, 2191 sales (SSB table 06035; English label says \"per km2\" but footnote says per square meter). Converted from 65756 NOK/m2 at 11.7172878431373 per EUR (ECB 2025 annual average (same rate as rent:oslo)).",
+    "local": {
+     "perM2": 65756,
+     "currency": "NOK",
+     "fxPerEur": 11.7172878431373
+    }
+   },
+   "source": {
+    "url": "https://www.ssb.no/en/statbank/table/06035",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "06035: Freeholder, by region, type of dwelling, contents and year"
+   },
+   "quote": "SSB API table 06035: Trondheim, Multi-dwelling, Freeholder per km2 (NOK) 2024 = 65756; number of sales 2191; footnote: Price is per square meter useful floor space",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-01-13",
+   "review": {
+    "by": "data-checker",
+    "note": "SSB 06035 API: Trondheim multi-dwelling 2024 = 65756, 2191 sales; plausible NOK/m2 (label says km2, entry explains it as per m2)"
+   }
+  },
+  {
+   "id": "rent:rijeka",
+   "claim": "Rijeka flats/apartments rented in 2025: average EUR 10.98/m2 a month.",
+   "value": {
+    "perM2": 10.98,
+    "currency": "EUR",
+    "fxPerEur": null,
+    "basis": "average monthly rent per m2 of registered lease contracts (najam) of flats/apartments (ST), 179 contracts, 9,753.63 m2, area of the city of Rijeka, 2025 = total agreed monthly rent EUR 107,100 / area; monthly value; only registered contracts, small and volatile sample"
+   },
+   "source": {
+    "url": "https://www.rijeka.hr/wp-content/uploads/2026/03/Izvjesce-o-trzistu-nekretnina-za-2025.-godinu.pdf",
+    "publisher": "Grad Rijeka (official market report from the national real-estate market system)",
+    "title": "Izvjesce o trzistu nekretnina za 2025. godinu - podrucje Rijeka"
+   },
+   "quote": "NAJAM: ST - stan/apartman 179 ugovora, ukupna ugovorena mjesecna najamnina 107.100,00 EUR, povrsina u prometu 9.753,63 m2, prosjecna mjesecna najamnina 10,98 EUR/m2 +12,61%",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-03-19",
+   "review": {
+    "by": "data-checker",
+    "note": "City report PDF p25/26/28 confirmed: najam ST 179 contracts, 107.100 EUR, 9.753,63 m2, 10,98 EUR/m2 (registered leases only, volatile, 2024 8.88)."
+   }
+  },
+  {
+   "id": "price:rijeka",
+   "claim": "Rijeka flats/apartments sold in 2025: average EUR 2,970/m2.",
+   "value": {
+    "perM2": 2970,
+    "currency": "EUR",
+    "year": 2025,
+    "note": "Average price per m2 of sold flats/apartments (ST - stan/apartman), 798 sales, 47,495 m2, area of the city of Rijeka, 2025 (total value / total area; 2,969.93 EUR/m2 shown, rounded). Report generated 19.3.2026 from the land-registry/e-Nekretnine data."
+   },
+   "source": {
+    "url": "https://www.rijeka.hr/wp-content/uploads/2026/03/Izvjesce-o-trzistu-nekretnina-za-2025.-godinu.pdf",
+    "publisher": "Grad Rijeka (official market report from the national real-estate market system)",
+    "title": "Izvjesce o trzistu nekretnina za 2025. godinu - podrucje Rijeka"
+   },
+   "quote": "ST - stan/apartman 798 141.056.988,32 EUR 47.495,09 m2 2.969,93 EUR/m2 +23,26% (Izvjesce o trzistu nekretnina za 2025. godinu za podrucje - Rijeka, rekapitulacija kupoprodaje)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-03-19",
+   "review": {
+    "by": "data-checker",
+    "note": "City report PDF p6 confirmed: ST stan/apartman 798 sales, 47.495,09 m2, 2.969,93 EUR/m2 (average = total value/area), 2025; Grad Rijeka official report from the national system."
+   }
   }
  ]
 }

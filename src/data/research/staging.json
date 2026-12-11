@@ -73,7 +73,9 @@
         "perM2": 17646,
         "currency": "CHF",
         "year": 2025,
-        "note": "Median price per m2 of living area, freely traded condominium flats (Stockwerkeigentum), all building ages (Total), 720 sales, City of Zurich, 2025."
+        "note": "Median price per m2 of living area, freely traded condominium flats (Stockwerkeigentum), all building ages (Total), 720 sales, City of Zurich, 2025.",
+        "fxPerEur": 0.9370309803922,
+        "fxSource": "ECB 2025 annual average (same rate as rent:zurich)"
       },
       "source": {
         "url": "https://data.stadt-zuerich.ch/dataset/bau_hae_preis_stockwerkeigentum_gebaeudealter_od5158",
@@ -1378,7 +1380,9 @@
         "perM2": 20666,
         "currency": "AED",
         "year": 2025,
-        "note": "Average residential unit price across the emirate of Dubai (all residential units), Dubai Land Department 2025 annual data review; villas AED 16,791/m2 per the same review."
+        "note": "Average residential unit price across the emirate of Dubai (all residential units), Dubai Land Department 2025 annual data review; villas AED 16,791/m2 per the same review.",
+        "fxPerEur": 4.149863,
+        "fxSource": "World Bank official rate 2025 annual average via ECB USD rate (same as tax:United Arab Emirates)"
       },
       "source": {
         "url": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025/",
@@ -1897,14 +1901,15 @@
       "value": {
         "perM2": 95.08333333333333,
         "currency": "AED",
-        "fxPerEur": null,
+        "fxPerEur": 4.149863,
         "basis": "Dubai Land Department citywide average residential FREEHOLD unit rent AED 1,141 per sq.m per annum (2025) divided by 12 for a monthly value; freehold areas only; fx not given",
         "city": {
           "name": "Dubai",
           "country": "United Arab Emirates",
           "lat": 25.2048,
           "lon": 55.2708
-        }
+        },
+        "fxSource": "World Bank official rate 2025 annual average via ECB USD rate (same as tax:United Arab Emirates)"
       },
       "source": {
         "url": "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
@@ -2481,7 +2486,9 @@
           "country": "Poland",
           "lat": 50.0647,
           "lon": 19.945
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -2526,7 +2533,9 @@
           "country": "Poland",
           "lat": 51.1079,
           "lon": 17.0385
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -2571,7 +2580,9 @@
           "country": "Poland",
           "lat": 54.352,
           "lon": 18.6466
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -2616,7 +2627,9 @@
           "country": "Poland",
           "lat": 52.4064,
           "lon": 16.9252
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -2661,7 +2674,9 @@
           "country": "Hungary",
           "lat": 47.5316,
           "lon": 21.6273
-        }
+        },
+        "fxPerEur": 370,
+        "fxSource": "fixed app rate FX_EUR_HUF: ECB reference 369.65 HUF/EUR on 4 Dec 2026, rounded"
       },
       "source": {
         "url": "https://www.ksh.hu/s/en/publications/housing-prices-housing-price-index-q1-2026/index.html",
@@ -2706,7 +2721,9 @@
           "country": "Hungary",
           "lat": 46.253,
           "lon": 20.1414
-        }
+        },
+        "fxPerEur": 370,
+        "fxSource": "fixed app rate FX_EUR_HUF: ECB reference 369.65 HUF/EUR on 4 Dec 2026, rounded"
       },
       "source": {
         "url": "https://www.ksh.hu/s/en/publications/housing-prices-housing-price-index-q1-2026/index.html",
@@ -2751,7 +2768,9 @@
           "country": "Czechia",
           "lat": 49.1951,
           "lon": 16.6068
-        }
+        },
+        "fxPerEur": 24.6879411764706,
+        "fxSource": "ECB 2025 annual average (same rate as rent:prague)"
       },
       "source": {
         "url": "https://csu.gov.cz/pha/ceny-nemovitosti-v-praze-v-roce-2024",
@@ -3786,7 +3805,9 @@
           "country": "Poland",
           "lat": 51.7592,
           "lon": 19.456
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -3818,7 +3839,9 @@
           "country": "Poland",
           "lat": 50.2649,
           "lon": 19.0238
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -3850,7 +3873,9 @@
           "country": "Poland",
           "lat": 51.2465,
           "lon": 22.5684
-        }
+        },
+        "fxPerEur": 4.2396576470588,
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://bdl.stat.gov.pl/bdl/metadane/metryka/633692",
@@ -4074,7 +4099,9 @@
           "country": "Norway",
           "lat": 60.3913,
           "lon": 5.3221
-        }
+        },
+        "fxPerEur": 11.7172878431373,
+        "fxSource": "ECB 2025 annual average (same rate as rent:oslo)"
       },
       "source": {
         "url": "https://www.ssb.no/en/statbank/table/06035",
@@ -4139,7 +4166,9 @@
           "country": "Norway",
           "lat": 63.4305,
           "lon": 10.3951
-        }
+        },
+        "fxPerEur": 11.7172878431373,
+        "fxSource": "ECB 2025 annual average (same rate as rent:oslo)"
       },
       "source": {
         "url": "https://www.ssb.no/en/statbank/table/06035",
@@ -4197,14 +4226,15 @@
       "value": {
         "perM2": 133.5,
         "currency": "SEK",
-        "fxPerEur": null,
+        "fxPerEur": 11.0663058823529,
         "basis": "average annual rent per square metre of rented dwellings (SEK 1602/m2/year, all rented dwellings in the municipality, 2026, Statistics Sweden rent survey) divided by 12 for a monthly value",
         "city": {
           "name": "Gothenburg",
           "country": "Sweden",
           "lat": 57.7089,
           "lon": 11.9746
-        }
+        },
+        "fxSource": "ECB 2025 annual average (same rate as rent:stockholm)"
       },
       "source": {
         "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0406__BO0406E/BO0406Tab01/",
@@ -4229,14 +4259,15 @@
       "value": {
         "perM2": 147.0,
         "currency": "SEK",
-        "fxPerEur": null,
+        "fxPerEur": 11.0663058823529,
         "basis": "average annual rent per square metre of rented dwellings (SEK 1764/m2/year, all rented dwellings in the municipality, 2026, Statistics Sweden rent survey) divided by 12 for a monthly value",
         "city": {
           "name": "Malmö",
           "country": "Sweden",
           "lat": 55.605,
           "lon": 13.0038
-        }
+        },
+        "fxSource": "ECB 2025 annual average (same rate as rent:stockholm)"
       },
       "source": {
         "url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0406__BO0406E/BO0406Tab01/",
@@ -5184,7 +5215,9 @@
           "country": "Czechia",
           "lat": 49.8209,
           "lon": 18.2625
-        }
+        },
+        "fxPerEur": 24.6879411764706,
+        "fxSource": "ECB 2025 annual average (same rate as rent:prague)"
       },
       "source": {
         "url": "https://csu.gov.cz/msk/ceny-nemovitosti-v-moravskoslezskem-kraji-v-letech-2022-az-2024",
@@ -5222,14 +5255,15 @@
       "value": {
         "perM2": 48,
         "currency": "PLN",
-        "fxPerEur": null,
+        "fxPerEur": 4.2396576470588,
         "basis": "average net asking rent (czynsz najmu netto, excl. operating costs) per m2 per month, 1-3-room flats, 513 listings, March 2024; median 46 zl/m2; city of Lodz monitoring unit, listings taken from portals",
         "city": {
           "name": "Lodz",
           "country": "Poland",
           "lat": 51.7592,
           "lon": 19.456
-        }
+        },
+        "fxSource": "ECB 2025 annual average (same rate as rent:warsaw in src/data/facts/housing.json)"
       },
       "source": {
         "url": "https://nowy.log.lodz.pl/wp-content/uploads/2024/05/Wolnorynkowy_najem_mieszkalnych_03_2024.pdf",

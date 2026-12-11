@@ -70,7 +70,36 @@ export type ApproxCityId =
   | "kualalumpur"
   | "sydney"
   | "melbourne"
-  | "auckland";
+  | "auckland"
+  | "porto"
+  | "braga"
+  | "coimbra"
+  | "faro"
+  | "funchal"
+  | "aveiro"
+  | "rome"
+  | "turin"
+  | "bologna"
+  | "florence"
+  | "naples"
+  | "genoa"
+  | "lyon"
+  | "toulouse"
+  | "bordeaux"
+  | "nantes"
+  | "lille"
+  | "nice"
+  | "montpellier"
+  | "rennes"
+  | "cologne"
+  | "stuttgart"
+  | "dresden"
+  | "espoo"
+  | "tampere"
+  | "turku"
+  | "bergen"
+  | "trondheim"
+  | "rijeka";
 export type LiveCityId = PreciseCityId | ApproxCityId;
 export type CostCat = "rent" | "bills" | "food" | "transport" | "health" | "fun" | "flights" | "other";
 
@@ -375,9 +404,51 @@ const PRECISE: Record<PreciseCityId, LiveCity> = {
   },
 };
 
+/**
+ * Cities added 2026-12-11 from official rent + flat-price research (src/data/research, checked by the data-checker;
+ * facts in src/data/facts/housing.json). Everything the database does not provide (cost shape before the Eurostat
+ * and fact overrides, tax fallback, trip cost, salary factor) is copied from the same country's reference city.
+ */
+const SAME_COUNTRY: [id: ApproxCityId, name: string, en: string, ref: ApproxCityId, lon: number, lat: number][] = [
+  ["porto", "Porto", "porto|oporto", "lisbon", -8.611, 41.1496],
+  ["braga", "Braga", "braga", "lisbon", -8.4265, 41.5454],
+  ["coimbra", "Coimbra", "coimbra", "lisbon", -8.4103, 40.2033],
+  ["faro", "Faro", "faro|algarve", "lisbon", -7.9304, 37.0194],
+  ["funchal", "Funchal", "funchal|madeira", "lisbon", -16.9081, 32.6669],
+  ["aveiro", "Aveiro", "aveiro", "lisbon", -8.6538, 40.6405],
+  ["rome", "Rome", "rome|roma|róma", "milan", 12.4964, 41.9028],
+  ["turin", "Turin", "turin|torino", "milan", 7.6869, 45.0703],
+  ["bologna", "Bologna", "bologna", "milan", 11.3426, 44.4949],
+  ["florence", "Florence", "florence|firenze", "milan", 11.2558, 43.7696],
+  ["naples", "Naples", "naples|napoli|nápoly", "milan", 14.2681, 40.8518],
+  ["genoa", "Genoa", "genoa|genova", "milan", 8.9463, 44.4056],
+  ["lyon", "Lyon", "lyon", "paris", 4.8357, 45.764],
+  ["toulouse", "Toulouse", "toulouse", "paris", 1.4442, 43.6047],
+  ["bordeaux", "Bordeaux", "bordeaux", "paris", -0.5792, 44.8378],
+  ["nantes", "Nantes", "nantes", "paris", -1.5536, 47.2184],
+  ["lille", "Lille", "lille", "paris", 3.0573, 50.6292],
+  ["nice", "Nice", "nice|nizza", "paris", 7.262, 43.7102],
+  ["montpellier", "Montpellier", "montpellier", "paris", 3.8767, 43.611],
+  ["rennes", "Rennes", "rennes", "paris", -1.6778, 48.1173],
+  ["cologne", "Cologne", "cologne|köln|koln", "berlin", 6.9603, 50.9375],
+  ["stuttgart", "Stuttgart", "stuttgart", "berlin", 9.1829, 48.7758],
+  ["dresden", "Dresden", "dresden|drezda", "berlin", 13.7373, 51.0504],
+  ["espoo", "Espoo", "espoo", "helsinki", 24.6559, 60.2055],
+  ["tampere", "Tampere", "tampere", "helsinki", 23.761, 61.4978],
+  ["turku", "Turku", "turku", "helsinki", 22.2666, 60.4518],
+  ["bergen", "Bergen", "bergen", "oslo", 5.3221, 60.3913],
+  ["trondheim", "Trondheim", "trondheim", "oslo", 10.3951, 63.4305],
+  ["rijeka", "Rijeka", "rijeka|fiume", "zagreb", 14.4422, 45.3271],
+];
+const DERIVED_LIST: ApproxIn[] = SAME_COUNTRY.map(([id, name, en, ref, lon, lat]) => {
+  const r = APPROX_LIST.find((c) => c.id === ref);
+  if (!r) throw new Error(`reference city ${ref} missing`);
+  return { ...r, id, name, inName: `in ${name}`, en, lon, lat, verified: undefined, note: undefined, mock: undefined };
+});
+
 export const LIVE_CITIES = {
   ...PRECISE,
-  ...Object.fromEntries([...APPROX_LIST, ...MOCK_LIST].map((c) => [c.id, approx(c)])),
+  ...Object.fromEntries([...APPROX_LIST, ...DERIVED_LIST, ...MOCK_LIST].map((c) => [c.id, approx(c)])),
 } as Record<LiveCityId, LiveCity>;
 
 /** Eurostat-scaled categories: cost = Budapest cost × PLI_country ÷ PLI_Hungary */

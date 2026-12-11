@@ -28,4 +28,8 @@ export const CODE: Record<LiveCityId, string> = {
   buenosaires: "BUE", bogota: "BOG", santiago: "SCL", dubai: "DXB", telaviv: "TLV", istanbul: "IST", capetown: "CPT", nairobi: "NBO",
   lagos: "LOS", cairo: "CAI", casablanca: "CAS", bangalore: "BLR", singapore: "SIN", hongkong: "HKG", shanghai: "SHA", tokyo: "TYO",
   seoul: "SEL", bangkok: "BKK", hochiminh: "SGN", kualalumpur: "KUL", sydney: "SYD", melbourne: "MEL", auckland: "AKL",
+  porto: "OPO", braga: "BGZ", coimbra: "CBP", faro: "FAO", funchal: "FNC", aveiro: "AVE", rome: "ROM", turin: "TRN",
+  bologna: "BLQ", florence: "FLR", naples: "NAP", genoa: "GOA", lyon: "LYS", toulouse: "TLS", bordeaux: "BOD", nantes: "NTE",
+  lille: "LIL", nice: "NCE", montpellier: "MPL", rennes: "RNS", cologne: "CGN", stuttgart: "STR", dresden: "DRS", espoo: "ESP",
+  tampere: "TMP", turku: "TKU", bergen: "BGO", trondheim: "TRD", rijeka: "RJK",
 };
