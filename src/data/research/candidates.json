@@ -2372,6 +2372,295 @@
    ],
    "best": 0,
    "note": "Only social-housing rent per m2."
+  },
+  {
+   "id": "wage:kyiv",
+   "sources": [
+    {
+     "value": {
+      "amount": 48449,
+      "period": "month",
+      "currency": "UAH",
+      "year": 2025,
+      "scope": "December 2025, city of Kyiv, staff employees of enterprises 10+; Ukraine 30,926"
+     },
+     "url": "https://112.ua/en/seredna-zarplata-v-ukraini-u-grudni-2025-roku-nazvano-tocnu-cifru-ta-galuzi-lideri-140567",
+     "publisher": "112.ua (news) citing State Statistics Service of Ukraine",
+     "title": "Average salary in Ukraine in December 2025",
+     "quote": "The capital city of Kyiv recorded the highest average wage at 48,449 UAH, Kirovohrad region lowest at 22,110; national 30,926",
+     "date": "2026-02",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of Ukrstat regional data; same number was found inside an official Ukrstat regional-office PDF (zp.ukrstat.gov.ua) in staging but its label mapping was doubtful. Now two independent readings agree on 48,449 for Kyiv. Ukrstat page itself still to be opened."
+    },
+    {
+     "value": {
+      "amount": 40111,
+      "period": "month",
+      "currency": "UAH",
+      "scope": "September 2025, Kyiv"
+     },
+     "url": "https://finance.liga.net/en/all/novosti/average-salary-has-increased-in-ukraine-state-statistics-service-data",
+     "publisher": "Liga.net (news) citing State Statistics Service",
+     "title": "Average salary has increased in Ukraine",
+     "quote": "In Kyiv, the average salary amounted to UAH 40,111 (September 2025)",
+     "date": "2025-09",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of Ukrstat."
+    }
+   ],
+   "best": 0,
+   "note": "Kyiv 48,449 UAH (Dec 2025) corroborated by news citing Ukrstat; official page not opened. Could become high with a direct Ukrstat/Kyiv statistics-office page."
+  },
+  {
+   "id": "wage:nairobi",
+   "sources": [
+    {
+     "value": {
+      "amount": 694253,
+      "period": "year",
+      "currency": "KES",
+      "year": 2025,
+      "scope": "NATIONAL nominal average earnings per employee (not Nairobi), Economic Survey 2026"
+     },
+     "url": "https://allafrica.com/stories/202604300121.html",
+     "publisher": "AllAfrica (news) citing Kenya National Bureau of Statistics Economic Survey 2026",
+     "title": "Kenyan Workers Post First Real Wage Growth Since 2020",
+     "quote": "Nominal annual earnings were Sh694,253.3 in 2025 from Sh665,529.4 in 2024",
+     "date": "2026-04-30",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of the official KNBS Economic Survey; national figure only, no Nairobi table found. One commercial guide cites KSh 988,200/yr which conflicts, so verify in the KNBS PDF."
+    }
+   ],
+   "best": 0,
+   "note": "KNBS national only; Nairobi-specific table (if any) is inside the Economic Survey PDF, not read."
+  },
+  {
+   "id": "wage:casablanca",
+   "sources": [
+    {
+     "value": {
+      "amount": 6149,
+      "period": "month",
+      "currency": "MAD",
+      "year": 2025,
+      "scope": "NATIONAL average declared monthly wage of CNSS-registered employees; 2024: 5,871"
+     },
+     "url": "https://telquel.ma/instant-t/2026/09/10/cnss-en-2025-57-des-salaries-declares-percevaient-un-salaire-inferieur-ou-egal-a-4-000-dirhams_2006947/",
+     "publisher": "TelQuel (news) citing CNSS annual report",
+     "title": "CNSS: en 2025, 57% des salaries declares percevaient un salaire inferieur ou egal a 4 000 dirhams",
+     "quote": "le salaire mensuel declare atteignait 6 149 dirhams, en progression de 4,8 % (summary of article)",
+     "date": "2026-09-10",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "Social-security institution data (formal-sector employees only), national not Casablanca-Settat (region holds 32.2% of declared jobs). Medium because retold by press."
+    }
+   ],
+   "best": 0,
+   "note": "National CNSS average only; regional table (CNSS/HCP) not opened."
+  },
+  {
+   "id": "wage:dubai",
+   "sources": [
+    {
+     "value": {
+      "amount": 16000,
+      "period": "month",
+      "currency": "AED",
+      "scope": "UAE-wide mean, attributed to FCSC Labour Force Survey 2024 by Expatica; unverified"
+     },
+     "url": "https://www.expatica.com/ae/working/employment-law/average-wages-and-salaries-in-the-united-arab-emirates-71497/",
+     "publisher": "Expatica (expat guide) citing FCSC",
+     "title": "Minimum wage and average salary",
+     "quote": "average gross monthly salary of AED 16,000, median AED 10,000 (via search summary); a review could not find it in the FCSC release",
+     "date": "2024",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Unverified attribution; Gulf Talent survey estimates AED 15,000-17,000. Dubai Statistics Center publishes no official average wage (2017 wage-band table only)."
+    }
+   ],
+   "best": 0,
+   "note": "No official Dubai/UAE average wage found; only survey estimates."
+  },
+  {
+   "id": "rent:toronto",
+   "sources": [
+    {
+     "value": {
+      "twoBedroomAskingRent": 2720,
+      "currency": "CAD",
+      "period": "month",
+      "note": "per flat, NOT per m2; Q3 2025, -3.9% y/y"
+     },
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+     "publisher": "Statistics Canada (The Daily)",
+     "title": "Quarterly rent statistics (asking rents), Q3 2025",
+     "quote": "The average asking rent for a two-bedroom apartment was $2,720, down 3.9% (Toronto, via search summary)",
+     "date": "2025-12-02",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official statistics office, asking rents from listings; per-flat 2-bedroom, no per-m2. CMHC purpose-built averages exist (cmhc-schl.gc.ca rental market reports) but Toronto value not read."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-flat rent only; no per-m2 official series."
+  },
+  {
+   "id": "rent:vancouver",
+   "sources": [
+    {
+     "value": {
+      "twoBedroomAskingRent": 3190,
+      "currency": "CAD",
+      "period": "month",
+      "note": "per flat, NOT per m2; Q3 2025, -5.9% y/y"
+     },
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+     "publisher": "Statistics Canada (The Daily)",
+     "title": "Quarterly rent statistics (asking rents), Q3 2025",
+     "quote": "the average asking rent for a two-bedroom apartment decreased 5.9% ... to $3,190 (Vancouver, via search summary)",
+     "date": "2025-12-02",
+     "kind": "official",
+     "reliability": "high",
+     "why": "As Toronto."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-flat rent only."
+  },
+  {
+   "id": "rent:auckland",
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 640,
+      "currency": "NZD",
+      "period": "week",
+      "note": "new bonds lodged September 2026, all dwellings, per dwelling not per m2"
+     },
+     "url": "https://figure.nz/chart/rQfip3DltJR8sIDQ",
+     "publisher": "Figure.NZ republishing MBIE Tenancy Services bond data",
+     "title": "Median weekly rent in Auckland",
+     "quote": "For agreements lodged in September 2026 the Auckland median is $640 a week (MBIE rental bond data)",
+     "date": "2026-11-12",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Government (MBIE) bond lodgements database, republished by a charting site; MBIE page itself not opened. Per dwelling, not per m2. Trade Me index gives 660."
+    }
+   ],
+   "best": 0,
+   "note": "Official median weekly rent per dwelling; no per-m2."
+  },
+  {
+   "id": "rent:sydney",
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 824,
+      "currency": "AUD",
+      "period": "week",
+      "note": "March 2026, per dwelling"
+     },
+     "url": "https://discover.cotality.com/hubfs/441896203/Gated-Content/AU-Quarterly-Rental-Review-Q1-2026.pdf",
+     "publisher": "Cotality (formerly CoreLogic)",
+     "title": "AU Quarterly Rental Review Q1 2026",
+     "quote": "Sydney median rent $824/week in March 2026, +5.9% y/y",
+     "date": "2026-03",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large property-data firm, lodged/advertised rents; per dwelling. NSW Rent and Sales Report (government) not reached."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 figure; Cotality median weekly rent only."
+  },
+  {
+   "id": "rent:melbourne",
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": 632,
+      "currency": "AUD",
+      "period": "week",
+      "note": "Q1 2026, per dwelling"
+     },
+     "url": "https://discover.cotality.com/hubfs/441896203/Gated-Content/AU-Quarterly-Rental-Review-Q1-2026.pdf",
+     "publisher": "Cotality",
+     "title": "AU Quarterly Rental Review Q1 2026",
+     "quote": "Melbourne median rent $632/week, +4.4% y/y",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "As Sydney."
+    }
+   ],
+   "best": 0,
+   "note": "No per-m2 figure."
+  },
+  {
+   "id": "rent:tokyo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2449,
+      "currency": "JPY",
+      "period": "month",
+      "scope": "23 wards average, 1 Oct 2023, per total floor area; Minato 3,983, Adachi 1,685"
+     },
+     "url": "https://e-housing.jp/post/tokyo-rent-per-square-meter-by-ward",
+     "publisher": "e-housing.jp (secondary guide) citing Statistics Bureau of Japan Housing and Land Survey 2023",
+     "title": "Tokyo rent per square meter by ward",
+     "quote": "The average rented home in Tokyo's 23 wards cost 2,449 yen per square meter per month in the 2023 Housing and Land Survey (via search summary)",
+     "date": "2023-10-01",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Secondary page reproducing an official Statistics Bureau figure (e-Stat table needs API key; not read). Includes all rented homes, public and private. Brokerage asking-rent data are higher (about 4,000-4,150 JPY/m2)."
+    }
+   ],
+   "best": 0,
+   "note": "Official-survey number seen via secondary guide; e-Stat table is the high source to open."
+  },
+  {
+   "id": "rent:singapore",
+   "sources": [
+    {
+     "value": {
+      "note": "HDB median rents by town and flat type; per flat per month, no per-m2; e.g. 4-room Central Area 4,800 SGD (Q3 2026 per a guide)"
+     },
+     "url": "https://data.gov.sg/dataset/median-rent-by-town-and-flat-type",
+     "publisher": "Housing and Development Board via data.gov.sg",
+     "title": "Median rent by town and flat type",
+     "quote": "Data from Apr 2005 to Mar 2026; medians of approved rental applications",
+     "date": "2026-03",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Government dataset, public housing only, per flat; URA private rental index not reached; no per-m2."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-flat HDB medians; no per-m2 city figure."
+  },
+  {
+   "id": "rent:hongkong",
+   "sources": [
+    {
+     "value": {
+      "note": "average rents per m2 by class A-E and region; values not read"
+     },
+     "url": "https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics/resource/4093fe6a-eefa-4b8a-a8ca-2e695c19f620",
+     "publisher": "Rating and Valuation Department via data.gov.hk",
+     "title": "Private Domestic - Average Rents by Class (from 1982)",
+     "quote": "dataset page; monthly, last updated 2026-05-27",
+     "date": "2026-05-27",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official government dataset, per m2, by class and region; no single city figure and values were not extracted. Preview not readable via fetch."
+    }
+   ],
+   "best": 0,
+   "note": "High source exists; needs extraction (class A-E by region)."
   }
  ]
 }
