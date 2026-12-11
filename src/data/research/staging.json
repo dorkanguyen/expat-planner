@@ -1917,7 +1917,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "R2-B: no official per-m2 series located for this city (national statistics office, central bank or ministry); stopped at the page budget rather than guess. | R7: downloaded official DLD annual review PDF, text of PDF page 17 (also p.19). Same publication as passed price:dubai. Freehold-only scope stated in basis.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "DLD annual review PDF p.17 Fig 4.3 and p.19: residential freehold unit rent AED 1,141/sq.m p.a. 2025 confirmed; /12 = 95.08; freehold only, as stated.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:capetown",
@@ -4116,7 +4120,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms. | R7: read Table 1 on SSB rental survey page; two-room basis stated (as accepted for rent:oslo); fx copied from rent:oslo.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SSB rental survey Table 1 (two-room dwellings, 2025): Bergen 11 870 monthly, 3 200 annual per sqm confirmed; two-room basis stated.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:trondheim",
@@ -4177,7 +4185,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms. | R7: read Table 1 on SSB rental survey page; two-room basis stated (as accepted for rent:oslo); fx copied from rent:oslo.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "SSB rental survey Table 1 (two-room dwellings, 2025): Trondheim 11 850 monthly, 3 190 annual per sqm confirmed; two-room basis stated.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:gothenburg",
@@ -4615,7 +4627,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "DVF stats_whole_period.csv has an empty row for Strasbourg: Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle) is not covered by DVF. | R7: downloaded PDF from chambre-bas-rhin.notaires.fr and read page 2 table 1 with pypdf. Alsace-Moselle is not in DVF, so notaries (official in France, Notaires de France) used as allowed by round 7. DOUBTFUL only in that notaries are a professional body, not a statistics office.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Figure confirmed (PDF p.2: Strasbourg 3 390 EUR/m2, commune row) but publisher is Notaires de France/ADNOV, a professional body, not an accepted official publisher.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:strasbourg",
@@ -4899,7 +4915,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.29). OMI quotation (valuation) not transaction price. | R7: re-read PDF with pypdf, page 30 Tabella 26 city total row; replaces failed simple-mean Table 8 figure (1598).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Veneto SR2026 PDF p.30 Tabella 26: PADOVA city total row, quotazione media 1.659 EUR/m2 2025 confirmed; valuation not transaction (stated).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "price:verona",
@@ -4927,7 +4947,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.44). OMI quotation (valuation) not transaction price. | R7: re-read PDF with pypdf, page 45 Tabella 38 city total row; replaces failed simple-mean Table 8 figure (2229).",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "OMI Veneto SR2026 PDF p.45 Tabella 38: VERONA city total row, quotazione media 2.158 EUR/m2 2025 confirmed; valuation not transaction (stated).",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:padua",
@@ -5218,7 +5242,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official. | R7: DOUBTFUL. Read PDF p.11 (pypdf). Municipal publisher but data are asking rents scraped from portals (Gratka, Otodom, OLX), and it is March 2024 (no newer edition found). NBP/GUS blocked or have no city rent.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Quote confirmed on p.11, but data are asking rents scraped from property portals (Gratka, Otodom, OLX), March 2024 only; portal data not accepted.",
+        "date": "2026-12-11"
+      }
     },
     {
       "id": "rent:katowice",
