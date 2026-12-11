@@ -359,6 +359,93 @@
    "checked": "2026-12-11",
    "status": "unverified",
    "review": null
+  },
+  {
+   "id": "wage:guadalajara",
+   "claim": "Average annual wage in Mexico was MXN 276,648 in 2025 (OECD).",
+   "value": {
+    "amount": 276648,
+    "period": "year",
+    "currency": "MXN",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not guadalajara-specific",
+    "city": {
+     "name": "Guadalajara",
+     "country": "Mexico",
+     "lat": 20.6597,
+     "lon": -103.3496
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/MEX......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): MEX,WG,MXN,A,V,MEAN,_Z,2025,276648.01",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:mexicocity (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:monterrey",
+   "claim": "Average annual wage in Mexico was MXN 276,648 in 2025 (OECD).",
+   "value": {
+    "amount": 276648,
+    "period": "year",
+    "currency": "MXN",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not monterrey-specific",
+    "city": {
+     "name": "Monterrey",
+     "country": "Mexico",
+     "lat": 25.6866,
+     "lon": -100.3161
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/MEX......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): MEX,WG,MXN,A,V,MEAN,_Z,2025,276648.01",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:mexicocity (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:riodejaneiro",
+   "claim": "Average monthly earnings of employees in Brazil were BRL 3,393 in 2025 (ILOSTAT).",
+   "value": {
+    "amount": 3393,
+    "period": "month",
+    "currency": "BRL",
+    "year": 2025,
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BX:6355; not riodejaneiro-specific",
+    "city": {
+     "name": "Rio de Janeiro",
+     "country": "Brazil",
+     "lat": -22.9068,
+     "lon": -43.1729
+    }
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=BRA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): BRA,BX:6355,EAR_EMTA_SEX_NB,SEX_T,2025,3393.154",
+   "sourceUpdated": "2026-11-29",
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:saopaulo (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
   }
  ],
  "candidates": [
@@ -829,6 +916,171 @@
    "sources": [],
    "best": null,
    "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+  },
+  {
+   "id": "price:mexicocity",
+   "sources": [
+    {
+     "value": {
+      "averageHomePrice": 4285135,
+      "currency": "MXN",
+      "scope": "Ciudad de México state, Q2 2026, per home (new and used), NOT per m2"
+     },
+     "url": "https://iieg.gob.mx/ns/wp-content/uploads/2026/08/reporte_indice_precios_vivienda_mexico_2doT_2026.pdf",
+     "publisher": "IIEG Jalisco republishing Sociedad Hipotecaria Federal (SHF) index",
+     "title": "Índice de Precios de la Vivienda en México, 2T 2026 (ficha 13 Aug 2026)",
+     "quote": "Comparativo estatal ... Ciudad de México 4,285,135",
+     "date": "2026-08-13",
+     "kind": "official",
+     "reliability": "high",
+     "why": "SHF is a federal development bank; state-level average price per home from its appraisal database; PDF read by me. State not city, per home not per m2. SHF publishes per-m2 only nationally (31,631 MXN in March, seen in a headline only)."
+    }
+   ],
+   "best": 0,
+   "note": "No official city price per m2; state average per home found."
+  },
+  {
+   "id": "price:guadalajara",
+   "sources": [
+    {
+     "value": {
+      "averageHomePrice": 2107232,
+      "currency": "MXN",
+      "scope": "Jalisco state, Q2 2026, per home (new and used), NOT per m2"
+     },
+     "url": "https://iieg.gob.mx/ns/wp-content/uploads/2026/08/reporte_indice_precios_vivienda_mexico_2doT_2026.pdf",
+     "publisher": "IIEG Jalisco republishing Sociedad Hipotecaria Federal (SHF) index",
+     "title": "Índice de Precios de la Vivienda en México, 2T 2026 (ficha 13 Aug 2026)",
+     "quote": "Comparativo estatal ... Jalisco 2,107,232",
+     "date": "2026-08-13",
+     "kind": "official",
+     "reliability": "high",
+     "why": "SHF is a federal development bank; state-level average price per home from its appraisal database; PDF read by me. State not city, per home not per m2. SHF publishes per-m2 only nationally (31,631 MXN in March, seen in a headline only)."
+    }
+   ],
+   "best": 0,
+   "note": "No official city price per m2; state average per home found."
+  },
+  {
+   "id": "price:monterrey",
+   "sources": [
+    {
+     "value": {
+      "averageHomePrice": 2042664,
+      "currency": "MXN",
+      "scope": "Nuevo León state, Q2 2026, per home (new and used), NOT per m2"
+     },
+     "url": "https://iieg.gob.mx/ns/wp-content/uploads/2026/08/reporte_indice_precios_vivienda_mexico_2doT_2026.pdf",
+     "publisher": "IIEG Jalisco republishing Sociedad Hipotecaria Federal (SHF) index",
+     "title": "Índice de Precios de la Vivienda en México, 2T 2026 (ficha 13 Aug 2026)",
+     "quote": "Comparativo estatal ... Nuevo León 2,042,664",
+     "date": "2026-08-13",
+     "kind": "official",
+     "reliability": "high",
+     "why": "SHF is a federal development bank; state-level average price per home from its appraisal database; PDF read by me. State not city, per home not per m2. SHF publishes per-m2 only nationally (31,631 MXN in March, seen in a headline only)."
+    }
+   ],
+   "best": 0,
+   "note": "No official city price per m2; state average per home found."
+  },
+  {
+   "id": "rent:mexicocity",
+   "sources": [
+    {
+     "value": {
+      "perM2": 338,
+      "currency": "MXN",
+      "period": "month"
+     },
+     "url": "https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf",
+     "publisher": "Inmuebles24 (portal)",
+     "title": "INDEX CDMX Reporte 2026-10",
+     "quote": "renta media MXN 22.019, o MXN 338 por m2 (earlier lead, search summary)",
+     "date": "2026-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal asking-rent index; INEGI and SHF publish no average rent by city (INEGI only rent CPI)."
+    }
+   ],
+   "best": 0,
+   "note": "Official: none (INEGI rent CPI only)."
+  },
+  {
+   "id": "rent:guadalajara",
+   "sources": [],
+   "best": null,
+   "note": "INEGI/SHF/CONAVI: only rent price index, no level. No portal figure read either."
+  },
+  {
+   "id": "rent:monterrey",
+   "sources": [],
+   "best": null,
+   "note": "INEGI/SHF/CONAVI: only rent price index, no level. No portal figure read either."
+  },
+  {
+   "id": "price:saopaulo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 11900,
+      "currency": "BRL",
+      "scope": "Sao Paulo capital, Dec 2025, asking prices, all dwellings"
+     },
+     "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202512-residencial-venda-pub.pdf",
+     "publisher": "FIPE (Fundação Instituto de Pesquisas Econômicas, USP) and ZAP",
+     "title": "Índice FipeZAP residencial venda, December 2025",
+     "quote": "São Paulo SP +0,15% +0,41% +4,56% +4,56% 11.900 (preço médio R$/m²)",
+     "date": "2025-12",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Read from the PDF text myself. University-affiliated institute + portal, asking prices from listings with a published method. IBGE/BCB publish no per-m2 price."
+    },
+    {
+     "value": {
+      "perM2": 11915,
+      "currency": "BRL",
+      "scope": "Jan 2026"
+     },
+     "url": "https://www.datazap.com.br/wp-content/uploads/2026/02/fipezap-202601-residencial-venda-.pdf",
+     "publisher": "FIPE and ZAP",
+     "title": "Indice FipeZAP Jan 2026",
+     "quote": "Sao Paulo R$ 11.915/m2",
+     "date": "2026-01",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Earlier lead, same index."
+    }
+   ],
+   "best": 0,
+   "note": "FipeZap is not official; no official source exists."
+  },
+  {
+   "id": "price:riodejaneiro",
+   "sources": [
+    {
+     "value": {
+      "perM2": 10830,
+      "currency": "BRL",
+      "scope": "Rio de Janeiro capital, Dec 2025, asking prices"
+     },
+     "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202512-residencial-venda-pub.pdf",
+     "publisher": "FIPE and ZAP",
+     "title": "Índice FipeZAP residencial venda, December 2025",
+     "quote": "Rio de Janeiro RJ +0,27% +0,51% +5,21% +5,21% 10.830",
+     "date": "2025-12",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Same index as Sao Paulo, read from PDF text."
+    }
+   ],
+   "best": 0,
+   "note": "FipeZap is not official."
+  },
+  {
+   "id": "rent:riodejaneiro",
+   "sources": [],
+   "best": null,
+   "note": "FipeZap residential rent by city exists but no Rio figure read (search returned only commercial rent). IBGE: rent CPI only."
   }
  ]
 }
