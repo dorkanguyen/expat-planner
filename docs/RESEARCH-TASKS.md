@@ -203,3 +203,11 @@ Write to **src/data/research/candidates.json** (never to staging.json / staging-
 Reliability guide: **high** = official statistics, central bank, government, Eurostat/OECD/UN/World Bank. **medium** = official-adjacent or large professional datasets with a stated method (e.g. national notary/land registry associations, Global Property Guide citing registries, large property portals' published price indices with method notes, Knight Frank/Savills research). **low** = crowd-sourced (Numbeo, Expatistan), single listings, news retelling, blogs. Never leave an item empty: if nothing exists, write `sources: []` and a note on what was tried. Never invent or compute a figure beyond unit conversion (say so in `why`).
 
 Budget: up to 6 searches + 6 page reads per id. If a site blocks automated access, respect it and use another source. Commit + push to data-research every ~15 ids.
+
+## Round 7 (2026-12-11): finish half-done cities with official data
+
+Official sources only again (top rules). Write to staging.json (upsert by id; never touch `pass` entries; append `R7:` to researchNote). Use src/data/research/candidates.json as leads (its high/medium sources may point to the official publisher). Respect site blocks. Budget 8 searches + 8 page reads per id.
+
+**R7-A. Promote high candidates** (re-read the source, exact quote): price:padua, price:verona (OMI weighted city figure, "Tabella 26"/"Tabella 38" of the 2026 Veneto report), rent:bergen, rent:trondheim (SSB rental survey; state the dwelling-size basis).
+**R7-B. Half-done cities, missing rent:** krakow, wroclaw, gdansk, poznan, lodz, lublin, katowice (GUS/NBP; if NBP blocks, try GUS BDL, Ministry of Development or city statistics), brno, ostrava (CZSO / city), debrecen, szeged (KSH), marseille (OLL with data year), split (DZS / ministry), dubai (Dubai Land Department / RERA).
+**R7-C. Half-done cities, missing price:** frankfurt, dusseldorf, leipzig, nuremberg (Gutachterausschuss / city statistics / Destatis), gothenburg, malmo (SCB, Lantmäteriet), barcelona (INE / MIVAU / Generalitat), strasbourg (DVF / notaires de France — notaries are official in France).
