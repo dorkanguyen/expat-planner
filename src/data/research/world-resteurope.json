@@ -1,5 +1,5 @@
 {
- "about": "Round 8 resteurope: official staging entries and candidates (2026-12-11). Skipped (already verified/passed): rent:london, price:zurich, rent:zurich, price:oslo, rent:oslo, price:belgrade, price:tirana, wages (london, belgrade, tirana, skopje, chisinau, pristina, podgorica, sarajevo). UK city wages = national UK median (wage:london).",
+ "about": "Round 8 resteurope: official staging entries and candidates (2026-12-11). Skipped (already verified/passed): rent:london, price:zurich, rent:zurich, price:oslo, rent:oslo, price:belgrade, price:tirana, wages (london, belgrade, tirana, skopje, chisinau, pristina, podgorica, sarajevo). UK city wages = national UK median (wage:london). Pass 2 added Eurostat/ISRP 2025 market-rent booklet (2-bed flats, good areas) for geneva, reykjavik, sarajevo, tirana, podgorica, skopje, belgrade, pristina, chisinau, and national wages for oslo, zurich, geneva, reykjavik.",
  "facts": [
   {
    "id": "rent:manchester",
@@ -113,6 +113,396 @@
    "sourceUpdated": "26 February 2026",
    "research": "found",
    "researchNote": "R8: Table 1 in official PDF. Release text says 'in 2024' in one sentence but table and graph are 2025.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:geneva",
+   "claim": "Market rent of a 2-bedroom flat in Geneva in good-quality residential areas: CHF 3,150 a month (about EUR 3,350), 2025.",
+   "value": {
+    "perFlat": 3150,
+    "currency": "CHF",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 3350,
+    "fxPerEur": 0.9403,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.2044,
+     "lon": 6.1432
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Switzerland Geneva 4 100 3 150 2 400 4 900 6 100 CHF (3-bed, 2-bed, 1-bed, non-detached, detached)",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:reykjavik",
+   "claim": "Market rent of a 2-bedroom flat in Reykjavik in good-quality residential areas: ISK 333,150 a month (about EUR 2,350), 2025.",
+   "value": {
+    "perFlat": 333150,
+    "currency": "ISK",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 2350,
+    "fxPerEur": 141.766,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Reykjavik",
+     "country": "Iceland",
+     "lat": 64.1466,
+     "lon": -21.9426
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Iceland Reykjavik 379 100 333 150 269 500 484 600 590 000 ISK",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:sarajevo",
+   "claim": "Market rent of a 2-bedroom flat in Sarajevo in good-quality residential areas: BAM 2,200 a month (about EUR 1,150), 2025.",
+   "value": {
+    "perFlat": 2200,
+    "currency": "BAM",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 1150,
+    "fxPerEur": 1.913,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Sarajevo",
+     "country": "Bosnia and Herzegovina",
+     "lat": 43.8563,
+     "lon": 18.4131
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Sarajevo 3 100 2 200 1 500 3 300 5 000 BAM",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:tirana",
+   "claim": "Market rent of a 2-bedroom flat in Tirana in good-quality residential areas: ALL 90,300 a month (about EUR 920), 2025.",
+   "value": {
+    "perFlat": 90300,
+    "currency": "ALL",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 920,
+    "fxPerEur": 98.1522,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Tirana",
+     "country": "Albania",
+     "lat": 41.3275,
+     "lon": 19.8187
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Albania Tirana 112 850 90 300 59 850 - 206 050 ALL",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:podgorica",
+   "claim": "Market rent of a 2-bedroom flat in Podgorica in good-quality residential areas: EUR 840 a month (about EUR 840), 2025.",
+   "value": {
+    "perFlat": 840,
+    "currency": "EUR",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 840,
+    "city": {
+     "name": "Podgorica",
+     "country": "Montenegro",
+     "lat": 42.4304,
+     "lon": 19.2594
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Montenegro Podgorica 1 200 840 560 1 100 1 950 EUR",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:skopje",
+   "claim": "Market rent of a 2-bedroom flat in Skopje in good-quality residential areas: MKD 28,900 a month (about EUR 470), 2025.",
+   "value": {
+    "perFlat": 28900,
+    "currency": "MKD",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 470,
+    "fxPerEur": 61.4894,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Skopje",
+     "country": "North Macedonia",
+     "lat": 41.9981,
+     "lon": 21.4254
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Skopje 43 000 28 900 20 300 - 86 050 MKD",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:belgrade",
+   "claim": "Market rent of a 2-bedroom flat in Belgrade in good-quality residential areas: RSD 128,950 a month (about EUR 1,100), 2025.",
+   "value": {
+    "perFlat": 128950,
+    "currency": "RSD",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 1100,
+    "fxPerEur": 117.2273,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Belgrade",
+     "country": "Serbia",
+     "lat": 44.7866,
+     "lon": 20.4489
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Serbia Belgrade 187 550 128 950 94 950 298 900 381 000 RSD",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:pristina",
+   "claim": "Market rent of a 2-bedroom flat in Pristina in good-quality residential areas: EUR 520 a month (about EUR 520), 2025.",
+   "value": {
+    "perFlat": 520,
+    "currency": "EUR",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 520,
+    "city": {
+     "name": "Pristina",
+     "country": "Kosovo",
+     "lat": 42.6629,
+     "lon": 21.1655
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Kosovo Pristina 740 520 370 1 050 1 500 EUR",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:chisinau",
+   "claim": "Market rent of a 2-bedroom flat in Chisinau in good-quality residential areas: MDL 16,600 a month (about EUR 840), 2025.",
+   "value": {
+    "perFlat": 16600,
+    "currency": "MDL",
+    "basis": "Eurostat/ISRP estate-agent survey 2025, 2-bedroom flat, good-quality area, per month",
+    "eurPerFlatBooklet": 840,
+    "fxPerEur": 19.7619,
+    "fxSource": "derived from the booklet's own local and EUR figures (1 July 2025 rates)",
+    "city": {
+     "name": "Chisinau",
+     "country": "Moldova",
+     "lat": 47.0105,
+     "lon": 28.8638
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+    "publisher": "Eurostat (with OECD ISRP)",
+    "title": "Market rents 2025 (Booklet_2026_rents_2025)"
+   },
+   "quote": "Chisinau 23 700 16 600 11 450 40 450 59 200 MDL",
+   "sourceUpdated": "2025 survey, published 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: Eurostat / ISRP-OECD, 'Market rents collected from estate agencies 2025' booklet (Brussels reference city), 2-bedroom flat, average monthly rent, excluding charges, unfurnished, good-quality residential neighbourhoods favoured by professionals, built/modernised within 10 years, rounded to 50. Not a citywide average of all flats; no per-m2 figure (typical 2-bed size band is in the booklet table 'Typical surface of dwellings'). EUR value in booklet converted at 1 July 2025 rates; fxPerEur here = local / booklet EUR (unit conversion, rounding error up to ~2%).",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:oslo",
+   "claim": "Average monthly pay in Norway was NOK 62,070 per full-time equivalent in 2025.",
+   "value": {
+    "amount": 62070,
+    "period": "month",
+    "currency": "NOK",
+    "year": 2025,
+    "basis": "national average monthly pay per full-time equivalent, all employees (median 55,800); not Oslo-specific (SSB municipal table suggested Oslo about 70,690, undated, not verified)",
+    "fxPerEur": 11.7172878431373,
+    "fxSource": "ECB 2025 annual average (same rate as rent:oslo)",
+    "city": {
+     "name": "Oslo",
+     "country": "Norway",
+     "lat": 59.9139,
+     "lon": 10.7522
+    }
+   },
+   "source": {
+    "url": "https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/artikler/hva-er-vanlig-lonn-i-norge",
+    "publisher": "Statistics Norway (SSB)",
+    "title": "Hva er vanlig lonn i Norge"
+   },
+   "quote": "I 2025 var altsa gjennomsnittlig manedslonn per heltidsekvivalent pa 62 070 kroner.",
+   "sourceUpdated": "2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: National figure. Full-time-equivalent basis, not full-time employees only.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:zurich",
+   "claim": "Median gross monthly wage in the Zurich region was CHF 7,502 for a full-time job in 2024 (Swiss median CHF 7,024).",
+   "value": {
+    "amount": 7502,
+    "period": "month",
+    "currency": "CHF",
+    "year": 2024,
+    "basis": "median gross monthly wage, full-time (standardised) job, Region Zurich, BFS Swiss Earnings Structure Survey 2024, preliminary results; Swiss national median 7,024",
+    "fxPerEur": 0.9370309803922,
+    "fxSource": "ECB 2025 annual average (same rate as rent:zurich); data year 2024",
+    "city": {
+     "name": "Zurich",
+     "country": "Switzerland",
+     "lat": 47.3769,
+     "lon": 8.5417
+    }
+   },
+   "source": {
+    "url": "https://www.admin.ch/de/newnsb/CzozNgBTCJOrNyvwsItyp",
+    "publisher": "Federal Statistical Office (BFS) via admin.ch",
+    "title": "Schweizerische Lohnstrukturerhebung 2024"
+   },
+   "quote": "belief er sich in der Region Zurich auf 7502 Franken",
+   "sourceUpdated": "25 Nov 2025",
+   "research": "found",
+   "researchNote": "R8 pass 2: Region (canton-based), not city only. Preliminary results.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:geneva",
+   "claim": "Median gross monthly wage in Switzerland was CHF 7,024 for a full-time job in 2024.",
+   "value": {
+    "amount": 7024,
+    "period": "month",
+    "currency": "CHF",
+    "year": 2024,
+    "basis": "NATIONAL median gross monthly wage, full-time job, BFS Swiss Earnings Structure Survey 2024 (preliminary). Region lemanique median not given in the BFS release text read (only P10 4,585 and P90 12,636); a newspaper cites 6,998, unverified",
+    "fxPerEur": 0.9370309803922,
+    "fxSource": "ECB 2025 annual average (same rate as rent:zurich); data year 2024",
+    "city": {
+     "name": "Geneva",
+     "country": "Switzerland",
+     "lat": 46.2044,
+     "lon": 6.1432
+    }
+   },
+   "source": {
+    "url": "https://www.admin.ch/de/newnsb/CzozNgBTCJOrNyvwsItyp",
+    "publisher": "Federal Statistical Office (BFS) via admin.ch",
+    "title": "Schweizerische Lohnstrukturerhebung 2024"
+   },
+   "quote": "belief sich im Jahr 2024 auf 7024 Franken brutto pro Monat",
+   "sourceUpdated": "25 Nov 2025",
+   "research": "found",
+   "researchNote": "R8 pass 2: National figure.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:reykjavik",
+   "claim": "Mean total monthly earnings of full-time employees in Iceland were ISK 1,058 thousand in 2025.",
+   "value": {
+    "amount": 1058000,
+    "period": "month",
+    "currency": "ISK",
+    "year": 2025,
+    "basis": "national MEAN total monthly earnings of full-time employees (incl. overtime and bonuses); median regular earnings 826 thousand; not Reykjavik-specific",
+    "fxPerEur": null,
+    "fxSource": "not set: ECB publishes no ISK reference rate; use World Bank 2025 annual average",
+    "city": {
+     "name": "Reykjavik",
+     "country": "Iceland",
+     "lat": 64.1466,
+     "lon": -21.9426
+    }
+   },
+   "source": {
+    "url": "https://old.statice.is/publications/news-archive/wages-and-income/wage-distributions-in-the-icelandic-labour-market-2025/",
+    "publisher": "Statistics Iceland",
+    "title": "Wage distributions in the Icelandic labour market 2025"
+   },
+   "quote": "Mean total monthly earnings for full-time employees were 1,058 thousand ISK in 2025.",
+   "sourceUpdated": "13 May 2026",
+   "research": "found",
+   "researchNote": "R8 pass 2: National figure; mean, not median.",
    "checked": "2026-12-11",
    "status": "unverified",
    "review": null
@@ -235,7 +625,7 @@
     }
    ],
    "best": 0,
-   "note": "Official data exists; needs visual read of the infographic; not per m2."
+   "note": "Official Eurostat/ISRP 2-bed good-area figure is in facts; this OCSTAT canton survey (rents by room count, avg all flats) is a better citywide basis but needs a visual read."
   },
   {
    "id": "price:reykjavik",
@@ -253,10 +643,23 @@
      "kind": "community",
      "reliability": "low",
      "why": "Crowd-sourced."
+    },
+    {
+     "value": {
+      "note": "Reykjavik city open data: apartment prices in multi-unit buildings by number of rooms, from Thjodskra Islands and Statistics Iceland, updated 5 Feb 2026"
+     },
+     "url": "https://gagnagatt.reykjavik.is/en/dataset/verd_ibuda_i_fjolbyli_i_reykjavik/resource/61a50573-959d-4752-950d-3448fe579c23",
+     "publisher": "City of Reykjavik open data",
+     "title": "Verd ibuda i fjolbyli i Reykjavik",
+     "quote": "Gagnapakkinn inniheldur fjoldatolur um fjolda samninga og verd ibuda i fjolbyli i Reykjavik eftir herbergisfjolda",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Government open data from the property registry; dataset page did not load, values not read (per flat by rooms, maybe not per m2). Best next lead."
     }
    ],
    "best": 0,
-   "note": "Statistics Iceland / HMS / Thjodskra: no 2025 per-m2 figure surfaced; Thjodskra Verdsja is the likely official source."
+   "note": "Official lead exists; values not read."
   },
   {
    "id": "rent:reykjavik",
@@ -278,13 +681,7 @@
     }
    ],
    "best": 0,
-   "note": "No official figure read; HMS Leiguskra (rent register, mandatory from 1 Jan 2026) is the official source."
-  },
-  {
-   "id": "rent:belgrade",
-   "sources": [],
-   "best": null,
-   "note": "Searched RZS/RGZ; no official rent figure found."
+   "note": "Official Eurostat/ISRP 2-bed figure now in facts (rent:reykjavik); the blog figure below is only a cross-check."
   },
   {
    "id": "price:novisad",
@@ -304,50 +701,111 @@
      "kind": "news",
      "reliability": "medium",
      "why": "News retelling of a Republic Geodetic Authority (RGZ, government) report; another article gives 2,325 old / 2,312 new builds. Original RGZ market report not read."
+    },
+    {
+     "value": {
+      "perM2AvgAllSerbia": 1719,
+      "currency": "EUR",
+      "year": 2025
+     },
+     "url": "https://www.rgz.gov.rs/content/docs/000/000/006/%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D1%9A%D0%B8%20%D0%B8%D0%B7%D0%B2%D0%B5%D1%88%D1%82%D0%B0%D1%98%202025.pdf",
+     "publisher": "Republic Geodetic Authority (RGZ, government)",
+     "title": "Annual report on the real estate market 2025",
+     "quote": "Prosecna cena po m2 stana u 2025. u Republici Srbiji iznosila je 1.719 EUR/m2 (medijana 1.611)",
+     "date": "2026",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official from notary contracts, but SERBIA-WIDE in the text; city charts are images. Belgrade/Novi Sad per-m2 not extractable."
     }
    ],
    "best": 0,
-   "note": "RGZ original not read; RZS has no city-level figure found."
+   "note": "RGZ annual report 2025 read: national only in text."
   },
   {
    "id": "rent:novisad",
-   "sources": [],
-   "best": null,
-   "note": "No source found; wage:novisad = national RS wage (wage:belgrade, passed)."
+   "sources": [
+    {
+     "value": {
+      "oneBedroomRent": "about EUR 404 per month",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/serbia/novi-sad/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Novi Sad 2025",
+     "quote": "Novi Sad 1-bed about EUR 404",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator, method unclear."
+    },
+    {
+     "value": {
+      "oneBedroomRentRange": "EUR 330-600 per month asking"
+     },
+     "url": "https://cityexpert.rs/blog/en/real-estate-market/how-much-does-renting-an-apartment-cost-in-2025-updated-prices-in-belgrade-novi",
+     "publisher": "CityExpert (agency)",
+     "title": "How much does renting an apartment cost in 2025 (Belgrade, Novi Sad, Nis)",
+     "quote": "Novi Sad asking 1-bed listings 330-600 EUR (search summary, page not read)",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency blog, listing asking rents."
+    }
+   ],
+   "best": 0,
+   "note": "No official Novi Sad rent (Eurostat booklet covers Belgrade only); best low sources listed."
   },
   {
    "id": "price:sarajevo",
    "sources": [
     {
      "value": {
+      "perM2": 3694,
+      "currency": "BAM",
+      "scope": "Sarajevo canton, new dwellings sold, Q4 2024"
+     },
+     "url": "https://biznis.kurir.rs/info-biz/9595506/cena-stanova-u-bosni",
+     "publisher": "Kurir (reporting Federal Statistics Institute)",
+     "title": "Cene stanova u komsiluku",
+     "quote": "average price of newly sold dwellings in Sarajevo Q4 3,694 KM/m2, other FBiH municipalities 2,721 (search summary)",
+     "date": "2025",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of FZS data, Q4 2024."
+    },
+    {
+     "value": {
+      "perM2": 4304.6,
+      "currency": "BAM",
+      "scope": "Sarajevo, new dwellings sold, Q2 2026 (UNCONFIRMED column mapping)"
+     },
+     "url": "https://fzs.ba/wp-content/uploads/2026/08/2.3.2.pdf",
+     "publisher": "Federal Statistics Institute of FBiH (FZS)",
+     "title": "Prices of sold new dwellings, II quarter 2026",
+     "quote": "table text garbled; numbers 4.304,6 / 3.466,1 / 3.127,7 / 2.202,8 appear in Sarajevo / Federation / other municipalities rows, mapping not certain",
+     "date": "20 Aug 2026",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Official, real, but column order lost in text extraction; read the PDF table visually."
+    },
+    {
+     "value": {
       "perM2": 3126,
       "currency": "BAM",
-      "scope": "all Bosnia and Herzegovina, new dwellings sold, Q4 2025 (NOT Sarajevo)"
+      "scope": "all BiH new dwellings Q4 2025"
      },
      "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/CON_05_2025_Q4_1_BS.pdf",
-     "publisher": "BHAS (Agency for Statistics of BiH)",
-     "title": "Prices of new dwellings sold, Q4 2025",
-     "quote": "Prosjecna cijena prodatih novih stanova po m2 u cetvrtom kvartalu 2025. godine iznosi 3 126 KM",
+     "publisher": "BHAS",
+     "title": "Prices of new dwellings sold Q4 2025",
+     "quote": "Prosjecna cijena prodatih novih stanova po m2 ... iznosi 3 126 KM",
      "date": "20 Feb 2026",
      "kind": "official",
      "reliability": "medium",
-     "why": "Official but national, new builds only, one quarter. fzs.ba publishes a Sarajevo canton breakdown; table not readable."
+     "why": "National, not Sarajevo."
     }
    ],
-   "best": 0,
-   "note": "No Sarajevo-specific figure confirmed."
-  },
-  {
-   "id": "rent:sarajevo",
-   "sources": [],
-   "best": null,
-   "note": "No official rent figure found."
-  },
-  {
-   "id": "rent:podgorica",
-   "sources": [],
-   "best": null,
-   "note": "MONSTAT rent average not found; HICP rent index only."
+   "best": 1,
+   "note": "FZS Sarajevo row exists in official PDF; needs a visual read."
   },
   {
    "id": "price:skopje",
@@ -365,43 +823,25 @@
      "kind": "semi-official",
      "reliability": "medium",
      "why": "Price INDEX only, no EUR/m2. MAKSTAT / Cadastre Register of Prices and Rents may hold levels; not found."
-    }
-   ],
-   "best": 0,
-   "note": "No per-m2 official level."
-  },
-  {
-   "id": "rent:skopje",
-   "sources": [],
-   "best": null,
-   "note": "None found."
-  },
-  {
-   "id": "rent:tirana",
-   "sources": [],
-   "best": null,
-   "note": "No official rent found (INSTAT/Bank of Albania); only listing anecdotes."
-  },
-  {
-   "id": "rent:pristina",
-   "sources": [
+    },
     {
      "value": {
-      "hicpRentalsIndex": 101.69,
-      "period": "Aug-Dec 2025"
+      "singleSale": 246171,
+      "currency": "EUR",
+      "scope": "one apartment sold Q4 2025"
      },
-     "url": "https://fred.stlouisfed.org/series/CP041MI15XKM086NEST",
-     "publisher": "Eurostat/ASK via FRED",
-     "title": "HICP Actual Rentals for Housing, Kosovo",
-     "quote": "flat at 101.69 Aug-Dec 2025",
-     "date": "2025",
-     "kind": "official",
+     "url": "https://telegrafi.com/ne-tremujorin-e-katert-te-vitit-2025-nje-banese-ne-shkup-eshte-shitur-per-246-171-euro/",
+     "publisher": "Telegrafi (news, citing Register of Prices and Rents)",
+     "title": "Skopje apartment sold for 246,171 euro",
+     "quote": "Q4 2025 Skopje apartment 246,171 EUR",
+     "date": "2026",
+     "kind": "news",
      "reliability": "low",
-     "why": "Index, not a EUR level."
+     "why": "Single/average sale value per flat, no per-m2; official source is the Cadastre Agency Register of Prices and Rents."
     }
    ],
    "best": 0,
-   "note": "No rent level."
+   "note": "No per-m2 level."
   },
   {
    "id": "price:pristina",
@@ -452,6 +892,21 @@
    "sources": [
     {
      "value": {
+      "perFlat": 16600,
+      "currency": "MDL",
+      "scope": "2-bed, good area, Eurostat/ISRP 2025"
+     },
+     "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b",
+     "publisher": "Eurostat/ISRP",
+     "title": "Market rents 2025",
+     "quote": "Chisinau 23 700 16 600 11 450 40 450 59 200 MDL (3-bed, 2-bed, 1-bed ...)",
+     "date": "2025",
+     "kind": "official",
+     "reliability": "high",
+     "why": "See facts rent:chisinau."
+    },
+    {
+     "value": {
       "oneBedroomRent": "400-450 EUR per month"
      },
      "url": "https://accesimobil.md/en/blog/analysis-apartment-rental-prices-chisinau-2024",
@@ -462,10 +917,24 @@
      "kind": "commercial",
      "reliability": "low",
      "why": "Agency blog."
+    },
+    {
+     "value": {
+      "oneBedroomRent": "EUR 320 per month",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/moldova/chisinau/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Chisinau 2025",
+     "quote": "A 1-bedroom apartment in Chisinau costs approximately EUR 320/month in 2025.",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator, method unclear."
     }
    ],
    "best": 0,
-   "note": "No official figure."
+   "note": "Official 2-bed market rent is in facts; others are cross-checks."
   },
   {
    "id": "price:kyiv",
@@ -483,16 +952,44 @@
      "kind": "commercial",
      "reliability": "low",
      "why": "Portal data via blog; other developers quote 1,445-2,011 USD. No NBU/Ukrstat level found."
+    },
+    {
+     "value": {
+      "perM2EUR": 2003,
+      "scope": "all Kyiv dwellings, Dec 2025"
+     },
+     "url": "https://www.globalpropertyguide.com/europe/ukraine/square-meter-prices",
+     "publisher": "Global Property Guide",
+     "title": "Square meter prices Ukraine cities",
+     "quote": "about EUR 2,003 per m2 all Kyiv dwellings (search summary, page not read)",
+     "date": "Dec 2025",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional dataset with stated method; asking prices. NBU Financial Stability Report 2025 H2 (bank.gov.ua FSR_2025-H2_eng.pdf) has a real-estate section not read for Kyiv levels."
+    }
+   ],
+   "best": 0,
+   "note": "Nothing official read; NBU FSR is the lead."
+  },
+  {
+   "id": "rent:kyiv",
+   "sources": [
+    {
+     "value": {
+      "oneRoomRentUAH": "16,000-18,000 per month asking; LUN Sept 2026: 18,000"
+     },
+     "url": "https://komersant.ua/en/orenda-kvartyr-v-ukraini-de-tsiny-rekordno-zrosly-a-de-vpaly",
+     "publisher": "komersant.ua (citing LUN)",
+     "title": "Renting an apartment in Ukraine",
+     "quote": "one-room asking rents end 2025: Kyiv ~16,000 UAH, Lviv ~17,000 UAH (search summary; page not read)",
+     "date": "2025-26",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal-based asking rents via news; no Ukrstat/NBU series. Eurostat booklet has no Kyiv."
     }
    ],
    "best": 0,
    "note": "Nothing official."
-  },
-  {
-   "id": "rent:kyiv",
-   "sources": [],
-   "best": null,
-   "note": "None found."
   },
   {
    "id": "wage:kyiv",
@@ -523,15 +1020,139 @@
   },
   {
    "id": "rent:lviv",
-   "sources": [],
-   "best": null,
-   "note": "None found."
+   "sources": [
+    {
+     "value": {
+      "oneRoomRentUAH": "about 17,000 per month asking (end 2025)"
+     },
+     "url": "https://komersant.ua/en/orenda-kvartyr-v-ukraini-de-tsiny-rekordno-zrosly-a-de-vpaly",
+     "publisher": "komersant.ua (citing LUN)",
+     "title": "Renting an apartment in Ukraine",
+     "quote": "Lviv ~17,000 UAH one-room end 2025 (another LUN item: 26,900 in Sept 2026, methodology differs)",
+     "date": "2025-26",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal-based asking rents via news; the two Lviv figures disagree."
+    }
+   ],
+   "best": 0,
+   "note": "Nothing official."
   },
   {
    "id": "wage:lviv",
    "sources": [],
    "best": null,
-   "note": "Use national Ukrstat wage (see wage:kyiv)."
+   "note": "Use national Ukrstat wage; see wage:kyiv (staging entry failed review, candidates.json has sources)."
+  },
+  {
+   "id": "rent:tirana",
+   "sources": [
+    {
+     "value": {
+      "avgRent": 721,
+      "currency": "EUR",
+      "scope": "citywide, agency data"
+     },
+     "url": "https://www.balkanweb.com/en/The-average-rent-reaches-721-euros-per-month-in-Tirana--housing-costs-up-to-77%25-of-the-salary--here-are-the-most-expensive-areas/",
+     "publisher": "Balkanweb (news)",
+     "title": "The average rent reaches 721 euros per month in Tirana",
+     "quote": "average Tirana rent 721 EUR per month from real estate agencies",
+     "date": "2026",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News retelling of agency data."
+    }
+   ],
+   "best": 0,
+   "note": "Official Eurostat 2-bed figure is in facts; this is a citywide cross-check."
+  },
+  {
+   "id": "rent:podgorica",
+   "sources": [
+    {
+     "value": {
+      "oneBedroom": 438,
+      "currency": "EUR",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/montenegro/podgorica/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Podgorica 2025",
+     "quote": "A 1-bedroom apartment in Podgorica costs approximately EUR 438/month in 2025.",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator."
+    }
+   ],
+   "best": 0,
+   "note": "Official Eurostat 2-bed figure is in facts; this is a cross-check."
+  },
+  {
+   "id": "rent:skopje",
+   "sources": [
+    {
+     "value": {
+      "oneBedroom": 364,
+      "currency": "EUR",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/north-macedonia/skopje/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Skopje 2025",
+     "quote": "1-bedroom about EUR 364/month 2025",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator."
+    }
+   ],
+   "best": 0,
+   "note": "Official Eurostat 2-bed figure is in facts; this is a cross-check."
+  },
+  {
+   "id": "rent:sarajevo",
+   "sources": [
+    {
+     "value": {
+      "oneBedroom": 395,
+      "currency": "EUR",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/bosnia/sarajevo/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Sarajevo 2025",
+     "quote": "1-Bed Rent EUR 395 per month",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator; official 2-bed figure is in facts."
+    }
+   ],
+   "best": 0,
+   "note": "Official Eurostat figure in facts."
+  },
+  {
+   "id": "rent:belgrade",
+   "sources": [
+    {
+     "value": {
+      "oneBedroom": 478,
+      "currency": "EUR",
+      "year": 2025
+     },
+     "url": "https://lifeindexed.com/cost/europe/serbia/belgrade/2025/",
+     "publisher": "lifeindexed.com",
+     "title": "Cost of living Belgrade 2025",
+     "quote": "1-bed about EUR 478/month",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Aggregator; official 2-bed figure is in facts."
+    }
+   ],
+   "best": 0,
+   "note": "Official Eurostat figure in facts."
   }
  ]
 }
