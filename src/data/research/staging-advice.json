@@ -6,7 +6,10 @@
       "city": "budapest",
       "topic": "housing",
       "text": "Get a signed written lease; a verbal deal isn't legally binding in Hungary. Bills (utilities, heating, building fees) come on top of the rent, so ask what they cost before you sign.",
-      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html" },
+      "source": {
+        "label": "Expat.com guide",
+        "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html"
+      },
       "agreeing": [
         "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html",
         "https://dailynewshungary.com/renting-in-hungary-important-things"
@@ -19,7 +22,10 @@
       "city": "budapest",
       "topic": "papers",
       "text": "Before you sign, check that the landlord agrees to sign your address-card registration form. You need the address card for things like a bank account and health insurance.",
-      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html" },
+      "source": {
+        "label": "Expat.com guide",
+        "url": "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html"
+      },
       "agreeing": [
         "https://www.expat.com/en/guide/europe/hungary/budapest/21616-accommodation-in-budapest.html",
         "https://dailynewshungary.com/renting-in-hungary-important-things",
@@ -33,7 +39,10 @@
       "city": "amsterdam",
       "topic": "papers",
       "text": "Book the municipality registration appointment as soon as you have a rental contract; waits can run to several weeks. The BSN you get after it unlocks your job, bank account and more, so a delay holds up everything else.",
-      "source": { "label": "HousingAnywhere arrival checklist", "url": "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands" },
+      "source": {
+        "label": "HousingAnywhere arrival checklist",
+        "url": "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands"
+      },
       "agreeing": [
         "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands",
         "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong"
@@ -46,7 +55,10 @@
       "city": "amsterdam",
       "topic": "housing",
       "text": "Start the search early and plan temporary housing so you aren't forced into a bad flat. Check that the place allows you to register your address, because some rentals don't.",
-      "source": { "label": "IamExpat", "url": "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong" },
+      "source": {
+        "label": "IamExpat",
+        "url": "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong"
+      },
       "agreeing": [
         "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong",
         "https://housinganywhere.com/blog/moving/your-arrival-checklist-netherlands"
@@ -59,7 +71,10 @@
       "city": "amsterdam",
       "topic": "friends",
       "text": "Most people find friends through work, a sports club, volunteering or a school group. Saying hello to your neighbours when you move in is an easy first step.",
-      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "source": {
+        "label": "I amsterdam (City of Amsterdam)",
+        "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
+      },
       "agreeing": [
         "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international",
         "https://www.iamexpat.nl/expat-info/dutch-news/moving-netherlands-2026-what-expats-often-get-wrong"
@@ -72,7 +87,10 @@
       "city": "amsterdam",
       "topic": "language",
       "text": "Tell people you're learning Dutch so they don't switch to English straight away, and practise at a language café (taalcafé).",
-      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "source": {
+        "label": "I amsterdam (City of Amsterdam)",
+        "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
+      },
       "agreeing": [
         "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
       ],
@@ -84,7 +102,10 @@
       "city": "amsterdam",
       "topic": "work",
       "text": "Many jobs are found through contacts, so tell the people you meet what kind of work you want.",
-      "source": { "label": "I amsterdam (City of Amsterdam)", "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international" },
+      "source": {
+        "label": "I amsterdam (City of Amsterdam)",
+        "url": "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
+      },
       "agreeing": [
         "https://www.iamsterdam.com/en/live-work-study/living/official-procedures/moving-to-amsterdam-as-an-international"
       ],
@@ -96,7 +117,10 @@
       "city": "munich",
       "topic": "papers",
       "text": "Book the address registration appointment before you move; slots can be weeks away. Get the landlord's signed move-in confirmation first, because a missing one is the most common reason visits fail. Hostels and short-stay hosts often can't give it.",
-      "source": { "label": "HousingAnywhere guide", "url": "https://housinganywhere.com/blog/living/city-registration-munich" },
+      "source": {
+        "label": "HousingAnywhere guide",
+        "url": "https://housinganywhere.com/blog/living/city-registration-munich"
+      },
       "agreeing": [
         "https://housinganywhere.com/blog/living/city-registration-munich",
         "https://n26.com/en-eu/blog/being-an-expat-in-munich",
@@ -110,7 +134,10 @@
       "city": "munich",
       "topic": "housing",
       "text": "Have a viewing folder ready: your ID, the last three payslips and a credit report (Schufa). Be ready to respond fast and to attend viewings during working hours.",
-      "source": { "label": "Expat.com guide", "url": "https://www.expat.com/en/guide/europe/germany/munich/11561-accommodation-in-munich.html" },
+      "source": {
+        "label": "Expat.com guide",
+        "url": "https://www.expat.com/en/guide/europe/germany/munich/11561-accommodation-in-munich.html"
+      },
       "agreeing": [
         "https://www.expat.com/en/guide/europe/germany/munich/11561-accommodation-in-munich.html",
         "https://www.iamexpat.de/housing/real-estate-news/securing-apartment-germany-step-step-rental-guide-expats"
@@ -123,7 +150,10 @@
       "city": "munich",
       "topic": "language",
       "text": "The adult-education school (VHS) runs low-cost German courses. It's also a good place to meet people with the same interests.",
-      "source": { "label": "Wunderflats guide", "url": "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/" },
+      "source": {
+        "label": "Wunderflats guide",
+        "url": "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/"
+      },
       "agreeing": [
         "https://hub.wunderflats.com/moving-to-munich-heres-everything-expats-need-to-know-in-2025/",
         "https://www.simplegermany.com/how-to-make-friends-in-germany/"
@@ -136,7 +166,10 @@
       "city": "munich",
       "topic": "friends",
       "text": "Beer gardens, hobby clubs (Vereine) and the expat groups on InterNations are the usual ways in. Locals warm up slowly, so expect a few months before an acquaintance becomes a friend.",
-      "source": { "label": "Simple Germany", "url": "https://www.simplegermany.com/how-to-make-friends-in-germany/" },
+      "source": {
+        "label": "Simple Germany",
+        "url": "https://www.simplegermany.com/how-to-make-friends-in-germany/"
+      },
       "agreeing": [
         "https://www.simplegermany.com/how-to-make-friends-in-germany/",
         "https://n26.com/en-eu/blog/being-an-expat-in-munich",
@@ -150,10 +183,321 @@
       "city": "zurich",
       "topic": "papers",
       "text": "Register at your new address within 14 days of moving in. You have three months to take out Swiss health insurance, but bring the policy copy if you can't show proof at registration.",
-      "source": { "label": "Canton of Zurich", "url": "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html" },
+      "source": {
+        "label": "Canton of Zurich",
+        "url": "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html"
+      },
       "agreeing": [
         "https://www.zh.ch/de/migration-integration/willkommen/english/arriving.html",
         "https://www.internationals.uzh.ch/en/living-in-zurich/moving.html"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "porto-lease",
+      "city": "porto",
+      "topic": "housing",
+      "text": "Get your NIF tax number first; you need it to sign a lease and open a bank account. Get every promise in a written contract. Landlords may ask for a Portuguese guarantor or several months' rent upfront, which can sometimes be negotiated.",
+      "source": {
+        "label": "Portugalist",
+        "url": "https://www.portugalist.com/renting-in-portugal/"
+      },
+      "agreeing": [
+        "https://www.portugalist.com/renting-in-portugal/",
+        "https://portugal.com/moving-to-portugal/guide-to-renting-in-portugal",
+        "https://www.indietraveller.co/moving-to-portugal/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "braga-lease",
+      "city": "braga",
+      "topic": "housing",
+      "text": "Get your NIF tax number first; you need it to sign a lease and open a bank account. Get every promise in a written contract. Landlords may ask for a Portuguese guarantor or several months' rent upfront, which can sometimes be negotiated.",
+      "source": {
+        "label": "Portugalist",
+        "url": "https://www.portugalist.com/renting-in-portugal/"
+      },
+      "agreeing": [
+        "https://www.portugalist.com/renting-in-portugal/",
+        "https://portugal.com/moving-to-portugal/guide-to-renting-in-portugal",
+        "https://www.indietraveller.co/moving-to-portugal/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "coimbra-lease",
+      "city": "coimbra",
+      "topic": "housing",
+      "text": "Get your NIF tax number first; you need it to sign a lease and open a bank account. Get every promise in a written contract. Landlords may ask for a Portuguese guarantor or several months' rent upfront, which can sometimes be negotiated.",
+      "source": {
+        "label": "Portugalist",
+        "url": "https://www.portugalist.com/renting-in-portugal/"
+      },
+      "agreeing": [
+        "https://www.portugalist.com/renting-in-portugal/",
+        "https://portugal.com/moving-to-portugal/guide-to-renting-in-portugal",
+        "https://www.indietraveller.co/moving-to-portugal/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "faro-lease",
+      "city": "faro",
+      "topic": "housing",
+      "text": "Get your NIF tax number first; you need it to sign a lease and open a bank account. Get every promise in a written contract. Landlords may ask for a Portuguese guarantor or several months' rent upfront, which can sometimes be negotiated.",
+      "source": {
+        "label": "Portugalist",
+        "url": "https://www.portugalist.com/renting-in-portugal/"
+      },
+      "agreeing": [
+        "https://www.portugalist.com/renting-in-portugal/",
+        "https://portugal.com/moving-to-portugal/guide-to-renting-in-portugal",
+        "https://www.indietraveller.co/moving-to-portugal/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "funchal-lease",
+      "city": "funchal",
+      "topic": "housing",
+      "text": "Get your NIF tax number first; you need it to sign a lease and open a bank account. Get every promise in a written contract. Landlords may ask for a Portuguese guarantor or several months' rent upfront, which can sometimes be negotiated.",
+      "source": {
+        "label": "Portugalist",
+        "url": "https://www.portugalist.com/renting-in-portugal/"
+      },
+      "agreeing": [
+        "https://www.portugalist.com/renting-in-portugal/",
+        "https://portugal.com/moving-to-portugal/guide-to-renting-in-portugal",
+        "https://www.indietraveller.co/moving-to-portugal/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2026-10"
+    },
+    {
+      "id": "bordeaux-dossier",
+      "city": "bordeaux",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "toulouse-dossier",
+      "city": "toulouse",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "lille-dossier",
+      "city": "lille",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "montpellier-dossier",
+      "city": "montpellier",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "nantes-dossier",
+      "city": "nantes",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "nice-dossier",
+      "city": "nice",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "rennes-dossier",
+      "city": "rennes",
+      "topic": "housing",
+      "text": "Build your rental file (ID, proof of address, last three payslips, residence card) before you start viewing; incomplete files get ignored in busy markets. Without French payslips you may need a guarantor, and under-30s can apply for the state Visale guarantee.",
+      "source": {
+        "label": "French Entree",
+        "url": "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      },
+      "agreeing": [
+        "https://www.lingoda.com/blog/en/how-to-rent-apartment-france/",
+        "https://www.frenchentree.com/living-in-france/moving-to-france/renting-in-france-preparing-your-dossier-guarantor/"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-04"
+    },
+    {
+      "id": "espoo-kotikunta",
+      "city": "espoo",
+      "topic": "papers",
+      "text": "A Finnish municipality of residence (kotikunta) needs a move of at least a year and a registration at the population agency in person. It opens the municipal health and social services, so apply once you have a permanent address.",
+      "source": {
+        "label": "InfoFinland",
+        "url": "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      },
+      "agreeing": [
+        "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "tampere-kotikunta",
+      "city": "tampere",
+      "topic": "papers",
+      "text": "A Finnish municipality of residence (kotikunta) needs a move of at least a year and a registration at the population agency in person. It opens the municipal health and social services, so apply once you have a permanent address.",
+      "source": {
+        "label": "InfoFinland",
+        "url": "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      },
+      "agreeing": [
+        "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "turku-kotikunta",
+      "city": "turku",
+      "topic": "papers",
+      "text": "A Finnish municipality of residence (kotikunta) needs a move of at least a year and a registration at the population agency in person. It opens the municipal health and social services, so apply once you have a permanent address.",
+      "source": {
+        "label": "InfoFinland",
+        "url": "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      },
+      "agreeing": [
+        "https://infofinland.fi/en/moving-to-finland/registering-as-a-resident/municipality-of-residence-in-finland"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "nicosia-damp",
+      "city": "nicosia",
+      "topic": "housing",
+      "text": "Check a flat for hidden damp before you rent: fresh paint can cover it, and condensation or mould can appear weeks after a viewing if ventilation is poor.",
+      "source": {
+        "label": "Expat.com forum",
+        "url": "https://www.expat.com/en/forum/europe/cyprus/414428-tips-for-new-arrivals-p2.html"
+      },
+      "agreeing": [
+        "https://www.expat.com/en/forum/europe/cyprus/414428-tips-for-new-arrivals-p2.html",
+        "https://www.expat.com/en/forum/europe/cyprus/1101799-rental-agreements.html"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "hamburg-anmeldung",
+      "city": "hamburg",
+      "topic": "papers",
+      "text": "Book the address registration appointment as soon as you have a move-in date; slots in busy districts can be weeks out. Ask the landlord for the signed move-in confirmation, because the tenancy agreement alone isn't enough.",
+      "source": {
+        "label": "University of Hamburg",
+        "url": "https://uni-hamburg.de/en/studium/campus-leben/wohnen.html"
+      },
+      "agreeing": [
+        "https://wunderflats-hub.pages.dev/articles/living-in-hamburg-the-complete-expat-guide-updated",
+        "https://n26.com/en-eu/blog/being-an-expat-in-hamburg",
+        "https://uni-hamburg.de/en/studium/campus-leben/wohnen.html"
+      ],
+      "seen": "2026-12-11",
+      "postDate": null
+    },
+    {
+      "id": "hamburg-friends",
+      "city": "hamburg",
+      "topic": "friends",
+      "text": "Join a club (Verein), such as sailing, rowing, football or a choir. It's one of the quickest routes beyond the expat circle.",
+      "source": {
+        "label": "Simple Germany",
+        "url": "https://www.simplegermany.com/how-to-make-friends-in-germany/"
+      },
+      "agreeing": [
+        "https://www.simplegermany.com/how-to-make-friends-in-germany/",
+        "https://wunderflats-hub.pages.dev/articles/living-in-hamburg-the-complete-expat-guide-updated"
+      ],
+      "seen": "2026-12-11",
+      "postDate": "2024-05"
+    },
+    {
+      "id": "cologne-anmeldung",
+      "city": "cologne",
+      "topic": "papers",
+      "text": "Ask your landlord for the signed move-in confirmation on the day you get the keys; a rental contract isn't accepted instead. Book an appointment early, since walk-ins are possible only on some days and mean long waits.",
+      "source": {
+        "label": "City of Cologne",
+        "url": "https://www.stadt-koeln.de/service/produkte/00415/"
+      },
+      "agreeing": [
+        "https://www.stadt-koeln.de/service/produkte/00415/",
+        "https://housinganywhere.com/blog/living/registration-office-cologne",
+        "https://wunderflats-hub.pages.dev/articles/living-in-cologne-the-complete-expat-guide"
       ],
       "seen": "2026-12-11",
       "postDate": null
