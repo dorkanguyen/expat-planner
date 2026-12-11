@@ -2770,15 +2770,30 @@
     },
     {
       "id": "price:rome",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Rome average residential quotation (OMI, municipality): about EUR 3062/m2 in 2025.",
+      "value": {
+        "perM2": 3062,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Roma (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Rome",
+          "country": "Italy",
+          "lat": 41.9028,
+          "lon": 12.4964
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_LAZIO.pdf/7f69a843-2b7f-c36f-6bd6-0b8108ab0817?t=1780658588073",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Lazio (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali LAZIO, page 21 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): Tabella 14: Quotazione media, variazione annua e differenziale per macroarea urbana, 'ROMA 3.062 3,9%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_LAZIO (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 21; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
@@ -2815,15 +2830,30 @@
     },
     {
       "id": "price:turin",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Turin average residential quotation (OMI, municipality): about EUR 1932/m2 in 2025.",
+      "value": {
+        "perM2": 1932,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Torino (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Turin",
+          "country": "Italy",
+          "lat": 45.0703,
+          "lon": 7.6869
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_PIEMONTE.pdf/96dd9c77-e534-b6ab-8f7d-9f5c44aaa822?t=1780658598080",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Piemonte (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali PIEMONTE, page 20 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'TORINO 1.932 1,7%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_PIEMONTE (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 20; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
@@ -2860,15 +2890,30 @@
     },
     {
       "id": "price:bologna",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Bologna average residential quotation (OMI, municipality): about EUR 3003/m2 in 2025.",
+      "value": {
+        "perM2": 3003,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Bologna (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Bologna",
+          "country": "Italy",
+          "lat": 44.4949,
+          "lon": 11.3426
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_EMILIA_ROMAGNA.pdf/6cb3f570-5e0a-8cf9-1b2a-34f555c6ed0d?t=1780658580090",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Emilia-Romagna (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali EMILIA-ROMAGNA, page 19 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'BOLOGNA 3.003 3,2%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_EMILIA_ROMAGNA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 19; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
@@ -2905,15 +2950,30 @@
     },
     {
       "id": "price:florence",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Florence average residential quotation (OMI, municipality): about EUR 2905/m2 in 2025.",
+      "value": {
+        "perM2": 2905,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Firenze (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Florence",
+          "country": "Italy",
+          "lat": 43.7696,
+          "lon": 11.2558
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_TOSCANA.pdf/afc7c5f8-e23a-8873-66c8-45d4a15801d0?t=1780658606088",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Toscana (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali TOSCANA, page 19 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'FIRENZE 2.905 2,5%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities (dividing by area not allowed); one more search found no static city EUR/m2 price table. | R5: Read PDF SR2026_TOSCANA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 19; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
@@ -4588,54 +4648,114 @@
     },
     {
       "id": "price:naples",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Naples average residential quotation (OMI, municipality): about EUR 2171/m2 in 2025.",
+      "value": {
+        "perM2": 2171,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Napoli (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Naples",
+          "country": "Italy",
+          "lat": 40.8518,
+          "lon": 14.2681
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_CAMPANIA.pdf/d2bba606-78d0-5edf-aec4-88315668479d?t=1780658578083",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Campania (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali CAMPANIA, page 25 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'NAPOLI 2.171 0,3%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read PDF SR2026_CAMPANIA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 25; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
       "id": "price:genoa",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Genoa average residential quotation (OMI, municipality): about EUR 1835/m2 in 2025.",
+      "value": {
+        "perM2": 1835,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, whole comune of Genova (municipality total row of the city macro-area table), 2025. It is an OMI valuation quotation for all residential types, not a recorded transaction price.",
+        "city": {
+          "name": "Genoa",
+          "country": "Italy",
+          "lat": 44.4056,
+          "lon": 8.9463
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_LIGURIA.pdf/aeb622d6-d4b7-6e83-e21c-5764b34142b9?t=1780658590070",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Liguria (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali LIGURIA, page 18 of PDF: Tabella 14 'Quotazione media, variazione annua e differenziale per macroarea urbana' (Quotazione media EUR/m2 2025): 'GENOVA 1.835 0,3%'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read PDF SR2026_LIGURIA (agenziaentrate.gov.it, statistiche regionali page) via text extraction, PDF page 18; city total row. Doubtful-ish: OMI quotation (valuation) not transaction price; Table 8 of same PDF gives a different simple-average capoluogo figure.",
       "review": null
     },
     {
       "id": "price:padua",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Padua average residential quotation (OMI, municipality only): about EUR 1598/m2 in 2025.",
+      "value": {
+        "perM2": 1598,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, Padova capoluogo only (solo capoluogo), 2025, stock-weighted; an OMI valuation quotation, not a recorded transaction price.",
+        "city": {
+          "name": "Padua",
+          "country": "Italy",
+          "lat": 45.4064,
+          "lon": 11.8768
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf/b9d7b4cb-c99d-7191-ca20-902b5540bbc9?t=1780658612084",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali VENETO. Tabella 8 'Quotazione media e variazione annua per capoluogo e resto provincia' (Capoluogo. EUR/m2 2025): PADOVA 1.598 ; and provincial focus table row 'PADOVA (solo capoluogo) 1.598'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.29). OMI quotation (valuation) not transaction price.",
       "review": null
     },
     {
       "id": "price:verona",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Verona average residential quotation (OMI, municipality only): about EUR 2229/m2 in 2025.",
+      "value": {
+        "perM2": 2229,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average OMI 'quotazione media' for residential dwellings, Verona capoluogo only (solo capoluogo), 2025, stock-weighted; an OMI valuation quotation, not a recorded transaction price.",
+        "city": {
+          "name": "Verona",
+          "country": "Italy",
+          "lat": 45.4384,
+          "lon": 10.9916
+        }
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10101383/SR2026_VENETO.pdf/b9d7b4cb-c99d-7191-ca20-902b5540bbc9?t=1780658612084",
+        "publisher": "Agenzia delle Entrate, OMI (Osservatorio del Mercato Immobiliare)",
+        "title": "Statistiche regionali 2026 - Veneto (residential, data year 2025)"
+      },
+      "quote": "Statistiche regionali VENETO. Tabella 8 'Quotazione media e variazione annua per capoluogo e resto provincia' (Capoluogo. EUR/m2 2025): VERONA 2.229 ; and provincial focus table row 'VERONA (solo capoluogo) 2.229'",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-06",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal.",
+      "research": "found",
+      "researchNote": "OMI Rapporto Immobiliare 2026 gives only turnover per unit for cities, no EUR/m2 sale price; zone quotations only in the interactive OMI portal. | R5: Read Veneto PDF SR2026 via text extraction (Table 8 PDF p.9; provincial focus p.44). OMI quotation (valuation) not transaction price.",
       "review": null
     },
     {

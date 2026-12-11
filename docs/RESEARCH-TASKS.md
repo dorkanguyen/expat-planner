@@ -159,3 +159,16 @@ Per country two entries:
    If no such official figure exists for a country, write `not-found` and, if available, give the best official proxy in `researchNote` only (e.g. Eurobarometer "Europeans and their languages" share speaking English, Eurostat AES `edat_aes_l3*` foreign-language use) — do not put the proxy in `value`.
 
 Budget: 5 searches + 5 page reads per country, total cap ~250 page reads. Fetch an EU-wide dataset once and reuse it for all EU countries.
+
+## Expat advice (2026-12-11): real tips from people who moved
+
+Not facts: these are seed notes for the Community tab (`SEED_NOTES` in src/lib/data/community.ts, type `Note`). Separate file **src/data/research/staging-advice.json**: `{ "about": "...", "notes": [ ... ] }`, each note
+`{ "id": "<city>-<short>", "city": "<LiveCityId>", "topic": "housing"|"papers"|"work"|"language"|"friends", "text": "...", "source": { "label": "...", "url": "..." }, "agreeing": [ "url", ... ], "seen": "YYYY-MM-DD", "postDate": "YYYY-MM" }`.
+
+Rules:
+- Practical advice from people who actually moved there: expat forums, Reddit (r/expats, r/IWantOut, city/country subreddits), InterNations, Toytown Germany, city expat groups' public pages, official welcome/expat centres.
+- Only tips that at least 2 independent posts agree on (list them in `agreeing`), or that an official guide confirms. Posts from 2023 or later.
+- Write it in your own plain English, 1–2 short sentences, concrete ("Book the Anmeldung appointment the day you sign the lease; slots in Munich go 4–6 weeks out"). No copying, no usernames or personal details, no rumours, no political or nationality stereotypes.
+- Any number in a tip must match the source; if unsure, leave the number out.
+- Cities: budapest, vienna, munich, amsterdam, then the cities coming back: porto, braga, coimbra, faro, funchal, cologne, hamburg, bordeaux, toulouse, lille, montpellier, nantes, nice, rennes, espoo, tampere, turku, tallinn, ljubljana, zurich, nicosia. 1 tip per topic per city (5 per city) if real advice exists; skip a topic rather than invent.
+- Budget: ~4 searches + 4 page reads per city, total cap ~200 page reads.
