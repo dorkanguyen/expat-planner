@@ -1,0 +1,834 @@
+{
+ "about": "Round 8 americas: big-city rent/price/wage research (2026-12-11). Facts are official figures read at the source (unverified, review null); candidates carry kind/reliability. US ACS values were read via the Census Reporter API (api.census.gov needs a key; quickfacts and HUD block bots). fxPerEur = World Bank 2025 annual average LCU per USD / EUR per USD 0.88497.",
+ "facts": [
+  {
+   "id": "rent:losangeles",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Los Angeles-Long Beach-Glendale metro area is USD 2,903 a month (FY2026, revised).",
+   "value": {
+    "perFlat": 2903,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Los Angeles",
+     "country": "United States",
+     "lat": 34.0522,
+     "lon": -118.2437
+    }
+   },
+   "source": {
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-21/html/2026-07741.htm",
+    "publisher": "US HUD via Federal Register",
+    "title": "Notice of revised FY2026 Fair Market Rents (21 Apr 2026)"
+   },
+   "quote": "Los Angeles-Long Beach-Glendale, CA HUD Metro FMR Area........    $2,079    $2,328    $2,903    $3,681    $4,098 (columns: efficiency, 1BR, 2BR, 3BR, 4BR)",
+   "sourceUpdated": "2026-04-21",
+   "research": "found",
+   "researchNote": "R8: Federal Register notice read directly; only the LA row is in that notice, other metros need the huduser.gov FY2026 FMR schedule which blocks automated downloads (HTTP 202, empty). Doubtful: FMR is a policy rent standard, not an average.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:chicago",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not chicago-specific",
+    "city": {
+     "name": "Chicago",
+     "country": "United States",
+     "lat": 41.8781,
+     "lon": -87.6298
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:losangeles",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not losangeles-specific",
+    "city": {
+     "name": "Los Angeles",
+     "country": "United States",
+     "lat": 34.0522,
+     "lon": -118.2437
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:houston",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not houston-specific",
+    "city": {
+     "name": "Houston",
+     "country": "United States",
+     "lat": 29.7604,
+     "lon": -95.3698
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:boston",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not boston-specific",
+    "city": {
+     "name": "Boston",
+     "country": "United States",
+     "lat": 42.3601,
+     "lon": -71.0589
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:miami",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not miami-specific",
+    "city": {
+     "name": "Miami",
+     "country": "United States",
+     "lat": 25.7617,
+     "lon": -80.1918
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:washington",
+   "claim": "Average annual wage in the United States was USD 86,977 in 2025 (OECD).",
+   "value": {
+    "amount": 86977,
+    "period": "year",
+    "currency": "USD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not washington-specific",
+    "city": {
+     "name": "Washington, DC",
+     "country": "United States",
+     "lat": 38.9072,
+     "lon": -77.0369
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/USA......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): USA,WG,USD,A,V,MEAN,_Z,2025,86977.138",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:newyork (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:toronto",
+   "claim": "Average asking rent for a two-bedroom flat in Toronto was CAD 2,720 a month in Q3 2025 (Statistics Canada).",
+   "value": {
+    "perFlat": 2720,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2025,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "Statistics Canada quarterly rent statistics, average asking rent of 2-bedroom apartments, Q3 2025, CMA; asking rents from listings, not per m2",
+    "city": {
+     "name": "Toronto",
+     "country": "Canada",
+     "lat": 43.6532,
+     "lon": -79.3832
+    }
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+    "publisher": "Statistics Canada",
+    "title": "The Daily: Quarterly rent statistics, third quarter 2025"
+   },
+   "quote": "In the third quarter of 2025, the average asking rent for a two-bedroom apartment was $2,720",
+   "sourceUpdated": "2025-12-02",
+   "research": "found",
+   "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:montreal",
+   "claim": "Average asking rent for a two-bedroom flat in Montreal was CAD 1,930 a month in Q3 2025 (Statistics Canada).",
+   "value": {
+    "perFlat": 1930,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2025,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "Statistics Canada quarterly rent statistics, average asking rent of 2-bedroom apartments, Q3 2025, CMA; asking rents from listings, not per m2",
+    "city": {
+     "name": "Montreal",
+     "country": "Canada",
+     "lat": 45.5017,
+     "lon": -73.5673
+    }
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+    "publisher": "Statistics Canada",
+    "title": "The Daily: Quarterly rent statistics, third quarter 2025"
+   },
+   "quote": "In Montréal, the average asking rent for a two-bedroom apartment was $1,930 in the third quarter of 2025.",
+   "sourceUpdated": "2025-12-02",
+   "research": "found",
+   "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "rent:vancouver",
+   "claim": "Average asking rent for a two-bedroom flat in Vancouver was CAD 3,190 a month in Q3 2025 (Statistics Canada).",
+   "value": {
+    "perFlat": 3190,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2025,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "Statistics Canada quarterly rent statistics, average asking rent of 2-bedroom apartments, Q3 2025, CMA; asking rents from listings, not per m2",
+    "city": {
+     "name": "Vancouver",
+     "country": "Canada",
+     "lat": 49.2827,
+     "lon": -123.1207
+    }
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+    "publisher": "Statistics Canada",
+    "title": "The Daily: Quarterly rent statistics, third quarter 2025"
+   },
+   "quote": "the average asking rent for a two-bedroom apartment decreased 5.9% ... to $3,190 in the third quarter of 2025.",
+   "sourceUpdated": "2025-12-02",
+   "research": "found",
+   "researchNote": "R8: The Daily page read directly; CMA-level asking rent.",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:montreal",
+   "claim": "Average annual wage in Canada was CAD 85,588 in 2025 (OECD).",
+   "value": {
+    "amount": 85588,
+    "period": "year",
+    "currency": "CAD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not montreal-specific",
+    "city": {
+     "name": "Montreal",
+     "country": "Canada",
+     "lat": 45.5017,
+     "lon": -73.5673
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CAN......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CAN,WG,CAD,A,V,MEAN,_Z,2025,85587.553",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:toronto (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  },
+  {
+   "id": "wage:calgary",
+   "claim": "Average annual wage in Canada was CAD 85,588 in 2025 (OECD).",
+   "value": {
+    "amount": 85588,
+    "period": "year",
+    "currency": "CAD",
+    "year": 2025,
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not calgary-specific",
+    "city": {
+     "name": "Calgary",
+     "country": "Canada",
+     "lat": 51.0447,
+     "lon": -114.0719
+    }
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CAN......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CAN,WG,CAD,A,V,MEAN,_Z,2025,85587.553",
+   "sourceUpdated": null,
+   "research": "found",
+   "researchNote": "R8: national figure reused from wage:toronto (same country, same OECD source, already passed there)",
+   "checked": "2026-12-11",
+   "status": "unverified",
+   "review": null
+  }
+ ],
+ "candidates": [
+  {
+   "id": "rent:newyork",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1811,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US3651000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, New York city",
+     "quote": "B25064001 estimate 1811",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:newyork",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 778600,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US3651000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, New York city",
+     "quote": "B25077001 estimate 778600",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:losangeles",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1958,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US0644000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Los Angeles city",
+     "quote": "B25064001 estimate 1958",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:losangeles",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 947900,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0644000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Los Angeles city",
+     "quote": "B25077001 estimate 947900",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:chicago",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1486,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US1714000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Chicago city",
+     "quote": "B25064001 estimate 1486",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:chicago",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 341200,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1714000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Chicago city",
+     "quote": "B25077001 estimate 341200",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:houston",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1408,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US4835000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Houston city",
+     "quote": "B25064001 estimate 1408",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:houston",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 301200,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US4835000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Houston city",
+     "quote": "B25077001 estimate 301200",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:sanfrancisco",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 2448,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US0667000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, San Francisco city",
+     "quote": "B25064001 estimate 2448",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:sanfrancisco",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 1314700,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0667000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, San Francisco city",
+     "quote": "B25077001 estimate 1314700",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:seattle",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 2007,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US5363000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Seattle city",
+     "quote": "B25064001 estimate 2007",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:seattle",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 950800,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US5363000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Seattle city",
+     "quote": "B25077001 estimate 950800",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:boston",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 2196,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US2507000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Boston city",
+     "quote": "B25064001 estimate 2196",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:boston",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 722800,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US2507000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Boston city",
+     "quote": "B25077001 estimate 722800",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:miami",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1975,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US1245000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Miami city",
+     "quote": "B25064001 estimate 1975",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:miami",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 598200,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1245000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Miami city",
+     "quote": "B25077001 estimate 598200",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:washington",
+   "sources": [
+    {
+     "value": {
+      "medianGrossRent": 1931,
+      "currency": "USD",
+      "period": "month",
+      "note": "per flat (all renter-occupied units), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25064&geo_ids=16000US1150000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25064 median gross rent, Washington DC",
+     "quote": "B25064001 estimate 1931",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS survey data (Census Bureau table B25064) read through the Census Reporter API because api.census.gov needs a key and data.census.gov/quickfacts block automated access. Survey median of actual rents incl. utilities, not asking. A human can verify the same number on data.census.gov."
+    }
+   ],
+   "best": 0,
+   "note": "Official survey figure per flat, no per-m2; could be stored perFlat once the republisher route is accepted."
+  },
+  {
+   "id": "price:washington",
+   "sources": [
+    {
+     "value": {
+      "medianHomeValue": 733400,
+      "currency": "USD",
+      "note": "owner-estimated value per home (all housing types), NOT per m2; ACS 2024 1-year"
+     },
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1150000",
+     "publisher": "US Census Bureau, American Community Survey (read via Census Reporter republication)",
+     "title": "ACS 2024 1-year, table B25077 median value of owner-occupied units, Washington DC",
+     "quote": "B25077001 estimate 733400",
+     "date": "2024",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Official ACS (owner opinion of value, all dwellings incl. houses); no per-m2 price from any US official source found (FHFA/Census publish indices or per-home values only). Same access note as the rent source."
+    }
+   ],
+   "best": 0,
+   "note": "No official per-m2 price; per-home median only."
+  },
+  {
+   "id": "rent:calgary",
+   "sources": [
+    {
+     "value": {
+      "twoBedroomAskingRent": 1890,
+      "currency": "CAD",
+      "period": "month",
+      "note": "Q2 2026; per flat"
+     },
+     "url": "https://www150.statcan.gc.ca/daily-quotidien/260909/dq260909c-eng.htm",
+     "publisher": "Statistics Canada (The Daily)",
+     "title": "Quarterly rent statistics, Q2 2026",
+     "quote": "Calgary asking rent $1,890 per month, -6.4% y/y (via search summary; page returned HTTP 403 to automated fetch)",
+     "date": "2026-09-09",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official asking rents, per flat; value from a search-engine summary, page blocked, so not verified by reading. The Q3 2025 page says Calgary Q2/Q3 estimates were not available."
+    },
+    {
+     "value": {
+      "twoBedroomAverageRent": 1914,
+      "currency": "CAD",
+      "period": "month",
+      "note": "2025 purpose-built rental universe, per flat"
+     },
+     "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Dashboard/Print?geographyId=0140",
+     "publisher": "CMHC",
+     "title": "Housing Information Highlights - Calgary CMA",
+     "quote": "Average rent 2 Bedroom 2025: $1,914 (via search summary; page failed to parse)",
+     "date": "2025-10",
+     "kind": "official",
+     "reliability": "high",
+     "why": "CMHC annual Rental Market Survey of purpose-built rentals, per flat; read via search summary only."
+    }
+   ],
+   "best": 0,
+   "note": "Official per-flat figures, not read directly."
+  },
+  {
+   "id": "price:toronto",
+   "sources": [],
+   "best": null,
+   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+  },
+  {
+   "id": "price:vancouver",
+   "sources": [],
+   "best": null,
+   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+  },
+  {
+   "id": "price:montreal",
+   "sources": [],
+   "best": null,
+   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+  },
+  {
+   "id": "price:calgary",
+   "sources": [],
+   "best": null,
+   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+  }
+ ]
+}
