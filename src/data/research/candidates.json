@@ -1,0 +1,1555 @@
+{
+ "about": "Round 6 candidates (2026-12-11): best available figure from any source for each open item, graded by reliability. NOT verified facts; not used by the app. Numbeo = crowd-sourced (low). \"Seen via search summary\" means the publisher page itself was not fetched.",
+ "candidates": [
+  {
+   "id": "price:stockholm",
+   "sources": [
+    {
+     "value": {
+      "perM2": 74400,
+      "currency": "SEK",
+      "scope": "Greater Stockholm (Stor-Stockholm), bostadsratter (co-op flats), Nov 2026; Central Stockholm 126454 SEK/m2"
+     },
+     "url": "https://placera.se/nyheter/priserna-pa-lagenheterna-i-stockholm-lyfter-het-som-julgloggen-2026-12-08",
+     "publisher": "Svensk Maklarstatistik (broker industry statistics), via Placera",
+     "title": "Priserna pa lagenheterna i Stockholm lyfter",
+     "quote": "En kvadratmeter i innerstaden kostar nu i snitt 126 454 kronor. (Stor-Stockholm 74 400 kr/kvm in the table)",
+     "date": "2026-12-08",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Monthly statistics compiled from brokers' sold-flat reports (closing prices of tenant-owned flats, not asking prices); industry body, not a statistics office. Seen via a news page retelling the release, publisher site not reachable (DNS)."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 120400.2,
+      "perM2OutsideCentre": 71784.62,
+      "currency": "SEK",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Stockholm",
+     "publisher": "Numbeo",
+     "title": "Property prices in Stockholm",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 120400.20 SEK; Outside of Centre 71784.62 SEK (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (172 entries / 26 contributors / 18 months = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:sofia",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2500,
+      "currency": "EUR",
+      "scope": "Sofia, Feb 2026, about +18% y/y"
+     },
+     "url": "https://www.globalpropertyguide.com/europe/bulgaria/price-history",
+     "publisher": "Global Property Guide (citing Bulgarian Properties data)",
+     "title": "Bulgaria residential property market analysis 2026",
+     "quote": "For February 2026, Sofia's average residential price was about EUR 2,500 per square metre",
+     "date": "2026-02",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Aggregator citing a broker dataset; seen only in a search-result summary (GPG page returned 403 to automated fetch, so no workaround attempted). Other estimates in the same results: 2,300-2,680 EUR/m2."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 3903.18,
+      "perM2OutsideCentre": 2778.26,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Sofia",
+     "publisher": "Numbeo",
+     "title": "Property prices in Sofia",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 3903.18 EUR; Outside of Centre 2778.26 EUR (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (301 / 50 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:riga",
+   "sources": [
+    {
+     "value": {
+      "perM2": 956,
+      "currency": "EUR",
+      "scope": "standard-type (series) apartments in Riga, May 2026 average; Teika 1091, Bolderaja 686"
+     },
+     "url": "https://www.arcoreal.lv/en/news/2026/market-overview-standardtype-apartments-may-1-2026-2002/",
+     "publisher": "ARCO REAL ESTATE",
+     "title": "Market overview: standard-type apartments, May 1 2026",
+     "quote": "The average price of standard-type apartments in May increased to 956 EUR/m2",
+     "date": "2026-05",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Brokerage monthly overview, covers only standard-type (Soviet-series) blocks, so understates a citywide average; new projects in central Riga are about 3,500 EUR/m2 per a separate news item. Official VZD segment medians exist but were not readable."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 2653.12,
+      "perM2OutsideCentre": 1624.85,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Riga",
+     "publisher": "Numbeo",
+     "title": "Property prices in Riga",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 2653.12 EUR; Outside of Centre 1624.85 EUR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (172 / 29 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:vilnius",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2986,
+      "currency": "EUR",
+      "scope": "Vilnius apartments, Feb 2026"
+     },
+     "url": "https://www.ober-haus.com/february-has-been-a-bit-quieter-in-the-housing-market-but-prices-continue-to-rise/",
+     "publisher": "Ober-Haus",
+     "title": "February has been a bit quieter in the housing market",
+     "quote": "average price per square meter reaching EUR 2.986 (+25 EUR/sqm)",
+     "date": "2026-02",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Large Baltic real-estate firm monthly index built from its own transaction/market data with a stated method; not the official register. Bank of Lithuania publishes only an index (repeat-sales)."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 5275.83,
+      "perM2OutsideCentre": 2980.83,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Vilnius",
+     "publisher": "Numbeo",
+     "title": "Property prices in Vilnius",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5275.83 EUR; Outside of Centre 2980.83 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (155 / 28 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:valletta",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 8178.89,
+      "perM2OutsideCentre": 4585.36,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Valletta",
+     "publisher": "Numbeo",
+     "title": "Property prices in Valletta",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 8178.89 EUR; Outside of Centre 4585.36 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (86 / 14 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:reykjavik",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 944529.41,
+      "perM2OutsideCentre": 805374.41,
+      "currency": "ISK",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Reykjavik",
+     "publisher": "Numbeo",
+     "title": "Property prices in Reykjavik",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 944529.41 ISK; Outside of Centre 805374.41 ISK (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (157 / 25 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:toronto",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 11274.53,
+      "perM2OutsideCentre": 9311.07,
+      "currency": "CAD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Toronto",
+     "publisher": "Numbeo",
+     "title": "Property prices in Toronto",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 11274.53 CAD; Outside of Centre 9311.07 CAD (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (267 / 46 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:vancouver",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 11016.56,
+      "perM2OutsideCentre": 8707.64,
+      "currency": "CAD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Vancouver",
+     "publisher": "Numbeo",
+     "title": "Property prices in Vancouver",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 11016.56 CAD; Outside of Centre 8707.64 CAD (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (242 / 45 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:sydney",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 19076.92,
+      "perM2OutsideCentre": 12251.27,
+      "currency": "AUD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Sydney",
+     "publisher": "Numbeo",
+     "title": "Property prices in Sydney",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 19076.92 AUD; Outside of Centre 12251.27 AUD (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (170 / 26 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:melbourne",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 12240.0,
+      "perM2OutsideCentre": 9619.2,
+      "currency": "AUD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Melbourne",
+     "publisher": "Numbeo",
+     "title": "Property prices in Melbourne",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 12240.00 AUD; Outside of Centre 9619.20 AUD (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (166 / 29 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:auckland",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 10319.58,
+      "perM2OutsideCentre": 9895.0,
+      "currency": "NZD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Auckland",
+     "publisher": "Numbeo",
+     "title": "Property prices in Auckland",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 10319.58 NZD; Outside of Centre 9895.00 NZD (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (162 / 30 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:tokyo",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 1690833.33,
+      "perM2OutsideCentre": 848909.09,
+      "currency": "JPY",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Tokyo",
+     "publisher": "Numbeo",
+     "title": "Property prices in Tokyo",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 1690833.33 JPY; Outside of Centre 848909.09 JPY (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (174 / 42 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:seoul",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 33210529.47,
+      "perM2OutsideCentre": 14765382.34,
+      "currency": "KRW",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Seoul",
+     "publisher": "Numbeo",
+     "title": "Property prices in Seoul",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 33210529.47 KRW; Outside of Centre 14765382.34 KRW (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (220 / 49 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:singapore",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 29464.91,
+      "perM2OutsideCentre": 19870.58,
+      "currency": "SGD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Singapore",
+     "publisher": "Numbeo",
+     "title": "Property prices in Singapore",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 29464.91 SGD; Outside of Centre 19870.58 SGD (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (223 / 49 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:hongkong",
+   "sources": [
+    {
+     "value": {
+      "perM2": 131305,
+      "currency": "HKD",
+      "scope": "private domestic units under 40 m2, Oct 2025, citing RVD"
+     },
+     "url": "https://www.globalpropertyguide.com/Asia/Hong-Kong/Price-History",
+     "publisher": "Global Property Guide (citing Rating and Valuation Department)",
+     "title": "Hong Kong residential property market analysis 2026",
+     "quote": "average prices for apartments under 40 sq m at HK$131,305 per square meter",
+     "date": "2025-10",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Aggregator re-publishing official RVD class A figure (smallest class only); the official table itself (data.gov.hk, RVD Property Market Statistics) is the high-reliability source but values were not read here. Class A-E by region exist officially."
+    },
+    {
+     "value": {
+      "note": "values not read"
+     },
+     "url": "https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics",
+     "publisher": "Rating and Valuation Department via data.gov.hk",
+     "title": "Private Domestic - Average Rents and Prices by Class (from 1982)",
+     "quote": "dataset listing; monthly, last updated 2026-05-27",
+     "date": "2026-05-27",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official government dataset (average rents and prices per m2 by class and region); no single city figure and values were not extracted in this round."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 225989.51,
+      "perM2OutsideCentre": 147996.33,
+      "currency": "HKD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Hong-Kong",
+     "publisher": "Numbeo",
+     "title": "Property prices in Hong Kong",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 225989.51 HKD; Outside of Centre 147996.33 HKD (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (230 / 36 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:newyork",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 18595.21,
+      "perM2OutsideCentre": 6705.04,
+      "currency": "USD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/New-York",
+     "publisher": "Numbeo",
+     "title": "Property prices in New York",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 18595.21 USD; Outside of Centre 6705.04 USD (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (217 / 48 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:sanfrancisco",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 11151.53,
+      "perM2OutsideCentre": 8405.81,
+      "currency": "USD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/San-Francisco",
+     "publisher": "Numbeo",
+     "title": "Property prices in San Francisco",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 11151.53 USD; Outside of Centre 8405.81 USD (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (161 / 34 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:seattle",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 7663.98,
+      "perM2OutsideCentre": 5091.15,
+      "currency": "USD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Seattle",
+     "publisher": "Numbeo",
+     "title": "Property prices in Seattle",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 7663.98 USD; Outside of Centre 5091.15 USD (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (163 / 33 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:telaviv",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 66490.0,
+      "perM2OutsideCentre": 43044.44,
+      "currency": "ILS",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Tel-Aviv-Yafo",
+     "publisher": "Numbeo",
+     "title": "Property prices in Tel Aviv Yafo",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 66490.00 ILS; Outside of Centre 43044.44 ILS (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (132 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:istanbul",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 149228.43,
+      "perM2OutsideCentre": 88846.15,
+      "currency": "TRY",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Istanbul",
+     "publisher": "Numbeo",
+     "title": "Property prices in Istanbul",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 149228.43 TRY; Outside of Centre 88846.15 TRY (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (313 / 57 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:santiago",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 2884166.67,
+      "perM2OutsideCentre": 2423722.22,
+      "currency": "CLP",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Santiago",
+     "publisher": "Numbeo",
+     "title": "Property prices in Santiago",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 2884166.67 CLP; Outside of Centre 2423722.22 CLP (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (129 / 20 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:mexicocity",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 68410.0,
+      "perM2OutsideCentre": 38800.0,
+      "currency": "MXN",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Mexico-City",
+     "publisher": "Numbeo",
+     "title": "Property prices in Mexico City",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 68410.00 MXN; Outside of Centre 38800.00 MXN (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (172 / 27 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:bogota",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 9200000.0,
+      "perM2OutsideCentre": 7123172.92,
+      "currency": "COP",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Bogota",
+     "publisher": "Numbeo",
+     "title": "Property prices in Bogota",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 9200000 COP; Outside of Centre 7123172.92 COP (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (117 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:saopaulo",
+   "sources": [
+    {
+     "value": {
+      "perM2": 11915,
+      "currency": "BRL",
+      "scope": "Sao Paulo capital, Jan 2026 (Jul 2026: 12,099 per Forbes Brasil)"
+     },
+     "url": "https://www.datazap.com.br/wp-content/uploads/2026/02/fipezap-202601-residencial-venda-.pdf",
+     "publisher": "FIPE (Fundacao Instituto de Pesquisas Economicas) and ZAP",
+     "title": "Indice FipeZAP residencial venda, January 2026",
+     "quote": "Sao Paulo R$ 11.915/m2 (national R$ 9.642/m2)",
+     "date": "2026-01",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Academic institute + portal asking-price index with a published method; asking not closing prices. Seen via search summary."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 13510.95,
+      "perM2OutsideCentre": 9853.85,
+      "currency": "BRL",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Sao-Paulo",
+     "publisher": "Numbeo",
+     "title": "Property prices in Sao Paulo",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 13510.95 BRL; Outside of Centre 9853.85 BRL (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (189 / 29 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:buenosaires",
+   "sources": [
+    {
+     "value": {
+      "perM2": 2097,
+      "currency": "USD",
+      "scope": "used apartments, CABA, closing price, Sep 2026"
+     },
+     "url": "https://ucema.edu.ar/sites/default/files/2026-10/Informe_M2_Real_Septiembre_2026.pdf",
+     "publisher": "UCEMA (university) / Reporte Inmobiliario M2 Real",
+     "title": "Informe M2 Real Septiembre 2026",
+     "quote": "el valor real de los departamentos usados en la Ciudad de Buenos Aires se ubico en u$s2.097 por m2 en septiembre",
+     "date": "2026-09",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "University-published monthly report on closing prices (transactions, not asking). Seen via search summary. City statistics office IECBA publishes quarterly Argenprop-based asking-price tables (not read)."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 4542823.61,
+      "perM2OutsideCentre": 3290719.36,
+      "currency": "ARS",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Buenos-Aires",
+     "publisher": "Numbeo",
+     "title": "Property prices in Buenos Aires",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 4542823.61 ARS; Outside of Centre 3290719.36 ARS (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (172 / 31 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:capetown",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 40039.53,
+      "perM2OutsideCentre": 26499.46,
+      "currency": "ZAR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Cape-Town",
+     "publisher": "Numbeo",
+     "title": "Property prices in Cape Town",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 40039.53 ZAR; Outside of Centre 26499.46 ZAR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (176 / 26 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:bangalore",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 181080.26,
+      "perM2OutsideCentre": 101318.72,
+      "currency": "INR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Bangalore",
+     "publisher": "Numbeo",
+     "title": "Property prices in Bangalore",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 181080.26 INR; Outside of Centre 101318.72 INR (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (273 / 44 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:kualalumpur",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 16604.59,
+      "perM2OutsideCentre": 6496.0,
+      "currency": "MYR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Kuala-Lumpur",
+     "publisher": "Numbeo",
+     "title": "Property prices in Kuala Lumpur",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 16604.59 MYR; Outside of Centre 6496.00 MYR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (164 / 27 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:bangkok",
+   "sources": [
+    {
+     "value": {
+      "perM2CBD": 236800,
+      "perM2CityFringe": 123500,
+      "perM2Suburbs": 71200,
+      "currency": "THB",
+      "scope": "condominium asking prices, Q1 2026"
+     },
+     "url": "https://content.knightfrank.com/research/2265/documents/en/bangkok-condominium-market-q1-2026-12909.pdf",
+     "publisher": "Knight Frank Thailand",
+     "title": "Bangkok condominium market Q1 2026",
+     "quote": "CBD average asking price ... THB 236,800 per sq m; City Fringe 123,500; Suburbs 71,200",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional research house, asking prices of tracked projects (not citywide transactions). Seen via search summary. REIC (official-adjacent, Government Housing Bank) publishes transfers but no per-m2 figure found."
+    },
+    {
+     "value": {
+      "perM2CityCentre": 220565.44,
+      "perM2OutsideCentre": 113648.63,
+      "currency": "THB",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Bangkok",
+     "publisher": "Numbeo",
+     "title": "Property prices in Bangkok",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 220565.44 THB; Outside of Centre 113648.63 THB (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (168 / 30 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "See sources; Numbeo kept as low-reliability reference."
+  },
+  {
+   "id": "price:hochiminh",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 117436363.64,
+      "perM2OutsideCentre": 52590909.09,
+      "currency": "VND",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Ho-Chi-Minh-City",
+     "publisher": "Numbeo",
+     "title": "Property prices in Ho Chi Minh City",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 117436363.64 VND; Outside of Centre 52590909.09 VND (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (136 / 22 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:shanghai",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 92071.43,
+      "perM2OutsideCentre": 46202.1,
+      "currency": "CNY",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Shanghai",
+     "publisher": "Numbeo",
+     "title": "Property prices in Shanghai",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 92071.43 CNY; Outside of Centre 46202.10 CNY (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (211 / 38 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:nairobi",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 154325.2,
+      "perM2OutsideCentre": 98133.33,
+      "currency": "KES",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Nairobi",
+     "publisher": "Numbeo",
+     "title": "Property prices in Nairobi",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 154325.20 KES; Outside of Centre 98133.33 KES (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (132 / 24 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:lagos",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 4398288.71,
+      "perM2OutsideCentre": 2216419.2,
+      "currency": "NGN",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Lagos",
+     "publisher": "Numbeo",
+     "title": "Property prices in Lagos",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 4398288.71 NGN; Outside of Centre 2216419.20 NGN (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (64 / 16 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:cairo",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 52222.22,
+      "perM2OutsideCentre": 27368.42,
+      "currency": "EGP",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Cairo-Egypt",
+     "publisher": "Numbeo",
+     "title": "Property prices in Cairo Egypt",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 52222.22 EGP; Outside of Centre 27368.42 EGP (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (168 / 28 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:casablanca",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 20795.05,
+      "perM2OutsideCentre": 11800.67,
+      "currency": "MAD",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Casablanca",
+     "publisher": "Numbeo",
+     "title": "Property prices in Casablanca",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 20795.05 MAD; Outside of Centre 11800.67 MAD (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (124 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:frankfurt",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 6945.73,
+      "perM2OutsideCentre": 4060.09,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Frankfurt",
+     "publisher": "Numbeo",
+     "title": "Property prices in Frankfurt",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 6945.73 EUR; Outside of Centre 4060.09 EUR (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (156 / 36 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:barcelona",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 6148.6,
+      "perM2OutsideCentre": 4446.3,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Barcelona",
+     "publisher": "Numbeo",
+     "title": "Property prices in Barcelona",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 6148.60 EUR; Outside of Centre 4446.30 EUR (as read via page fetch)",
+     "date": "2026-12-10",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (245 / 45 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:valencia",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 5022.74,
+      "perM2OutsideCentre": 2972.03,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Valencia",
+     "publisher": "Numbeo",
+     "title": "Property prices in Valencia",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5022.74 EUR; Outside of Centre 2972.03 EUR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (243 / 36 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:malaga",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 4520.76,
+      "perM2OutsideCentre": 2889.23,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Malaga",
+     "publisher": "Numbeo",
+     "title": "Property prices in Malaga",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 4520.76 EUR; Outside of Centre 2889.23 EUR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (143 / 22 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:rotterdam",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 5240.0,
+      "perM2OutsideCentre": 3634.56,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Rotterdam",
+     "publisher": "Numbeo",
+     "title": "Property prices in Rotterdam",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5240.00 EUR; Outside of Centre 3634.56 EUR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (122 / 17 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:utrecht",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 6415.0,
+      "perM2OutsideCentre": 4416.67,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Utrecht",
+     "publisher": "Numbeo",
+     "title": "Property prices in Utrecht",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 6415.00 EUR; Outside of Centre 4416.67 EUR (as read via page fetch)",
+     "date": "2026-12-05",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (140 / 23 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:thehague",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 5709.28,
+      "perM2OutsideCentre": 4102.75,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/The-Hague",
+     "publisher": "Numbeo",
+     "title": "Property prices in The Hague",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5709.28 EUR; Outside of Centre 4102.75 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (151 / 23 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:graz",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 5172.6,
+      "perM2OutsideCentre": 2845.77,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Graz",
+     "publisher": "Numbeo",
+     "title": "Property prices in Graz",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5172.60 EUR; Outside of Centre 2845.77 EUR (as read via page fetch)",
+     "date": "2026-12-09",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (146 / 21 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:salzburg",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 6474.44,
+      "perM2OutsideCentre": 5020.15,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Salzburg",
+     "publisher": "Numbeo",
+     "title": "Property prices in Salzburg",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 6474.44 EUR; Outside of Centre 5020.15 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (112 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:linz",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 5818.67,
+      "perM2OutsideCentre": 4064.53,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Linz",
+     "publisher": "Numbeo",
+     "title": "Property prices in Linz",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 5818.67 EUR; Outside of Centre 4064.53 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (114 / 22 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:gothenburg",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 67147.4,
+      "perM2OutsideCentre": 39160.0,
+      "currency": "SEK",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Gothenburg",
+     "publisher": "Numbeo",
+     "title": "Property prices in Gothenburg",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 67147.40 SEK; Outside of Centre 39160.00 SEK (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (136 / 21 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:kosice",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 3785.0,
+      "perM2OutsideCentre": 3080.53,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Kosice",
+     "publisher": "Numbeo",
+     "title": "Property prices in Kosice",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 3785.00 EUR; Outside of Centre 3080.53 EUR (as read via page fetch)",
+     "date": "2026-12-08",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (157 / 28 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed. City mapping of this row not double-checked (page text did not name city)."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "price:leipzig",
+   "sources": [
+    {
+     "value": {
+      "perM2CityCentre": 3805.33,
+      "perM2OutsideCentre": 2571.47,
+      "currency": "EUR",
+      "basis": "Numbeo apartment price per m2, local currency as shown; no conversion"
+     },
+     "url": "https://www.numbeo.com/property-investment/in/Leipzig",
+     "publisher": "Numbeo",
+     "title": "Property prices in Leipzig",
+     "quote": "Price per Square Meter to Buy Apartment in City Centre 3805.33 EUR; Outside of Centre 2571.47 EUR (as read via page fetch)",
+     "date": "2026-12-06",
+     "kind": "community",
+     "reliability": "low",
+     "why": "Crowd-sourced user entries (154 / 23 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed. City mapping of this row not double-checked (page text did not name city)."
+    }
+   ],
+   "best": 0,
+   "note": "Only crowd-sourced figure found"
+  },
+  {
+   "id": "visa:schengen-annex",
+   "sources": [
+    {
+     "value": {
+      "annexI_visaRequired_2018_original": [
+       "Afghanistan",
+       "Armenia",
+       "Angola",
+       "Azerbaijan",
+       "Bangladesh",
+       "Burkina Faso",
+       "Bahrain",
+       "Burundi",
+       "Benin",
+       "Bolivia",
+       "Bhutan",
+       "Botswana",
+       "Belarus",
+       "Belize",
+       "Democratic Republic of the Congo",
+       "Central African Republic",
+       "Congo",
+       "Côte d'Ivoire",
+       "Cameroon",
+       "China",
+       "Cuba",
+       "Cape Verde",
+       "Djibouti",
+       "Dominican Republic",
+       "Algeria",
+       "Ecuador",
+       "Egypt",
+       "Eritrea",
+       "Eswatini",
+       "Ethiopia",
+       "Fiji",
+       "Gabon",
+       "Ghana",
+       "The Gambia",
+       "Guinea",
+       "Equatorial Guinea",
+       "Guinea-Bissau",
+       "Guyana",
+       "Haiti",
+       "Indonesia",
+       "India",
+       "Iraq",
+       "Iran",
+       "Jamaica",
+       "Jordan",
+       "Kenya",
+       "Kyrgyzstan",
+       "Cambodia",
+       "Comoros",
+       "North Korea",
+       "Kuwait",
+       "Kazakhstan",
+       "Laos",
+       "Lebanon",
+       "Sri Lanka",
+       "Liberia",
+       "Lesotho",
+       "Libya",
+       "Morocco",
+       "Madagascar",
+       "Mali",
+       "Myanmar/Burma",
+       "Mongolia",
+       "Mauritania",
+       "Maldives",
+       "Malawi",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Nepal",
+       "Oman",
+       "Papua New Guinea",
+       "Philippines",
+       "Pakistan",
+       "Qatar",
+       "Russia",
+       "Rwanda",
+       "Saudi Arabia",
+       "Sudan",
+       "Sierra Leone",
+       "Senegal",
+       "Somalia",
+       "Suriname",
+       "South Sudan",
+       "São Tomé and Príncipe",
+       "Syria",
+       "Chad",
+       "Togo",
+       "Thailand",
+       "Tajikistan",
+       "Turkmenistan",
+       "Tunisia",
+       "Turkey",
+       "Tanzania",
+       "Uganda",
+       "Uzbekistan",
+       "Vietnam",
+       "Yemen",
+       "South Africa",
+       "Zambia",
+       "Zimbabwe"
+      ],
+      "count": 102,
+      "plus": [
+       "Kosovo (UNSCR 1244)",
+       "Palestinian Authority"
+      ]
+     },
+     "url": "https://home-affairs.ec.europa.eu/system/files/2020-05/regulation-2018-1806.pdf",
+     "publisher": "European Commission DG Home Affairs (copy of OJ L 303, 28.11.2018)",
+     "title": "Regulation (EU) 2018/1806 (codification), Annex I",
+     "quote": "ANNEX I - LIST OF THIRD COUNTRIES WHOSE NATIONALS ARE REQUIRED TO BE IN POSSESSION OF A VISA WHEN CROSSING THE EXTERNAL BORDERS OF THE MEMBER STATES",
+     "date": "2018-11-14",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official PDF read with local PDF text extraction (page order and spelling as in the OJ). This is the ORIGINAL 2018 text: later amendments exist (e.g. United Kingdom added to Annex II by Reg. 2019/592, Kosovo moved to the exempt list from 2024, others), so the current consolidated version on EUR-Lex must be checked before use. EUR-Lex itself gave no usable fetch result earlier."
+    }
+   ],
+   "best": 0,
+   "note": "Annex I read from the official PDF but it is the 2018 original; needs the current consolidated EUR-Lex version before becoming a fact."
+  },
+  {
+   "id": "index:peace",
+   "sources": [
+    {
+     "value": {
+      "top10": [
+       [
+        "Iceland",
+        1.161
+       ],
+       [
+        "New Zealand",
+        1.343
+       ],
+       [
+        "Switzerland",
+        1.363
+       ],
+       [
+        "Slovenia",
+        1.369
+       ],
+       [
+        "Ireland",
+        1.371
+       ],
+       [
+        "Austria",
+        1.421
+       ],
+       [
+        "Portugal",
+        1.427
+       ],
+       [
+        "Singapore",
+        1.435
+       ],
+       [
+        "Finland",
+        1.478
+       ],
+       [
+        "Japan",
+        1.489
+       ]
+      ],
+      "year": 2026
+     },
+     "url": "https://www.visionofhumanity.org/why-iceland-stretched-its-lead-among-the-worlds-10-most-peaceful-countries-in-2026/",
+     "publisher": "Institute for Economics and Peace (Vision of Humanity)",
+     "title": "Why Iceland stretched its lead among the world's 10 most peaceful countries in 2026",
+     "quote": "Published on: June 15, 2026; table Rank/Country/GPI Score 1 Iceland 1.161 ... 10 Japan 1.489",
+     "date": "2026-06-15",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Publisher's own site (recognised index per project rules); only the top 10 are on this page. Full 163-country table is in the report PDF (Global-Peace-Index-2026-Report.pdf) whose text layer was not decodable earlier, and in the IEP data file."
+    }
+   ],
+   "best": 0,
+   "note": "Top 10 with scores read from the publisher; ranks for the other countries still missing."
+  },
+  {
+   "id": "index:democracy",
+   "sources": [
+    {
+     "value": {
+      "note": "2025 edition published 2026-04-07; Norway first, New Zealand second; US 34th; Romania 69th; no full table read",
+      "year": 2025
+     },
+     "url": "https://www.wboc.com/online_features/press_releases/eiu-democracy-index-2025-democracy-stabilises-after-eight-years-of-decline/article_f5093d35-ffe6-5980-9c06-377d4296380e.html",
+     "publisher": "Economist Intelligence Unit",
+     "title": "Democracy Index 2025: democracy stabilises after eight years of decline",
+     "quote": "average score rose from 5.17 to 5.19; Nordic countries remain in top spots, New Zealand second (press release via syndication)",
+     "date": "2026-04-07",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Publisher press release (seen through a syndicated copy; full report gated behind registration). Per-country scores for all cities not obtained."
+    },
+    {
+     "value": {
+      "note": "EIU values 2006-2025 per country in a chart, not downloadable"
+     },
+     "url": "https://ourworldindata.org/grapher/democracy-index-eiu",
+     "publisher": "Our World in Data (citing EIU 2026)",
+     "title": "Democracy index (EIU)",
+     "quote": "data range 2006-2025; Economist Intelligence Unit (2026)",
+     "date": "2026",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Republisher of EIU data with attribution; chart data not downloadable via the fetch tool, so no scores read."
+    }
+   ],
+   "best": 0,
+   "note": "EIU 2025 edition exists; per-country scores not yet read from any readable page."
+  },
+  {
+   "id": "index:sunshine",
+   "sources": [
+    {
+     "value": {
+      "note": "station-level Total_Number_of_Hours_of_Sunshine in WMO normals 1991-2020; per-city values not read"
+     },
+     "url": "https://ncei.noaa.gov/archive/accession/0253808",
+     "publisher": "NOAA NCEI hosting WMO Climatological Standard Normals 1991-2020",
+     "title": "WMO Climatological Standard Normals for 1991-2020",
+     "quote": "Total Number of Hours of Sunshine is listed among the elements (station CSV files by country)",
+     "date": "2023",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official WMO normals as archived by NOAA; contains annual sunshine hours per station (station-by-station CSV, needs mapping city to station). Not read in this round."
+    }
+   ],
+   "best": 0,
+   "note": "A high-reliability bulk source exists (WMO normals, per station); extraction per city would be a separate job."
+  },
+  {
+   "id": "trip-home",
+   "sources": [
+    {
+     "value": {
+      "note": "index only, no euro fare",
+      "june2026_intl_air_fares_yoy_pct": 4.5
+     },
+     "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Air_passenger_transport_statistics",
+     "publisher": "Eurostat",
+     "title": "Air passenger transport statistics / HICP CP0733",
+     "quote": "international air travel prices in the European Union increased by 4.5% y/y in June 2026 (Eurostat release 23 July 2026, via news)",
+     "date": "2026-07-23",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Eurostat HICP gives price indices (2015=100), not average fares in euros; useless for a euro trip cost but is the official trend."
+    },
+    {
+     "value": {
+      "note": "paywalled, figures not visible"
+     },
+     "url": "https://www.statista.com/statistics/1612641/busiest-routes-in-europe-average-fare",
+     "publisher": "Statista",
+     "title": "Average lowest economy fare of busiest European summer routes 2025",
+     "quote": "title only",
+     "date": "2025",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Paywalled aggregator of booking-data averages."
+    }
+   ],
+   "best": 0,
+   "note": "No official euro average fare exists; Eurostat has only an index."
+  },
+  {
+   "id": "one-off:moving",
+   "sources": [
+    {
+     "value": {
+      "range": "USD 5,000-10,000 UK/Western Europe moves (Sirelo data May 2026, retold); GBP 3,950 average to Europe (UK removals guide)"
+     },
+     "url": "https://sirelo.co.uk/tips/international-moving-costs",
+     "publisher": "Sirelo (moving-quote platform)",
+     "title": "International moving costs",
+     "quote": "UK and Western Europe prices typically average $5,000 to $10,000",
+     "date": "2026-05",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Quote-comparison platform average of requests, marketing-grade; no government statistic exists."
+    },
+    {
+     "value": {
+      "range": "GBP 3,950 (Europe) to GBP 9,250 (Oceania)"
+     },
+     "url": "https://www.fantasticservices.com/cost-guides/removals/international-removals/",
+     "publisher": "Fantastic Services",
+     "title": "How much do international removals cost? [2026 UK price guide]",
+     "quote": "average moving company cost ranges between GBP 3,950 (Europe) and GBP 9,250 (Oceania)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Single removal company guide, estimates."
+    }
+   ],
+   "best": 0,
+   "note": "Only commercial estimates; no government or statistics-office figure found."
+  }
+ ]
+}
