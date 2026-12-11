@@ -100,7 +100,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: NSI Q1 2026 housing price release (html) gives only q/q % changes (Sofia +5.8%); PDF is image-only; NSI market-prices-dwellings BGN/sq.m series ends 2014. | R3-A retry: NSI Q1 2026 release PDF still gives only % changes.",
+      "researchNote": "R2: NSI Q1 2026 housing price release (html) gives only q/q % changes (Sofia +5.8%); PDF is image-only; NSI market-prices-dwellings BGN/sq.m series ends 2014. | R3-A retry: NSI Q1 2026 release PDF still gives only % changes. | R5: NSI housing price statistics (Q1 2026) are indices only; no official EUR/m2 city figure found.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -139,7 +139,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: VZD (data.gov.lv open data) publishes median EUR/m2 only by segment (centre / microdistricts, pre-2000 series vs post-2000 new projects), no single whole-Riga figure; a combined number would need weighting. CSB gives only total contract sums. | R3-A retry: no new official source found.",
+      "researchNote": "R2: VZD (data.gov.lv open data) publishes median EUR/m2 only by segment (centre / microdistricts, pre-2000 series vs post-2000 new projects), no single whole-Riga figure; a combined number would need weighting. CSB gives only total contract sums. | R3-A retry: no new official source found. | R5: VZD open data (data.gov.lv, apartment transaction medians EUR/m2) splits Riga into centre vs micro-districts and pre/post-2000 buildings, no whole-city figure; not combining; CSB nothing found.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -152,7 +152,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Statistics Lithuania (osp.stat.gov.lt) and Registru centras pages blocked (403) or no EUR/m2; Bank of Lithuania gives index only; EUR/m2 figures found only from Ober-Haus/GPG (not official). | R3-A retry: only private trackers (Ober-Haus etc.) in search; Statistics Lithuania/Registru centras not reachable.",
+      "researchNote": "R2: Statistics Lithuania (osp.stat.gov.lt) and Registru centras pages blocked (403) or no EUR/m2; Bank of Lithuania gives index only; EUR/m2 figures found only from Ober-Haus/GPG (not official). | R3-A retry: only private trackers (Ober-Haus etc.) in search; Statistics Lithuania/Registru centras not reachable. | R5: Registru centras statistics page only lists price indices; no official EUR/m2 city figure found.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -165,7 +165,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: NSO Malta pages blocked (Cloudflare 403); NSO locality publication gives relative index (national=100), CBM gives advertised-price index; no EUR/m2 for Valletta seen. | R3-A retry: NSO Malta blocked; nothing new.",
+      "researchNote": "R2: NSO Malta pages blocked (Cloudflare 403); NSO locality publication gives relative index (national=100), CBM gives advertised-price index; no EUR/m2 for Valletta seen. | R3-A retry: NSO Malta blocked; nothing new. | R5: NSO Malta publishes RPPI index and relative locality price levels (national=100) only; no EUR/m2.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -178,7 +178,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Statistics Iceland PxWeb has no housing price table; HMS monthly reports blocked by 429 rate limit; only snippet saw 'median ~920 thousand ISK/m2' (not quotable, area unclear). | R3-A retry: nothing new on HMS/Statistics Iceland.",
+      "researchNote": "R2: Statistics Iceland PxWeb has no housing price table; HMS monthly reports blocked by 429 rate limit; only snippet saw 'median ~920 thousand ISK/m2' (not quotable, area unclear). | R3-A retry: nothing new on HMS/Statistics Iceland. | R5: No official EUR/m2 city figure retrieved (Reykjavik open-data portal timed out; HMS/Thjodskra per-m2 pages not found in search).",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -191,7 +191,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R2: Searched whole Statistics Denmark (statbank API) table list in English and Danish: only rent indices (HUS1, LABY32) exist, no DKK per m2 rent table. | R3-A retry: DST gives rent indices (2021=100) and no kr/m2 city table found.",
+      "researchNote": "R2: Searched whole Statistics Denmark (statbank API) table list in English and Danish: only rent indices (HUS1, LABY32) exist, no DKK per m2 rent table. | R3-A retry: DST gives rent indices (2021=100) and no kr/m2 city table found. | R5: Re-listed all active Statistics Denmark tables: only rent indices (HUS1, LABY32), no kr/m2 table; Landsbyggefonden/BL kr/m2 figures (e.g. Copenhagen municipality 1,012 kr/m2 in 2024) cover social housing (almene boliger) only, so not used.",
       "checked": "2026-12-10",
       "status": "unverified",
       "review": null
@@ -2463,7 +2463,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -2508,7 +2508,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -2553,7 +2553,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -2598,7 +2598,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read.",
+      "researchNote": "NBP quarterly report PDFs (nbp.pl) blocked by Incapsula bot protection (fetch returns challenge page); GUS BDL has no rent per m2. Not read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -2643,7 +2643,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found.",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2).",
       "review": null
     },
     {
@@ -2688,7 +2688,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found.",
+      "researchNote": "KSH publishes no city rent per m2 (only housing prices); not-found. | R5: KSH has no city Ft/m2 rent series found; searches only return the KSH-ingatlan.com rent index (portal-based, total Ft per month, not per m2).",
       "review": null
     },
     {
@@ -2733,7 +2733,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "CZSO publishes no city rent per m2; not-found.",
+      "researchNote": "CZSO publishes no city rent per m2; not-found. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official).",
       "review": null
     },
     {
@@ -3146,7 +3146,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "Gutachterausschuss Frankfurt report not found as a static official document in 2 searches; only hessenschau/IHK secondary reports.",
+      "researchNote": "Gutachterausschuss Frankfurt report not found as a static official document in 2 searches; only hessenschau/IHK secondary reports. | R5: Gutachterausschuss Frankfurt market report PDF blocked by Cloudflare challenge (respected). City press release (via search snippets) only gives per building-age class (new 7,840; old-building 5,810; 1991+ 7,000 EUR/m2 for 2025), no overall resale average; not-found.",
       "review": null
     },
     {
@@ -3377,20 +3377,35 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; Idescat/Generalitat open data have no EUR/m2 sale price series; not-found.",
       "review": null
     },
     {
       "id": "rent:barcelona",
-      "claim": "rent barcelona per m2",
-      "value": null,
-      "source": null,
-      "quote": null,
-      "checked": "2026-12-10",
-      "sourceUpdated": null,
+      "claim": "Barcelona average rent: about EUR 17.00/m2 a month (January-June 2026).",
+      "value": {
+        "perM2": 17.0,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average monthly rent per m2 of rental contracts whose deposit was registered at Incasol, municipality of Barcelona total, January-June 2026 (annual-to-date average, 'Mitjana anual' column); new and renewed contracts deposited in the period; monthly value",
+        "city": {
+          "name": "Barcelona",
+          "country": "Spain",
+          "lat": 41.3888,
+          "lon": 2.159
+        }
+      },
+      "source": {
+        "url": "https://habitatge.gencat.cat/ca/dades/indicadors_estadistiques/estadistiques_de_construccio_i_mercat_immobiliari/mercat_de_lloguer/lloguers-barcelona-per-districtes-i-barris/",
+        "publisher": "Generalitat de Catalunya, Departament de Territori, Habitatge i Transicio Ecologica (Incasol deposit register)",
+        "title": "Lloguers Barcelona per districtes i barris"
+      },
+      "quote": "Lloguer mitja/m2 gener-juny 2026 ... Total Barcelona 16,89 17,13 17,00 (gener-marc, abril-juny, mitjana anual)",
+      "checked": "2026-12-11",
+      "sourceUpdated": "2026-11-02",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "research": "found",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read. | R5: Read gencat page (curl, text of table 'Lloguer mitja/m2 gener-juny 2026'); updated 02.11.2026. Official deposit register (census-like), not a survey.",
       "review": null
     },
     {
@@ -3403,7 +3418,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; IECA/regional sources not found; not-found.",
       "review": null
     },
     {
@@ -3416,7 +3431,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read. | R5: No official municipal rent EUR/m2 table reachable (SERPAVI maps are interactive, not open data per datos.gob.es); not-found.",
       "review": null
     },
     {
@@ -3429,7 +3444,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; IECA/regional sources not found; not-found.",
       "review": null
     },
     {
@@ -3442,7 +3457,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read. | R5: No official municipal rent EUR/m2 table reachable (SERPAVI maps are interactive, not open data per datos.gob.es); not-found.",
       "review": null
     },
     {
@@ -3455,7 +3470,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable.",
+      "researchNote": "R3: MIVAU valor tasado municipal table (apps.fomento.gob.es BoletinOnline2 XLS) returned HTTP 503 and mivau.gob.es pages 404 to automated fetch; no official municipal EUR/m2 reachable. | R5: MIVAU valor tasado municipal XLS (apps.fomento.gob.es) returned HTTP 503 on repeated tries; IECA/regional sources not found; not-found.",
       "review": null
     },
     {
@@ -3468,7 +3483,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read.",
+      "researchNote": "R3: MIVAU SERPAVI rent index data not reachable (site blocks automated fetch); no official EUR/m2 city figure read. | R5: No official municipal rent EUR/m2 table reachable (SERPAVI maps are interactive, not open data per datos.gob.es); not-found.",
       "review": null
     },
     {
@@ -3481,7 +3496,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure. | R5: CBS StatLine 83625NED gives average sale price per dwelling, not per m2; Kadaster per-m2 publications are charts only; dividing by average area not allowed.",
       "review": null
     },
     {
@@ -3494,7 +3509,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2). | R5: CBS catalog searched: only rent increase tables, no average rent per m2 by municipality.",
       "review": null
     },
     {
@@ -3507,7 +3522,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure. | R5: CBS StatLine 83625NED gives average sale price per dwelling, not per m2; Kadaster per-m2 publications are charts only; dividing by average area not allowed.",
       "review": null
     },
     {
@@ -3520,7 +3535,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2). | R5: CBS catalog searched: only rent increase tables, no average rent per m2 by municipality.",
       "review": null
     },
     {
@@ -3533,7 +3548,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure.",
+      "researchNote": "R3: CBS/Kadaster 85792NED gives price index and average sale price per dwelling, not per m2; no per-m2 figure. | R5: CBS StatLine 83625NED gives average sale price per dwelling, not per m2; Kadaster per-m2 publications are charts only; dividing by average area not allowed.",
       "review": null
     },
     {
@@ -3546,7 +3561,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2).",
+      "researchNote": "R3: no official city rent per m2 located (CBS rent figures are by region/dwelling, not per m2). | R5: CBS catalog searched: only rent increase tables, no average rent per m2 by municipality.",
       "review": null
     },
     {
@@ -3983,7 +3998,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining.",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms.",
       "review": null
     },
     {
@@ -4028,7 +4043,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining.",
+      "researchNote": "SSB table 09895 gives rent per m2 for Bergen/Trondheim only split by number of rooms (1-5+), no all-dwellings total; not combining. | R5: Re-read SSB table 09895 metadata: only price zone x number of rooms (1-5+) x year; no all-dwellings total; not combining rooms.",
       "review": null
     },
     {
@@ -4850,15 +4865,30 @@
     },
     {
       "id": "price:aveiro",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Aveiro: median value of dwelling sales EUR 2,391/m2 (last 12 months to Q2 2026, all dwellings).",
+      "value": {
+        "perM2": 2391,
+        "currency": "EUR",
+        "year": 2026,
+        "note": "Median value of dwelling sales (all dwelling categories: new and existing, flats and houses) in the last 12 months to Q2 2026, municipality level (INE statistics on house prices at local level). Flat-only indicator 0012235 has no value for Aveiro municipality; existing dwellings alone: 2,183; new: 3,103.",
+        "city": {
+          "name": "Aveiro",
+          "country": "Portugal",
+          "lat": 40.6405,
+          "lon": -8.6538
+        }
+      },
+      "source": {
+        "url": "https://www.ine.pt/bddXplorer/htdocs/minfo.jsp?var_cd=0012234&lingua=EN",
+        "publisher": "INE Portugal (Statistics Portugal)",
+        "title": "Median value of dwellings sales in the last 12 months (Methodology 2022 - EUR/m2) by Geographic location (NUTS-2024) and Category of housing unit; Quarterly"
+      },
+      "quote": "Indicator 0012234, 2nd Quarter 2026, geodsg Aveiro (geocod 1910105), category Total: valor 2391",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-10-23",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "INE indicator 0012235 (flat sale median per m2) has no value for Aveiro municipality.",
+      "research": "found",
+      "researchNote": "INE indicator 0012235 (flat sale median per m2) has no value for Aveiro municipality. | R5: Read INE JSON indicator API (pindica.jsp, varcd=0012234, Dim1=S5A20262). DOUBTFUL: all dwellings (not flats only) unlike the other Portuguese price entries.",
       "review": null
     },
     {
@@ -4999,7 +5029,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "CZSO publishes no city/district rent per m2.",
+      "researchNote": "CZSO publishes no city/district rent per m2. | R5: CZSO has no city rent per m2; searches only return Deloitte/portal rent indices (not official).",
       "review": null
     },
     {
@@ -5012,7 +5042,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -5025,7 +5055,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -5038,7 +5068,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read.",
+      "researchNote": "GUS BDL has no rent per m2 series; NBP rent tables are in PDFs behind Incapsula bot protection (not fetchable), so no official rent figure read. | R5: NBP quarterly reports are behind bot protection (respected, not accessed); GUS BDL has no rent per m2; web searches only return portal/offer-price reports (Rankomat, Bankier, Otodom), not official.",
       "review": null
     },
     {
@@ -5069,15 +5099,30 @@
     },
     {
       "id": "price:split",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Split flats/apartments: median EUR 4,068/m2 in 2025 (highest among Croatian municipalities).",
+      "value": {
+        "perM2": 4068,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Median price per m2 of sold flats/apartments (stan/apartman), city of Split, 2025; transactions from the tax-administration/e-Nekretnine register, review prepared for the Ministry by the Institute of Economics Zagreb. Median, not mean.",
+        "city": {
+          "name": "Split",
+          "country": "Croatia",
+          "lat": 43.5081,
+          "lon": 16.4402
+        }
+      },
+      "source": {
+        "url": "https://mpgi.gov.hr/UserDocsImages/dokumenti/stambeno/Rasic_Pregled-trzista-nekretnina_2024_2025.pdf",
+        "publisher": "Ministarstvo prostornoga uredenja, graditeljstva i drzavne imovine (Croatia); prepared by Ekonomski institut Zagreb",
+        "title": "Pregled trzista nekretnina Republike Hrvatske 2024. i 2025."
+      },
+      "quote": "Stanovi/apartmani - medijalna cijena po m2 po JLS-ovima: Najvisa medijalna cijena stana/apartmana u 2025. i 2024.: 2025.: Split 4.068 eura po m2",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-04",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka.",
+      "research": "found",
+      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka. | R5: Read PDF slide 17 (text extraction) from mpgi.gov.hr. Median per m2 for the municipality Split. Doubtful-ish: only stated as the highest value; underlying per-JLS table is an electronic annex.",
       "review": null
     },
     {
@@ -5090,33 +5135,63 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city rent per m2 found.",
+      "researchNote": "No official city rent per m2 found. | R5: Ministry of Construction review 2024/2025 gives median rent per m2 only for counties (Split-Dalmatia 12.1 EUR/m2) and Zagreb, not Split city.",
       "review": null
     },
     {
       "id": "price:rijeka",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Rijeka flats/apartments sold in 2025: average EUR 2,970/m2.",
+      "value": {
+        "perM2": 2970,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average price per m2 of sold flats/apartments (ST - stan/apartman), 798 sales, 47,495 m2, area of the city of Rijeka, 2025 (total value / total area; 2,969.93 EUR/m2 shown, rounded). Report generated 19.3.2026 from the land-registry/e-Nekretnine data.",
+        "city": {
+          "name": "Rijeka",
+          "country": "Croatia",
+          "lat": 45.3271,
+          "lon": 14.4422
+        }
+      },
+      "source": {
+        "url": "https://www.rijeka.hr/wp-content/uploads/2026/03/Izvjesce-o-trzistu-nekretnina-za-2025.-godinu.pdf",
+        "publisher": "Grad Rijeka (official market report from the national real-estate market system)",
+        "title": "Izvjesce o trzistu nekretnina za 2025. godinu - podrucje Rijeka"
+      },
+      "quote": "ST - stan/apartman 798 141.056.988,32 EUR 47.495,09 m2 2.969,93 EUR/m2 +23,26% (Izvjesce o trzistu nekretnina za 2025. godinu za podrucje - Rijeka, rekapitulacija kupoprodaje)",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-03-19",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka.",
+      "research": "found",
+      "researchNote": "DZS publishes new-dwelling prices per m2 only for Zagreb and national aggregates, not Split/Rijeka. | R5: Read city PDF (text extraction), page 5-6 of 54. Average (total value/area) by the report itself.",
       "review": null
     },
     {
       "id": "rent:rijeka",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Rijeka flats/apartments rented in 2025: average EUR 10.98/m2 a month.",
+      "value": {
+        "perM2": 10.98,
+        "currency": "EUR",
+        "fxPerEur": null,
+        "basis": "average monthly rent per m2 of registered lease contracts (najam) of flats/apartments (ST), 179 contracts, 9,753.63 m2, area of the city of Rijeka, 2025 = total agreed monthly rent EUR 107,100 / area; monthly value; only registered contracts, small and volatile sample",
+        "city": {
+          "name": "Rijeka",
+          "country": "Croatia",
+          "lat": 45.3271,
+          "lon": 14.4422
+        }
+      },
+      "source": {
+        "url": "https://www.rijeka.hr/wp-content/uploads/2026/03/Izvjesce-o-trzistu-nekretnina-za-2025.-godinu.pdf",
+        "publisher": "Grad Rijeka (official market report from the national real-estate market system)",
+        "title": "Izvjesce o trzistu nekretnina za 2025. godinu - podrucje Rijeka"
+      },
+      "quote": "NAJAM: ST - stan/apartman 179 ugovora, ukupna ugovorena mjesecna najamnina 107.100,00 EUR, povrsina u prometu 9.753,63 m2, prosjecna mjesecna najamnina 10,98 EUR/m2 +12,61%",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-03-19",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "No official city rent per m2 found.",
+      "research": "found",
+      "researchNote": "No official city rent per m2 found. | R5: Read city PDF (text extraction), page 25 of 54 (rent summary table). DOUBTFUL: only 179 registered leases; the report's own history is volatile (2024 8.88, 2023 15.44).",
       "review": null
     },
     {
@@ -5129,7 +5204,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "DST publishes price indices (EJ56) for regions, not a kr/m2 level for Aarhus; only private Boligsiden figures found.",
+      "researchNote": "DST publishes price indices (EJ56) for regions, not a kr/m2 level for Aarhus; only private Boligsiden figures found. | R5: Statistics Denmark EJ tables (EJEN88/EJ131/EJ99): average price per property or indices, no kr/m2 for flats by city; not-found.",
       "review": null
     },
     {
@@ -5142,7 +5217,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "DST rent data (HUS1/LABY32) are indices, not kr/m2 for Aarhus.",
+      "researchNote": "DST rent data (HUS1/LABY32) are indices, not kr/m2 for Aarhus. | R5: Same Statistics Denmark finding: indices only.",
       "review": null
     },
     {
@@ -5219,20 +5294,35 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "Gutachterausschuss Duesseldorf Grundstuecksmarktbericht 2025 gives only zone price ranges (Immobilienrichtwerte), no city-wide average EUR/m2 for flats.",
+      "researchNote": "Gutachterausschuss Duesseldorf Grundstuecksmarktbericht 2025 gives only zone price ranges (Immobilienrichtwerte), no city-wide average EUR/m2 for flats. | R5: Read Grundstuecksmarktbericht Duesseldorf 2026 (boris.nrw.de PDF) and city press release: price-development percentages and Immobilienrichtwerte only, no overall EUR/m2 average for flats; not-found.",
       "review": null
     },
     {
       "id": "price:stuttgart",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Stuttgart resold condominiums: about EUR 4,250/m2 on average in 2025.",
+      "value": {
+        "perM2": 4250,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average price of a resold condominium (Eigentumswohnung im Wiederverkauf) per m2, city of Stuttgart, 2025 (Gutachterausschuss); new-build condominiums averaged EUR 8,055/m2 in 2025.",
+        "city": {
+          "name": "Stuttgart",
+          "country": "Germany",
+          "lat": 48.7758,
+          "lon": 9.1829
+        }
+      },
+      "source": {
+        "url": "https://www.stuttgart.de/service/aktuelle-meldungen/2026/februar/stuttgarter-immobilienmarkt-weiterhin-im-aufwind-gutachterausschuss-stellt-neue-auswertung-vor",
+        "publisher": "Landeshauptstadt Stuttgart (Gutachterausschuss, Pressemitteilung 10.02.2026)",
+        "title": "Stuttgarter Immobilienmarkt weiterhin im Aufwind - Gutachterausschuss stellt neue Auswertung vor"
+      },
+      "quote": "Der Durchschnittspreis für eine Eigentumswohnung im Wiederverkauf lag bei rund 4.250 Euro pro Quadratmeter.",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-02-10",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "research": "found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read via WebFetch of city press release. Rounded 'rund 4.250'; release says price-development analyses not yet final (preliminary).",
       "review": null
     },
     {
@@ -5245,20 +5335,35 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read Marktbericht Leipzig 2026 PDF (static.leipzig.de): resale flat prices only per building-age group / district tables, no single city-wide total; not-found.",
       "review": null
     },
     {
       "id": "price:dresden",
-      "claim": "",
-      "value": null,
-      "source": null,
-      "quote": null,
+      "claim": "Dresden resold condominiums: about EUR 2,705/m2 on average in 2025.",
+      "value": {
+        "perM2": 2705,
+        "currency": "EUR",
+        "year": 2025,
+        "note": "Average purchase price of resold (weiterverkauftes) Wohnungseigentum per m2 living area, city of Dresden, 2025 (Gutachterausschuss); new-build first sales were priced separately (EUR 6,460/m2 per the same release).",
+        "city": {
+          "name": "Dresden",
+          "country": "Germany",
+          "lat": 51.0504,
+          "lon": 13.7373
+        }
+      },
+      "source": {
+        "url": "https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/2026/02/pm_050.php",
+        "publisher": "Landeshauptstadt Dresden (Gutachterausschuss, Pressemitteilung)",
+        "title": "Immobilienmarkt 2025: Nachfrage deutlich gestiegen"
+      },
+      "quote": "Wohnungseigentum: Der durchschnittliche Kaufpreis weiterverkauften Wohnungseigentums lag 2025 bei rund 2.705 Euro pro Quadratmeter und damit rund vier Prozent über dem Vorjahreswert von 2.610 Euro pro Quadratmeter Wohnfläche.",
       "checked": "2026-12-11",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-02",
       "status": "unverified",
-      "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "research": "found",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: Read city press release (curl, text of section 'Wohnungseigentum'); Gutachterausschuss data, resale flats, 2025. Resale only; new-build figure separate.",
       "review": null
     },
     {
@@ -5271,7 +5376,7 @@
       "sourceUpdated": null,
       "status": "unverified",
       "research": "not-found",
-      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text).",
+      "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: City press release gives only ranges (existing flats EUR 1,800-6,800/m2); report sample PDF has no data; full report is paid; not-found.",
       "review": null
     }
   ]
