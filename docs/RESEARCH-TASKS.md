@@ -172,3 +172,34 @@ Rules:
 - Any number in a tip must match the source; if unsure, leave the number out.
 - Cities: budapest, vienna, munich, amsterdam, then the cities coming back: porto, braga, coimbra, faro, funchal, cologne, hamburg, bordeaux, toulouse, lille, montpellier, nantes, nice, rennes, espoo, tampere, turku, tallinn, ljubljana, zurich, nicosia. 1 tip per topic per city (5 per city) if real advice exists; skip a topic rather than invent.
 - Budget: ~4 searches + 4 page reads per city, total cap ~200 page reads.
+
+## Round 6 (2026-12-11): find SOMETHING for every open item, grade its reliability
+
+Goal changes for this round only: for every item that has no passed official figure, find the **best available figure from any source** and record honestly where it comes from and how reliable it is. These are candidates for the user to judge; the app still uses only verified official data, so nothing here goes into src/data/facts/.
+
+Open items: every entry in staging.json whose review verdict is not "pass" (128), and every `not-found` entry in staging-languages.json (49).
+
+Write to **src/data/research/candidates.json** (never to staging.json / staging-languages.json): `{ "about": "...", "candidates": [ ... ] }`, one entry per open id, and more than one source per id is welcome:
+
+```json
+{
+  "id": "price:stockholm",
+  "sources": [
+    {
+      "value": { },
+      "url": "...", "publisher": "...", "title": "...",
+      "quote": "exact text/table row from the page",
+      "date": "date the source shows",
+      "kind": "official" | "semi-official" | "commercial" | "community" | "news",
+      "reliability": "high" | "medium" | "low",
+      "why": "one line: who publishes it, method (transactions / asking prices / survey / crowd-sourced), sample, age"
+    }
+  ],
+  "best": 0,
+  "note": "one line"
+}
+```
+
+Reliability guide: **high** = official statistics, central bank, government, Eurostat/OECD/UN/World Bank. **medium** = official-adjacent or large professional datasets with a stated method (e.g. national notary/land registry associations, Global Property Guide citing registries, large property portals' published price indices with method notes, Knight Frank/Savills research). **low** = crowd-sourced (Numbeo, Expatistan), single listings, news retelling, blogs. Never leave an item empty: if nothing exists, write `sources: []` and a note on what was tried. Never invent or compute a figure beyond unit conversion (say so in `why`).
+
+Budget: up to 6 searches + 6 page reads per id. If a site blocks automated access, respect it and use another source. Commit + push to data-research every ~15 ids.
