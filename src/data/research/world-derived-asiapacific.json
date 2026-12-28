@@ -1,0 +1,4 @@
+{
+ "about": "Round 10 derived inputs (price per dwelling + average floor area) for Australian cities. Empty: ABS website was offline for maintenance until 2027-01-04 so no table could be read on 2026-12-28; see candidates price:sydney / brisbane / perth in world-asiapacific.json.",
+ "facts": []
+}

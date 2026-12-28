@@ -594,6 +594,122 @@
     "note": "C&SD press release read: median monthly wage May-June 2025 $21,200 matches; basis says median",
     "date": "2026-12-11"
    }
+  },
+  {
+   "id": "rent:tokyo",
+   "claim": "Tokyo Prefecture: average monthly rent per tatami mat (1 jo) of rented dwellings (dedicated housing), 2023",
+   "value": {
+    "perTatami": 5692,
+    "currency": "JPY",
+    "year": 2023,
+    "basis": "Housing and Land Survey 2023 (Statistics Bureau of Japan), Tokyo Prefecture result summary by Tokyo Metropolitan Government: rent per tatami of living-room area, all rented dedicated dwellings. Private non-wooden rented: 6,687; private wooden 5,278; Japan 3,393. Unit is per tatami (living-room area), NOT per m2 of floor area; no conversion to m2 made. Prefecture figure, not 23-ward only. No fxPerEur given (add ECB JPY 2025 average if accepted).",
+    "city": {
+     "name": "Tokyo",
+     "country": "Japan",
+     "lat": 35.6762,
+     "lon": 139.6503
+    }
+   },
+   "source": {
+    "url": "https://www.toukei.metro.tokyo.lg.jp/jyutaku/2023/jt23tgaiyou.pdf",
+    "publisher": "Tokyo Metropolitan Government, Bureau of General Affairs (Statistics Division), republishing Statistics Bureau of Japan Housing and Land Survey 2023",
+    "title": "令和5年住宅・土地統計調査 東京都結果の概要"
+   },
+   "quote": "専用住宅の借家１畳当たりの家賃は 5,692 円となっている。 (全国の借家１畳当たりの家賃は 3,393 円で、東京都は全国の約 1.7 倍) — section (2) 借家の家賃, Table 13",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2025-02",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: PDF downloaded and read with pypdf; text copied from section 借家の家賃 and table 13 (令和5年 row). Per-tatami unit means the app cannot use it as perM2 without a stated tatami-to-m2 rule; checker/user decide. Prefecture, not ward.",
+   "review": null
+  },
+  {
+   "id": "rent:osaka",
+   "claim": "Osaka City: average monthly rent per tatami mat (1 jo) of rented dedicated dwellings, 2023",
+   "value": {
+    "perTatami": 4134,
+    "currency": "JPY",
+    "year": 2023,
+    "basis": "Housing and Land Survey 2023 results for Osaka City (Osaka City Urban Planning Bureau): average rent per tatami, rented dedicated dwellings. Average monthly rent per rented dwelling 61,682 JPY (dedicated), 61,704 (all rented). Unit per tatami, NOT per m2; no conversion. No fxPerEur given.",
+    "city": {
+     "name": "Osaka",
+     "country": "Japan",
+     "lat": 34.6937,
+     "lon": 135.5023
+    }
+   },
+   "source": {
+    "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000645/645639/R5zyuutyou-gaiyou.pdf",
+    "publisher": "Osaka City Government, Urban Planning Bureau (Housing and Land Survey 2023 result summary)",
+    "title": "令和5年住宅・土地統計調査結果（確報）＜大阪市＞"
+   },
+   "quote": "専用住宅 1 畳当たりの家賃の平均は 4134円で前回調査に比べ 388 円（10.4％）上昇した。 (７ 家賃, table 令和５年 817,500 61,704 61,682 71,574 4,134)",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2025-02",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: PDF downloaded and read with pypdf, section 7 家賃 (page 10). Per-tatami unit; same caveat as rent:tokyo.",
+   "review": null
+  },
+  {
+   "id": "rent:auckland",
+   "claim": "Auckland: median weekly rent of new private bonds lodged, October 2026 (all dwelling types and sizes)",
+   "value": {
+    "perFlat": 650,
+    "rooms": "all dwelling types and sizes",
+    "period": "week",
+    "currency": "NZD",
+    "year": 2026,
+    "basis": "MBIE Tenancy Services rental bond data, Auckland territorial authority, month Oct 2026: median weekly rent of lodged bonds (4,812 lodged bonds; lower quartile 550, upper quartile 750). Mixed sizes, so not comparable per m2. No fxPerEur given.",
+    "city": {
+     "name": "Auckland",
+     "country": "New Zealand",
+     "lat": -36.8485,
+     "lon": 174.7633
+    }
+   },
+   "source": {
+    "url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "publisher": "Ministry of Business, Innovation and Employment (Tenancy Services), New Zealand",
+    "title": "Rental bond data: detailed monthly TLA tenancy CSV (December 2026 release)"
+   },
+   "quote": "\"2026-10-01\",\"76\",\"Auckland\",\"4,812\",\"173,049\",\"4206\",\"650\",\"629\",\"750\",\"550\",\"0.37\" (columns: Time Frame, Location Id, Location, Lodged Bonds, Active Bonds, Closed Bonds, Median Rent, Geometric Mean Rent, Upper Quartile Rent, Lower Quartile Rent, Log Std Dev)",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2026-12-08",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: CSV detailed-monthly-tla-tenancy-december-2026.csv downloaded with curl from the official data page and row read directly.",
+   "review": null
+  },
+  {
+   "id": "rent:wellington",
+   "claim": "Wellington City: median weekly rent of new private bonds lodged, October 2026 (all dwelling types and sizes)",
+   "value": {
+    "perFlat": 580,
+    "rooms": "all dwelling types and sizes",
+    "period": "week",
+    "currency": "NZD",
+    "year": 2026,
+    "basis": "MBIE Tenancy Services rental bond data, Wellington City territorial authority, month Oct 2026: median weekly rent (726 lodged bonds; lower quartile 450, upper quartile 725). Wellington City only, not the wider region. No fxPerEur given.",
+    "city": {
+     "name": "Wellington",
+     "country": "New Zealand",
+     "lat": -41.2865,
+     "lon": 174.7762
+    }
+   },
+   "source": {
+    "url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "publisher": "Ministry of Business, Innovation and Employment (Tenancy Services), New Zealand",
+    "title": "Rental bond data: detailed monthly TLA tenancy CSV (December 2026 release)"
+   },
+   "quote": "\"2026-10-01\",\"47\",\"Wellington City\",\"726\",\"29,085\",\"681\",\"580\",\"553\",\"725\",\"450\",\"0.43\"",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2026-12-08",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: Same CSV as rent:auckland, row for Wellington City, Oct 2026.",
+   "review": null
   }
  ],
  "candidates": [
@@ -636,9 +752,24 @@
   },
   {
    "id": "price:tokyo",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perTsubo_JPY_10k": 384.46,
+      "note": "Tokyo-to condominium average per tsubo (3.30578 m2), 8,080 deals, as of 2026-03-31"
+     },
+     "url": "https://www.tochi-d.com/mansion/13/",
+     "publisher": "tochi-d.com (private site) from MLIT Real Estate Information Library raw data",
+     "title": "東京都マンション価格 平均坪単価一覧",
+     "quote": "マンション価格384.46万円/坪 2026年(令和8年3月31日時点)8,080件の平均 (seen in search snippet only)",
+     "date": "2026-03-31",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Private aggregation of the official MLIT transaction raw data; MLIT itself publishes no average. Per tsubo, conversion to m2 by 3.30578 would be unit-only. Not page-read."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library (reinfolib.mlit.go.jp) transaction prices, Land Price Public Announcement (official, land not flats), REINS market watch (Tokyo Kanto Real Estate Network, semi-official). Not read."
+   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library (reinfolib.mlit.go.jp) transaction prices, Land Price Public Announcement (official, land not flats), REINS market watch (Tokyo Kanto Real Estate Network, semi-official). Not read. R10: Official MLIT transaction data exists only as raw records; no published Tokyo or Osaka average per m2."
   },
   {
    "id": "rent:osaka",
@@ -666,13 +797,13 @@
    "id": "price:osaka",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library, REINS (Kinki Real Estate Network). Not read."
+   "note": "R8-2: nothing recorded. Leads: MLIT Real Estate Information Library, REINS (Kinki Real Estate Network). Not read. R10: R10: MLIT Real Estate Information Library has only raw transaction records; no official published average per m2 for Osaka found; no usable secondary source read."
   },
   {
    "id": "rent:seoul",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. KB Kookmin jeonse/monthly-rent series and REB R-ONE are the sources; no 2025 figure seen. Note Korean rent is mostly jeonse (deposit), not comparable to monthly rent."
+   "note": "R8-2: nothing found. KB Kookmin jeonse/monthly-rent series and REB R-ONE are the sources; no 2025 figure seen. Note Korean rent is mostly jeonse (deposit), not comparable to monthly rent. R10: Official R-ONE rent statistics give per-dwelling monthly rent (avg deposit 1.96億 / rent 1.661M KRW Sept 2026 per SBS Biz citing Korea Real Estate Board, snippet) with no floor area; not per m2 and no official floor area found."
   },
   {
    "id": "price:seoul",
@@ -706,28 +837,56 @@
      "kind": "news",
      "reliability": "low",
      "why": "Average 1.508bn and median 1.106bn KRW per apartment in Dec 2025; source not named in snippet; not per m2."
+    },
+    {
+     "value": {
+      "perPyeong_KRW_10k": 5925.9,
+      "note": "Seoul apartments average sale price per 3.3 m2, Dec 2025"
+     },
+     "url": "https://kbthink.com/realestate/insights/research/261214-2.html",
+     "publisher": "KB Kookmin Bank (KB Real Estate monthly housing price time series)",
+     "title": "KB주택시장 리뷰 (search result; figure seen in news summary)",
+     "quote": "서울 아파트 3.3㎡당 평균 매매가격은 2024년 12월 5001.6만원에서 2025년 12월 5925.9만원으로 상승했다 (snippet via news)",
+     "date": "2025-12",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Commercial bank survey-based series, per 3.3 m2 (unit conversion only). Not page-read; the cited review page was not the table itself."
+    },
+    {
+     "value": {
+      "perDwelling_KRW": 1370070000,
+      "note": "Seoul apartment average sale price per dwelling Sept 2026 (median 1.086bn)"
+     },
+     "url": "https://biz.sbs.co.kr/amp/article/20000340102",
+     "publisher": "SBS Biz news citing Korea Real Estate Board (R-ONE) national housing price survey",
+     "title": "서울 아파트 평균 13억7천만원",
+     "quote": "서울 아파트 평균 매매가격 13억7천7만원 (snippet)",
+     "date": "2026-10-15",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News retelling of the official R-ONE figure; per dwelling, no area. Original is on R-ONE (reb.or.kr), not read."
     }
    ],
    "best": 0,
-   "note": "R8-2: official sources (Korea Real Estate Board R-ONE, KB Kookmin Bank trend, MOLIT actual-transaction price disclosure) are JS apps/blocked for me; only news retelling found."
+   "note": "R8-2: official sources (Korea Real Estate Board R-ONE, KB Kookmin Bank trend, MOLIT actual-transaction price disclosure) are JS apps/blocked for me; only news retelling found. R10: Official R-ONE gives per-dwelling prices without floor area; KB per-3.3m2 is the nearest per-area figure."
   },
   {
    "id": "rent:busan",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found (same as Seoul)."
+   "note": "R8-2: nothing found (same as Seoul). R10: Only price-change percentages found for Busan; no rent level."
   },
   {
    "id": "price:busan",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing readable. REB R-ONE / KB Kookmin (medium) / MOLIT real transaction price disclosure not machine-accessible; no Busan figure seen in search."
+   "note": "R8-2: nothing readable. REB R-ONE / KB Kookmin (medium) / MOLIT real transaction price disclosure not machine-accessible; no Busan figure seen in search. R10: Only price-change percentages found for Busan (Korea Real Estate Board via news); no level."
   },
   {
    "id": "rent:shanghai",
    "sources": [],
    "best": null,
-   "note": "R8 Shanghai: nothing recorded as a figure. Leads: NBS publishes only 70-city price INDICES, not yuan per m2. Absolute levels: Shanghai Municipal Bureau of Statistics yearbook (average sold new commercial housing yuan per m2) and the Shanghai Housing Security and Management Bureau; not found. Global Property Guide re-publishes CREIS (China Real Estate Information Corp, commercial) new-home price about 65,058 CNY per m2 (Aug 2026) as seen in search snippet - medium at best, not read from page. Official site: https://www.stats.gov.cn"
+   "note": "R8 Shanghai: nothing recorded as a figure. Leads: NBS publishes only 70-city price INDICES, not yuan per m2. Absolute levels: Shanghai Municipal Bureau of Statistics yearbook (average sold new commercial housing yuan per m2) and the Shanghai Housing Security and Management Bureau; not found. Global Property Guide re-publishes CREIS (China Real Estate Information Corp, commercial) new-home price about 65,058 CNY per m2 (Aug 2026) as seen in search snippet - medium at best, not read from page. Official site: https://www.stats.gov.cn R10: No official rent level found (index only)."
   },
   {
    "id": "price:shanghai",
@@ -746,16 +905,29 @@
      "kind": "commercial",
      "reliability": "medium",
      "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    },
+    {
+     "value": {
+      "note": "70-city new commercial residential price INDEX only (no yuan/m2 level)"
+     },
+     "url": "https://www.stats.gov.cn/sj/zxfb/202511/t20251114_1961850.html",
+     "publisher": "National Bureau of Statistics of China",
+     "title": "2025年10月份70个大中城市商品住宅销售价格变动情况",
+     "quote": "Index table (search result); no average price per m2",
+     "date": "2025-11",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official but an index, not a level. City statistical-yearbook yuan/m2 figure not found/reachable in this pass."
     }
    ],
    "best": 0,
-   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found. R10: Only NBS price index found; no yearbook level located."
   },
   {
    "id": "rent:beijing",
    "sources": [],
    "best": null,
-   "note": "R8 Beijing: nothing recorded as a figure. Leads: NBS gives indices only. Beijing Municipal Bureau of Statistics yearbook has average commercial housing price per m2 - not found. Global Property Guide/CREIS snippet: about 47,313 CNY per m2 new-home (Aug 2026), commercial, not page-read. Official site: https://tjj.beijing.gov.cn"
+   "note": "R8 Beijing: nothing recorded as a figure. Leads: NBS gives indices only. Beijing Municipal Bureau of Statistics yearbook has average commercial housing price per m2 - not found. Global Property Guide/CREIS snippet: about 47,313 CNY per m2 new-home (Aug 2026), commercial, not page-read. Official site: https://tjj.beijing.gov.cn R10: No official rent level found (index only)."
   },
   {
    "id": "price:beijing",
@@ -774,16 +946,29 @@
      "kind": "commercial",
      "reliability": "medium",
      "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    },
+    {
+     "value": {
+      "note": "70-city new commercial residential price INDEX only (no yuan/m2 level)"
+     },
+     "url": "https://www.stats.gov.cn/sj/zxfb/202511/t20251114_1961850.html",
+     "publisher": "National Bureau of Statistics of China",
+     "title": "2025年10月份70个大中城市商品住宅销售价格变动情况",
+     "quote": "Index table (search result); no average price per m2",
+     "date": "2025-11",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official but an index, not a level. City statistical-yearbook yuan/m2 figure not found/reachable in this pass."
     }
    ],
    "best": 0,
-   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found. R10: Only NBS price index found; no yearbook level located."
   },
   {
    "id": "rent:shenzhen",
    "sources": [],
    "best": null,
-   "note": "R8 Shenzhen: nothing recorded as a figure. Leads: NBS gives indices only. Shenzhen Statistics Bureau yearbook / Housing Bureau for per-m2 prices not found. CREIS via Global Property Guide snippet: about 53,674 CNY per m2 (Aug 2026), commercial, not page-read. Official site: https://tjj.sz.gov.cn"
+   "note": "R8 Shenzhen: nothing recorded as a figure. Leads: NBS gives indices only. Shenzhen Statistics Bureau yearbook / Housing Bureau for per-m2 prices not found. CREIS via Global Property Guide snippet: about 53,674 CNY per m2 (Aug 2026), commercial, not page-read. Official site: https://tjj.sz.gov.cn R10: No official rent level found (index only)."
   },
   {
    "id": "price:shenzhen",
@@ -802,28 +987,55 @@
      "kind": "commercial",
      "reliability": "medium",
      "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+    },
+    {
+     "value": {
+      "note": "70-city new commercial residential price INDEX only (no yuan/m2 level)"
+     },
+     "url": "https://www.stats.gov.cn/sj/zxfb/202511/t20251114_1961850.html",
+     "publisher": "National Bureau of Statistics of China",
+     "title": "2025年10月份70个大中城市商品住宅销售价格变动情况",
+     "quote": "Index table (search result); no average price per m2",
+     "date": "2025-11",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official but an index, not a level. City statistical-yearbook yuan/m2 figure not found/reachable in this pass."
     }
    ],
    "best": 0,
-   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found."
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found. R10: Only NBS price index found; no yearbook level located."
   },
   {
    "id": "rent:guangzhou",
    "sources": [],
    "best": null,
-   "note": "R8 Guangzhou: nothing recorded as a figure. Leads: NBS gives indices only. Guangzhou Statistics Bureau yearbook for sold commercial housing price per m2 - not found. Official site: https://tjj.gz.gov.cn"
+   "note": "R8 Guangzhou: nothing recorded as a figure. Leads: NBS gives indices only. Guangzhou Statistics Bureau yearbook for sold commercial housing price per m2 - not found. Official site: https://tjj.gz.gov.cn R10: No official rent level found (index only)."
   },
   {
    "id": "price:guangzhou",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "note": "70-city new commercial residential price INDEX only (no yuan/m2 level)"
+     },
+     "url": "https://www.stats.gov.cn/sj/zxfb/202511/t20251114_1961850.html",
+     "publisher": "National Bureau of Statistics of China",
+     "title": "2025年10月份70个大中城市商品住宅销售价格变动情况",
+     "quote": "Index table (search result); no average price per m2",
+     "date": "2025-11",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official but an index, not a level. City statistical-yearbook yuan/m2 figure not found/reachable in this pass."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. NBS indices only; Guangzhou Statistics Bureau yearbook not located; CREIS figure for Guangzhou not seen."
+   "note": "R8-2: nothing found. NBS indices only; Guangzhou Statistics Bureau yearbook not located; CREIS figure for Guangzhou not seen. R10: Only NBS price index found; no yearbook level located."
   },
   {
    "id": "rent:bangkok",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found (no official rent series)."
+   "note": "R8-2: nothing found (no official rent series). R10: No official rent level found."
   },
   {
    "id": "price:bangkok",
@@ -846,10 +1058,24 @@
      "kind": "commercial",
      "reliability": "medium",
      "why": "Knight Frank research using REIC (Government Housing Bank) listing data; asking prices of new/under-construction condos, not transactions; read from PDF with pypdf. Newer Q2 2025 (CBD ~239,475, suburbs ~72,193) seen in search snippets only."
+    },
+    {
+     "value": {
+      "perM2_THB": 236800,
+      "note": "CBD average asking price Q1 2026; city fringe 71,200"
+     },
+     "url": "https://content.knightfrank.com/research/2265/documents/en/bangkok-condominium-market-q1-2026-12909.pdf",
+     "publisher": "Knight Frank Thailand",
+     "title": "Bangkok Condominium Market Q1 2026",
+     "quote": "CBD ~THB 236,800/sqm, city fringe ~THB 71,200/sqm (search summary)",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional research, asking prices of new launches; segment-specific. Not page-read. No official Bank of Thailand/REIC level found."
     }
    ],
    "best": 0,
-   "note": "R8-2: no official absolute price (BoT publishes indices). REIC (govt bank unit) is the underlying source of Knight Frank charts; reic.or.th itself not read."
+   "note": "R8-2: no official absolute price (BoT publishes indices). REIC (govt bank unit) is the underlying source of Knight Frank charts; reic.or.th itself not read. R10: No official level."
   },
   {
    "id": "rent:chiangmai",
@@ -867,13 +1093,28 @@
    "id": "rent:hochiminh",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found."
+   "note": "R8-2: nothing found. R10: No official rent level found."
   },
   {
    "id": "price:hochiminh",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perM2_VND": 98100000,
+      "note": "HCMC (expanded boundary) average primary apartment price, Q2 2026"
+     },
+     "url": "https://theinvestor.vn/hcmc-housing-prices-plunge-buyers-should-not-celebrate-a-statistical-illusion-d20653.html",
+     "publisher": "The Investor citing Cushman & Wakefield / Knight Frank",
+     "title": "HCMC apartment prices",
+     "quote": "about VND98.1 million per sqm (search summary)",
+     "date": "2026-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Consultancy primary-market asking prices; boundary-dependent (central ~VND92-103 M). No Ministry of Construction level found."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing. No official per-m2 city price; leads: Ministry of Construction quarterly market reports, CBRE/Savills Vietnam (commercial, medium) not read."
+   "note": "R8-2: nothing. No official per-m2 city price; leads: Ministry of Construction quarterly market reports, CBRE/Savills Vietnam (commercial, medium) not read. R10: No official level."
   },
   {
    "id": "rent:hanoi",
@@ -891,7 +1132,7 @@
    "id": "rent:kualalumpur",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read."
+   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read. R10: No official rent level found."
   },
   {
    "id": "price:kualalumpur",
@@ -925,10 +1166,37 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official publisher but national, per house (not per m2, not city); seen via a secondary summary."
+    },
+    {
+     "value": {
+      "note": "NAPIC/JPPH 2025: national average house price RM502,922, HPI 233.1 (national only)"
+     },
+     "url": "https://www.malaymail.com/news/money/2026/02/26/report-malaysias-property-sector-posts-record-rm2419b-in-2025-marking-its-biggest-year-in-a-decade/210520",
+     "publisher": "Malay Mail citing JPPH/NAPIC Property Market Report 2025",
+     "title": "Property sector 2025",
+     "quote": "average house price of RM502,922 (national)",
+     "date": "2026-02",
+     "kind": "news",
+     "reliability": "low",
+     "why": "National not KL; per dwelling."
+    },
+    {
+     "value": {
+      "perSqft_MYR": 534,
+      "note": "KL median subsale RM 534 psf Q3 2025"
+     },
+     "url": "https://list.my/quarterly/2025-q3/residential/kl",
+     "publisher": "list.my (portal)",
+     "title": "Q3 2025 Subsales Report",
+     "quote": "Median PSF RM 534 +0.6% QoQ, 855 transactions (snippet)",
+     "date": "2025-Q3",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal aggregation, snippet only."
     }
    ],
    "best": 0,
-   "note": "R8-2: NAPIC portal (napic.jpph.gov.my) is the official source for KL average prices; not machine-read."
+   "note": "R8-2: NAPIC portal (napic.jpph.gov.my) is the official source for KL average prices; not machine-read. R10: NAPIC report PDF not read; no KL official level seen."
   },
   {
    "id": "rent:penang",
@@ -974,13 +1242,27 @@
    "id": "rent:mumbai",
    "sources": [],
    "best": null,
-   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in"
+   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official rent level; HCES 2023-24 reports consumption expenditure not rent levels per dwelling for Mumbai."
   },
   {
    "id": "price:mumbai",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "note": "NHB RESIDEX Mumbai index growth 3.7% Oct-Dec 2025; RBI HPI also index"
+     },
+     "url": "https://www.nhb.org.in/wp-content/uploads/2026/03/National-Press-Release-RESIDEX-Dec25-DV002.pdf",
+     "publisher": "National Housing Bank",
+     "title": "RESIDEX Dec 2025 press release",
+     "quote": "Mumbai (3.7%) recorded an increase in the index on an annual basis (snippet)",
+     "date": "2026-03",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Index only, no price level."
+    }
+   ],
    "best": null,
-   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in"
+   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official price level."
   },
   {
    "id": "rent:delhi",
@@ -1023,10 +1305,23 @@
      "kind": "commercial",
      "reliability": "low",
      "why": "Agency report, search snippet only."
+    },
+    {
+     "value": {
+      "note": "NSW DCJ Rent and Sales Report has Greater Sydney median weekly rent by dwelling type and bedrooms (new bonds), latest quarter June 2026 per search results"
+     },
+     "url": "https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales/rent-and-sales-report.html",
+     "publisher": "NSW Department of Communities and Justice",
+     "title": "Rent and Sales Report",
+     "quote": null,
+     "date": "2026-06",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official bond data; the page returned HTTP 403 to the automated reader so the figure was not read. Respect block; user can fetch the Excel manually."
     }
    ],
    "best": 0,
-   "note": "R8-2: official NSW Rent and Sales Report (DCJ) and NSW rental bond lodgement data exist; my URL 404 and no value read."
+   "note": "R8-2: official NSW Rent and Sales Report (DCJ) and NSW rental bond lodgement data exist; my URL 404 and no value read. R10: Official source exists but blocked to automated access."
   },
   {
    "id": "price:sydney",
@@ -1045,10 +1340,23 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    },
+    {
+     "value": {
+      "note": "NSW mean price of residential dwellings Mar 2026 AUD 1,324,800 (per dwelling)"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/mar-quarter-2026",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, March quarter 2026",
+     "quote": "NSW $1,324,800 (seen in search-result summary only)",
+     "date": "2026-03",
+     "kind": "official",
+     "reliability": "high",
+     "why": "State figure, per dwelling. ABS website was offline for maintenance until 4 Jan 2027, so no page or table could be read and no area was matched. Floor area: ABS 'Average floor area of new residential dwellings' (new houses 232.3 m2, other residential 137 m2 in 2021-22, national) - snippet only; not suitable for existing stock."
     }
    ],
    "best": 0,
-   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: Derived inputs not written to world-derived-asiapacific.json because ABS pages were unreadable (site offline)."
   },
   {
    "id": "rent:melbourne",
@@ -1067,10 +1375,25 @@
      "kind": "official",
      "reliability": "high",
      "why": "From bond lodgements; value seen only in a search summary (Mar 585, Jun 570, Sep 580). DFFH page returned 403 to my fetch (block respected). Per dwelling, not per m2."
+    },
+    {
+     "value": {
+      "perFlat": 580,
+      "period": "week",
+      "note": "metropolitan Melbourne median weekly rent, all new lettings, Sept quarter 2025"
+     },
+     "url": "https://www.dffh.vic.gov.au/homes-victoria-rental-report-september-quarter-2025-word",
+     "publisher": "Homes Victoria / Department of Families, Fairness and Housing",
+     "title": "Homes Victoria Rental Report September quarter 2025",
+     "quote": "median weekly rent increased over the quarter in metropolitan Melbourne (by $10, to $580 per week) (search snippet only)",
+     "date": "2025-09",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official bond data, all new lettings; seen in search snippet only; dffh.vic.gov.au returns 403 to the automated reader; June 2026 quarter exists as XLSX by LGA (data.vic.gov.au) but could not be downloaded."
     }
    ],
    "best": 0,
-   "note": "R8-2: official figure likely good, needs re-read by checker."
+   "note": "R8-2: official figure likely good, needs re-read by checker. R10: Official; not page-read, newer quarter exists."
   },
   {
    "id": "price:melbourne",
@@ -1092,7 +1415,7 @@
     }
    ],
    "best": 0,
-   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: ABS Victoria mean price not seen (ABS site offline); see price:sydney."
   },
   {
    "id": "rent:brisbane",
@@ -1126,10 +1449,38 @@
      "kind": "commercial",
      "reliability": "low",
      "why": "Agency report, search snippet only."
+    },
+    {
+     "value": {
+      "note": "RTA publishes median weekly rent by LGA/postcode quarterly (xlsx)"
+     },
+     "url": "https://www.rta.qld.gov.au/forms-resources/rta-data-releases/median-rents-quarterly-data",
+     "publisher": "Residential Tenancies Authority Queensland",
+     "title": "Median rents quarterly data",
+     "quote": null,
+     "date": "unknown",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Linked workbook rta-bond-statistics.xlsx was a stale April 2023 file, so no current figure read."
+    },
+    {
+     "value": {
+      "perFlat": 700,
+      "period": "week",
+      "note": "Brisbane median weekly rent June quarter 2026"
+     },
+     "url": "https://www.reiq.com/resources/media-releases/state-of-flux-in-queenslands-rental-market-says-reiq",
+     "publisher": "Real Estate Institute of Queensland",
+     "title": "State of flux in Queensland's rental market",
+     "quote": "Brisbane's median weekly rent is now sitting around $700 per week (snippet)",
+     "date": "2026-Q2",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry body, itself drawing on RTA data; snippet only."
     }
    ],
    "best": 0,
-   "note": "R8-2: RTA quarterly data (official) exists per postcode/LGA; Brisbane row not read."
+   "note": "R8-2: RTA quarterly data (official) exists per postcode/LGA; Brisbane row not read. R10: RTA official current file not reachable."
   },
   {
    "id": "price:brisbane",
@@ -1148,16 +1499,29 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    },
+    {
+     "value": {
+      "note": "Queensland mean dwelling price Mar 2026 AUD 1,123,700"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/mar-quarter-2026",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, March quarter 2026",
+     "quote": "Queensland $1,123,700 (search summary only)",
+     "date": "2026-03",
+     "kind": "official",
+     "reliability": "high",
+     "why": "State-level, per dwelling; ABS offline, not read."
     }
    ],
    "best": 0,
-   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: See price:sydney."
   },
   {
    "id": "rent:perth",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. Leads: WA Dept of Mines, Industry Regulation and Safety bond data; REIWA (industry body, medium)."
+   "note": "R8-2: nothing found. Leads: WA Dept of Mines, Industry Regulation and Safety bond data; REIWA (industry body, medium). R10: No WA source searched beyond the round brief (WA Consumer Protection bond data not located)."
   },
   {
    "id": "price:perth",
@@ -1176,10 +1540,23 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official, but state-level and per dwelling (not per m2, not the capital city; Greater capital city tables are in the same release but not shown to me)."
+    },
+    {
+     "value": {
+      "note": "Western Australia mean dwelling price Mar 2026 AUD 1,103,500"
+     },
+     "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/mar-quarter-2026",
+     "publisher": "Australian Bureau of Statistics",
+     "title": "Total Value of Dwellings, March quarter 2026",
+     "quote": "Western Australia $1,103,500 (search summary only)",
+     "date": "2026-03",
+     "kind": "official",
+     "reliability": "high",
+     "why": "State-level, per dwelling; ABS offline, not read."
     }
    ],
    "best": 0,
-   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read."
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: See price:sydney."
   },
   {
    "id": "rent:auckland",
@@ -1207,7 +1584,7 @@
    "id": "price:auckland",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read."
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read. R10: No official per-m2 or per-dwelling price level searched at Stats NZ/QV in this pass; not-found for now."
   },
   {
    "id": "rent:wellington",
@@ -1219,7 +1596,7 @@
    "id": "price:wellington",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. Stats NZ / REINZ median price (medium) not read."
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price (medium) not read. R10: As price:auckland."
   },
   {
    "id": "wage:asiapacific-all",
@@ -1469,6 +1846,46 @@
    ],
    "best": 0,
    "note": "R8-2: national figure."
+  },
+  {
+   "id": "rent:singapore",
+   "sources": [
+    {
+     "value": {
+      "note": "project-level median rents (S$ psf/month) for non-landed projects with >=10 contracts; no island-wide median"
+     },
+     "url": "https://data.gov.sg/datasets/d_149ac00a2734bb0a03867bbe2ec0e7b0/view",
+     "publisher": "Urban Redevelopment Authority via data.gov.sg",
+     "title": "Rentals of Non-Landed Residential Buildings, Quarterly",
+     "quote": "{\"qtr\":\"2026-Q3\",\"project_name\":\"10 EVELYN\",\"postal_district\":\"11\",\"25th_percentile\":\"6.68\",\"median\":\"6.93\",\"75th_percentile\":\"7.48\",\"rental_contracts\":\"10\"} (API datastore_search, 743 rows)",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "URA statistics, per project in S$ per sq ft per month (needs unit conversion and an own aggregation over projects to get a city figure, which the rules forbid). URA press release pr26-73 gives only rental INDEX changes, no median levels."
+    }
+   ],
+   "best": 0,
+   "note": "R10: URA publishes no island-wide median rent level openly (REALIS is subscription); the open dataset is per project. HDB rent medians failed in round 8 (own calculation)."
+  },
+  {
+   "id": "price:singapore",
+   "sources": [
+    {
+     "value": {
+      "note": "only indices and project-level transactions; no median price per m2 level"
+     },
+     "url": "https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/pr26-73",
+     "publisher": "Urban Redevelopment Authority",
+     "title": "Release of 3rd Quarter 2026 real estate statistics",
+     "quote": "Prices of non-landed properties increased by 1.0% in 3rd Quarter 2026",
+     "date": "2026-Q3",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Index changes only, no price level; levels sit in subscription REALIS."
+    }
+   ],
+   "best": 0,
+   "note": "R10: No official median price per m2 found; data.gov.sg has the price INDEX by locality (d_8e4c50283fb7052a391dfb746a05c853) only."
   }
  ]
 }
