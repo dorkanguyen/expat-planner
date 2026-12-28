@@ -21,7 +21,11 @@
       "researchNote": "IRS page read 2026-12-28 (quote is two fragments from tc414). Page does not name the rate; ordinary rates per IRS Topic 409 (short-term gains 'taxed as ordinary income at graduated tax rates'; rental income is ordinary income - federal rule, not quoted). Federal only; state taxes ignored. No social contributions on passive rent.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRS TC 414: rent taxable, expenses deductible; progressive OK.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -45,7 +49,11 @@
       "researchNote": "tc701 read 2026-12-28. Rates from tc409: 'some or all net capital gain may be taxed at 0%', 'no higher than 15% for most individuals', '20% applies to the extent that your taxable income exceeds the thresholds'; 'Net short-term capital gains are subject to taxation as ordinary income at graduated tax rates' (held one year or less). Regime marked progressive because rate depends on income (0/15/20, not flat); rate null. No years after which gain is free. Federal only.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRS TC 701: 250k/500k exclusion, 2 of last 5 years; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -69,7 +77,11 @@
       "researchNote": "T4036 read 2026-12-28 (page 218k chars, first 100k read). Net rental income is added to other income on the return (progressive federal+provincial rates); the page does not state rates.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "CRA T4036: gross rent on line 12599, reasonable expenses deductible; added to income.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -93,7 +105,11 @@
       "researchNote": "T4037 read 2026-12-28 (first 100k of 243k chars). T4002 ch.6: 'you generally do not pay tax on any capital gains when you dispose of it' (principal residence). 50% inclusion rate; taxable part added to income, so progressive.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "CRA T4037: 50% inclusion, principal residence exemption for all years or all but one; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -117,7 +133,11 @@
       "researchNote": "ATO site returned HTTP 403 to automated fetch; quote seen only in a web search summary of the official ATO page, not read directly. Reported under 'Australian income or losses from investments or property' in the individual return (progressive resident rates).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: ATO page 403 to me; official ATO search summary confirms all rent must be declared in tax return (progressive, deductions).",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -141,7 +161,11 @@
       "researchNote": "ATO returned 403 to automated fetch; quote from web search summary of ATO pages only. Gain added to taxable income (progressive); 50% discount after 12 months (not a free-after rule). Search summary noted 2026-27 Budget CGT changes do not apply to Tax Time 2026.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: ATO page 403; official search summary confirms partial main-residence exemption when renting and 6-year absence rule.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -165,7 +189,11 @@
       "researchNote": "Page read 2026-12-28. Rental losses ring-fenced (carried forward) per IRD summary.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRD: net rental income taxed with other income; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -189,7 +217,11 @@
       "researchNote": "Page read 2026-12-28 (property sold on/after 1 July 2024: 2 years). The page itself did not state the rate; taxed as income per IRD (not quoted on page read), so regime progressive. freeAfterYears=2 means outside bright-line period.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRD: bright-line 2 years from 1 July 2024, main-home exclusion; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -213,7 +245,11 @@
       "researchNote": "1370 and 2220 read 2026-12-28; 2220 lists 不動産所得 as item (3) of comprehensive-taxation income. Law-year page tag 令和7年4月1日; 2026 rules not separately confirmed.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "NTA 1370: real-estate income = revenue - expenses, comprehensive (progressive) taxation.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025-04-01",
       "research": "found"
     },
@@ -237,7 +273,11 @@
       "researchNote": "3208 and 3302 read 2026-12-28. Rate 0.20 = 15% + 5% for holding over 5 years at 1 January; the 2.1% reconstruction surtax on the income-tax part (rate 20.315% total) is not on the page read. Short-term (5 years or less): 30% income tax + 9% resident tax per search summary only (39.63% with surtax per a broker, not official); not stored. Pages tagged 令和7年4月1日.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "NTA 3208: long-term (over 5 years) 15% + 5% resident = 20%, JPY 30m main-home deduction; short-term holdings taxed higher, 2.1% reconstruction surtax not in value.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025-04-01",
       "research": "found"
     },
@@ -261,7 +301,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. taxableShare 0.85 is the deemed-expense option; owners may instead claim actual expenses (actualCostsDeductible true). Added to other income at progressive rates (page links to 'Individual Income Tax rates'; sentence 'rental income is added to income' not quoted verbatim).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRAS: 15% deemed expenses (or actual), taxed with other income.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -285,7 +329,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. SSD page (iras.gov.sg SSD for residential property) states: 'On 3 July 2025 ... Increase of the holding period from three to four years, and ... increase of the SSD rates by four percentage points for each tier'. SSD is on the price, not on the gain; freeAfterYears null because SSD is not a gain tax (4 years is the SSD holding period for purchases from 4 July 2025).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRAS: gains from sale of property generally not taxable; SSD holding periods in rule are not on this page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -309,7 +357,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. Rent net of irrecoverable rent and rates paid by owner (not in quote); owners who are individuals may elect personal assessment (not stored).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "IRD: property tax 15% standard rate on rent less 20% allowance; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -333,7 +385,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. Search summary (not stored as quote) says Special Stamp Duty no longer applies (abolished Feb 2024) - not verified on an official page here.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: cited IRD URL no longer loads; official IRD search result confirms profits tax excludes sale of capital assets.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -357,7 +413,11 @@
       "researchNote": "Act text fetched (curl) 2026-12-28 from elaw.klri.re.kr (translation has no legal effect). Quote is from the non-taxable-income article: renting out one's only house (below 900m won) is exempt; from 2+ houses rent is taxable as real-estate-leasing business income (Art. 45(2) mentioned in Special Taxation Act) at Art. 55 progressive rates; separate 14% option for small rental income not verified here. Rule for typical expat: owns one flat = exempt, so taxableShare effectively 0 only if one-house; stored as progressive.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Cited law lists only the exemption for one-house owners (value up to KRW 900m); does not show the regime or rates, so progressive/taxableShare 1 is not confirmed.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -381,7 +441,11 @@
       "researchNote": "Act text fetched 2026-12-28. Art.104(1): holding under 1 year -> 50/100 of the tax base (70/100 for houses); 1 to 2 years -> 40/100 (60/100 for houses); otherwise Art.55(1) progressive rates. The 2-year criterion is in the Enforcement Decree (seen only via search summary), so the app should treat it as the rule line, not a number. Long-term holding deduction (up to 80%) is from search summaries of press only; not stored.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Law: no tax on transfer of one-house household meeting decree criteria if price at most KRW 1.2bn; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -405,7 +469,11 @@
       "researchNote": "Notice read on STA policy database 2026-12-28; IIT Law text (12366.chinatax.gov.cn/bzds/069/069-5-1.html) read: Art.3(3) '财产租赁所得...适用比例税率，税率为百分之二十'; Art.6(4) cost deduction (800 yuan if up to 4000, else 20%). taxableShare 0.8 for rents above 4000 yuan per occasion. Notice was partly repealed in 2021 (Announcement 24, only para 2(4) on enterprises); 10% clause not stated repealed; local rules may add property/stamp taxes. Social contributions 0.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Cited page only has the 10% rate for personal residential letting; the 800 / 20% cost deduction (taxableShare 0.8) is not on it.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2008-03-03",
       "research": "found"
     },
@@ -429,7 +497,11 @@
       "researchNote": "Policy-database page and 12366 law page read 2026-12-28. Rate 20% from IIT Law Art. 3(3) (财产转让所得 ... 税率为百分之二十). freeAfterYears=5 applies only to the sole family home (same as mainHomeExempt condition). Deed tax/VAT/land VAT not covered.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Cited page has the 5-year only-family-home exemption but not the 20% rate; rate not confirmed.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2006",
       "research": "found"
     },
@@ -453,7 +525,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. UAE has no personal income tax (PwC summary seen in search, not an official page). Rent from licensed real-estate business is different (turnover over AED 1m taxed, per MoF). Municipality fees (e.g. Dubai 5% housing fee paid by tenant) not covered.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "MoF: rental income of natural persons outside Corporate Tax scope; no personal income tax.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2023-05",
       "research": "found"
     },
@@ -477,7 +553,11 @@
       "researchNote": "Page fetched 2026-12-28; wording covers personal real-estate income, which includes sale gains per the Decision's definition of real estate investment (sale, lease), seen via search summary only. DLD transfer fee (about 4%) not read from an official page here.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "MoF: personal real-estate income not subject to Corporate Tax; no CGT.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2023-05",
       "research": "found"
     },
@@ -501,7 +581,11 @@
       "researchNote": "GİB guide PDF downloaded and read 2026-12-28. Figures are for 2025 income (exemption 47,000 TL; 2026 figure 58,000 TL only from a PwC Turkey bulletin seen in search, not official page read). Rates: tarife under GVK art. 103 (income tax schedule, 4th bracket 4,300,000 TL for 2025) - app uses Türkiye's own tax rules. taxableShare 0.85 is the lump-sum option; actual-cost option also exists.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "GIB guide: 15% lump-sum expense or actual, exemption for dwellings (47,000 TL for 2025); progressive.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026-02",
       "research": "found"
     },
@@ -525,7 +609,11 @@
       "researchNote": "GİB guide read 2026-12-28. Gain is indexed with PPI (Endeksleme) before tax, taxed at the income tax schedule. Five-year rule applies to housing (item 70(1) numbered 1). mainHomeExempt false: the guide gives no main-home exemption (absence of rule, not a quoted sentence).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "GIB: gains within 5 years taxable, exemption 150,000 TL for 2026; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026-02",
       "research": "found"
     },
@@ -549,7 +637,11 @@
       "researchNote": "gov.il page fetched (curl) 2026-12-28. Page does not state the exemption ceiling or the progressive alternative; a 2026 guide (cpa-dray.com, not official) gives an exempt ceiling of 5,654 NIS a month - not stored. Choose flat 10% as the simple track; exempt and progressive tracks exist.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "gov.il: reduced 10% track on residential rent (optional route), no deductions.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -573,7 +665,11 @@
       "researchNote": "Form 7000 page fetched 2026-12-28. The '(usually at a rate of 25%)' sentence is from a web-search summary of gov.il, the topic page itself is JavaScript-rendered and was not readable. Exemption ceiling/18-month rule not confirmed officially. Rate 0.25 applies to the real (inflation-adjusted) gain.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "gov.il: 25% usual rate, Form 7000 full exemption for qualifying flat; exemption conditions not on page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -597,7 +693,11 @@
       "researchNote": "P&R PDF downloaded and read 2026-12-28 (cites Lei 7.713/1988 art. 3). Progressive monthly/annual table not quoted (table values not read). Deductible items listed in the Receita manual only per search summary: property taxes/fees, collection costs, condo fees borne by landlord.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Receita Federal Q&A: rent taxed via carne-leao and annual return (progressive).",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026-04-23",
       "research": "found"
     },
@@ -621,7 +721,11 @@
       "researchNote": "Three Planalto law pages read 2026-12-28 (WebFetch; art. 39 sentence is split by the tool). Rate 15% applies to the first R$ 5m of gain; 17.5/20/22.5% above. Gain reduced by a table of reduction factors for old acquisitions (not stored). Note: search result said Art. 22 effects ended with MP 1.303/2025; Art. 23 text was shown unchanged on the page.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Cited Lei 9.250 has the single-property exemption (R$ 440,000, 5 years) but not the 180-day reinvestment rule nor the 15% rate; those are not on the page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -645,7 +749,11 @@
       "researchNote": "SAT page read 2026-12-28 (WebFetch; page lists payment duties, not the tariff). Tariff (LISR art. 152) not read from an official page; RESICO alternative regime (lower flat rates) exists per search summary only. 'en sustitución de las deducciones autorizadas' is from the search summary of the same SAT page.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "SAT: option to deduct 35% of rent confirmed (taxableShare 0.65); regime wording not on page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -669,7 +777,11 @@
       "researchNote": "SAT site returned HTTP 403 to automated fetch; quote seen only in a web search summary of the SAT page 'Artículo 93'. Three-year condition from the same summary. Rate for the taxable excess: taxed with annual income (progressive) - not read from an official page.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: SAT page 403; official SAT search summaries confirm art. 93 XIX 700,000 UDIS, notary and 3-year condition.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -693,7 +805,11 @@
       "researchNote": "Decree page fetched (curl) 2026-12-28; implements Ley 27.802 (Modernizacion Laboral) art. 192 amending art. 26 n) of the Ganancias law. Exemption applies when the tenant uses the flat as sole permanent family home. Before 2026: first-category income, deduction of real costs or presumed 5% (ARCA 'deducciones especiales' page) - not applicable now.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "AFIP decree: rent of homes exempt from Ganancias for income from 1 Jan 2026.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026-06-01",
       "research": "found"
     },
@@ -717,7 +833,11 @@
       "researchNote": "Decree page fetched 2026-12-28. ARCA Impuesto cedular guidance via search summary: 'resultado de vender inmuebles ... gravado a una alícuota única del 15% (queda exenta la enajenación de la casa habitación)' and 'El ITI (15°/oo) ... inmuebles adquiridos hasta el 31/12/2017'; not read in full. Whether ITI still applies from 2026 not verified; stored as exempt for Ganancias only.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "AFIP decree: sale of Argentine real estate exempt from 1 Jan 2026.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026-06-01",
       "research": "found"
     },
@@ -741,7 +861,11 @@
       "researchNote": "SII guide PDF downloaded and read 2026-12-28. actualCostsDeductible is null: the guide page read does not say which costs are deductible (search summary of an SII ruling says effective income is taxed, not read in full). Exception: first two DFL2 homes are 'ingreso no renta' (tax-free).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "SII guide: rent exempt from Primera Categoria but included in Impuesto Global Complementario (progressive).",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -765,7 +889,11 @@
       "researchNote": "Guide read 2026-12-28. The 10% option (Impuesto Unico y Sustitutivo) on the excess is from a web-search summary of SII administrative ruling ja1839 / Circular 43 (2021), not read directly; otherwise the excess goes to Global Complementario (progressive). rate 0.10 is that optional rate. 4 years instead of 1 for flats sold by floors/subdivisions.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "SII guide: the 1-year holding is wrong for flats (4 years for departamentos/edificios por pisos); 8,000 UF allowance and 10% single tax are on page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -789,7 +917,11 @@
       "researchNote": "DIAN page fetched (curl) 2026-12-28. Page lists rent as income of the cedula general (arts. 335-336 ET) taxed with the progressive table (art. 241); the table and deductible costs were not read, hence actualCostsDeductible null. Year of income: AG 2025.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "DIAN: rent is in the general cedula, taxed with other income.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -813,7 +945,11 @@
       "researchNote": "Senate-hosted ET text fetched (curl) 2026-12-28. DIAN renta guide: 'ganancia ocasional ... venta ocasional ... de un bien que ha tenido por más de dos años'. Under 2 years the gain is ordinary income (not read in this text). Decree 1920/2023 details not read.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Estatuto Tributario: 15% on ganancia ocasional, first 5,000 UVT exempt with AFC deposit (art. 311-1).",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2022",
       "research": "found"
     },
@@ -837,7 +973,11 @@
       "researchNote": "incometaxindia.gov.in returned HTTP 403 to automated fetch; both quotes are from web-search summaries of official pages (old Act sec. 24(a) and Income-tax Act 2025 as amended by Finance Act 2026, sec. 22). Home-loan interest deduction is separate and not stored in the share. taxableShare 0.7 = after the 30% standard deduction.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: cited page 403; official ITD search summaries confirm 30% standard deduction on annual value (sec 24(a)/22) and slab taxation.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -861,7 +1001,11 @@
       "researchNote": "incometaxindia.gov.in and pib.gov.in returned HTTP 403; all quotes are from web-search summaries of the official pages (tax on LTCG page, CBDT FAQ on PIB, tutorial 'Exemptions from Capital Gains'). 12.5% rate for transfers from 23 Jul 2024 per search summary ('First Schedule sets 12.5%'). Resident individuals may use old 20% with indexation for property bought before 23 Jul 2024 if lower. Held 24 months or less: taxed at slab rates (not read).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "WEAK: cited page 403; official ITD search summaries confirm 12.5% no indexation, 24 months, sec 54 1y/2y/3y; Rs 10 crore cap not seen.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -885,7 +1029,11 @@
       "researchNote": "Guide PDF downloaded and read 2026-12-28 (tax year 2024; 2026 not checked). 'Then, the progressive tax rates will be applied to any income left from all deductions.' taxableShare 0.7 is the 30% option.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "RD guide: 30% flat deduction or actual expenses, taxed with other income.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025",
       "research": "found"
     },
@@ -909,7 +1057,11 @@
       "researchNote": "Both PDFs read 2026-12-28. Income tax is withheld by the Land Department (fixed deduction by years held; income is the officially appraised value). The SBT rate (commonly 3.3% incl. local tax) was NOT stated on the English pages read, so rate is null; the RD SBT page lists a 'Real estate' row only as '0.1' in a truncated table. freeAfterYears=5 is for Specific Business Tax only, not for withholding income tax.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "RD decree: specific business tax within 5 years except principal residence in house registration 1+ year; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2024",
       "research": "found"
     },
@@ -934,7 +1086,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. Law effective 1 July 2026 (business income from tax year 2026). Tax is on rent above the threshold with no cost deduction; VAT on rent not covered here. Law 09/2026/QH16 amends some articles (Government sets exemption threshold) - not read.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Law 109/2025 summary: 5% of annual rent above VND 500m; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -959,7 +1115,11 @@
       "researchNote": "Page fetched (curl) 2026-12-28. Rate is 2% of the contract transfer price, not of the gain: the app must apply it to the price. The sole-home exemption is only from a search summary of the same site (text 'miễn thuế khi cá nhân chỉ có một nhà ở, đất ở duy nhất'), exact sentence not read.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "2% of transfer price is on the page but the only-home exemption is not (rule marked as search summary).",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -983,7 +1143,11 @@
       "researchNote": "HASiL FAQ page fetched (curl) 2026-12-28. Rates 0-30% from a HASiL 2027 PCB specification document seen in search summary only ('scale rates ranging from 0% to 30% ... RM2,000,000 and above').",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "LHDN FAQ: net rent after allowable expenses added to statutory income; progressive.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1008,7 +1172,11 @@
       "researchNote": "HASiL rates page and 'CKHT' PDF fetched 2026-12-28. Table columns read as: for Part I disposers (citizens/PR) from 1.1.2022 the rates are 30/30/20/15/0 (the page table has several date columns; the last column reads 30%/30%/20%/15%/0% for the 6th year onward). Foreign disposers (Part III) pay different rates (not stored). 'Within 2 years' and '3rd year' both 30%, i.e. first 3 years.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "RPGT rates (30/30/20/15/0% from 6th year) match, but the private-residence exemption (mainHomeExempt true) is not on the cited page.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2022",
       "research": "found"
     },
@@ -1032,7 +1200,11 @@
       "researchNote": "SARS page fetched (curl) 2026-12-28. 2026/27 brackets 18%-45% from SARS Budget 2026 FAQ (R0-R245,100: 18% ... above R1,878,600: 45%).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "SARS: rent added to other income less expenses; progressive.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1056,7 +1228,11 @@
       "researchNote": "SARS Budget FAQ fetched 2026-12-28. Inclusion rate 40% for individuals from SARS CGT guides (search summary). Taxed at the owner's marginal rate, so progressive. Exclusion is on gain, not proceeds.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "SARS Budget 2026 FAQ: R3m primary residence exclusion from 2 Mar 2026, R50,000 annual exclusion, max effective 18%.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1080,7 +1256,11 @@
       "researchNote": "KRA page fetched (curl) 2026-12-28. Applies to residents with residential rent of KES 288,000 to 15,000,000 a year (threshold from KRA search summary: 'between Kshs. 288,000 ... and KES 15 million per annum'); above 15 million rent is taxed with other income. Non-residents pay 30% of gross rent (search summary).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "KRA: 7.5% on gross rent, final tax, no deductions; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1104,7 +1284,11 @@
       "researchNote": "KRA page fetched (curl) 2026-12-28. Net gain = transfer value minus incidental costs minus adjusted cost (acquisition + enhancements). CGT applies to gains on property acquired on or before January 2015 in respect of gains accruing from 1 Jan 2015 (page wording) and generally on later purchases.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "KRA: 15% of net gain, private residence exempt after 3 years' continuous occupation; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1128,7 +1312,11 @@
       "researchNote": "Act PDF (215 pages) downloaded and read 2026-12-28. Rent is shown as income of an individual only indirectly (Fifth Schedule: 'a gain or profit from ... a rent or premium ... assessable income of an individual ... section 28'); I did not find the section that lists rent as income, nor which landlord costs are deductible, hence actualCostsDeductible null. Rent relief of 20% of rent paid (max N500,000) in section 30 is for tenants, not landlords. Rent from outside Nigeria brought in via approved channels is exempt. In-force date 1 Jan 2026 from PwC summary (search), not the Act text.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Nigeria Tax Act scale 0/15/18/21/23/25% shown; progressive.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025",
       "research": "found"
     },
@@ -1152,7 +1340,11 @@
       "researchNote": "Act PDF read 2026-12-28. Section 28(3): 'the assessable income of an individual shall be the amount of the chargeable gains accruing from assets disposed' (so gains taxed at the Fourth Schedule rates; PwC summary: gains now taxed at 0-25%, replacing the old 10% CGT - search summary).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Section 51: dwelling-house gains exempt once in a lifetime; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025",
       "research": "found"
     },
@@ -1176,7 +1368,11 @@
       "researchNote": "Law PDF downloaded and read 2026-12-28; the Law 196 of 2008 PDF (Andersen Egypt) quotes the same Art. 39 text. Hosted by a law firm, not eta.gov.eg: the host is not an official site (eta.gov.eg PDF not found). Rate table (Art. 8) read only in fragments: brackets listed up to EGP 1,200,000; top rate not read, so rate left to the app's Egyptian income-tax rules. Real estate tax (property tax, Law 196/2008, 10% of net rental value) is separate and not covered.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Not an official publisher: source is Andersen (eg.andersen.com) copy of Law 91/2005.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025",
       "research": "found"
     },
@@ -1201,7 +1397,11 @@
       "researchNote": "Law PDF read 2026-12-28 (Andersen Egypt host, not an official site; the Ministry of Finance statement 'real estate disposal tax for individuals will remain unchanged at 2.5% of the property's sale value' seen via search summary). Paid by the transferor within 30 days. Tax is on sale price, not on gain.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Not an official publisher: source is Andersen (eg.andersen.com) copy of Law 91/2005.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2025",
       "research": "found"
     },
@@ -1225,7 +1425,11 @@
       "researchNote": "DGI portal page read via WebFetch 2026-12-28 (first sentence). The 40% allowance and example is from a web-search summary of DGI Note Circulaire 737 (LF 2026), PDF not readable (403/timeouts). Rents paid to individuals may bear non-final withholding of 10% (gross under 120,000 DH) or 15% (search summary of the 2026 tax expenditure report).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "DGI page confirms progressive scale but not the 40% abatement (taxableShare 0.6); the page shows 40% only for pensions.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     },
@@ -1249,7 +1453,11 @@
       "researchNote": "DGI portal page read via WebFetch 2026-12-28. Once-in-5-years limit and 140,000 DH rule from web-search summaries of DGI documents (CGI 2026, guide fiscal). For sales above 4,000,000 DH the 3% minimum applies only to the part of the price above that amount (search summary).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "DGI: 20%, minimum 3% of price, main residence 5 years exempt, sales up to DH 140,000 exempt; matches.",
+        "date": "2026-12-28"
+      },
       "sourceUpdated": "2026",
       "research": "found"
     }

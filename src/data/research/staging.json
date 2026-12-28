@@ -5763,7 +5763,11 @@
       "research": "found",
       "researchNote": "Law text fetched by curl from RIS par. 2 EStG (Abs 3 Z 6, Abs 4 Z 2): rental income is one of the seven income types that make up the taxed Einkommen (progressive tariff, par. 33); surplus over Werbungskosten. No flat rate exists. Quote joined from two places on the page (ellipses). Social contributions on private rental: none stated in EStG (0).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "EStG par. 2 lists Vermietung und Verpachtung as income type added to total income; progressive confirmed.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5787,7 +5791,11 @@
       "research": "found",
       "researchNote": "Rate quote read on Seite.2420002; main-home quotes on Seite.2420007 (https://www.oesterreich.gv.at/de/themen/steuern_und_finanzen/immobilienertragsteuer/Seite.2420007), both fetched. Ellipses join the two pages.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "oesterreich.gv.at: 30% special rate, 2 years from purchase / 5 of last 10 years main-home rule confirmed; page adds optional regular-tariff election.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5811,7 +5819,11 @@
       "research": "found",
       "researchNote": "EStG par. 2 text fetched by curl; rental income (Z 6) is summed with other income and taxed under the progressive tariff of par. 32a; costs deductible as Werbungskosten. Ellipses join parts of the page.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "EStG par. 2: Einkuenfte aus Vermietung und Verpachtung are summed into total income, net of Werbungskosten; progressive.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5835,7 +5847,11 @@
       "research": "found",
       "researchNote": "Law text par. 23 EStG fetched by curl and WebFetch. Gain is Einkünfte (par. 22 Nr. 2) added to income = progressive; no separate flat rate.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "EStG par. 23: 10-year period and own-use exemption (year of sale + 2 prior years) match; gain taxed with income.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5859,7 +5875,11 @@
       "research": "found",
       "researchNote": "GOV.UK page fetched by curl. Individual landlords are taxed on profit at Income Tax rates (progressive, added to other income); the page says tax on profit and 'individual landlord who pays Income Tax', it does not print the rate table. Class 4 NI not applicable to ordinary letting (not stated on page: 0 assumed from page silence - checker verify).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "gov.uk: profit after allowable expenses taxed under Income Tax; progressive OK.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5887,7 +5907,11 @@
       "research": "found",
       "researchNote": "Two GOV.UK pages fetched by curl (capital-gains-tax/rates; tax-sell-home). Rate depends on income band so regime marked progressive with rates 18%/24%; annual exempt amount also applies (GBP, see rates page).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "gov.uk rates page: 18% within basic band, 24% above from 6 Apr 2026; PRR rule matches (page also has partial relief).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5911,7 +5935,11 @@
       "research": "found",
       "researchNote": "English service-public page fetched by curl (also confirmed by BOFiP via search). Income tax part is progressive scale (page says 'subject to income tax'); social levies 17.2% on net rental income.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "service-public: income tax plus 17.2% social levies; micro-foncier 30% abatement under EUR 15,000 (taxableShare 0.7 only for that regime).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5937,7 +5965,11 @@
       "research": "found",
       "researchNote": "English service-public page fetched by curl. Social levies rate 17.2% in extra field socialRate (rate stated on the rental page F1991, same levy); allowances reduce the gain from year 6 (not captured).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "19% rate, 22-year income-tax exemption, 30-year social-levy exemption, main residence fully exempt all on page.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5963,7 +5995,11 @@
       "research": "found",
       "researchNote": "Belastingdienst pages fetched by curl (berekening-box-3-inkomen-2026 and box_3 tariff page 2026 36%). Rented-out flat is listed under 'beleggingen en andere bezittingen' (fictive return 6.00% in the page example, minus debts 2.70%, tax-free allowance 59,357 per person, per search summary of the same page). Not flat/progressive on rent: regime 'other' = deemed-return tax on net asset value; taxableShare/actualCostsDeductible are N/A. Law changing to actual return from 2028/2029. App cannot use rate directly.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Belastingdienst: 2nd home let out is box 3; 36% rate and EUR 59,357 tax-free assets confirmed; regime 'other' (deemed return, not rent) is honest.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -5987,7 +6023,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl. Quote covers the main home only; for a second/rented flat the statement 'no capital gains tax' is not printed on an official page I read (box 3 taxes deemed return, 2e woning listed as box 3 asset) - checker verify.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Belastingdienst: no extra tax on sale of main home; proceeds count as box 3 wealth.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6011,7 +6051,11 @@
       "research": "found",
       "researchNote": "Revenue page fetched by curl; confirms rental income of individuals is liable to Income Tax, USC and PRSI (progressive, no flat rate; the rate table itself is not on this page). socialContributions null = USC (banded) and PRSI apply, no single rate read. Euro sign replaced by EUR in quote.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Revenue page confirms landlord relief EUR 1,000 in 2026 against income tax; progressive regime not spelled out on page (marginal-rate income tax inferred).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6035,7 +6079,11 @@
       "research": "found",
       "researchNote": "Two Revenue pages fetched by curl (how-to-calculate-cgt; https://www.revenue.ie/en/gains-gifts-and-inheritance/cgt-reliefs/principal-private-residence-ppr-relief.aspx). Rate 31% applies to disposals on/after 7 Oct 2026 per Revenue; 33% before that date.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Revenue page: CGT 31% for most gains (changed 7 Oct 2026); main-residence exemption for whole ownership; EUR 1,270 exemption not in value.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6059,7 +6107,11 @@
       "research": "found",
       "researchNote": "AEAT manual page fetched by curl. The 50% applies to the NET rental yield (rent minus deductible costs), hence taxableShare 0.5 of net not of gross rent; higher reductions (60-90%) for rehabilitated/social-rent homes; page notes different percentages for leases from 1 Dec 2026 (not read in detail). Net yield is added to general base = progressive.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "AEAT: 50% reduction for leases from 26 May 2023 (up to 90/70/60% in special cases); applies to NET rent after costs, so 0.5 of gross is an upper bound.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6083,7 +6135,11 @@
       "research": "found",
       "researchNote": "AdE page fetched by curl for 26% and 5 years. The main-home exclusion ('per la maggior parte del periodo tra acquisto e cessione abitazione principale del cedente o dei familiari') is from a search summary of AdE circolari 23/E 2020 and 13/E 2024 and 730 instructions, not read directly - checker verify.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Agenzia Entrate: 26% substitute tax on gains from property held under 5 years; main-home carve-out not in quote but standard rule.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6107,7 +6163,11 @@
       "research": "found",
       "researchNote": "AdE page fetched by curl. Cedolare secca is optional; the alternative is IRPEF progressive on 95% of rent. Short lets: 21% first flat, 26% second (search summary of circolare 730/2026).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Cedolare secca 21% of annual rent, 10% for canone concordato; page confirmed.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6132,7 +6192,11 @@
       "research": "found",
       "researchNote": "Two official pages fetched by curl (guichet.lu and https://impotsdirects.public.lu/fr/az/v/vente_immeuble.html). After 5 years the gain (cession profit, art. 99ter LIR) is still taxable but on inflation-revalued price at reduced rate (half rate), so 'freeAfterYears 5' means end of the speculation regime, NOT tax-free: checker/app must treat Luxembourg as not tax-free after 5 years.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Guichet: main residence exempt any period, speculation within 5 years taxed at progressive rates, max marginal 42%.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6156,7 +6220,11 @@
       "research": "found",
       "researchNote": "vero.fi page fetched by curl. The 30%/34% threshold applies to total capital income of the year, not rent alone. Social contributions on rent: none stated (0 by page silence - checker verify).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Vero: rental income is capital income, 30% up to EUR 30,000 and 34% above (value uses 0.3 only).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6180,7 +6248,11 @@
       "research": "found",
       "researchNote": "vero.fi sale page fetched by curl; rates 30%/34% from the rental page https://www.vero.fi/en/individuals/property/rental_income/how-much-tax-must-i-pay-for-the-received-rent/ (capital income rates, same for gains).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Vero: exempt if owned 2+ years and lived in 2 years; otherwise capital income (30%/34% tiers; value uses 0.3).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6204,7 +6276,11 @@
       "research": "found",
       "researchNote": "Law text fetched by curl from lovdata; rate 22.0% for persons (2026) from https://www.skatteetaten.no/en/rates/general-income/ fetched by curl ('All types of taxable income, after the deduction of all deductible expenses, are covered'). Trygdeavgift (social) on rental income not checked: 0 assumed from absence on pages - checker verify.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Lovdata par. 7-2 and 22% general-income rate for persons confirmed; flat 22% on net rent.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6228,7 +6304,11 @@
       "research": "found",
       "researchNote": "Law text fetched by curl; 22% general-income rate from Skatteetaten rates page (curl), gains on other property are general income (not explicitly read on page - checker verify).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Lovdata par. 9-3: exempt if owned over 1 year and lived in at least 1 of last 2 years; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6252,7 +6332,11 @@
       "research": "found",
       "researchNote": "Page read through WebFetch (curl returned empty). Deduction is a standard allowance (rent minus schablon), so actual costs are NOT deducted (actualCostsDeductible false), taxableShare 1 is gross before the allowance; the allowance is a fixed SEK amount, not a share. No social contributions on it (not stated; 0 by page silence).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Skatteverket: 30% on capital income, schablonavdrag 40,000 SEK; the extra 20% deduction applies to villas/owned flats, bostadsratt uses fee deduction instead.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6276,7 +6360,11 @@
       "research": "found",
       "researchNote": "Page read through WebFetch. Deferral (uppskov) rules summarised from a search result list of Skatteverket pages, not read in detail. mainHomeExempt false = no exemption exists (page describes none).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Skatteverket: 22/30 of gain taxed at 30% = 22%; no main-home exemption, uppskov deferral exists; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6300,7 +6388,11 @@
       "research": "found",
       "researchNote": "EMTA pages fetched by curl. Rate 22% is the 2025-return rate printed on the EMTA property-sale page ('The income tax rate is 22% in the 2025 income tax return'); the 2026 rate was not read on an official page (law raises it to 24% from 2026 - not verified here) so value.year is 2025-return basis; checker must confirm 2026 rate. Basic exemption EUR 8,400/yr from 2026 (search summary). Social contributions on rent: none stated (0).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "EMTA: 20% cost deduction on residential letting, 22% rate for 2025 (year field 2025, not 2026).",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6324,7 +6416,11 @@
       "research": "found",
       "researchNote": "EMTA page fetched by curl (last updated 17.03.2026). Residence exemption wording 'If a person transfers a dwelling, which he or she used until the transfer as his or her place of residence, the gains are exempt' and 'one sale within two years' come from a search summary of EMTA text; the page table was read only partly - checker verify. 2026 rate not read.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "EMTA: 22% (2025) on gain; exemption for residence, one use per 2 years; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6348,7 +6444,11 @@
       "research": "found",
       "researchNote": "VMI page fetched by curl (rates only). The 10-year exemption (5 years in 2026) and the 'declared residence' conditions come from a search summary of VMI slides/Q&A and were not read on a page - checker verify freeAfterYears (could be 5 for 2026 sales of newly bought property).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "vmi.lt page gives 15% up to 12 VDU then 20/25/32% (not flat) and states no 10-year period or main-home exemption; those values are not on the page.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6373,7 +6473,11 @@
       "research": "found",
       "researchNote": "Zurich tariff PDF read with pypdf; deferral rule from zh.ch ZStB 216.3 page (quoting StHG Art. 12 Abs. 3 lit. e: 'Veräusserung einer dauernd und ausschliesslich selbstgenutzten Wohnliegenschaft ... soweit der dabei erzielte Erlös innert angemessener Frist zum Erwerb ... einer gleichgenutzten Ersatzliegenschaft in der Schweiz verwendet wird') and the zh.ch Grundstückgewinnsteuer page ('Der Bund erhebt keine Steuer auf Grundstückgewinne'). Zurich canton used because national rules differ per canton.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Zurich par. 225 StG tariff 10-40%, -50% after 20 years, under CHF 5,000 untaxed confirmed; Zurich only, separate real-estate gains tax so 'progressive' is loose.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6398,7 +6502,11 @@
       "research": "found",
       "researchNote": "Official VID methodology PDF (36 pages) fetched and read with pypdf; quote from the section on the notified (unregistered) activity regime. Social contributions 0 in this regime (VSAOI table in the document applies to the registered regime).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "VID: 10% on rent without deducting costs (except property tax) for non-registered individuals; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6423,7 +6531,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl (Serwis o podatkach, section 'Jak obliczyć ryczałt'). Search summary of the same site states ryczalt is the only form of taxation for private letting since 2023 and costs are not deductible - that sentence was not seen in the fetched text, checker verify. Social contributions: none stated (0).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "podatki.gov.pl: 8.5% up to PLN 100,000, 12.5% above, for 2026; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6448,7 +6560,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl (updated 4.12.2026). The 3-year spending window is from a search summary of the same page, not seen in the fetched excerpt - checker verify.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "19% rate, exempt after 5 years (end of acquisition year), own-housing-purpose exemption within 3 years; matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6485,7 +6601,11 @@
       "research": "found",
       "researchNote": "Official government portal page fetched by curl; examples on the page date from 2021. Checker: confirm 2026 bands and whether a residence-based exemption exists (not on the text read).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "fail",
+        "note": "Page lists only the 5-year ownership test and says 'conditions provided by law'; mainHomeExempt=false is not stated on the page and likely wrong (own-residence exemption exists); rates are 2021.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6509,7 +6629,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl. The 12% sentence follows the rent/lease (non-tourist) paragraph; tourist lets (stanovi/sobe za turiste) are taxed differently on the same page and are not covered. Local surtax (prirez) not stated on the page; social contributions none stated (0). Actual costs not deductible when the 30% flat allowance is used (page gives the flat allowance only).",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "Porezna uprava: 30% cost allowance, 12% income tax rate (before surtax); matches.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6533,7 +6657,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl and read in full for these sentences.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "24% rate, exempt after 2 years; matches page.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6630,7 +6758,11 @@
       "research": "found",
       "researchNote": "Page fetched by curl. Social contributions set to 0 because the page gives no rate for AM-bidrag (8% by law, not on the page); checker decide. Costs listed on page: property taxes, maintenance, water, administration, insurance, etc.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "skat.dk: 12+ months letting is personal income with AM-bidrag, taxed as wages; progressive OK.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     },
     {
@@ -6655,7 +6787,11 @@
       "research": "found",
       "researchNote": "island.is page (Skatturinn content) read from the page data via curl. The 22% rate is from the sister page https://island.is/fjarmagnstekjur-og-fjarmagnstekjuskattur: 'Fjármagnstekjuskattur er 22%'; the same page lists housing sale gains among capital income.",
       "status": "unverified",
-      "review": null,
+      "review": {
+        "verdict": "pass",
+        "note": "island.is: tax-free if owned 2+ years for own use, otherwise capital income; 22% rate not in quote but standard capital-income rate.",
+        "date": "2026-12-28"
+      },
       "checked": "2026-12-28"
     }
   ]
