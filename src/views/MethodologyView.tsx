@@ -12,10 +12,13 @@ type Row = { what: string; links: readonly L[]; g: "A" | "B" | "C" | "D" };
 /** Official figure read through the press or another site (quality C in the workbook) */
 const viaPress = (x: { url: string }) => /monitor\.al|tradingeconomics\.com|salarytax\.uk|blick\.ch/.test(x.url);
 
+/** Workbook sources that only feed the city pay factor, which the app does not use */
+const CITY_PAY_ONLY = /^(nama_10r_|ONS, UK|SSB, Norway|BFS, Switzerland|OECD Economy - FUAs)/;
+
 /** Every external dataset the app uses, grouped. Links checked Dec 2026. */
 const SOURCES: { group: string; rows: Row[] }[] = [
   { group: "Pay, tax, rent and living costs: Eurostat first, then OECD, then national offices", rows: [
-    ...XLSX_SOURCES.map((x): Row => ({ what: `${x.what} (${x.year})`, g: viaPress(x) ? "C" : "A", links: [[x.url.includes("ec.europa.eu") ? `Eurostat ${x.dataset}` : x.dataset, x.url]] })),
+    ...XLSX_SOURCES.filter((x) => !CITY_PAY_ONLY.test(x.dataset)).map((x): Row => ({ what: `${x.what} (${x.year})`, g: viaPress(x) ? "C" : "A", links: [[x.url.includes("ec.europa.eu") ? `Eurostat ${x.dataset}` : x.dataset, x.url]] })),
     { what: `Imported from ${XLSX_FILE}, read ${XLSX_READ}`, g: "A", links: [] },
   ] },
   { group: "Owning a flat", rows: [
@@ -29,15 +32,15 @@ const SOURCES: { group: string; rows: Row[] }[] = [
 ];
 
 /** What has no external source: our own assumptions (grade D). */
-const OWN_ESTIMATES = "None in the result. Every city is from the city database; a city is shown only when it is in it, its spending is complete and it has a sourced flat price. Outside the EU, pay comes from the OECD or national offices; Tirana\u2019s net pay and London\u2019s city factor were read through the press or another site. Rent per m² uses the middle of Eurostat\u2019s typical size range, so it is an estimate. Your pay, developer or not, is scaled by the city\u2019s average wage. Not in the database, so not counted: health insurance, TV/radio fee (shown only in the hidden-cost hunter), service charges on rent. Not counted at all, because no reliable source was found: moving costs, trips home, language course, job-search gap, double rent, a newcomer pay discount, Dutch child benefit. Demo cities outside Europe are removed for now.";
+const OWN_ESTIMATES = "One in the result: Zurich\u2019s utilities (€180 a month for 45 m²), because no official figure is published. Every city is from the city database; a city is shown only when it is in it, its spending is complete and it has a sourced flat price. Outside the EU, pay comes from the OECD or national offices; Tirana\u2019s net pay was read through the press. Rent per m² uses the middle of Eurostat\u2019s typical size range, so it is an estimate. Your pay, developer or not, is scaled by the country\u2019s average wage. Not in the database, so not counted: health insurance, TV/radio fee (shown only in the hidden-cost hunter), service charges on rent. Not counted at all, because no reliable source was found: moving costs, trips home, language course, job-search gap, double rent, a newcomer pay discount, Dutch child benefit. Demo cities outside Europe are removed for now.";
 
 /** Each step: the formula lines, then a one-line legend. Mirrors src/lib/sim/engine.ts. */
 const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   { n: "01", k: "Gross pay", f: [
     "gross = your offer",
     "   or = your gross ÷ avg_home × avg_dest",
-    "avg   = national average wage × city pay factor",
-  ], note: "City pay factor = regional pay per employee ÷ national pay per employee (Eurostat 2023; London, Oslo, Belgrade, Sarajevo: national wage statistics; Podgorica, Tirana: none, national average). All in €." },
+    "avg   = national average wage",
+  ], note: "The same for every city of a country: pay in a capital is usually higher than this. All in €." },
   { n: "02", k: "Net pay", f: [
     "net = published net pay at your share of the average wage",
     "    + partner's net   (taxed separately)",

@@ -72,8 +72,8 @@ describe("simulation", () => {
     const ids = r.cities.vienna.oneOffs.map((o) => o.id);
     for (const x of ["move", "lang", "gap", "double"]) expect(ids).not.toContain(x);
   });
-  it("non-developer pay abroad is the same position at the city's Eurostat average", () => {
-    const bpAvg = LIVE_CITIES.budapest.xlsx!.grossCity, viAvg = LIVE_CITIES.vienna.xlsx!.grossCity;
+  it("non-developer pay abroad is the same position at the country's Eurostat average", () => {
+    const bpAvg = LIVE_CITIES.budapest.xlsx!.grossNational, viAvg = LIVE_CITIES.vienna.xlsx!.grossNational;
     const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: (bpAvg * FX_EUR_HUF) / 12 };
     const s = SCENARIOS.real.salaryFactor;
     expect(within(grossFor("vienna", avg, SCENARIOS.real).gross, viAvg * s, 0.001)).toBe(true);
@@ -218,11 +218,22 @@ describe("source-checked tax models (manual reference calculations)", () => {
   });
 });
 
+describe("one pay method for every city", () => {
+  it("database rows that are not used (Bern, Geneva) do not change Zurich's pay", () => {
+    expect(within(simulate(DEFAULT_PROFILE).cities.zurich.grossAnnual, 100189, 0.001)).toBe(true);
+  });
+  it("cities of one country have the same average pay, with or without a city database row", () => {
+    const r = simulate(DEFAULT_PROFILE);
+    expect(within(r.cities.munich.grossAnnual, r.cities.cologne.grossAnnual, 0.001)).toBe(true);
+    expect(within(r.cities.oslo.grossAnnual, r.cities.bergen.grossAnnual, 0.001)).toBe(true);
+  });
+});
+
 describe("any home city, average defaults", () => {
-  it("defaults to an average Budapest employee (Eurostat wage × city pay factor)", () => {
+  it("defaults to an average Budapest employee (Eurostat national wage)", () => {
     const r = simulate(DEFAULT_PROFILE);
     expect(r.home).toBe("budapest");
-    expect(within(r.cities.budapest.grossAnnual, 24832.499, 0.001)).toBe(true);
+    expect(within(r.cities.budapest.grossAnnual, 23206, 0.001)).toBe(true);
     expect(r.diff.budapest).toBeUndefined();
     expect(r.diff.vienna).toBeDefined();
   });
