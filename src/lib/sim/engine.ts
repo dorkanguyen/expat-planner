@@ -66,6 +66,23 @@ export interface MonthlyBreakdown {
   savings: number;
 }
 
+/** One year of the simulation, EUR: gross − tax − rent − other + benefit + flatIncome − oneOff + interest = saved. */
+export interface YearSum {
+  gross: number;
+  /** tax and social contributions */
+  tax: number;
+  /** rent, or interest and upkeep of an own flat */
+  rent: number;
+  /** all other spending, hidden costs included */
+  other: number;
+  benefit: number;
+  flatIncome: number;
+  oneOff: number;
+  interest: number;
+  /** the change in wealth over the year */
+  saved: number;
+}
+
 export interface CityResult {
   id: LiveCityId;
   grossAnnual: number;
@@ -75,6 +92,8 @@ export interface CityResult {
   oneOffTotal: number;
   deposit: number;
   wealth: number[]; // 0..MONTHS, EUR
+  /** years 1..5 */
+  years: YearSum[];
   reliefs: { id: string; label: string; monthly: number }[];
   nl30: boolean;
 }
@@ -395,9 +414,14 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     // The one-off moving costs land in month 1, together with the first month's pay and bills.
     const wealth: number[] = [startWealth];
     let w = wealth[0];
+    const years: YearSum[] = [];
     for (let m = 1; m <= MONTHS; m++) {
       const b = m === 1 ? b1 : breakdown(id, p, t, sc, m - 1, gross);
       w = (m === 1 ? w - oneOffTotal : w) * (1 + r) + b.savings;
+      if (m % 12 === 1) years.push({ gross: 0, tax: 0, rent: 0, other: 0, benefit: 0, flatIncome: 0, oneOff: m === 1 ? oneOffTotal : 0, interest: 0, saved: 0 });
+      const y = years[years.length - 1], before = wealth[m - 1], once = m === 1 ? oneOffTotal : 0;
+      y.gross += b.gross; y.tax += b.gross - b.net; y.rent += b.costs.rent; y.other += b.spend - b.costs.rent;
+      y.benefit += b.benefit; y.flatIncome += b.flatIncome; y.interest += (before - once) * r; y.saved += w - before;
       wealth.push(w);
     }
     cities[id] = {
@@ -405,7 +429,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
       month1: { gross: b1.gross, tax: b1.tax, incomeTax: b1.incomeTax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: b1.flatIncome, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
       deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * depositMonths(id),
-      wealth, reliefs: b1.reliefs, nl30: b1.nl30,
+      wealth, years, reliefs: b1.reliefs, nl30: b1.nl30,
     };
   }
 

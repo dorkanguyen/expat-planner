@@ -17,6 +17,7 @@ import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapCont
 import { Modal } from "./ui";
 import { ExplainWhy } from "./ExplainWhy";
 import { PriceCheck } from "./PriceCheck";
+import { SavingsLine } from "./SavingsLine";
 import { MethodPanel } from "@/views/MethodologyView";
 import { MONTHS } from "@/lib/sim/engine";
 import { eur, plainEur, ratio, signedEur } from "@/lib/ui/format";
@@ -598,6 +599,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
   id: LiveCityId; step: number; ui: string; onClose: () => void; onOpen: () => void; onProfile: () => void;
 }) {
   const res = useResult();
+  const { profile } = useApp();
   const c = LIVE_CITIES[id];
   const month = Math.max(0, step);
   if (id === res.home) {
@@ -610,6 +612,9 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Mini k="Wealth in 5 years" v={eur(bp.wealth[MONTHS])} />
           <Mini k="Monthly savings" v={plainEur(bp.month1.savings)} />
+        </div>
+        <div className="mt-3 rounded-[14px] border border-edge bg-white/[0.03] p-3">
+          <SavingsLine res={res} id={id} month={month} owned={profile.homeNow === "own"} />
         </div>
         <button onClick={onProfile} className="btn-ghost mt-4 w-full">Edit profile</button>
       </div>

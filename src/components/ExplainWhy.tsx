@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { useApp } from "@/components/AppState";
+import { SavingsLine } from "@/components/SavingsLine";
 import { artifactClaude } from "@/lib/ai/artifact";
 import { EXPLAIN_SYSTEM, explainFallback, explainInput, explainPrompt } from "@/lib/ai/explain";
 import type { LiveCityId } from "@/lib/data/cities";
@@ -40,7 +41,9 @@ export function ExplainWhy({ res, id, month }: { res: SimResult; id: LiveCityId;
   };
 
   return (
-    <div className="mt-3 rounded-[14px] border border-edge bg-white/[0.03] p-3" aria-live="polite">
+    <div className="mt-3 rounded-[14px] border border-edge bg-white/[0.03] p-3">
+      <SavingsLine res={res} id={id} month={month} owned={profile.housing === "own"} />
+      <div className="mt-2.5 border-t border-edge pt-2.5" aria-live="polite">
       {cur ? (
         <>
           <p className="text-[13.5px] leading-relaxed text-fg-2">{cur.text}</p>
@@ -52,6 +55,7 @@ export function ExplainWhy({ res, id, month }: { res: SimResult; id: LiveCityId;
           {busy ? "Claude is reading the numbers…" : `Explain why, at month ${month}`}
         </button>
       )}
+      </div>
     </div>
   );
 }
