@@ -232,3 +232,24 @@ Later (not this round): countries not yet in tax.json need a tax source before t
 ## Round 9 (2026-12-11): price per m² from price per dwelling (user-approved estimate)
 
 Where the official price is only per dwelling (USA, UK, Israel, Australia, Mexico, Moldova, Canada), find two official inputs — price per dwelling and the average floor area of the same dwelling type (city > region > country) — in src/data/research/world-derived.json. The result (price ÷ area) is computed in code, not by the researcher, and is labelled an estimate in the app.
+
+## Round 10 (2026-12-28): countries outside Europe from national sources (user decision)
+
+The user decided: cities outside Europe come in only with **national official sources** for rent and flat price (no shortcuts, no world-wide expat-housing tables). Same method and entry format as round 8; write to the same `world-<region>.json` files (upsert by id, never touch `pass` entries, append `R10:` to researchNote). Budget 8 searches + 8 page reads per id. Where the official price is per dwelling, add the two inputs for the round-9 estimate (price per dwelling + average floor area, both official) to `world-derived.json` instead of a `price:` entry.
+
+Leads per country (see docs/DATA-SOURCES.md section 5), best first:
+- **hongkong** — done (rent, price, wage passed); nothing to do.
+- **singapore** (rent and price failed in round 8): URA median rent and median price per m² for private non-landed homes (ura.gov.sg, quarterly), or HDB resale and rental statistics (data.gov.sg). State which segment.
+- **tokyo, osaka**: rent — Statistics Bureau of Japan, 2023 Housing and Land Survey (rent per m² or per tatami, by city; e-Stat tables). Price — MLIT Real Estate Information Library / transaction price data (condominium price per m², ward or city).
+- **seoul, busan**: rent — Korea Real Estate Board (R-ONE) monthly rent statistics; price — MOLIT real transaction price disclosure or R-ONE average apartment price per m². Wage — KOSIS if not yet passed.
+- **dubai, abudhabi**: rent — Dubai Land Department / RERA rental index (Dubai Pulse open data); price — DLD transactions (price per m²); Abu Dhabi — ADREC / DMT. Wage — FCSC or Dubai Statistics Center; if no official average wage exists, `not-found` with the reason.
+- **telaviv, jerusalem**: rent — CBS Israel average monthly rent by city and rooms; price — CBS average price of owner-occupied dwellings by city (per dwelling → world-derived.json, with CBS average floor area). Wage — telaviv if not yet passed.
+- **newyork, losangeles, chicago, sanfrancisco, seattle, boston, washington, miami, houston**: rent — HUD Fair Market Rents FY2026 (1-bedroom, metro) or Census ACS median gross rent; price — Census ACS median home value + Census floor area (world-derived.json). Wage — any not yet passed: BLS OEWS metro mean wage.
+- **toronto, montreal, vancouver, calgary**: rent passed for three — calgary: CMHC Rental Market Survey. Price — CMHC / Statistics Canada new-home average price (per dwelling → world-derived.json) or Statistics Canada if a per-m² figure exists. Wage — toronto, vancouver if not yet passed: Statistics Canada.
+- **sydney, melbourne, brisbane, perth**: rent — NSW Rent and Sales Report (DCJ), Homes Victoria Rental Report, Queensland RTA, WA Consumer Protection bond data; price — ABS Total Value of Dwellings (mean price per dwelling by state) + ABS floor area (world-derived.json), or state Valuer-General.
+- **auckland, wellington**: rent — MBIE Tenancy Services market rent / bond data; price — `not-found` unless an official per-m² or per-dwelling level exists (try Stats NZ, then QV as a state-owned valuer: mark it as such). Wage — Stats NZ.
+- **buenosaires**: done (rent, price passed); wage — INDEC if missing.
+- **shanghai, beijing, shenzhen, guangzhou**: price — city statistical yearbook, average selling price per m² of commercial residential buildings; rent — try the city statistics bureau; if only an index exists, `not-found`.
+- **mexicocity, bogota, santiago, saopaulo, kualalumpur, bangkok, hochiminh, mumbai, capetown, cairo, nairobi, lagos, istanbul**: one quick attempt each (SHF / DANE / INE Chile / NAPIC / REIC / Ministry of Construction / NHB / TÜİK / national statistics); expect `not-found` for most, and record why.
+
+After the researcher, run the checker on every new `found` entry. Nothing reaches the app until the user approves.
