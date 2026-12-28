@@ -641,6 +641,294 @@
     "note": "OECD SDMX CSV re-fetched; mean annual wage, current prices, value and year match; national, basis says so (COL 2024 47,790,272)",
     "date": "2026-12-11"
    }
+  },
+  {
+   "id": "rent:newyork",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the New York, NY metro area is USD 2,910 a month (FY2026).",
+   "value": {
+    "perFlat": 2910,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "New York",
+     "country": "United States",
+     "lat": 40.7128,
+     "lon": -74.006
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'New York, NY HUD Metro FMR Area', FMR_1BDR 2655, FMR_2BDR 2910",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:chicago",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Chicago-Joliet-Naperville, IL metro area is USD 1,781 a month (FY2026).",
+   "value": {
+    "perFlat": 1781,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Chicago",
+     "country": "United States",
+     "lat": 41.8781,
+     "lon": -87.6298
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Chicago-Joliet-Naperville, IL HUD Metro FMR Area', FMR_1BDR 1581, FMR_2BDR 1781",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:sanfrancisco",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the San Francisco, CA metro area is USD 3,604 a month (FY2026).",
+   "value": {
+    "perFlat": 3604,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "San Francisco",
+     "country": "United States",
+     "lat": 37.7749,
+     "lon": -122.4194
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'San Francisco, CA HUD Metro FMR Area', FMR_1BDR 2977, FMR_2BDR 3604",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:seattle",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Seattle-Bellevue, WA metro area is USD 2,501 a month (FY2026).",
+   "value": {
+    "perFlat": 2501,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Seattle",
+     "country": "United States",
+     "lat": 47.6062,
+     "lon": -122.3321
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Seattle-Bellevue, WA HUD Metro FMR Area', FMR_1BDR 2146, FMR_2BDR 2501",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:boston",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Boston-Cambridge-Quincy, MA-NH metro area is USD 2,941 a month (FY2026).",
+   "value": {
+    "perFlat": 2941,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Boston",
+     "country": "United States",
+     "lat": 42.3601,
+     "lon": -71.0589
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area', FMR_1BDR 2476, FMR_2BDR 2941",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:washington",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Washington-Arlington-Alexandria, DC-VA-MD metro area is USD 2,246 a month (FY2026).",
+   "value": {
+    "perFlat": 2246,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Washington, DC",
+     "country": "United States",
+     "lat": 38.9072,
+     "lon": -77.0369
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Washington-Arlington-Alexandria, DC-VA-MD HUD Metro FMR Area', FMR_1BDR 2015, FMR_2BDR 2246",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:miami",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Miami-Miami Beach-Kendall, FL metro area is USD 2,436 a month (FY2026).",
+   "value": {
+    "perFlat": 2436,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Miami",
+     "country": "United States",
+     "lat": 25.7617,
+     "lon": -80.1918
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Miami-Miami Beach-Kendall, FL HUD Metro FMR Area', FMR_1BDR 1995, FMR_2BDR 2436",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:houston",
+   "claim": "HUD Fair Market Rent for a two-bedroom flat in the Houston-The Woodlands-Sugar Land, TX metro area is USD 1,573 a month (FY2026).",
+   "value": {
+    "perFlat": 1573,
+    "rooms": "2 bedrooms",
+    "currency": "USD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "HUD Fair Market Rent = 40th percentile gross rent (rent plus essential utilities) of recent movers for standard-quality units (voucher standard); not a market average and not per m2. Metro area, not city only.",
+    "city": {
+     "name": "Houston",
+     "country": "United States",
+     "lat": 29.7604,
+     "lon": -95.3698
+    }
+   },
+   "source": {
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0",
+    "publisher": "US HUD (HUD Open Data, Fair Market Rents feature service, owner HUD.Official.Content)",
+    "title": "Fair Market Rents (FY2026), layer FAIR_MARKET_RENTS"
+   },
+   "quote": "Feature query result: FMR_AREANAME 'Houston-The Woodlands-Sugar Land, TX HUD Metro FMR Area', FMR_1BDR 1323, FMR_2BDR 1573",
+   "sourceUpdated": "2025-09-30",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
+   "review": null
+  },
+  {
+   "id": "rent:calgary",
+   "claim": "CMHC Rental Market Survey: the average rent of a two-bedroom purpose-built apartment in the Calgary CMA is CAD 1,913 a month (2026 survey).",
+   "value": {
+    "perFlat": 1913,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "CMHC Rental Market Survey, average rent of purpose-built rental apartments (existing and new), 2 bedrooms, Calgary CMA; per flat, not per m2. Toronto/Vancouver/Montreal use Statistics Canada asking rents instead, so not the same method.",
+    "city": {
+     "name": "Calgary",
+     "country": "Canada",
+     "lat": 51.0447,
+     "lon": -114.0719
+    }
+   },
+   "source": {
+    "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Dashboard/Print?geographyId=0140",
+    "publisher": "CMHC (Canada Mortgage and Housing Corporation)",
+    "title": "Housing Information Highlights - Calgary CMA"
+   },
+   "quote": "Average Rent (Apartment) 2026 1 Bedroom $1,575 2 Bedroom $1,913 Source: CMHC Rental Market Survey",
+   "sourceUpdated": "2026",
+   "checked": "2026-12-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R10: CMHC Housing Information Portal dashboard page read directly (Purpose Built Rental Universe block). The earlier candidate from a search snippet said $1,914 for 2025; the page now shows 2026 = $1,913.",
+   "review": null
   }
  ],
  "candidates": [
@@ -1090,27 +1378,61 @@
   },
   {
    "id": "price:toronto",
-   "sources": [],
-   "best": null,
-   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+   "sources": [
+    {
+     "value": {
+      "averageAssessmentValue": 710000,
+      "averageTotalLivingAreaSqFt": 2100,
+      "currency": "CAD",
+      "note": "owner-occupied residential properties, all property types, Toronto CMA, 2024 reference year; per property, assessment value NOT a sale price"
+     },
+     "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromCubePidCoordAndLatestNPeriods (table 46-10-0093-01, coordinate 957.1.1.2.1.4 and 957.1.1.2.1.6; vectors v1755870896, v1755870898)",
+     "publisher": "Statistics Canada, Canadian Housing Statistics Program",
+     "title": "Table 46-10-0093-01 Residential properties by characteristics, property use and ownership type",
+     "quote": "WDS data points 2024: v1755870896 (Average assessment value, owner-occupied, all types, Toronto CMA) = 710000; v1755870898 (Average total living area) = 2100",
+     "date": "2024 reference year (cube end 2024-01-01)",
+     "kind": "official",
+     "reliability": "low",
+     "why": "Official StatCan data but municipal ASSESSMENT values (Ontario assessments are based on a 2016 valuation date), not transaction prices, so far below market; value and area are rounded. Use only as a floor, not for price per m2."
+    }
+   ],
+   "best": 0,
+   "note": "R10: only an assessment-value pair exists officially; Ontario valuation date makes it stale. CMHC absorbed-price Excel offered only 2023, single/semi-detached, by census subdivision."
   },
   {
    "id": "price:vancouver",
-   "sources": [],
-   "best": null,
-   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+   "sources": [
+    {
+     "value": {
+      "averageAssessmentValue": 1470000,
+      "averageTotalLivingAreaSqFt": 1800,
+      "currency": "CAD",
+      "note": "owner-occupied residential properties, all property types, Vancouver CMA, 2024 reference year; per property, assessment value NOT a sale price"
+     },
+     "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromCubePidCoordAndLatestNPeriods (table 46-10-0093-01, coordinate 2693.1.1.2.1.4 and 2693.1.1.2.1.6; vectors v1769283407, v1769283409)",
+     "publisher": "Statistics Canada, Canadian Housing Statistics Program",
+     "title": "Table 46-10-0093-01 Residential properties by characteristics, property use and ownership type",
+     "quote": "WDS data points 2024: v1769283407 (Average assessment value, owner-occupied, all types, Vancouver CMA) = 1470000; v1769283409 (Average total living area) = 1800",
+     "date": "2024 reference year (cube end 2024-01-01)",
+     "kind": "official",
+     "reliability": "medium",
+     "why": "Official StatCan data from BC Assessment rolls: assessment value (July 1 valuation date) is close to market value but is not a transaction price; value and area rounded. The ratio is not computed here."
+    }
+   ],
+   "best": 0,
+   "note": "R10: assessment-based pair, the only official per-dwelling value plus floor area found for Vancouver."
   },
   {
    "id": "price:montreal",
    "sources": [],
-   "best": null,
-   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+   "best": 0,
+   "note": "R10: Quebec is not covered by StatCan Canadian Housing Statistics Program tables (no Montreal CMA member in 46-10-0093-01); CMHC dashboard shows only an index change for absorbed single-detached prices, no level. StatCan Daily pages return 403 to automated readers."
   },
   {
    "id": "price:calgary",
    "sources": [],
-   "best": null,
-   "note": "Tried StatCan/CMHC: only the New Housing Price Index and per-home values exist; no official CAD/m2 flat price. Existing numbeo lead (low) in candidates.json for toronto/vancouver."
+   "best": 0,
+   "note": "R10: StatCan 46-10-0093-01 has Calgary CMA owner-occupied average assessment value and living area suppressed (status code 8, no values); CMHC Calgary dashboard price chart blank (suppressed); CMHC absorbed-price Excel is 2023 only. Nothing usable found."
   },
   {
    "id": "price:mexicocity",
@@ -1119,20 +1441,35 @@
      "value": {
       "averageHomePrice": 4285135,
       "currency": "MXN",
-      "scope": "Ciudad de México state, Q2 2026, per home (new and used), NOT per m2"
+      "scope": "Ciudad de Mexico state, Q2 2026, per home (new and used), NOT per m2"
      },
      "url": "https://iieg.gob.mx/ns/wp-content/uploads/2026/08/reporte_indice_precios_vivienda_mexico_2doT_2026.pdf",
      "publisher": "IIEG Jalisco republishing Sociedad Hipotecaria Federal (SHF) index",
-     "title": "Índice de Precios de la Vivienda en México, 2T 2026 (ficha 13 Aug 2026)",
-     "quote": "Comparativo estatal ... Ciudad de México 4,285,135",
-     "date": "2026-08-13",
+     "title": "Reporte indice de precios de la vivienda Mexico 2do trimestre 2026",
+     "quote": "Ciudad de México 4,285,135 1 2,263,012 3,301,516 5,203,073 (read in the PDF, page 3: average price, rank, Q1, median, Q3)",
+     "date": "2026 Q2",
      "kind": "official",
      "reliability": "high",
-     "why": "SHF is a federal development bank; state-level average price per home from its appraisal database; PDF read by me. State not city, per home not per m2. SHF publishes per-m2 only nationally (31,631 MXN in March, seen in a headline only)."
+     "why": "SHF (federal development bank) average price per home from appraisals, per dwelling; no official average floor area for the same stock found (SHF, INEGI searches), so no per-m2 estimate possible."
+    },
+    {
+     "value": {
+      "perM2": 58257,
+      "currency": "MXN",
+      "scope": "Ciudad de Mexico, June 2026"
+     },
+     "url": "https://amp.milenio.com/negocios/precio-vivienda-mexico-sube-4-anual-junio-banorte",
+     "publisher": "Banorte (bank) Inbaprevi index, retold by Milenio",
+     "title": "Precio de la vivienda en Mexico sube 4% anual en junio: Banorte",
+     "quote": "la Ciudad de México registró el promedio por metro cuadrado más alto, con un monto de 58 mil 257 pesos en junio de 2026 (search snippet only, page not opened)",
+     "date": "2026-06",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Bank research index built on listings/valuations; value from a search summary, not read on the page."
     }
    ],
    "best": 0,
-   "note": "No official city price per m2; state average per home found."
+   "note": "R10: official price is per home only; per-m2 only from a bank index."
   },
   {
    "id": "price:guadalajara",
@@ -1413,9 +1750,26 @@
   },
   {
    "id": "price:bogota",
-   "sources": [],
-   "best": null,
-   "note": "DANE IPVN bulletin (Q3 2026, read as PDF text) gives only % variations (Bogotá, Medellín AM), no absolute COP/m2; Bogotá habitat observatory PDF returned HTTP 401. Numbeo lead in candidates.json (low)."
+   "sources": [
+    {
+     "value": {
+      "perM2": 8600000,
+      "currency": "COP",
+      "avgAreaM2": 48.4,
+      "scope": "Bogota new-housing supply, article of 2026-11-26"
+     },
+     "url": "https://www.portafolio.co/mis-finanzas/vivienda/hogares-bogotanos-invirtieron-18-2-billones-en-vivienda-nueva-en-2026-el-equivalente-a-un-punto-del-pib-nacional-507159",
+     "publisher": "Portafolio (news), interview with the manager of Camacol Bogota y Cundinamarca",
+     "title": "Hogares bogotanos invirtieron 18,2 billones en vivienda nueva en 2026",
+     "quote": "El metro cuadrado promedio cuesta $8,6 millones (extremes $4,4 millones en Usme a $15,4 millones en Chapinero); el área promedio de la oferta llega a 48,4 metros cuadrados",
+     "date": "2026-11-26",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News retelling a trade-association (Camacol, builders' chamber) figure for new-build asking prices; dataset and period not named in the text. DANE publishes only the IPVN index change, and the Bogota Habitat Secretariat observatory PDFs returned HTTP 401."
+    }
+   ],
+   "best": 0,
+   "note": "R10: no official price level (DANE IPVN is an index); best is Camacol via news."
   },
   {
    "id": "rent:medellin",
