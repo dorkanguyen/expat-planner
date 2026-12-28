@@ -100,4 +100,7 @@ User decision: where no official figure exists, less verified data may be used, 
 - Tokyo: rent official per tatami, converted at 1.62 m² (estimate); price from a private aggregation of MLIT data (unofficial). Wage MHLW.
 - Vancouver: rent Statistics Canada (official); price = assessed value ÷ living area, Statistics Canada inputs (estimate). Wage OECD. Toronto left out: its assessed values date from 2016 and are far below market.
 - Buenos Aires: rent and price from the city statistics office (Argenprop listings), wage ILOSTAT, all official.
+- Toronto: rent Statistics Canada; price = TRREB condo sale price ÷ StatCan condo living area (unofficial estimate). Wage OECD.
+- Mexico City: Inmuebles24 rent and price per m² (unofficial). Wage OECD.
+- Rio de Janeiro (new city): FipeZAP rent and price (unofficial); wage ILOSTAT (Brazil); cost basket and salaries copied from São Paulo.
 - Work rules for these countries are not sourced yet.

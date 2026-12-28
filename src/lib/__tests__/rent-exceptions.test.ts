@@ -5,7 +5,8 @@ import { ALL_FACTS } from "../facts";
 const ALLOWED = ["rent:dresden", "rent:stuttgart", "rent:zagreb", "rent:athens", "rent:warsaw", "rent:copenhagen", "price:vilnius", "price:stockholm", "price:kyiv", "rent:kyiv", "utilities:Switzerland", "deposit:Switzerland",
   // 2026-12-28: cities outside Europe, less verified data where no official figure exists
   "rent:istanbul", "rent:saopaulo", "price:saopaulo", "rent:santiago", "price:santiago", "rent:bogota", "price:bogota",
-  "rent:tokyo", "price:tokyo", "price:vancouver", "wage:784"];
+  "rent:tokyo", "price:tokyo", "price:vancouver", "wage:784",
+  "price:toronto", "rent:mexicocity", "price:mexicocity", "rent:riodejaneiro", "price:riodejaneiro"];
 
 describe("unofficial data exceptions", () => {
   const unofficial = ALL_FACTS.filter((f) => (f.value as { unofficial?: boolean })?.unofficial);

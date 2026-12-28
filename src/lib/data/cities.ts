@@ -49,6 +49,7 @@ export type ApproxCityId =
   | "vancouver"
   | "mexicocity"
   | "saopaulo"
+  | "riodejaneiro"
   | "buenosaires"
   | "bogota"
   | "santiago"
@@ -313,13 +314,16 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.0765]], sscDeductible: false, brackets: [[14600, 0], [74600, 0.19], [I, 0.36]] } },
   { id: "seattle", name: "Seattle", inName: "in Seattle", en: "seattle", country: "USA", iso: "840", lon: -122.33, lat: 47.61, m2: 8500, cost: [2300, 169, 390, 78, 300, 260, 195], dev: [105000, 150000, 195000], other: 3.34, trip: 500, child: 0, mock: true,
     tax: { ssc: [[I, 0.0765]], sscDeductible: false, brackets: [[14600, 0], [74600, 0.12], [I, 0.27]] } },
-  { id: "toronto", name: "Toronto", inName: "in Toronto", en: "toronto|kanada|canada", country: "Canada", iso: "124", lon: -79.38, lat: 43.65, m2: 9000, cost: [1800, 150, 345, 69, 0, 230, 172], dev: [52500, 75000, 97500], other: 2.14, trip: 400, child: 0, mock: true,
+  { id: "toronto", name: "Toronto", inName: "in Toronto", en: "toronto|kanada|canada", country: "Canada", iso: "124", lon: -79.38, lat: 43.65, m2: 9000, cost: [1800, 150, 345, 69, 0, 230, 172], dev: [52500, 75000, 97500], other: 2.14, trip: 400, child: 0,
     tax: { ssc: [[I, 0.07]], sscDeductible: false, brackets: [[11000, 0], [51000, 0.2], [96000, 0.3], [I, 0.43]] } },
   { id: "vancouver", name: "Vancouver", inName: "in Vancouver", en: "vancouver", country: "Canada", iso: "124", lon: -123.12, lat: 49.28, m2: 10000, cost: [1900, 150, 345, 69, 0, 230, 172], dev: [54600, 78000, 101400], other: 2.14, trip: 450, child: 0,
     tax: { ssc: [[I, 0.07]], sscDeductible: false, brackets: [[11000, 0], [51000, 0.2], [96000, 0.3], [I, 0.43]] } },
-  { id: "mexicocity", name: "Mexico City", inName: "in Mexico City", en: "mexico city|mexikó|mexico|mexikóváros", country: "Mexico", iso: "484", lon: -99.13, lat: 19.43, m2: 2500, cost: [900, 78, 180, 36, 60, 120, 90], dev: [26600, 38000, 49400], other: 0.38, trip: 450, child: 0, mock: true,
+  { id: "mexicocity", name: "Mexico City", inName: "in Mexico City", en: "mexico city|mexikó|mexico|mexikóváros", country: "Mexico", iso: "484", lon: -99.13, lat: 19.43, m2: 2500, cost: [900, 78, 180, 36, 60, 120, 90], dev: [26600, 38000, 49400], other: 0.38, trip: 450, child: 0,
     tax: { ssc: [[I, 0.03]], sscDeductible: false, brackets: [[8000, 0.1], [30000, 0.21], [I, 0.3]] } },
   { id: "saopaulo", name: "São Paulo", inName: "in São Paulo", en: "são paulo|sao paulo|brazil|brazília", country: "Brazil", iso: "076", lon: -46.63, lat: -23.55, m2: 2200, cost: [600, 72, 165, 33, 60, 110, 82], dev: [21000, 30000, 39000], other: 0.38, trip: 550, child: 0,
+    tax: { ssc: [[I, 0.11]], sscDeductible: false, brackets: [[5000, 0], [I, 0.275]] } },
+  // estimated fields (cost basket, salaries, trip) copied from São Paulo, same country
+  { id: "riodejaneiro", name: "Rio de Janeiro", inName: "in Rio de Janeiro", en: "rio de janeiro", country: "Brazil", iso: "076", lon: -43.17, lat: -22.91, m2: 2200, cost: [600, 72, 165, 33, 60, 110, 82], dev: [21000, 30000, 39000], other: 0.38, trip: 550, child: 0,
     tax: { ssc: [[I, 0.11]], sscDeductible: false, brackets: [[5000, 0], [I, 0.275]] } },
   { id: "buenosaires", name: "Buenos Aires", inName: "in Buenos Aires", en: "buenos aires|argentin", country: "Argentina", iso: "032", lon: -58.38, lat: -34.6, m2: 2600, cost: [550, 72, 165, 33, 60, 110, 82], dev: [19600, 28000, 36400], other: 0.34, trip: 600, child: 0,
     tax: { ssc: [[I, 0.17]], sscDeductible: false, brackets: [[10000, 0.1], [I, 0.3]] } },

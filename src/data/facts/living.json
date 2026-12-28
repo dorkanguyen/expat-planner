@@ -2129,6 +2129,30 @@
    "checked": "2026-12-10",
    "status": "verified",
    "sourceUpdated": "2026-11-29"
+  },
+  {
+   "id": "wage:484",
+   "claim": "Average annual wage in Mexico was MXN 276,648 in 2025 (OECD).",
+   "value": {
+    "iso": "484",
+    "eur": 12766,
+    "year": 2025,
+    "local": 276648,
+    "currency": "MXN",
+    "period": "yearly",
+    "fxPerEur": 21.670477,
+    "fxSource": "same rate as tax:Mexico",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not mexicocity-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/MEX......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): MEX,WG,MXN,A,V,MEAN,_Z,2025,276648.01",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
   }
  ]
 }
