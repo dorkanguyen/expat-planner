@@ -2105,6 +2105,30 @@
    "checked": "2026-12-10",
    "status": "verified",
    "sourceUpdated": null
+  },
+  {
+   "id": "wage:032",
+   "claim": "Average monthly earnings of employees in Argentina were ARS 1,006,879 in 2025 (ILOSTAT).",
+   "value": {
+    "iso": "032",
+    "eur": 8617,
+    "year": 2025,
+    "local": 1006879,
+    "currency": "ARS",
+    "period": "monthly",
+    "fxPerEur": 1402.140988,
+    "fxSource": "same rate as tax:Argentina",
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:150; not buenosaires-specific"
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ARG&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ARG,BA:150,EAR_EMTA_SEX_NB,SEX_T,2025,1006879.138",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-11-29"
   }
  ]
 }

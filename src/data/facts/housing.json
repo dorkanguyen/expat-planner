@@ -2636,25 +2636,6 @@
    "sourceUpdated": "5 December 2026"
   },
   {
-   "id": "rent:buenosaires",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Buenos Aires: about €643 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 643,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Buenos-Aires",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Buenos Aires"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €642.72",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
    "id": "rent:telaviv",
    "claim": "Average rent for a 1-bedroom flat in the city centre of Tel Aviv: about €2,099 a month (Numbeo, crowd-sourced).",
    "value": {
@@ -4787,6 +4768,49 @@
    "quote": "2024: average assessment value, owner-occupied, all types, Vancouver CMA = 1,470,000; average total living area = 1,800 sq ft",
    "checked": "2026-12-28",
    "status": "verified"
+  },
+  {
+   "id": "rent:buenosaires",
+   "claim": "Asking rent of 2-room flats (2 ambientes, 41 m2) in Buenos Aires city is ARS 17,779 per m2 a month (Q2 2026, provisional).",
+   "value": {
+    "perM2": 17779,
+    "currency": "ARS",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1402.141,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, Argenprop asking rents per m2 by flat size, Q2 2026 provisional (1 amb. 18,855; 3 amb. 16,776); 2 ambientes (41 m2) chosen as middle size. Peso inflation is high so the EUR value moves quickly."
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2049.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de alquiler de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Precio por m2 ($): 2 ambientes 17.779 (41 m2)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-08-10"
+  },
+  {
+   "id": "price:buenosaires",
+   "claim": "Asking price of used 2-room flats (2 ambientes, 42 m2) in Buenos Aires city is USD 2,343 per m2 (Q2 2026, provisional).",
+   "value": {
+    "perM2": 2343,
+    "currency": "USD",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, average listing price per m2 of USED 2-ambientes flats (42 m2 average), Q2 2026 provisional; other sizes: 1 amb. 2,561, 3 amb. 2,160; new-build 3,215-3,349. Asking prices from Argenprop, not deeds. 2 ambientes chosen as the middle size, no weighting."
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2052.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de venta de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Usados 2 ambientes 2.343 1,4 42 36 98.406 (precio m2 USD; var. interanual 1,4%; 42 m2; antigüedad 36; precio por unidad USD 98.406)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-08"
   }
  ]
 }

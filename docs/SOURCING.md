@@ -99,4 +99,5 @@ User decision: where no official figure exists, less verified data may be used, 
 - Bogotá: Fincaraíz-based rent, Camacol price via Portafolio (unofficial). Wage OECD.
 - Tokyo: rent official per tatami, converted at 1.62 m² (estimate); price from a private aggregation of MLIT data (unofficial). Wage MHLW.
 - Vancouver: rent Statistics Canada (official); price = assessed value ÷ living area, Statistics Canada inputs (estimate). Wage OECD. Toronto left out: its assessed values date from 2016 and are far below market.
+- Buenos Aires: rent and price from the city statistics office (Argenprop listings), wage ILOSTAT, all official.
 - Work rules for these countries are not sourced yet.
