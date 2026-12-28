@@ -253,3 +253,5 @@ Leads per country (see docs/DATA-SOURCES.md section 5), best first:
 - **mexicocity, bogota, santiago, saopaulo, kualalumpur, bangkok, hochiminh, mumbai, capetown, cairo, nairobi, lagos, istanbul**: one quick attempt each (SHF / DANE / INE Chile / NAPIC / REIC / Ministry of Construction / NHB / TÜİK / national statistics); expect `not-found` for most, and record why.
 
 After the researcher, run the checker on every new `found` entry. Nothing reaches the app until the user approves.
+
+**Fallback (user, 2026-12-28):** where no good official source exists, record the best less-reliable source as a **candidate** (round-6 format: source, kind, reliability grade, why), never as a `found` staging entry. The user decides per item whether it goes into the app, labelled unofficial (like the Zurich UBS figures, `value.unofficial`).
