@@ -548,6 +548,291 @@
           "why": "Seen only in a search-result summary of VID documents (page itself not fetched); medium confidence, checker must open the VID PDF."
         }
       ]
+    },
+    {
+      "id": "rental-tax:Switzerland",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": null,
+            "taxableShare": null,
+            "actualCostsDeductible": true,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Federal/cantonal ordinary rates; deemed rental income of own home to be abolished not before 2028"
+          },
+          "url": "https://taxsummaries.pwc.com/switzerland/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Switzerland - Individual - Income determination",
+          "quote": "Rental income derived from investments is taxed at the ordinary rates together with the other income. Income from real estate located in Switzerland is subject to tax at the ordinary rates.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read in full by curl. Official ESTV/fedlex page not read; actual maintenance costs and mortgage interest deductible per the same PwC paragraph."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Serbia",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.2,
+            "taxableShare": null,
+            "actualCostsDeductible": null,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Taxable share/normirani troskovi not on the PwC page (search summary only mentions 25%)"
+          },
+          "url": "https://taxsummaries.pwc.com/serbia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Serbia - Individual - Income determination",
+          "quote": "Real estate lease income Income subject to tax as real estate income includes revenues from lease or sub-lease of real estate. The tax rate applicable to real estate income is 20%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read in full by curl; official purs.gov.rs/paragraf law text not read."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Serbia",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.15,
+            "regime": "flat",
+            "freeAfterYears": 10,
+            "mainHomeExempt": null,
+            "mainHomeRule": "Not stated on the PwC page",
+            "year": 2026,
+            "note": "Exemption if asset held for more than ten consecutive years"
+          },
+          "url": "https://taxsummaries.pwc.com/serbia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Serbia - Individual - Income determination",
+          "quote": "The tax rate applicable to capital gains is 15%. Residents are eligible for an exemption from capital gains tax on the condition that the capital assets in question have been held for a period exceeding ten consecutive years.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; main-home rule not stated there; official source not read."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Montenegro",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.15,
+            "taxableShare": 0.7,
+            "actualCostsDeductible": true,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Standard costs 30% if actual costs not documented; 50%/70% for tourist lets"
+          },
+          "url": "https://taxsummaries.pwc.com/montenegro/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Montenegro - Individual - Income determination",
+          "quote": "Rental income PIT is levied on the rental income received from the lease of immovable and movable property. The tax base is the difference between the rental income received and expenses arising from the lease of the property, up to the amount of documented actual costs, or standard costs of 30% if the actual costs are not documented. ... Rental income is taxed at a rate of 15%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official Uprava prihoda i carina page not read."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Montenegro",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.15,
+            "regime": "flat",
+            "freeAfterYears": null,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Capital gains tax is not levied on real estate used by the taxpayer as their only and main place of residence.",
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/montenegro/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Montenegro - Individual - Income determination",
+          "quote": "Capital gain tax is not levied on the transfer of: Real estate used by the taxpayer as their only and main place of residence. ... The tax base is the difference between the sale price and the price at which the taxpayer acquired the property. The capital gains tax rate is 15%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official page not read."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:North Macedonia",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": null,
+            "taxableShare": null,
+            "actualCostsDeductible": false,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Tax base after 10% (unfurnished) or 15% (furnished) deduction; PIT rate not stated in this paragraph (10% flat elsewhere on page for dividends/interest only)"
+          },
+          "url": "https://taxsummaries.pwc.com/north-macedonia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "North Macedonia - Individual - Income determination",
+          "quote": "In case of a non-furnished property lease, the taxpayer is recognised a 10% deduction on the tax base for maintenance and management expenses. As for the lease of equipped residential and business premises, a 15% deduction on the tax base is recognised to the individual.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; rate for rent income not seen, so rate left null; official UJP not read."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:North Macedonia",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "flat",
+            "freeAfterYears": 5,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Exempt if sold 3+ years after purchase when the taxpayer lived in it for at least a year before the sale; otherwise after 5 years.",
+            "year": 2026,
+            "note": "Tax base is 90% of the gain; rate not stated in the seen text"
+          },
+          "url": "https://taxsummaries.pwc.com/north-macedonia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "North Macedonia - Individual - Income determination",
+          "quote": "The tax base is 90% of the realised capital gain from sale of securities, share of capital, share of investment funds, and immovable property in which the taxpayer has lived at least one year prior to the sale. ... Capital gains from the sale of immovable property are exempt in cases where the immovable property: is sold following three years as of date of purchase, in case the taxpayer has lived in it for at least a year prior to the sale; is sold after five years as of date of purchase",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; the rate on the gain was not stated in the text read; official source not read."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Albania",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.15,
+            "regime": "flat",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "No main-home rule on the PwC page",
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/albania/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Albania - Individual - Income determination",
+          "quote": "The transfer of ownership of real estate, either land or buildings, is subject to 15% tax on the capital gain realised from the sale transaction.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official tax.gov.al page not read; no rental figure on the PwC page."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Kosovo",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "progressive",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "No main-home rule on the PwC page",
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/kosovo/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Kosovo - Individual - Income determination",
+          "quote": "Capital gains Gross incomes from capital gains are realised through the sale or other disposition of capital assets, including real estate and securities. Capital gains are taxed in accordance with the PIT rates.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official ATK page not read. Another PwC sentence lists capital gains on immovable property among exempt income, which conflicts - checker must resolve."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Moldova",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "progressive",
+            "freeAfterYears": null,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Capital gains from the sale of a permanent abode are non-taxable under certain conditions.",
+            "year": 2026,
+            "note": "Only 50% of the gain is included in gross income"
+          },
+          "url": "https://taxsummaries.pwc.com/moldova/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Moldova - Individual - Income determination",
+          "quote": "Capital gains in the case of private individuals are equal to 50% of the difference between the sale price and the purchase price ... and have to be included in the gross income of the individual for the year when the income is obtained. In addition, under certain conditions, capital gains derived from the sale of a permanent abode are non-taxable.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official fisc.md not read; income tax rate not stated in this paragraph."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Ukraine",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.05,
+            "regime": "flat",
+            "freeAfterYears": 3,
+            "mainHomeExempt": false,
+            "mainHomeRule": "No main-home rule; first sale of a flat per calendar year is exempt if owned more than 3 years.",
+            "year": 2026,
+            "note": "Plus 5% military levy per PwC; page refers to 2021 legislation, check current"
+          },
+          "url": "https://taxsummaries.pwc.com/ukraine/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Ukraine - Individual - Income determination",
+          "quote": "Proceeds from the sale of real estate (a house, a flat, ...) is exempt from taxation if it is the first disposal for the year and the asset was in the individual's possession for more than three years ... A 5% rate (for tax residents) and 18% rate (for tax non-residents) apply to subsequent sales of immovable property during the calendar year.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official tax.gov.ua not read."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Lithuania",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.15,
+            "taxableShare": 1,
+            "actualCostsDeductible": false,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "15% up to 12 average wages (EUR 27,746 in 2026), above that progressive 20/25/32%; residential let under a business certificate has fixed-fee option"
+          },
+          "url": "https://taxsummaries.pwc.com/lithuania/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Lithuania - Individual - Income determination",
+          "quote": "Income from rent is taxed at a 15% rate to the extent that, together with other qualifying non-employment income, it does not exceed 12 average wages (AW) per tax year (EUR 27,746 in 2026). Income exceeding this threshold is included in the annual taxable income base and taxed at the progressive PIT rates of 20%, 25%, or 32%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; official VMI page not found (VMI 2026 changes PDF read but gave no clear rental sentence)."
+        }
+      ]
     }
   ]
 }
