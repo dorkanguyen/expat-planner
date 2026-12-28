@@ -816,6 +816,345 @@
       "review": null,
       "sourceUpdated": "2022",
       "research": "found"
+    },
+    {
+      "id": "rental-tax:India",
+      "claim": "In India rent from a house is taxed under 'income from house property' at the individual's slab rates after a 30% standard deduction on annual value (municipal taxes deducted first; home-loan interest also deductible).",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.7,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.incometaxindia.gov.in/w/income-from-house-property",
+        "publisher": "Income Tax Department, India (incometaxindia.gov.in)",
+        "title": "Income from house property; Income-tax Act 2025 section 22"
+      },
+      "quote": "A standard deduction of 30% of the annual value (gross annual value less municipal taxes) is available to all assessees under Section 24(a). | (a) 30% of the annual value as determined under section 21;",
+      "researchNote": "incometaxindia.gov.in returned HTTP 403 to automated fetch; both quotes are from web-search summaries of official pages (old Act sec. 24(a) and Income-tax Act 2025 as amended by Finance Act 2026, sec. 22). Home-loan interest deduction is separate and not stored in the share. taxableShare 0.7 = after the 30% standard deduction.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:India",
+      "claim": "Selling a house in India held more than 24 months: long-term capital gain taxed at 12.5% without indexation; the gain is exempt (section 54) if reinvested in another residential house in India.",
+      "value": {
+        "rate": 0.125,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Section 54: long-term gain on a residential house is exempt if the gain is put into another house within 1 year before or 2 years after the sale (or built within 3 years), cap Rs 10 crore",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B",
+        "publisher": "Income Tax Department, India (incometaxindia.gov.in)",
+        "title": "Tax on long-term capital gains; Exemptions from Capital Gains (Section 54)"
+      },
+      "quote": "long term capital asset means an immovable property (land or building or both), held for more than 24 months immediately preceding the date of transfer. | No indexation benefit is allowed while computing capital gain from long-term capital assets transferred on or after 23-07-2024. | the taxpayer should purchase another house within one year before or two years after the date of transfer of the old house or should construct another house within three years",
+      "researchNote": "incometaxindia.gov.in and pib.gov.in returned HTTP 403; all quotes are from web-search summaries of the official pages (tax on LTCG page, CBDT FAQ on PIB, tutorial 'Exemptions from Capital Gains'). 12.5% rate for transfers from 23 Jul 2024 per search summary ('First Schedule sets 12.5%'). Resident individuals may use old 20% with indexation for property bought before 23 Jul 2024 if lower. Held 24 months or less: taxed at slab rates (not read).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Thailand",
+      "claim": "In Thailand rent from houses and buildings is taxed at the progressive personal income tax rates after either a flat 30% expense deduction or actual documented expenses.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.7,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.rd.go.th/fileadmin/download/english_form/2024/GUIDE_90_67_Complete.pdf",
+        "publisher": "Revenue Department (Thailand)",
+        "title": "Guide to Personal Income Tax Return 2024 (PND 90), section 40(5)"
+      },
+      "quote": "You may choose to deduct allowable expenses from your rental income stated on Line 1 equal to: 1. 30% of your rental income ... or 2. the actual expenses",
+      "researchNote": "Guide PDF downloaded and read 2026-12-28 (tax year 2024; 2026 not checked). 'Then, the progressive tax rates will be applied to any income left from all deductions.' taxableShare 0.7 is the 30% option.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Thailand",
+      "claim": "Selling a home in Thailand: personal income tax withheld at the Land Department on the appraised value, by progressive rates after dividing by years held; a sale within 5 years also bears Specific Business Tax unless it is the seller's registered home held at least 1 year.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": 5,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Specific Business Tax does not apply if the seller's name has been in the house registration of that home for at least 1 year from acquisition; sales after 5 years are also outside it",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.rd.go.th/fileadmin/user_upload/kormor/eng/RD_342.pdf",
+        "publisher": "Revenue Department (Thailand)",
+        "title": "Royal Decree No. 342 (specific business tax on immovable property) and PND 90 guide, income from sale of immovable property"
+      },
+      "quote": "the sale of an immovable property ... which is made within five years from the date of acquisition thereof, except for: ... (c) the sale of an immovable property which is principal residences of the sellers whose names is entered in the house registration ... for at least one year from the date of acquisition thereof | Income from the sale(s) Minus necessary and reasonable expenses ... Divided by number of years of holding the property ... Apply the following progressive tax rate",
+      "researchNote": "Both PDFs read 2026-12-28. Income tax is withheld by the Land Department (fixed deduction by years held; income is the officially appraised value). The SBT rate (commonly 3.3% incl. local tax) was NOT stated on the English pages read, so rate is null; the RD SBT page lists a 'Real estate' row only as '0.1' in a truncated table. freeAfterYears=5 is for Specific Business Tax only, not for withholding income tax.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2024",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Vietnam",
+      "claim": "In Vietnam an individual letting out real estate pays personal income tax of 5% on the part of annual rent above 500 million VND (Law 109/2025/QH15, effective 1 July 2026).",
+      "value": {
+        "regime": "flat",
+        "rate": 0.05,
+        "taxableShare": 1,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026,
+        "threshold": "5% of annual rent above 500 million VND (excl. accommodation business)"
+      },
+      "source": {
+        "url": "https://nief.mof.gov.vn/tin-tuc/noi-dung-chinh-cua-luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15-11929.html",
+        "publisher": "National Institute for Finance, Ministry of Finance (Vietnam)",
+        "title": "Main content of the Law on Personal Income Tax No. 109/2025/QH15"
+      },
+      "quote": "Cá nhân cho thuê bất động sản, trừ hoạt động kinh doanh lưu trú, nộp thuế thu nhập cá nhân được xác định bằng phần doanh thu năm vượt trên 500 triệu đồng nhân (x) với thuế suất 5%.",
+      "researchNote": "Page fetched (curl) 2026-12-28. Law effective 1 July 2026 (business income from tax year 2026). Tax is on rent above the threshold with no cost deduction; VAT on rent not covered here. Law 09/2026/QH16 amends some articles (Government sets exemption threshold) - not read.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Vietnam",
+      "claim": "Selling real estate in Vietnam: personal income tax of 2% of the transfer price (not of the gain); a seller whose only home is in Vietnam is exempt.",
+      "value": {
+        "rate": 0.02,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Income from transferring the only residential house/residential land in Vietnam is exempt (search summary of Law 109/2025; exact article not read)",
+        "year": 2026,
+        "rateBasis": "transfer price (not gain)"
+      },
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-chuyen-nhuong-bat-dong-san-119260327092916426.htm",
+        "publisher": "Government web portal (Vietnam), policy-making site",
+        "title": "Regulations on personal income tax on real estate transfer (Law 109/2025/QH15, Article 14)"
+      },
+      "quote": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng bất động sản của cá nhân cư trú được xác định bằng giá chuyển nhượng nhân (x) với thuế suất 2%.",
+      "researchNote": "Page fetched (curl) 2026-12-28. Rate is 2% of the contract transfer price, not of the gain: the app must apply it to the price. The sole-home exemption is only from a search summary of the same site (text 'miễn thuế khi cá nhân chỉ có một nhà ở, đất ở duy nhất'), exact sentence not read.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Malaysia",
+      "claim": "In Malaysia net rent (gross rent minus expenses such as loan interest, quit rent, insurance, repairs) is statutory income taxed with other income at the resident progressive rates (0% to 30%).",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.hasil.gov.my/en/individu/soalan-lazim-individu/",
+        "publisher": "Inland Revenue Board of Malaysia (LHDN / HASiL)",
+        "title": "FAQ (Individual), question 33 on rental income"
+      },
+      "quote": "You can make the calculation as in HK-4 (Details of Property / Assets and Rent Amount) in the Form BE Guidebook to get the net rent and this amount is transferred to the statutory rental income column. Alternatively, you can deduct those expenses from the gross rental amount. Please ensure that the expense is an allowable expense.",
+      "researchNote": "HASiL FAQ page fetched (curl) 2026-12-28. Rates 0-30% from a HASiL 2027 PCB specification document seen in search summary only ('scale rates ranging from 0% to 30% ... RM2,000,000 and above').",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Malaysia",
+      "claim": "Selling a home in Malaysia as a citizen or permanent resident: Real Property Gains Tax 30% in the first 3 years, 20% in year 4, 15% in year 5 and 0% from the 6th year; one private residence per person can be exempt once.",
+      "value": {
+        "rate": 0.3,
+        "regime": "flat",
+        "freeAfterYears": 5,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Disposal of a private residence by a citizen or permanent resident is exempt, eligible only once (Section 8 RPGTA 1976)",
+        "year": 2026,
+        "rateNote": "30% if sold within 3 years (year 1-3), 20% in 4th year, 15% in 5th year, 0% from 6th year (citizens/PR, disposals from 1.1.2022)"
+      },
+      "source": {
+        "url": "https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/",
+        "publisher": "Inland Revenue Board of Malaysia (LHDN / HASiL)",
+        "title": "RPGT rates (Part I of Schedule 5 RPGTA 1976); RPGT topic PDF on exemptions"
+      },
+      "quote": "Within 2 years ... 30% In the 3rd year ... 30% In the 4th year ... 20% In the 5th year ... 15% In the 6th year and thereafter ... 0% (Starting from 1.1.2022) | Exemption from disposal of a private residence to individual citizens or permanent residents (eligible only once) - Section 8 RPGTA 1976",
+      "researchNote": "HASiL rates page and 'CKHT' PDF fetched 2026-12-28. Table columns read as: for Part I disposers (citizens/PR) from 1.1.2022 the rates are 30/30/20/15/0 (the page table has several date columns; the last column reads 30%/30%/20%/15%/0% for the 6th year onward). Foreign disposers (Part III) pay different rates (not stored). 'Within 2 years' and '3rd year' both 30%, i.e. first 3 years.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2022",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:South Africa",
+      "claim": "In South Africa rent is added to the owner's other income and taxed at the progressive rates (18% to 45% for 2026/27), after deducting permissible expenses incurred to earn it.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.sars.gov.za/types-of-tax/personal-income-tax/tax-on-rental-income/",
+        "publisher": "South African Revenue Service (SARS)",
+        "title": "Tax on rental income"
+      },
+      "quote": "The rental income you receive should be added to any other income you may have, but will also be reduced by certain permissible expenses incurred. | Only expenses incurred in the production of that rental income can be claimed. Any capital and/or private expenses will not be allowed as a deduction.",
+      "researchNote": "SARS page fetched (curl) 2026-12-28. 2026/27 brackets 18%-45% from SARS Budget 2026 FAQ (R0-R245,100: 18% ... above R1,878,600: 45%).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:South Africa",
+      "claim": "Selling a home in South Africa: 40% of the gain is added to taxable income (maximum effective rate 18% for individuals); the first R3,000,000 of gain on the primary residence is excluded.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "First R3,000,000 of gain on the primary residence is excluded (from 2 March 2026); plus R50,000 annual exclusion on all gains",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/",
+        "publisher": "South African Revenue Service (SARS)",
+        "title": "Budget 2026 Frequently Asked Questions, Capital Gains Tax"
+      },
+      "quote": "Capital gains are included in taxable income at the inclusion rate (not the full gain). Maximum effective CGT rates: Individuals and special trusts: 18% ... Updated exclusions from 2 March 2026: Annual exclusion: R50000 gain or loss ... Primary residence exclusion: R3000 000 gain (up from R2 000 000",
+      "researchNote": "SARS Budget FAQ fetched 2026-12-28. Inclusion rate 40% for individuals from SARS CGT guides (search summary). Taxed at the owner's marginal rate, so progressive. Exclusion is on gain, not proceeds.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Kenya",
+      "claim": "In Kenya a resident landlord of a residential property with rent between KES 288,000 and 15 million a year pays Monthly Rental Income tax of 7.5% of gross rent as a final tax, with no expenses deducted.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.075,
+        "taxableShare": 1,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.kra.go.ke/individual/filing-paying/types-of-taxes/residential-rental-income",
+        "publisher": "Kenya Revenue Authority (KRA)",
+        "title": "Residential Rental Income (MRI)"
+      },
+      "quote": "The rate of tax is 7.5%, effective 1 st January 2024, on the gross rent received and is final tax. No expenses, losses or capital deductions are allowed for deduction from the gross rent.",
+      "researchNote": "KRA page fetched (curl) 2026-12-28. Applies to residents with residential rent of KES 288,000 to 15,000,000 a year (threshold from KRA search summary: 'between Kshs. 288,000 ... and KES 15 million per annum'); above 15 million rent is taxed with other income. Non-residents pay 30% of gross rent (search summary).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Kenya",
+      "claim": "Selling property in Kenya: capital gains tax of 15% of the net gain as a final tax; a private residence is exempt if the owner lived in it continuously for the 3 years before the transfer.",
+      "value": {
+        "rate": 0.15,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Private residence exempt if the individual owner has occupied it continuously for the three years immediately before the transfer",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.kra.go.ke/individual/filing-paying/types-of-taxes/capital-gains-tax",
+        "publisher": "Kenya Revenue Authority (KRA)",
+        "title": "Capital Gains Tax"
+      },
+      "quote": "The rate of tax is 15% of the net gain. It is a final tax ... Exemptions on Capital Gains Tax ... A private residence if the individual owner has occupied the residence continuously for the three-year period immediately prior to the transfer concerned",
+      "researchNote": "KRA page fetched (curl) 2026-12-28. Net gain = transfer value minus incidental costs minus adjusted cost (acquisition + enhancements). CGT applies to gains on property acquired on or before January 2015 in respect of gains accruing from 1 Jan 2015 (page wording) and generally on later purchases.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Nigeria",
+      "claim": "In Nigeria rent received by an individual is part of assessable income and taxed at the progressive rates of the Fourth Schedule: first N800,000 at 0%, then 15%, 18%, 21%, 23% and 25% above N50 million (Nigeria Tax Act 2025, in force from 2026).",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": null,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://nass.gov.ng/documents/download/11249",
+        "publisher": "National Assembly of Nigeria (Nigeria Tax Act, 2025, official PDF)",
+        "title": "Nigeria Tax Act, 2025, Section 58 and Fourth Schedule (individuals' income tax rates)"
+      },
+      "quote": "(a) First N800,000 at 0% ; (b) Next N2,200,000 at 15% ; (c) Next N9,000,000 at 18% ; (d) Next N13,000,000 at 21% ; (e) Next N25,000,000 at 23% ; and (f) Above N50,000,000 at 25%.",
+      "researchNote": "Act PDF (215 pages) downloaded and read 2026-12-28. Rent is shown as income of an individual only indirectly (Fifth Schedule: 'a gain or profit from ... a rent or premium ... assessable income of an individual ... section 28'); I did not find the section that lists rent as income, nor which landlord costs are deductible, hence actualCostsDeductible null. Rent relief of 20% of rent paid (max N500,000) in section 30 is for tenants, not landlords. Rent from outside Nigeria brought in via approved channels is exempt. In-force date 1 Jan 2026 from PwC summary (search), not the Act text.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Nigeria",
+      "claim": "Selling a home in Nigeria: gains are added to the individual's income and taxed at the progressive rates (0% to 25%); gains on one's own dwelling-house plus up to one adjoining acre are exempt, once in a lifetime.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Gains on a dwelling-house and up to one acre of adjoining non-commercial land are exempt; exemption can be used once in the individual's lifetime (section 51)",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://nass.gov.ng/documents/download/11249",
+        "publisher": "National Assembly of Nigeria (Nigeria Tax Act, 2025, official PDF)",
+        "title": "Nigeria Tax Act, 2025, Section 28(3) and Section 51 (principal private residences)"
+      },
+      "quote": "51.—(1) The gains accruing to an individual are exempt from tax in respect of the disposal of, or an interest in — (a) a dwelling-house or part of such dwelling-house ; and (b) land, other than land used for commercial purposes, immediately adjoining the dwelling house up to a maximum of one acre. (2) The exemption under this section shall be enjoyed once in the lifetime of an individual.",
+      "researchNote": "Act PDF read 2026-12-28. Section 28(3): 'the assessable income of an individual shall be the amount of the chargeable gains accruing from assets disposed' (so gains taxed at the Fourth Schedule rates; PwC summary: gains now taxed at 0-25%, replacing the old 10% CGT - search summary).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025",
+      "research": "found"
     }
   ]
 }
