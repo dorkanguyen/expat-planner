@@ -1,0 +1,389 @@
+{
+  "about": "Round 12 (2026-12-28): rental and sale tax for home countries outside Europe. Unverified research entries; not used by the app.",
+  "facts": [
+    {
+      "id": "rental-tax:USA",
+      "claim": "Rental income of a US resident individual is taxable and expenses of renting can be deducted (taxed at ordinary graduated federal rates).",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.irs.gov/taxtopics/tc414",
+        "publisher": "IRS",
+        "title": "Topic no. 414, Rental income and expenses"
+      },
+      "quote": "is taxable to you as rental income. ... In general, you can deduct expenses of renting property from your rental income.",
+      "researchNote": "IRS page read 2026-12-28 (quote is two fragments from tc414). Page does not name the rate; ordinary rates per IRS Topic 409 (short-term gains 'taxed as ordinary income at graduated tax rates'; rental income is ordinary income - federal rule, not quoted). Federal only; state taxes ignored. No social contributions on passive rent.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:USA",
+      "claim": "Selling a US home: gain up to $250,000 ($500,000 joint) is excluded if owned and lived in 2 of the last 5 years; other long-term gains taxed at 0/15/20%, short-term as ordinary income.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exclude up to $250,000 ($500,000 joint) of gain if owned and used as main home 2 of last 5 years",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.irs.gov/taxtopics/tc701",
+        "publisher": "IRS",
+        "title": "Topic no. 701, Sale of your home (and Topic 409)"
+      },
+      "quote": "you may qualify to exclude up to $250,000 of that gain from your income ... or up to $500,000 of that gain if you file a joint return with your spouse. ... If you or your spouse owned the home for at least 24 months (2 years) out of the last 5 years",
+      "researchNote": "tc701 read 2026-12-28. Rates from tc409: 'some or all net capital gain may be taxed at 0%', 'no higher than 15% for most individuals', '20% applies to the extent that your taxable income exceeds the thresholds'; 'Net short-term capital gains are subject to taxation as ordinary income at graduated tax rates' (held one year or less). Regime marked progressive because rate depends on income (0/15/20, not flat); rate null. No years after which gain is free. Federal only.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Canada",
+      "claim": "Rental income in Canada is reported on the tax return and taxed at normal income-tax rates after deducting reasonable expenses to earn it.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4036/rental-income.html",
+        "publisher": "Canada Revenue Agency",
+        "title": "T4036 Rental Income"
+      },
+      "quote": "You can deduct any reasonable expenses you incur to earn rental income. ... Enter this amount on line 12599 of your income tax return.",
+      "researchNote": "T4036 read 2026-12-28 (page 218k chars, first 100k read). Net rental income is added to other income on the return (progressive federal+provincial rates); the page does not state rates.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Canada",
+      "claim": "Selling a Canadian home: gain on a principal residence is generally tax-free; for other property 50% of the gain is taxable and added to income.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Principal residence exemption: designate the home for the years you lived in it; fully exempt if designated every year",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html",
+        "publisher": "Canada Revenue Agency",
+        "title": "T4037 Capital Gains"
+      },
+      "quote": "Fifty percent of the capital gain would be taxable ... you usually do not have to pay tax on any gain if you meet all of the following conditions.",
+      "researchNote": "T4037 read 2026-12-28 (first 100k of 243k chars). T4002 ch.6: 'you generally do not pay tax on any capital gains when you dispose of it' (principal residence). 50% inclusion rate; taxable part added to income, so progressive.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Australia",
+      "claim": "Rental income in Australia must be declared in the individual tax return and is taxed at normal resident rates after rental deductions.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/residential-rental-properties/rental-income-you-must-declare",
+        "publisher": "Australian Taxation Office",
+        "title": "Rental income you must declare"
+      },
+      "quote": "you must declare all rental income, including from overseas properties, short-term stays, and sharing platforms (search result summary of ATO page)",
+      "researchNote": "ATO site returned HTTP 403 to automated fetch; quote seen only in a web search summary of the official ATO page, not read directly. Reported under 'Australian income or losses from investments or property' in the individual return (progressive resident rates).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Australia",
+      "claim": "Selling an Australian home: main residence exempt from CGT; other property held 12+ months gets a 50% CGT discount, gain added to income.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Main residence exemption from CGT; partial if part rented or used to produce income; absence rule up to 6 years",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/property-and-capital-gains-tax/your-main-residence-home/using-your-home-for-rental-or-business",
+        "publisher": "Australian Taxation Office",
+        "title": "Using your home for rental or business"
+      },
+      "quote": "If you rent out part of your home ... you don't get the full main residence exemption ... as Thomas held the property for at least 12 months, he can apply the 50% discount to his capital gain (search result summary)",
+      "researchNote": "ATO returned 403 to automated fetch; quote from web search summary of ATO pages only. Gain added to taxable income (progressive); 50% discount after 12 months (not a free-after rule). Search summary noted 2026-27 Budget CGT changes do not apply to Tax Time 2026.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:New Zealand",
+      "claim": "Net residential rental income in New Zealand (gross rent minus allowable expenses) is taxed with the owner's other income.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ird.govt.nz/property/renting-out-residential-property/residential-rental-income-and-paying-tax-on-it/pay-tax-on-your-rental-income",
+        "publisher": "Inland Revenue (Te Tari Taake)",
+        "title": "Pay tax on your rental income"
+      },
+      "quote": "Deduct your allowable rental expenses from your gross rental income. ... The rental income you have left is what you'll pay income tax on. ... Generally, you work out your tax on your net income from all sources, including your net rental income.",
+      "researchNote": "Page read 2026-12-28. Rental losses ring-fenced (carried forward) per IRD summary.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:New Zealand",
+      "claim": "Selling a New Zealand home within 2 years of buying it is taxed at income-tax rates (bright-line test); a home that was your main home is excluded; there is no general capital gains tax.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": 2,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Bright-line test does not apply to a sale of property that has been your main home (criteria apply)",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ird.govt.nz/property/buying-and-selling/when-you-need-to-pay/the-brightline-property-rule",
+        "publisher": "Inland Revenue (Te Tari Taake)",
+        "title": "The brightline property rule"
+      },
+      "quote": "the bright-line test does not apply to a sale of property that has been your main home ... applies if the end date is within 2 years of your bright-line start date",
+      "researchNote": "Page read 2026-12-28 (property sold on/after 1 July 2024: 2 years). The page itself did not state the rate; taxed as income per IRD (not quoted on page read), so regime progressive. freeAfterYears=2 means outside bright-line period.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Japan",
+      "claim": "Rental income of a resident in Japan (real estate income = revenue minus necessary expenses) is combined with other income and taxed at progressive income-tax rates.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm",
+        "publisher": "National Tax Agency (Japan)",
+        "title": "Tax Answer No.1370 Real estate income; No.2220 Comprehensive taxation"
+      },
+      "quote": "総収入金額 - 必要経費 ＝ 不動産所得の金額 ... 総合課税制度とは、各種の所得金額を合計して所得税額を計算するというものです。 ... （3） 不動産所得",
+      "researchNote": "1370 and 2220 read 2026-12-28; 2220 lists 不動産所得 as item (3) of comprehensive-taxation income. Law-year page tag 令和7年4月1日; 2026 rules not separately confirmed.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025-04-01",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Japan",
+      "claim": "Selling land or a building held over 5 years on 1 January of the sale year: 15% income tax plus 5% resident tax on the gain (plus reconstruction surtax); own home gets a 30 million yen deduction.",
+      "value": {
+        "rate": 0.2,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Selling your home: up to 30 million yen deducted from the gain regardless of holding period",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm",
+        "publisher": "National Tax Agency (Japan)",
+        "title": "Tax Answer No.3208 (land/building transfer, long-term) and No.3302 (30 million yen deduction)"
+      },
+      "quote": "税額＝課税長期譲渡所得金額×15％（住民税5％） ... マイホーム（居住用財産）を売ったときは、所有期間の長短に関係なく譲渡所得から最高3,000万円まで控除ができる特例があります。",
+      "researchNote": "3208 and 3302 read 2026-12-28. Rate 0.20 = 15% + 5% for holding over 5 years at 1 January; the 2.1% reconstruction surtax on the income-tax part (rate 20.315% total) is not on the page read. Short-term (5 years or less): 30% income tax + 9% resident tax per search summary only (39.63% with surtax per a broker, not official); not stored. Pages tagged 令和7年4月1日.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025-04-01",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Singapore",
+      "claim": "Rental income of an individual in Singapore is taxed at the normal progressive resident rates; owners may deduct a deemed 15% of gross rent instead of actual expenses, and still claim mortgage interest.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.85,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/income-from-property-rented-out",
+        "publisher": "Inland Revenue Authority of Singapore (IRAS)",
+        "title": "Income from property rented out"
+      },
+      "quote": "an amount of deemed rental expenses calculated based on 15% of the gross rent will be pre-filled in the online tax form. In addition to the 15% deemed rental expenses, property owners may still claim mortgage interest on the loan taken to purchase the tenanted property.",
+      "researchNote": "Page fetched (curl) 2026-12-28. taxableShare 0.85 is the deemed-expense option; owners may instead claim actual expenses (actualCostsDeductible true). Added to other income at progressive rates (page links to 'Individual Income Tax rates'; sentence 'rental income is added to income' not quoted verbatim).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Singapore",
+      "claim": "Selling a home in Singapore: gains are generally not taxed (capital gain); Seller's Stamp Duty applies if sold within 4 years of buying (homes bought on/after 4 July 2025).",
+      "value": {
+        "rate": 0,
+        "regime": "exempt",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "No capital gains tax for anyone; Seller's Stamp Duty on the sale price if sold within the holding period (4 years for purchases from 4 July 2025, 3 years before)",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments",
+        "publisher": "Inland Revenue Authority of Singapore (IRAS)",
+        "title": "Gains from sale of property, shares and financial instruments"
+      },
+      "quote": "Gains from the sale of a property, shares and financial instruments in Singapore are generally not taxable. However, gains from \"trading in properties\" may be taxable. ... Gains derived from the sale of a property in Singapore as it is a capital gain.",
+      "researchNote": "Page fetched (curl) 2026-12-28. SSD page (iras.gov.sg SSD for residential property) states: 'On 3 July 2025 ... Increase of the holding period from three to four years, and ... increase of the SSD rates by four percentage points for each tier'. SSD is on the price, not on the gain; freeAfterYears null because SSD is not a gain tax (4 years is the SSD holding period for purchases from 4 July 2025).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:China (Hong Kong)",
+      "claim": "Landlords in Hong Kong pay property tax at the standard rate of 15% on rent after a 20% statutory allowance for repairs (no deduction of actual costs).",
+      "value": {
+        "regime": "flat",
+        "rate": 0.15,
+        "taxableShare": 0.8,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ird.gov.hk/eng/faq/pty.htm",
+        "publisher": "Inland Revenue Department (Hong Kong)",
+        "title": "FAQ: Property Tax returns BIR57 & BIR58"
+      },
+      "quote": "Property Tax is calculated at the standard rate by the year of assessment on the net assessable value. ... Rent for 12 months ($10,000 x 12) 120,000 Less: 20% statutory allowance for repairs and outgoings 24,000 ... Net Assessable Value 96,000 ... Property Tax for 2025/26 @15%",
+      "researchNote": "Page fetched (curl) 2026-12-28. Rent net of irrecoverable rent and rates paid by owner (not in quote); owners who are individuals may elect personal assessment (not stored).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:China (Hong Kong)",
+      "claim": "Hong Kong has no capital gains tax: profits from selling capital assets such as an investment flat are outside profits tax (unless the owner trades in property).",
+      "value": {
+        "rate": 0,
+        "regime": "exempt",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "No tax on gain from selling a home held as a capital asset; profits tax only if the sale is part of a property-trading business",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ird.gov.hk/eng/tax/bus_pft_scope.htm",
+        "publisher": "Inland Revenue Department (Hong Kong)",
+        "title": "Profits Tax - The Scope of the Charge"
+      },
+      "quote": "chargeable to tax on all profits (excluding profits arising from the sale of capital assets) arising in or derived from Hong Kong from such trade, profession or business.",
+      "researchNote": "Page fetched (curl) 2026-12-28. Search summary (not stored as quote) says Special Stamp Duty no longer applies (abolished Feb 2024) - not verified on an official page here.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:South Korea",
+      "claim": "In South Korea, rent from houses is business income taxed with other income at progressive rates; house rental income of someone who owns only one house (assessed value up to 900 million won) is not taxed.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=72668",
+        "publisher": "Korea Legislation Research Institute (official English translation of the Income Tax Act, Act No. 21221, 23 Dec 2025)",
+        "title": "Income Tax Act, Article 12 (non-taxable income)"
+      },
+      "quote": "House rental income of a person who owns only one house (excluding rental income from a house whose assessed value under Article 99 exceeds 900 million won and from a house located overseas)",
+      "researchNote": "Act text fetched (curl) 2026-12-28 from elaw.klri.re.kr (translation has no legal effect). Quote is from the non-taxable-income article: renting out one's only house (below 900m won) is exempt; from 2+ houses rent is taxable as real-estate-leasing business income (Art. 45(2) mentioned in Special Taxation Act) at Art. 55 progressive rates; separate 14% option for small rental income not verified here. Rule for typical expat: owns one flat = exempt, so taxableShare effectively 0 only if one-house; stored as progressive.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:South Korea",
+      "claim": "Selling a South Korean home: capital gains tax at progressive rates (higher if held under 2 years: 60-70% for houses held under 2 years); a one-house household is exempt up to a 1.2 billion won sale value.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "One household owning one house meeting Presidential Decree criteria (2-year holding/residence) pays no capital gains tax unless actual transaction value exceeds 1.2 billion won",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=72668",
+        "publisher": "Korea Legislation Research Institute (official English translation of the Income Tax Act, Act No. 21221, 23 Dec 2025)",
+        "title": "Income Tax Act, Article 89 (non-taxable capital gains) and Article 104 (tax rates)"
+      },
+      "quote": "No tax on capital gains ... shall be levied on ... Income generated from a transfer of any of the following houses (excluding high-priced houses with an aggregate actual transaction value exceeding 1.2 billion won ...): a. The house that meets the criteria prescribed by Presidential Decree, where one household owns one residential house",
+      "researchNote": "Act text fetched 2026-12-28. Art.104(1): holding under 1 year -> 50/100 of the tax base (70/100 for houses); 1 to 2 years -> 40/100 (60/100 for houses); otherwise Art.55(1) progressive rates. The 2-year criterion is in the Enforcement Decree (seen only via search summary), so the app should treat it as the rule line, not a number. Long-term holding deduction (up to 80%) is from search summaries of press only; not stored.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    }
+  ]
+}
