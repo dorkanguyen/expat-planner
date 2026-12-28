@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  ArrowDownUp, Check, ChevronDown, Frown, Home, Laugh, MapPin, Meh, PiggyBank, Plane, Search, Smile, Wallet,
-  HeartPulse, type LucideIcon,
+  ArrowDownUp, Check, CirclePlus, Frown, Heart, Home, Laugh, MapPin, Meh, Search, Smile, Wallet, type LucideIcon,
 } from "lucide-react";
 import { useApp } from "./AppState";
 import { ALL_LIVE, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
@@ -145,59 +144,38 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
 
 /* ───────────── Lenses: icons on the map ───────────── */
 
-export type LensId = "money" | "life" | "happy" | "save" | "flat" | "sun" | "far";
+export type LensId = "money" | "life" | "happy" | "save" | "flat" | "sun";
 export interface Lens { id: LensId; label: string; q: string; icon: LucideIcon; color: string; src: string; how: string }
 
 export const LENSES: Lens[] = [
   { id: "money", label: "Money", q: "Where would you be ahead?", icon: Wallet, color: "#c8ff2e", src: "Own engine, 5-year wealth difference", how: "Your savings in that city minus staying home, at the time machine's month: pay after tax, rent, living costs, trips home and one-off moving costs, in the chosen scenario." },
-  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: HeartPulse, color: "#c8ff2e", src: "Weighted score of 12 items in 5 areas", how: "Each city is ranked among all cities on 12 items (pay, savings, rent, space, prices, distance, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
-  { id: "save", label: "Savings", q: "Where would you save the most?", icon: PiggyBank, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
+  { id: "life", label: "Overall life", q: "Where would your life be best overall?", icon: Heart, color: "#c8ff2e", src: "Weighted score of 12 items in 5 areas", how: "Each city is ranked among all cities on 12 items (pay, savings, rent, space, prices, distance, language…), grouped into 5 areas and weighted by your priorities on the Ranking tab. 0–100." },
+  { id: "save", label: "Savings", q: "Where would you save the most?", icon: CirclePlus, color: "#c8ff2e", src: "Own engine, first-month savings with your lifestyle", how: "What is left in the first month: net pay and benefits minus rent, bills, food, transport, going out and other costs, with your lifestyle." },
   { id: "flat", label: "Flat", q: "Where would your flat be biggest?", icon: Home, color: "#c8ff2e", src: "m² you could buy from 5 years of savings (20% down + costs)", how: "How many m² of a new flat your savings after 5 years buy: 20% down payment plus purchase costs, at the city's price per m²." },
-  { id: "far", label: "Distance", q: "How far from home would you be?", icon: Plane, color: "#c8ff2e", src: "Straight-line distance from your home city", how: "Straight-line distance from your home city, in km. Closer counts as better: bigger and brighter." },
 ];
 
 /** Happiness face by score */
 export const faceFor = (score: number): LucideIcon => (score >= 7 ? Laugh : score >= 6.3 ? Smile : score >= 5.5 ? Meh : Frown);
 
+/** What the map shows: the views side by side, one tap to switch; the "i" explains the selected one. */
 export function LensPicker({ value, onChange }: { value: LensId; onChange: (l: LensId) => void }) {
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
   const cur = LENSES.find((l) => l.id === value)!;
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("pointerdown", close);
-    window.addEventListener("keydown", esc);
-    return () => { window.removeEventListener("pointerdown", close); window.removeEventListener("keydown", esc); };
-  }, [open]);
   return (
-    <div ref={box} className="relative flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5">
+      <div role="radiogroup" aria-label="What the map shows" className="glass flex h-11 items-center gap-1 rounded-full p-1">
+        {LENSES.map((l) => {
+          const on = l.id === value;
+          return (
+            <button key={l.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(l.id)} title={l.q}
+              className={`flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 ease-out ${on ? "text-fg" : "text-fg-2 hover:text-fg"}`}
+              style={on ? { background: `${l.color}1f`, boxShadow: `inset 0 0 0 1px ${l.color}66` } : undefined}>
+              <l.icon size={16} aria-hidden style={{ color: on ? l.color : undefined }} />
+              <span className="hidden sm:inline">{l.label}</span>
+            </button>
+          );
+        })}
+      </div>
       <InfoTip label={`How ${cur.label} is calculated`} text={cur.how} glass />
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open}
-        className="glass flex h-11 items-center gap-2.5 rounded-full pl-2 pr-3.5 text-[13px] font-medium text-fg">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: `${cur.color}22`, color: cur.color }}><cur.icon size={16} /></span>
-        <span className="hidden sm:inline"><span className="text-dim">Lens:</span> {cur.label}</span>
-        <ChevronDown size={15} className={`text-dim transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <ul role="listbox" aria-label="Map lens" className="pop-in absolute right-0 top-full z-50 mt-2 w-[300px] rounded-2xl border border-white/10 bg-[#0d1117] p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]">
-          {LENSES.map((l) => (
-            <li key={l.id} role="option" aria-selected={l.id === value} className="relative flex items-center">
-              <button type="button" onClick={() => { onChange(l.id); setOpen(false); }}
-                className={`flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/[0.06] ${l.id === value ? "bg-white/[0.05]" : ""}`}>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ background: `${l.color}1f`, color: l.color }}><l.icon size={17} /></span>
-                <span className="min-w-0">
-                  <span className="block text-[13.5px] font-semibold text-fg">{l.label}</span>
-                  <span className="block truncate text-[11.5px] text-dim">{l.q}</span>
-                </span>
-                {l.id === value && <Check size={14} className="ml-auto shrink-0 text-acc" />}
-              </button>
-              <InfoTip label={`How ${l.label} is calculated`} text={l.how} />
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
