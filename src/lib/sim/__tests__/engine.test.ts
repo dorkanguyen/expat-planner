@@ -1,9 +1,10 @@
+import { toPatch, type ExtractedProfile } from "../../ai/profileAi";
 import { describe, expect, it } from "vitest";
 import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
-import { avgRent, BASE_M2, buyPlan, cashForBuying, paysCash, grossFor, mortgageRate, rentalTaxShare, SCENARIOS, simulate, upkeepMonthly } from "../engine";
+import { avgRent, BASE_M2, buyPlan, cashForBuying, paysCash, grossFor, incomeTaxOn, mortgageRate, rentalTaxShare, SCENARIOS, simulate, upkeepMonthly } from "../engine";
 import { fact } from "../../facts";
 import { DEFAULT_PROFILE, EXAMPLES, moneyToEur, parseProfileFallback } from "../profile";
-import { ABROAD, FX_EUR_HUF, LIVE_CITIES, findCity } from "../../data/cities";
+import { ABROAD, ALL_LIVE, FX_EUR_HUF, LIVE_CITIES, findCity, usableRent } from "../../data/cities";
 
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
@@ -381,5 +382,36 @@ describe("profiles saved in forints", () => {
     const fresh = { ...DEFAULT_PROFILE };
     moneyToEur(fresh, { ...fresh });
     expect(fresh).toEqual(DEFAULT_PROFILE);
+  });
+});
+
+describe("AI profile money", () => {
+  const base: ExtractedProfile = {
+    age: null, occupation: "dev", occupationLabel: "", level: "unknown", education: "unknown", nationality: "", hasWorkPermit: null,
+    grossMonthly: null, moneyCurrency: "unknown", savings: null, housing: "unknown", rentMonthly: null, flatM2: null,
+    children: null, isMother: null, partner: null, partnerGrossMonthly: null, targetCity: "unknown", offerAnnualGrossEur: null,
+    german: "unknown", english: "unknown", tripsPerYear: null, questions: [],
+  };
+  it("forints stated or implied are converted to euros", () => {
+    const p = toPatch({ ...base, grossMonthly: 700_000, savings: 1_500_000, moneyCurrency: "HUF" });
+    expect(p.grossMonthly).toBe(Math.round(700_000 / FX_EUR_HUF));
+    expect(p.savings).toBe(Math.round(1_500_000 / FX_EUR_HUF));
+    expect(toPatch({ ...base, grossMonthly: 700_000 }).grossMonthly).toBe(Math.round(700_000 / FX_EUR_HUF));
+  });
+  it("euros stay euros", () => {
+    const p = toPatch({ ...base, grossMonthly: 3_200, savings: 20_000, moneyCurrency: "EUR" });
+    expect(p.grossMonthly).toBe(3_200);
+    expect(p.savings).toBe(20_000);
+  });
+});
+
+describe("review fixes 2026-12-28", () => {
+  it("a two-bedroom rent is not read as a 45 m² flat's rent", () => {
+    expect(usableRent("toronto")).toBeUndefined();
+    expect(ALL_LIVE).not.toContain("toronto");
+    expect(usableRent("dublin")).toBeDefined();
+  });
+  it("rent is taxed with income tax only, without wage contributions", () => {
+    expect(incomeTaxOn("budapest", 12_000)).toBeCloseTo(12_000 * 0.15, 0);
   });
 });

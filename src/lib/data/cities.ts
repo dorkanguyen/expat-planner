@@ -505,8 +505,19 @@ for (const c of Object.values(LIVE_CITIES)) {
 
 /** Sourced housing facts (src/data/facts/housing.json) replace the built-in rent, flat price and transfer tax. */
 const RENT_BASE_M2 = 45; // same as engine BASE_M2: city rent refers to a 45 m² flat
+type RentFact = { perM2?: number; perFlat?: number; rooms?: string; currency: string; fxPerEur?: number };
+/**
+ * A rent fact the app can use: per m², or per flat of the base size (one bedroom or ~45 m²). A bigger flat's rent
+ * (e.g. Statistics Canada's two-bedroom) is not used: it would be read as a 45 m² flat's rent.
+ */
+export function usableRent(id: LiveCityId) {
+  const f = fact<RentFact>(`rent:${id}`);
+  if (!f) return undefined;
+  const rooms = f.value.rooms;
+  return f.value.perM2 !== undefined || !rooms || /^(1|one)\b/i.test(rooms) ? f : undefined;
+}
 for (const c of Object.values(LIVE_CITIES)) {
-  const rent = fact<{ perM2?: number; perFlat?: number; currency: string; fxPerEur?: number }>(`rent:${c.id}`);
+  const rent = usableRent(c.id);
   if (rent) {
     const v = rent.value, fx = v.currency === "HUF" ? FX_EUR_HUF : v.fxPerEur ?? 1;
     c.cost.rent = Math.round((v.perM2 !== undefined ? v.perM2 * RENT_BASE_M2 : v.perFlat!) / fx);
@@ -582,7 +593,7 @@ function hasReliableData(id: LiveCityId): boolean {
   // City database (complete spending only): rent, pay and net pay come from it; the flat price (owning) from the housing facts
   if (c.xlsx) return true;
   // every other city (user decision 2026-12-28): its own sourced rent, average wage and tax, as before the city database
-  if (!fact(`rent:${id}`)) return false;
+  if (!usableRent(id)) return false;
   const wage = c.country === "Hungary" || !!AVG_WAGE[c.iso];
   const tax = !c.approx || !!TAX_BY_ISO.get(c.iso);
   return wage && tax;

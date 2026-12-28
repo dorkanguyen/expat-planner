@@ -4639,28 +4639,6 @@
    "status": "verified"
   },
   {
-   "id": "rent:tokyo",
-   "claim": "Unofficial: average rent in Tokyo Prefecture, JPY 5,692 per tatami a month (2023), converted at 1.62 m² per tatami.",
-   "value": {
-    "perM2": 3513.6,
-    "currency": "JPY",
-    "year": 2023,
-    "fxPerEur": 169.043451,
-    "estimate": true,
-    "basis": "official JPY 5,692 per tatami of living-room area (Housing and Land Survey 2023) ÷ 1.62 m², the Japanese real-estate standard for one tatami (jō); living-room area, not total floor area, so per m² of floor it is lower",
-    "unofficial": true,
-    "exception": "official figure; the per-m² conversion is our estimate — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
-   },
-   "source": {
-    "url": "https://www.toukei.metro.tokyo.lg.jp/jyutaku/2023/jt23tgaiyou.pdf",
-    "publisher": "Tokyo Metropolitan Government, Bureau of General Affairs (Statistics Division), republishing Statistics Bureau of Japan Housing and Land Survey 2023",
-    "title": "令和5年住宅・土地統計調査 東京都結果の概要"
-   },
-   "quote": "専用住宅の借家１畳当たりの家賃は 5,692 円となっている。 (全国の借家１畳当たりの家賃は 3,393 円で、東京都は全国の約 1.7 倍) — section (2) 借家の家賃, Table 13",
-   "checked": "2026-12-28",
-   "status": "verified"
-  },
-  {
    "id": "price:tokyo",
    "claim": "Unofficial: average condominium price in Tokyo, JPY 3.8446 million per tsubo (to 31 March 2026), private aggregation of MLIT transaction data.",
    "value": {

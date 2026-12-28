@@ -97,10 +97,10 @@ User decision: where no official figure exists, less verified data may be used, 
 - São Paulo: FipeZAP rent and price (unofficial). Wage ILOSTAT.
 - Santiago: Inciti/UC rent, Toctoc price, in UF (unofficial; UF rate Banco Central de Chile). Wage OECD. Chile's OECD tax figure leaves out the mandatory private pension (AFP), so net pay looks high.
 - Bogotá: Fincaraíz-based rent, Camacol price via Portafolio (unofficial). Wage OECD.
-- Tokyo: rent official per tatami, converted at 1.62 m² (estimate); price from a private aggregation of MLIT data (unofficial). Wage MHLW.
-- Vancouver: rent Statistics Canada (official); price = assessed value ÷ living area, Statistics Canada inputs (estimate). Wage OECD. Toronto left out: its assessed values date from 2016 and are far below market.
+- Tokyo: hidden again (review 2026-12-28): the official rent is per tatami of living-room area, and converting it to floor m² would be a rent estimate, which the data rules do not allow. Price from a private aggregation of MLIT data (unofficial). Wage MHLW.
+- Vancouver: hidden again (review 2026-12-28): the Statistics Canada rent is for two-bedroom flats, which the app would read as a 45 m² flat; a one-bedroom rent (CMHC) is needed. Rent Statistics Canada; price = assessed value ÷ living area, Statistics Canada inputs (estimate). Wage OECD. Toronto left out: its assessed values date from 2016 and are far below market.
 - Buenos Aires: rent and price from the city statistics office (Argenprop listings), wage ILOSTAT, all official.
-- Toronto: rent Statistics Canada; price = TRREB condo sale price ÷ StatCan condo living area (unofficial estimate). Wage OECD.
+- Toronto: hidden again for the same reason as Vancouver (two-bedroom rent). Rent Statistics Canada; price = TRREB condo sale price ÷ StatCan condo living area (unofficial estimate). Wage OECD.
 - Mexico City: Inmuebles24 rent and price per m² (unofficial). Wage OECD.
 - Rio de Janeiro (new city): FipeZAP rent and price (unofficial); wage ILOSTAT (Brazil); cost basket and salaries copied from São Paulo.
 - Work rules for these countries are not sourced yet.

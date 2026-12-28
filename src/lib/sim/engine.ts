@@ -192,11 +192,24 @@ export function rentalTaxShare(id: LiveCityId, rentMonthly: number): number | nu
   if (regime === "progressive") {
     if (!(rentMonthly > 0)) return social;
     const taxable = rentMonthly * 12 * share;
-    // a single person without reliefs; only the income tax counts (no wage contributions on rent)
-    const r = netAnnual(id, taxable, { children: 0, isMother: false, hasMasters: false } as Profile, 40, {}, FX_EUR_HUF, false);
-    return r.tax / (rentMonthly * 12) + social;
+    const tax = incomeTaxOn(id, taxable);
+    return tax === null ? null : tax / (rentMonthly * 12) + social;
   }
   return null;
+}
+
+/**
+ * Income tax alone (no wage contributions) on a yearly income in the country, single person, no reliefs: the sourced
+ * tax rules (Eurostat/OECD tax points, tax rules), else the city's built-in model. Below the lowest Eurostat pay point
+ * the tax is scaled in proportion, without a tax-free allowance, so on a small rent it may be overstated.
+ * null = no model that keeps income tax apart from contributions.
+ */
+export function incomeTaxOn(id: LiveCityId, grossAnnual: number): number | null {
+  if (isHU(id)) return (huNetMonthly((grossAnnual * FX_EUR_HUF) / 12, { age: 40, children: 0, isMother: false, reliefs: false }).tax * 12) / FX_EUR_HUF;
+  const tf = taxFact(id);
+  if (tf) return factNetAnnual(grossAnnual, tf.value).tax;
+  const t = LIVE_CITIES[id].tax;
+  return t ? approxNetAnnual(grossAnnual, t).tax : null;
 }
 
 /** The sourced rule for selling your flat at home, in one plain line; null = no sourced rule. */
