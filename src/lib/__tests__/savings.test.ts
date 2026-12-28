@@ -34,8 +34,8 @@ describe("yearly savings formula", () => {
   it("the base city has its own formula: Budapest, year 1", () => {
     const { terms, saved } = savingsTerms(simulate(DEFAULT_PROFILE).cities.budapest.years[0], false);
     expect(terms.map((t) => t.label)).toEqual(["gross", "tax", "rent", "other costs", "interest"]);
-    expect(terms[0].value).toBe(24832);
-    expect(saved).toBe(-1811);
+    expect(terms[0].value).toBe(23206);
+    expect(saved).toBe(-2902);
   });
 
   it("purchase costs count once, in year 1", () => {

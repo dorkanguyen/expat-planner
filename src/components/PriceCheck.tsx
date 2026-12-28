@@ -25,11 +25,8 @@ export function PriceCheck({ res, id }: { res: SimResult; id: LiveCityId }) {
             {w.ilo !== null && <> ILO {w.iloYear}: {eur(w.ilo)}.</>}
             {w.note && <span className="block text-dim">{w.note}</span>}
           </li>
-          <li>City pay compared with the country: {x.cityPayFactor.toFixed(2)}×.
-            {c.oecdFactor !== null && <> OECD, output per job {c.year}: {c.oecdFactor.toFixed(2)}×.</>}
-          </li>
           <li>Rent used: {eur(x.rentPerM2)} per m².{c.oecdRent !== null && <> OECD average {c.rentYear}: {eur(c.oecdRent)}.</>}
-            {c.note && <span className="block text-dim">{c.note}</span>}
+            {c.oecdRent !== null && c.note && <span className="block text-dim">{c.note}</span>}
           </li>
         </ul>
       </details>

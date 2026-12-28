@@ -23,8 +23,9 @@ export interface XlsxCity {
   /** 1-bed rent ÷ middle of the typical 1-bed size range, € / m² / month */
   rentPerM2: number;
   grossNational: number;
+  /** regional ÷ national pay per employee; kept from the workbook, not used in the results */
   cityPayFactor: number;
-  /** national average × city pay factor, € / year */
+  /** national average × city pay factor, € / year; not used in the results */
   grossCity: number;
   /** net pay at 50, 67, 80, 100, 125, 167% of the national average, € / year */
   netAt: number[];
@@ -66,6 +67,12 @@ export function xlsxNetAnnual(c: XlsxCity, grossAnnual: number): number {
  * workbook does not rank it and the app does not show it. An empty "personal" is fine: the OECD counts it in "insurance".
  */
 export const xlsxComplete = (c: XlsxCity) => !c.missing && c.spendYear.energy !== null && c.spendYear.transport !== null;
+
+/**
+ * National average gross wage a year by country, €: also for that country's cities outside the database (Bergen like Oslo).
+ * Only from rows the app uses: Bern and Geneva are incomplete, so they must not change Zurich's pay.
+ */
+export const NATIONAL_WAGE: Partial<Record<string, number>> = Object.fromEntries(Object.values(XLSX_CITIES).filter(xlsxComplete).map((c) => [c.country, c.grossNational]));
 
 /** Monthly spending per person, € (Compare sheet rows): energy, food, recreation + restaurants, other, public transport. */
 export function xlsxMonthly(c: XlsxCity) {

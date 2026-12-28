@@ -7,7 +7,7 @@ import type { Profile } from "./profile";
 import { HIDDEN_ITEMS, hiddenAmount, itemApplies, type HiddenAmount, type HiddenItem } from "../data/hidden";
 import { approxNetAnnual, atNetAnnual, deNetAnnual, factNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
 import { fact, TAX_BY_ISO } from "../facts";
-import { xlsxNetAnnual } from "../data/eurostatCities";
+import { NATIONAL_WAGE, xlsxNetAnnual } from "../data/eurostatCities";
 
 export type Scenario = "opt" | "real" | "pess";
 export const MONTHS = 60;
@@ -135,8 +135,10 @@ export const devPaySourced = (id: LiveCityId) => !LIVE_CITIES[id].xlsx && !LIVE_
 export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level">) {
   const c = LIVE_CITIES[id];
   if (p.occupation === "dev" && devPaySourced(id)) return c.devSalary[p.level];
-  // Eurostat-only database: national average wage × city pay factor (regional pay ÷ national pay per employee)
-  if (c.xlsx) return c.xlsx.grossCity;
+  // The national average wage, the same for every city of a country. The database's city pay factor is not used,
+  // because only 31 cities have one (user decision 2026-12-28).
+  const national = NATIONAL_WAGE[c.country];
+  if (national) return national;
   if (isHU(id)) return (HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF;
   return AVG_WAGE[c.iso]?.eur ?? c.otherFactor * AVG_WAGE[LIVE_CITIES.budapest.iso].eur;
 }

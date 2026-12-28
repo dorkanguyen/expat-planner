@@ -4514,24 +4514,6 @@
    "status": "verified"
   },
   {
-   "id": "deposit:Switzerland",
-   "claim": "Unofficial (bank guideline): a rental deposit in Switzerland typically amounts to up to three months' rent.",
-   "value": {
-    "months": 3,
-    "unofficial": true,
-    "exception": "Unofficial: no usable official figure for a single flat; UBS guideline used as an exception approved by the user on 2026-12-28."
-   },
-   "source": {
-    "url": "https://www.ubs.com/ch/en/wealth-management/womens-wealth/magazine/articles/costs-first-apartment.html",
-    "publisher": "UBS (bank; not an official statistic)",
-    "title": "Your first apartment – how much will it cost?"
-   },
-   "quote": "typically amounts to up to three months' rent",
-   "checked": "2026-12-28",
-   "status": "verified",
-   "sourceUpdated": "2024-10-23"
-  },
-  {
    "id": "rental-tax:Hungary",
    "claim": "Renting out a flat in Hungary: 15% personal income tax on 90% of the rent (10% cost share); no social contribution tax.",
    "value": {
