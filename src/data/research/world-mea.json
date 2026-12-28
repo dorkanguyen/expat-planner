@@ -196,7 +196,11 @@
       "researchNote": "R10: Read the CBS PDF (text layer, 4 pages, created 17 May 2026) and took the 'Big cities' row; columns are 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Per-dwelling rent (perFlat), CBS gives no per-m2 rent. Q1 2026 value matches Ynet's report of CBS data.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CBS Israel PDF (Table 4.9, 'Big cities') re-read: Tel Aviv - 5000 annual average 2025 = 7,201.1 NIS, 2026 I-III 7,351.0. Monthly rent per dwelling, all sizes 1-6 rooms, not per m2; basis correct.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "rent:jerusalem",
@@ -228,7 +232,11 @@
       "researchNote": "R10: Read the CBS PDF (text layer, 4 pages, created 17 May 2026) and took the 'Big cities' row; columns are 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Per-dwelling rent (perFlat), CBS gives no per-m2 rent. Q1 2026 value matches Ynet's report of CBS data.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CBS Israel PDF (Table 4.9, 'Big cities') re-read: Jerusalem - 3000 annual average 2025 = 5,164.1 NIS, 2026 I-III 5,280.7. Monthly rent per dwelling, all sizes 1-6 rooms, not per m2; basis correct.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "price:istanbul",
@@ -259,7 +267,11 @@
       "researchNote": "R10: EVDS chart page is a JS app; values read from the same public JSON the page uses (evds3.tcmb.gov.tr/igmevdsms-dis, POST /fe, series TP.BIRIMFIYAT.IST, quarterly) and the series note from /dataGroupNotes?dataGroupCode=bie_birimfiyat. Values equal those quoted by Turkish press from TCMB (Q1 2026 79,305; Q2 87,301/87,153 differs slightly, TCMB revises).",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Could not verify the value 90,739.7 TRY/m2 (Q3 2026): EVDS chart page is a JS app, its JSON API rejected my requests, and no official TCMB page text carries the figure (only news, not accepted). TCMB EVDS metadata confirms the definition (median of value/gross area, appraisals) only.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "rent:istanbul",
@@ -290,7 +302,11 @@
       "researchNote": "R10: same EVDS public JSON as price:istanbul (series TP.BK.ISTANBUL, group bie_bk). Series note: 'Degerlemesi yapilan konutlarda, konut kira degerinin konutun brut kullanim alanina bolunmesi ile elde edilen deger ... ortanca kira degeri'. Checker: confirm monthly period.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Could not verify 475.23 TRY/m2 (Q3 2026) from TCMB, and the period is not stated by TCMB: EVDS note and KFE metadata give 'rental value / gross area' without 'monthly'; only Turkish press says 100 m2 = 47,520 TL a month. TCMB blog supports about 37k TL per 100 m2 for Q4 2025 (consistent with 367.86) but not Q3 2026.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "price:telaviv",

@@ -30,7 +30,11 @@
       "researchNote": "R10: CBS PDF text layer read; columns 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Price input only: the matching official average floor area (same dwelling set) was not found, so derived-area:telaviv is not-found.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CBS Israel PDF (Table 2.2, Big cities) re-read: Tel Aviv - 5000 annual average 2025 = 4,158.7 thousand NIS, 3,407 transactions. Price per dwelling (1-6 rooms, all sizes), no floor area, so alone gives no per-m2 estimate (no derived-area:telaviv).",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "derived-area:telaviv",
@@ -74,7 +78,11 @@
       "researchNote": "R10: CBS PDF text layer read; columns 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Price input only: the matching official average floor area (same dwelling set) was not found, so derived-area:jerusalem is not-found.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "CBS Israel PDF (Table 2.2, Big cities) re-read: Jerusalem - 3000 annual average 2025 = 3,192.0 thousand NIS, 4,177 transactions. Price per dwelling (1-6 rooms, all sizes), no floor area, so alone gives no per-m2 estimate (no derived-area:jerusalem).",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "derived-area:jerusalem",

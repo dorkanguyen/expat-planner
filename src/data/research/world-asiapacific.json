@@ -621,7 +621,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: PDF downloaded and read with pypdf; text copied from section 借家の家賃 and table 13 (令和5年 row). Per-tatami unit means the app cannot use it as perM2 without a stated tatami-to-m2 rule; checker/user decide. Prefecture, not ward.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Tokyo Metropolitan Government PDF (republishing Statistics Bureau 2023 Housing and Land Survey) re-read: 'rent per tatami of rented dedicated dwellings 5,692 yen', national 3,393, private non-wooden 6,687, wooden 5,278. Unit: JPY per tatami (1畳) of living-room area, survey monthly rent, year 2023, Tokyo prefecture not 23 wards. Note: basis does not say 'monthly' and has no fxPerEur; not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:osaka",
@@ -649,7 +653,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: PDF downloaded and read with pypdf, section 7 家賃 (page 10). Per-tatami unit; same caveat as rent:tokyo.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Osaka City PDF re-read: 'average rent per tatami of dedicated dwellings 4,134 yen' (R5 table: 61,704 all rented, 61,682 dedicated, 4,134 per tatami). Unit: JPY per tatami (1畳), monthly rent (table is 1か月当たり家賃 and 1畳当たり家賃), 2023 survey, Osaka City. Note: basis does not say 'monthly'; no fxPerEur; not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:auckland",
@@ -679,7 +687,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: CSV detailed-monthly-tla-tenancy-december-2026.csv downloaded with curl from the official data page and row read directly.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "MBIE Tenancy Services CSV (detailed-monthly-tla-tenancy-december-2026) downloaded: 2026-10-01 Auckland, 4,812 lodged bonds, median 650, LQ 550, UQ 750. Weekly NZD, new bonds lodged in Oct 2026 (not whole stock), all dwellings; basis correct. No fxPerEur.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:wellington",
@@ -709,7 +721,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Same CSV as rent:auckland, row for Wellington City, Oct 2026.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Same MBIE CSV: 2026-10-01 Wellington City, 726 lodged bonds, median 580 NZD per week, LQ 450, UQ 725. New bonds, all dwelling types; basis correct. No fxPerEur.",
+    "date": "2026-12-28"
+   }
   }
  ],
  "candidates": [

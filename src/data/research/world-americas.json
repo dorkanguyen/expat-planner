@@ -672,7 +672,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 2910 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:chicago",
@@ -704,7 +708,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 1781 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:sanfrancisco",
@@ -736,7 +744,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 3604 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:seattle",
@@ -768,7 +780,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 2501 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:boston",
@@ -800,7 +816,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 2941 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:washington",
@@ -832,7 +852,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 2246 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:miami",
@@ -864,7 +888,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 2436 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:houston",
@@ -896,7 +924,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: read from HUD's own ArcGIS feature service (REST query, copyrightText 'U.S. Department of Housing and Urban Development', dataLastEditDate 2025-09-30 = original FY2026 schedule). huduser.gov blocks automated download (HTTP 202), so the same HUD figures were taken from the service. The April 2026 revision notice (Federal Register 2026-07741, read) changes only 7 areas and none of these metros except Los Angeles. FMR is a policy rent standard, not an average.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Value re-queried from HUD's ArcGIS feature service (item owner HUD.Official.Content, copyrightText U.S. Department of Housing and Urban Development): 2BR 1573 matches; it is HUD's own FY2026 FMR data, so official. Honest basis: 40th-percentile voucher standard, 2 bedrooms per flat, metro area, not per m2.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "rent:calgary",
@@ -928,7 +960,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: CMHC Housing Information Portal dashboard page read directly (Purpose Built Rental Universe block). The earlier candidate from a search snippet said $1,914 for 2025; the page now shows 2026 = $1,913.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "CMHC portal page re-read: Average Rent (Apartment) 2026, 1BR $1,575, 2BR $1,913 (CMHC Rental Market Survey). Value, 2BR, per flat and CMA basis correct.",
+    "date": "2026-12-28"
+   }
   }
  ],
  "candidates": [

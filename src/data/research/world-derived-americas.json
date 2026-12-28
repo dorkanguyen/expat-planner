@@ -21,7 +21,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:newyork",
@@ -43,7 +47,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:losangeles",
@@ -65,7 +73,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:losangeles",
@@ -87,7 +99,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:chicago",
@@ -109,7 +125,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:chicago",
@@ -131,7 +151,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:sanfrancisco",
@@ -153,7 +177,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:sanfrancisco",
@@ -175,7 +203,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:seattle",
@@ -197,7 +229,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:seattle",
@@ -219,7 +255,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:boston",
@@ -241,7 +281,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:boston",
@@ -263,7 +307,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:washington",
@@ -285,7 +333,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:washington",
@@ -307,7 +359,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:miami",
@@ -329,7 +385,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:miami",
@@ -351,7 +411,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-price:houston",
@@ -373,7 +437,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "derived-area:houston",
@@ -395,7 +463,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": null
+   "review": {
+    "verdict": "fail",
+    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+    "date": "2026-12-28"
+   }
   }
  ]
 }
