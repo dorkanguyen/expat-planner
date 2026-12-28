@@ -1155,6 +1155,103 @@
       "review": null,
       "sourceUpdated": "2025",
       "research": "found"
+    },
+    {
+      "id": "rental-tax:Egypt",
+      "claim": "In Egypt rent from built property is taxable income after deducting a fixed 50% for all costs and expenses; the remainder is taxed at the progressive income-tax rates of Law 91/2005.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.5,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-91-of-2005.pdf",
+        "publisher": "Egypt Income Tax Law No. 91 of 2005 as amended (English text hosted by Andersen Egypt; original law: Official Gazette)",
+        "title": "Income Tax Law No. 91 of 2005, Article 39 (as replaced by Law 196/2008) and Article 8 (rates)"
+      },
+      "quote": "The taxable income derived from leasing-built properties or parts thereof, in accordance with the provisions of the Civil Code, is determined based on the actual rent received, with a deduction of 50% to cover all costs and expenses.",
+      "researchNote": "Law PDF downloaded and read 2026-12-28; the Law 196 of 2008 PDF (Andersen Egypt) quotes the same Art. 39 text. Hosted by a law firm, not eta.gov.eg: the host is not an official site (eta.gov.eg PDF not found). Rate table (Art. 8) read only in fragments: brackets listed up to EGP 1,200,000; top rate not read, so rate left to the app's Egyptian income-tax rules. Real estate tax (property tax, Law 196/2008, 10% of net rental value) is separate and not covered.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Egypt",
+      "claim": "Selling built property or building land in Egypt: a tax of 2.5% of the total value of the transaction (not of the gain), with no reduction.",
+      "value": {
+        "rate": 0.025,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": false,
+        "mainHomeRule": "No main-home exemption in the article read; excluded only: in-kind capital contributions to joint-stock companies, forced sales, expropriation, gifts to ascendants/descendants/spouses",
+        "year": 2026,
+        "rateBasis": "total transaction value (not gain)"
+      },
+      "source": {
+        "url": "https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-91-of-2005.pdf",
+        "publisher": "Egypt Income Tax Law No. 91 of 2005 as amended (English text hosted by Andersen Egypt; original law: Official Gazette)",
+        "title": "Income Tax Law No. 91 of 2005, Article 42 (real estate disposition tax)"
+      },
+      "quote": "A tax is imposed at a rate of 2.5% without any reduction on the total value of the transaction involving built properties or land designated for construction, excluding villages.",
+      "researchNote": "Law PDF read 2026-12-28 (Andersen Egypt host, not an official site; the Ministry of Finance statement 'real estate disposal tax for individuals will remain unchanged at 2.5% of the property's sale value' seen via search summary). Paid by the transferor within 30 days. Tax is on sale price, not on gain.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2025",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Morocco",
+      "claim": "In Morocco rent from a flat is land income (revenu foncier) taxed at the progressive income-tax scale after a 40% allowance on gross rent.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.6,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Impots-sur-le-revenu",
+        "publisher": "Direction Generale des Impots (DGI), Maroc",
+        "title": "Impots sur le revenu (DGI portal); Note circulaire n° 737 (LF 2026) example"
+      },
+      "quote": "Les revenus fonciers sont soumis aux taux du barème progressif de l'impôt sur le revenu. | Abattement au titre des revenus fonciers : 160 000 x 40% ... 64 000 DH ; Montant du revenu foncier net imposable : 160 000 – 64 000 ....96 000 DH",
+      "researchNote": "DGI portal page read via WebFetch 2026-12-28 (first sentence). The 40% allowance and example is from a web-search summary of DGI Note Circulaire 737 (LF 2026), PDF not readable (403/timeouts). Rents paid to individuals may bear non-final withholding of 10% (gross under 120,000 DH) or 15% (search summary of the 2026 tax expenditure report).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Morocco",
+      "claim": "Selling property in Morocco: income tax of 20% on the gain (minimum 3% of the sale price even without gain); exempt if it was your main home for at least 5 years at the date of sale.",
+      "value": {
+        "rate": 0.2,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Profit on sale of a home used as main residence for at least 5 years is exempt (usable once in 5 years); sales below 140,000 DH a year also exempt",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Impots-sur-le-revenu",
+        "publisher": "Direction Generale des Impots (DGI), Maroc",
+        "title": "Impots sur le revenu (DGI portal), Profits fonciers"
+      },
+      "quote": "Le taux d'imposition est fixé à 20%. | Toutefois, le montant de l'impôt ne peut être inférieur à 3 % du prix de cession et ce, même en l'absence de profit. | le profit réalisé sur la cession d'un immeuble destiné à l'habitation principale depuis au moins 5 années",
+      "researchNote": "DGI portal page read via WebFetch 2026-12-28. Once-in-5-years limit and 140,000 DH rule from web-search summaries of DGI documents (CGI 2026, guide fiscal). For sales above 4,000,000 DH the 3% minimum applies only to the part of the price above that amount (search summary).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
     }
   ]
 }
