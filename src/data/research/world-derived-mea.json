@@ -44,7 +44,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
+      "researchNote": "R10b: re-searched CBS Israel (Statistical Abstract ch.20 tables st20_01..11 list titles: no average dwelling area table; price-index methodology uses area only as a regression variable; HES housing tables not found with floor area by city/district; 2022 census portal is interactive). No published average floor area by city or district found. R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
       "checked": "2026-12-28",
       "status": "unverified",
       "review": null
@@ -92,7 +92,7 @@
       "quote": null,
       "sourceUpdated": null,
       "research": "not-found",
-      "researchNote": "R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
+      "researchNote": "R10b: re-searched CBS Israel (Statistical Abstract ch.20 tables st20_01..11 list titles: no average dwelling area table; price-index methodology uses area only as a regression variable; HES housing tables not found with floor area by city/district; 2022 census portal is interactive). No published average floor area by city or district found. R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
       "checked": "2026-12-28",
       "status": "unverified",
       "review": null

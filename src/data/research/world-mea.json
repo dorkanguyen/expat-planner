@@ -261,17 +261,13 @@
         "publisher": "Central Bank of the Republic of Turkiye (TCMB), EVDS",
         "title": "Konut Birim Fiyatlari (Ceyreklik) - series TP.BIRIMFIYAT.IST, Istanbul Housing Unit Prices"
       },
-      "quote": "EVDS series TP_BIRIMFIYAT_IST (Istanbul Konut Birim Fiyatlari), 2026-3C: 90739.70 (also 2026-2C 87153.40, 2026-1C 79305.80, 2025-4C 74100.70). TCMB note: 'Konut degerinin konutun brut kullanim alanina bolunmesi ile elde edilen deger ... ortanca deger'",
+      "quote": "TCMB EVDS API response (series name \"Housing Unit Prices for Istanbul\"): {\"Tarih\":\"2026-Q3\",\"TP_BIRIMFIYAT_IST\":\"90739.70\"}; also 2026-Q2 87153.40, 2026-Q1 79305.80, 2025-Q4 74100.70. TCMB note (GET .../igmevdsms-dis/dataGroupNotes?dataGroupCode=bie_birimfiyat, noteEng): \"Housing unit price is calculated by dividing the value of a property by its gross area of use. It is the median price calculated from the dataset comprising the m2 unit prices for the reference quarter, by excluding the extreme values in each province which has sufficient number of data.\"",
       "sourceUpdated": "2026-Q3",
       "research": "found",
-      "researchNote": "R10: EVDS chart page is a JS app; values read from the same public JSON the page uses (evds3.tcmb.gov.tr/igmevdsms-dis, POST /fe, series TP.BIRIMFIYAT.IST, quarterly) and the series note from /dataGroupNotes?dataGroupCode=bie_birimfiyat. Values equal those quoted by Turkish press from TCMB (Q1 2026 79,305; Q2 87,301/87,153 differs slightly, TCMB revises).",
+      "researchNote": "R10b: re-fetched from TCMB EVDS public API, same numbers as R10; reproduce with POST https://evds3.tcmb.gov.tr/igmevdsms-dis/fe, JSON body {\"type\":\"json\",\"series\":\"TP.BIRIMFIYAT.IST\",\"aggregationTypes\":\"avg\",\"formulas\":\"0\",\"startDate\":\"01-01-2025\",\"endDate\":\"31-12-2026\",\"frequency\":\"3\",\"decimalSeperator\":\".\",\"decimal\":\"2\",\"dateFormat\":\"0\",\"lang\":\"TR\",\"yon\":\"\",\"sira\":\"\",\"ozelFormuller\":[],\"groupSeperator\":false,\"isRaporSayfasi\":false} (the request the EVDS web app itself sends). EVDS chart pages are JS-only, so there is no static official page text; TCMB KFE.pdf/KFE-Tablo.pdf list the table names but carry no values.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": {
-        "verdict": "fail",
-        "note": "Could not verify the value 90,739.7 TRY/m2 (Q3 2026): EVDS chart page is a JS app, its JSON API rejected my requests, and no official TCMB page text carries the figure (only news, not accepted). TCMB EVDS metadata confirms the definition (median of value/gross area, appraisals) only.",
-        "date": "2026-12-28"
-      }
+      "review": null
     },
     {
       "id": "rent:istanbul",
@@ -283,7 +279,7 @@
         "period": "Q3 2026",
         "fxPerEur": 44.8161349019608,
         "fxSource": "ECB reference rate, annual average 2025, TRY per EUR (data-api.ecb.europa.eu EXR.A.TRY.EUR.SP00.A); unit conversion only",
-        "basis": "TCMB Degerlemesi Yapilan Konutlarin Birim Kiralari (quarterly): median per-m2 rental value (rental value / gross usable area) of appraised dwellings, outliers removed, Istanbul. Period of the rent (monthly) is not stated in the series note; TCMB's release and press give 100 m2 = 47,520 TL a month, consistent with a monthly figure. Appraised rental values, not contract rents. Q2 2026 = 442.57; Q4 2025 = 367.86.",
+        "basis": "TCMB Degerlemesi Yapilan Konutlarin Birim Kiralari (quarterly): median per-m2 rental value (rental value / gross usable area) of appraised dwellings, outliers removed, Istanbul. Rental period is not stated by TCMB; TCMB blog gives 100 m2 median rent value of about 37 thousand TL for Istanbul in Q4 2025 (= 367.86 x 100), i.e. the series is the TCMB 'rent value' per m2 (assumed monthly as in the YKKE new-tenant rent index, not stated). Appraised rental values, not contract rents. Q2 2026 = 442.57; Q4 2025 = 367.86.",
         "city": {
           "name": "Istanbul",
           "country": "Turkiye",
@@ -296,17 +292,13 @@
         "publisher": "Central Bank of the Republic of Turkiye (TCMB), EVDS",
         "title": "Degerlemesi Yapilan Konutlarin Birim Kiralari (Ceyreklik) - series TP.BK.ISTANBUL, Istanbul Housing Unit Rents"
       },
-      "quote": "EVDS series TP_BK_ISTANBUL (Istanbul Konut Birim Kiralari), 2026-3C: 475.23 (2026-2C 442.57, 2026-1C 404.53, 2025-4C 367.86)",
+      "quote": "TCMB EVDS API response (series name \"Housing Unit Rents for Istanbul\"): {\"Tarih\":\"2026-Q3\",\"TP_BK_ISTANBUL\":\"475.23\"}; also 2026-Q2 442.57, 2026-Q1 404.53, 2025-Q4 367.86. TCMB note (dataGroupCode=bie_bk, noteEng): \"Unit rent for appraised residential properties is calculated by dividing the rental value of residential property by its gross area of use. It is the median rent price calculated from the dataset comprising the m2 unit rents for the reference quarter, by excluding the extreme values in each city which has sufficient number of data.\" TCMB blog (tcmb.gov.tr, Merkezin Gucesi, \"Kiralar icin yeni bir gosterge: Yeni Kiraci Kira Endeksi\"): \"2025 yilinin son ceyreginde, 100 metrekare bir konutun ortanca kira degeri, yaklasik olarak Turkiye geneli icin 22 bin TL, Istanbul, Ankara ve Izmir icin sirasiyla 37 bin TL, 21 bin TL ve 25 bin TL\" (= 367.86 x 100 = 36,786 for Istanbul Q4 2025).",
       "sourceUpdated": "2026-Q3",
       "research": "found",
-      "researchNote": "R10: same EVDS public JSON as price:istanbul (series TP.BK.ISTANBUL, group bie_bk). Series note: 'Degerlemesi yapilan konutlarda, konut kira degerinin konutun brut kullanim alanina bolunmesi ile elde edilen deger ... ortanca kira degeri'. Checker: confirm monthly period.",
+      "researchNote": "R10b: values re-fetched from EVDS API (reproduce with POST https://evds3.tcmb.gov.tr/igmevdsms-dis/fe, JSON body {\"type\":\"json\",\"series\":\"TP.BK.ISTANBUL\",\"aggregationTypes\":\"avg\",\"formulas\":\"0\",\"startDate\":\"01-01-2025\",\"endDate\":\"31-12-2026\",\"frequency\":\"3\",\"decimalSeperator\":\".\",\"decimal\":\"2\",\"dateFormat\":\"0\",\"lang\":\"TR\",\"yon\":\"\",\"sira\":\"\",\"ozelFormuller\":[],\"groupSeperator\":false,\"isRaporSayfasi\":false} (the request the EVDS web app itself sends)). TCMB confirms per m2 (rental value / gross area) and the blog confirms Istanbul Q4 2025 = 100 m2 -> ~37k TL, matching 367.86/m2. TCMB text does NOT say \"monthly\"; the period is unstated, so a checker may still fail it on period. Value basis kept as TCMB unit rent per m2, period not stated by TCMB.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": {
-        "verdict": "fail",
-        "note": "Could not verify 475.23 TRY/m2 (Q3 2026) from TCMB, and the period is not stated by TCMB: EVDS note and KFE metadata give 'rental value / gross area' without 'monthly'; only Turkish press says 100 m2 = 47,520 TL a month. TCMB blog supports about 37k TL per 100 m2 for Q4 2025 (consistent with 367.86) but not Q3 2026.",
-        "date": "2026-12-28"
-      }
+      "review": null
     },
     {
       "id": "price:telaviv",

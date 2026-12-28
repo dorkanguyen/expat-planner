@@ -1,473 +1,356 @@
 {
- "about": "Round 10 derived inputs (americas): official price per dwelling and average floor area, for the round-9 estimate (ratio computed in code, not here).",
- "facts": [
-  {
-   "id": "derived-price:newyork",
-   "claim": "Median value of owner-occupied homes in New York, NY city is USD 778,600 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 778600,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-8,906"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US3651000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), New York, NY"
-   },
-   "quote": "New York, NY: B25077001 estimate 778600.0, error 8906.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:newyork",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:losangeles",
-   "claim": "Median value of owner-occupied homes in Los Angeles, CA city is USD 947,900 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 947900,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-10,150"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0644000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Los Angeles, CA"
-   },
-   "quote": "Los Angeles, CA: B25077001 estimate 947900.0, error 10150.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:losangeles",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:chicago",
-   "claim": "Median value of owner-occupied homes in Chicago, IL city is USD 341,200 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 341200,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-4,756"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1714000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Chicago, IL"
-   },
-   "quote": "Chicago, IL: B25077001 estimate 341200.0, error 4756.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:chicago",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:sanfrancisco",
-   "claim": "Median value of owner-occupied homes in San Francisco, CA city is USD 1,314,700 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 1314700,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-41,701"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0667000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), San Francisco, CA"
-   },
-   "quote": "San Francisco, CA: B25077001 estimate 1314700.0, error 41701.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:sanfrancisco",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:seattle",
-   "claim": "Median value of owner-occupied homes in Seattle, WA city is USD 950,800 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 950800,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-18,888"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US5363000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Seattle, WA"
-   },
-   "quote": "Seattle, WA: B25077001 estimate 950800.0, error 18888.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:seattle",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:boston",
-   "claim": "Median value of owner-occupied homes in Boston, MA city is USD 722,800 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 722800,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-17,355"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US2507000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Boston, MA"
-   },
-   "quote": "Boston, MA: B25077001 estimate 722800.0, error 17355.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:boston",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:washington",
-   "claim": "Median value of owner-occupied homes in Washington, DC city is USD 733,400 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 733400,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-25,632"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1150000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Washington, DC"
-   },
-   "quote": "Washington, DC: B25077001 estimate 733400.0, error 25632.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:washington",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:miami",
-   "claim": "Median value of owner-occupied homes in Miami, FL city is USD 598,200 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 598200,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-34,998"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1245000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Miami, FL"
-   },
-   "quote": "Miami, FL: B25077001 estimate 598200.0, error 34998.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:miami",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-price:houston",
-   "claim": "Median value of owner-occupied homes in Houston, TX city is USD 301,200 (ACS 2024 1-year, table B25077).",
-   "value": {
-    "perDwelling": 301200,
-    "currency": "USD",
-    "year": 2024,
-    "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-7,063"
-   },
-   "source": {
-    "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US4835000",
-    "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
-    "title": "ACS 2024 1-year, B25077 Median value (dollars), Houston, TX"
-   },
-   "quote": "Houston, TX: B25077001 estimate 301200.0, error 7063.0 (release: ACS 2024 1-year)",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2025-09",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
-   "review": {
-    "verdict": "pass",
-    "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "derived-area:houston",
-   "claim": "Median size of a completed single-family home in the USA in 2025 was 2,142 square feet (national; no city-level floor area found).",
-   "value": {
-    "floorAreaSqFt": 2142,
-    "dwellingType": "completed single-family homes, USA, 2025, median (not average)",
-    "year": 2025,
-    "basis": "NATIONAL median, not city and not average; the matching value is the all-types owner-occupied median, so type mismatch (flats are smaller). Alternative on the same page: median new single-family home sold 2025 = 2,194 sq ft; multifamily completed 1,000 sq ft (for rent) / 1,170 sq ft (for sale). 1 sq ft = 0.092903 m2 (unit conversion)."
-   },
-   "source": {
-    "url": "https://www.census.gov/construction/chars/highlights.html",
-    "publisher": "US Census Bureau, Survey of Construction (Characteristics of New Housing)",
-    "title": "Characteristics of New Housing - highlights (2025)"
-   },
-   "quote": "The median size of a completed single-family home was 2,142 square feet.",
-   "checked": "2026-12-28",
-   "sourceUpdated": "2026",
-   "status": "unverified",
-   "research": "found",
-   "researchNote": "R10: page read directly. City- or metro-level floor area of the owner-occupied stock exists only in AHS Table Creator / PUF microdata (interactive, not fetchable); not computed. Poor match for dense cities (NYC, SF, Boston, DC).",
-   "review": {
-    "verdict": "fail",
-    "note": "Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
-    "date": "2026-12-28"
-   }
-  }
- ]
+  "about": "Round 10 derived inputs (americas): official price per dwelling and average floor area, for the round-9 estimate (ratio computed in code, not here).",
+  "facts": [
+    {
+      "id": "derived-price:newyork",
+      "claim": "Median value of owner-occupied homes in New York, NY city is USD 778,600 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 778600,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-8,906"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US3651000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), New York, NY"
+      },
+      "quote": "New York, NY: B25077001 estimate 778600.0, error 8906.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:newyork",
+      "claim": "Median floor area of owner-occupied housing units, newyork metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:losangeles",
+      "claim": "Median value of owner-occupied homes in Los Angeles, CA city is USD 947,900 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 947900,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-10,150"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0644000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Los Angeles, CA"
+      },
+      "quote": "Los Angeles, CA: B25077001 estimate 947900.0, error 10150.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:losangeles",
+      "claim": "Median floor area of owner-occupied housing units, losangeles metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:chicago",
+      "claim": "Median value of owner-occupied homes in Chicago, IL city is USD 341,200 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 341200,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-4,756"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1714000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Chicago, IL"
+      },
+      "quote": "Chicago, IL: B25077001 estimate 341200.0, error 4756.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:chicago",
+      "claim": "Median floor area of owner-occupied housing units, chicago metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:sanfrancisco",
+      "claim": "Median value of owner-occupied homes in San Francisco, CA city is USD 1,314,700 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 1314700,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-41,701"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US0667000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), San Francisco, CA"
+      },
+      "quote": "San Francisco, CA: B25077001 estimate 1314700.0, error 41701.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:sanfrancisco",
+      "claim": "Median floor area of owner-occupied housing units, sanfrancisco metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:seattle",
+      "claim": "Median value of owner-occupied homes in Seattle, WA city is USD 950,800 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 950800,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-18,888"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US5363000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Seattle, WA"
+      },
+      "quote": "Seattle, WA: B25077001 estimate 950800.0, error 18888.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:seattle",
+      "claim": "Median floor area of owner-occupied housing units, seattle metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:boston",
+      "claim": "Median value of owner-occupied homes in Boston, MA city is USD 722,800 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 722800,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-17,355"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US2507000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Boston, MA"
+      },
+      "quote": "Boston, MA: B25077001 estimate 722800.0, error 17355.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:boston",
+      "claim": "Median floor area of owner-occupied housing units, boston metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:washington",
+      "claim": "Median value of owner-occupied homes in Washington, DC city is USD 733,400 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 733400,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-25,632"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1150000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Washington, DC"
+      },
+      "quote": "Washington, DC: B25077001 estimate 733400.0, error 25632.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:washington",
+      "claim": "Median floor area of owner-occupied housing units, washington metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:miami",
+      "claim": "Median value of owner-occupied homes in Miami, FL city is USD 598,200 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 598200,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-34,998"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US1245000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Miami, FL"
+      },
+      "quote": "Miami, FL: B25077001 estimate 598200.0, error 34998.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:miami",
+      "claim": "Median floor area of owner-occupied housing units, miami metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    },
+    {
+      "id": "derived-price:houston",
+      "claim": "Median value of owner-occupied homes in Houston, TX city is USD 301,200 (ACS 2024 1-year, table B25077).",
+      "value": {
+        "perDwelling": 301200,
+        "currency": "USD",
+        "year": 2024,
+        "basis": "Median value of owner-occupied housing units, all types, as estimated by the owner; city proper; margin of error +/-7,063"
+      },
+      "source": {
+        "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B25077&geo_ids=16000US4835000",
+        "publisher": "US Census Bureau, American Community Survey 2024 1-year (read via the Census Reporter API; api.census.gov needs a key, data.census.gov blocks automated readers)",
+        "title": "ACS 2024 1-year, B25077 Median value (dollars), Houston, TX"
+      },
+      "quote": "Houston, TX: B25077001 estimate 301200.0, error 7063.0 (release: ACS 2024 1-year)",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R10: Census Bureau figures read through Census Reporter (a republisher), so the publisher route is semi-official; a human can confirm the same number on data.census.gov (B25077). Owner-estimated value, not transaction price.",
+      "review": {
+        "verdict": "pass",
+        "note": "Confirmed on official data.census.gov (ACS 2024 1-year B25077 access API, city proper) with the same estimate and margin of error; Census Reporter only a mirror. Owner-estimated median value of all owner-occupied unit types, not a transaction price or flat price.",
+        "date": "2026-12-28"
+      }
+    },
+    {
+      "id": "derived-area:houston",
+      "claim": "Median floor area of owner-occupied housing units, houston metro area (AHS 2023)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "checked": "2026-12-28",
+      "sourceUpdated": null,
+      "status": "unverified",
+      "research": "not-found",
+      "researchNote": "R10b: AHS 2023 metro medians exist only in AHS Table Creator (TABLE2 'Square Footage of Unit', rows 'Median (square feet)'/'Mean', filter tenure=owner, metro CBSA) which is served by api.census.gov/data/2023/ahs/rsa and needs an API key (no key -> 'Missing Key'); I did not use the key embedded in the Census web app and did not compute medians from the Metro PUF (own calculation). No static Excel/CSV of 2023 metro tables on census.gov, www2.census.gov/programs-surveys/ahs/2023 (only PUF zips) or huduser.gov. To finish: request a free Census API key and query rsa?get=NAME,ROW_IND_LABEL,MED_SQFT_EST,MEAN_SQFT_EST&ucgid=3100000US<CBSA>&COL_TENURE=<owner code>. Earlier failed review (R10): Census page re-read: 'median size of a completed single-family home was 2,142 square feet' (national, new homes completed 2025, median). Does not describe the dwelling type of the price (all owner-occupied units incl. flats, existing stock, in a city), so not a valid input for the estimate rule; entry itself admits mismatch.",
+      "review": null
+    }
+  ]
 }
