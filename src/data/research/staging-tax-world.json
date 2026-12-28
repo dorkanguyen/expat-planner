@@ -576,6 +576,246 @@
       "review": null,
       "sourceUpdated": "2026",
       "research": "found"
+    },
+    {
+      "id": "rental-tax:Brazil",
+      "claim": "In Brazil rent received from a private person is paid monthly through carnê-leão and is taxable income in the annual return at the progressive income-tax table; only some costs borne by the landlord (property taxes, condominium fees, collection) are deductible.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf",
+        "publisher": "Receita Federal do Brasil",
+        "title": "Perguntas e Respostas IRPF 2026"
+      },
+      "quote": "Os rendimentos do aluguel estão sujeitos ao recolhimento mensal (carnê-leão), se recebidos de pessoa física ou, na fonte, se pagos por pessoa jurídica e devem ser incluídos, como rendimentos tributáveis, na Declaração de Ajuste Anual - DAA",
+      "researchNote": "P&R PDF downloaded and read 2026-12-28 (cites Lei 7.713/1988 art. 3). Progressive monthly/annual table not quoted (table values not read). Deductible items listed in the Receita manual only per search summary: property taxes/fees, collection costs, condo fees borne by landlord.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026-04-23",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Brazil",
+      "claim": "Selling a home in Brazil: capital-gains tax of 15% on gains up to R$ 5 million (higher bands above); gain is exempt if it is the seller's only property sold for up to R$ 440,000, or if the proceeds buy another home within 180 days.",
+      "value": {
+        "rate": 0.15,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exempt if the proceeds of a residential sale buy another residential property in Brazil within 180 days of the sale contract; or only property sold for up to R$ 440,000 with no other sale in 5 years",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm",
+        "publisher": "Receita Federal do Brasil / Presidencia da Republica (Planalto)",
+        "title": "Lei 9.250/1995 art. 23; Lei 11.196/2005 art. 39; Lei 8.981/1995 art. 21 (as amended by Lei 13.259/2016)"
+      },
+      "quote": "Fica isento do imposto de renda o ganho de capital auferido na alienação do único imóvel que o titular possua, cujo valor de alienação seja de até R$ 440.000,00 ... desde que não tenha sido realizada qualquer outra alienação nos últimos cinco anos. | Fica isento do imposto de renda o ganho auferido por pessoa física residente no País na venda de imóveis residenciais ... no prazo de 180 (cento e oitenta) dias contado da celebração do contrato | 15% (quinze por cento) sobre a parcela dos ganhos que não ultrapassar R$ 5.000.000,00",
+      "researchNote": "Three Planalto law pages read 2026-12-28 (WebFetch; art. 39 sentence is split by the tool). Rate 15% applies to the first R$ 5m of gain; 17.5/20/22.5% above. Gain reduced by a table of reduction factors for old acquisitions (not stored). Note: search result said Art. 22 effects ended with MP 1.303/2025; Art. 23 text was shown unchanged on the page.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Mexico",
+      "claim": "In Mexico rent from a flat is taxed with other income at the progressive annual tariff; the owner may deduct a flat 35% of rent instead of actual costs.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.65,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://wwwmat.sat.gob.mx/consulta/26988/conoce-tus-obligaciones-como-arrendador",
+        "publisher": "Servicio de Administracion Tributaria (SAT, Mexico)",
+        "title": "Conoce tus obligaciones como arrendador (SAT portal)"
+      },
+      "quote": "la opción de deducir el 35% del total de ingresos obtenidos por arrendamiento (en sustitución de las deducciones autorizadas)",
+      "researchNote": "SAT page read 2026-12-28 (WebFetch; page lists payment duties, not the tariff). Tariff (LISR art. 152) not read from an official page; RESICO alternative regime (lower flat rates) exists per search summary only. 'en sustitución de las deducciones autorizadas' is from the search summary of the same SAT page.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Mexico",
+      "claim": "Selling a home in Mexico: the seller's own home is exempt up to 700,000 UDIS of sale price (once every three years, signed before a notary); the excess is taxed as income.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Own home exempt if price does not exceed 700,000 UDIS, sale formalised before a notary, and no other home sold with this exemption in the previous 3 years",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.sat.gob.mx/articulo/15199/articulo-93",
+        "publisher": "Servicio de Administracion Tributaria (SAT, Mexico)",
+        "title": "LISR art. 93 fraction XIX (SAT portal)"
+      },
+      "quote": "La casa habitación del contribuyente, siempre que el monto de la contraprestación obtenida no exceda de setecientas mil unidades de inversión y la transmisión se formalice ante fedatario público.",
+      "researchNote": "SAT site returned HTTP 403 to automated fetch; quote seen only in a web search summary of the SAT page 'Artículo 93'. Three-year condition from the same summary. Rate for the taxable excess: taxed with annual income (progressive) - not read from an official page.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Argentina",
+      "claim": "From 1 January 2026 Argentine individuals pay no Ganancias income tax on rent from a flat let as the tenant's home (casa-habitacion).",
+      "value": {
+        "regime": "flat",
+        "rate": 0,
+        "taxableShare": 1,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://biblioteca.afip.gob.ar/dcp/DEC_C_000406_2026_05_29",
+        "publisher": "ARCA (Argentina tax agency), Biblioteca Electronica",
+        "title": "Decreto N° 406/2026 (Boletin Oficial 1 Jun 2026), art. 83 of the Ganancias regulation"
+      },
+      "quote": "las ganancias derivadas del alquiler de inmuebles con destino a casa habitación estén exentas del mencionado gravamen ... La dispensa ... alcanza a las ganancias derivadas de la locación o sublocación de inmuebles con destino a casa-habitación que se devenguen a partir del 1° de enero de 2026",
+      "researchNote": "Decree page fetched (curl) 2026-12-28; implements Ley 27.802 (Modernizacion Laboral) art. 192 amending art. 26 n) of the Ganancias law. Exemption applies when the tenant uses the flat as sole permanent family home. Before 2026: first-category income, deduction of real costs or presumed 5% (ARCA 'deducciones especiales' page) - not applicable now.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026-06-01",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Argentina",
+      "claim": "From 1 January 2026 gains on selling Argentine real estate (art. 99 cedular regime) are exempt from Ganancias income tax; before 2026 a flat 15% applied, and 1.5% transfer tax (ITI) for homes bought before 2018.",
+      "value": {
+        "rate": 0,
+        "regime": "exempt",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Gain from selling real estate in Argentina is exempt for sales from 1 Jan 2026 (single exemption, no main-home condition)",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://biblioteca.afip.gob.ar/dcp/DEC_C_000406_2026_05_29",
+        "publisher": "ARCA (Argentina tax agency), Biblioteca Electronica",
+        "title": "Decreto N° 406/2026, new article after art. 83 of the Ganancias regulation"
+      },
+      "quote": "gozarán de la exención establecida en el segundo párrafo del inciso n) del artículo 26 de la ley, respecto de los resultados por enajenación de inmuebles y por transferencia de derechos sobre inmuebles situados en la REPÚBLICA ARGENTINA, en la medida que dichas operaciones estén comprendidas en las disposiciones del artículo 99 de ese texto legal y que la enajenación o transferencia se produzca a partir del 1° de enero de 2026.",
+      "researchNote": "Decree page fetched 2026-12-28. ARCA Impuesto cedular guidance via search summary: 'resultado de vender inmuebles ... gravado a una alícuota única del 15% (queda exenta la enajenación de la casa habitación)' and 'El ITI (15°/oo) ... inmuebles adquiridos hasta el 31/12/2017'; not read in full. Whether ITI still applies from 2026 not verified; stored as exempt for Ganancias only.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026-06-01",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Chile",
+      "claim": "In Chile rent from a flat let by an individual is exempt from first-category tax but must be added to income for the progressive Global Complementario tax.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": null,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+        "publisher": "Servicio de Impuestos Internos (SII, Chile)",
+        "title": "Guia Practica de Declaracion de Renta 2026"
+      },
+      "quote": "Existen rentas exentas del Impuesto de Primera Categoría, como el arriendo de bienes raíces no agrícolas obtenidos por personas naturales. No obstante, estos montos generalmente deben incluirse en la Declaración de Renta anual para determinar el Impuesto Global Complementario (IGC).",
+      "researchNote": "SII guide PDF downloaded and read 2026-12-28. actualCostsDeductible is null: the guide page read does not say which costs are deductible (search summary of an SII ruling says effective income is taxed, not read in full). Exception: first two DFL2 homes are 'ingreso no renta' (tax-free).",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Chile",
+      "claim": "Selling a home in Chile: gains up to 8,000 UF over a lifetime are tax-free (income not subject to tax) if the property was held more than one year; the excess is taxed (optionally at a flat 10%).",
+      "value": {
+        "rate": 0.1,
+        "regime": "exempt",
+        "freeAfterYears": 1,
+        "mainHomeExempt": false,
+        "mainHomeRule": "No main-home rule; a lifetime allowance of 8,000 UF of total gain applies to all properties bought since 1 Jan 2004 and held over 1 year; the excess is taxed (SII: optional single 10% tax)",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf",
+        "publisher": "Servicio de Impuestos Internos (SII, Chile)",
+        "title": "Guia Practica de Declaracion de Renta 2026, Enajenacion de Bienes Raices"
+      },
+      "quote": "cuando una persona natural vende una o más propiedades y la ganancia obtenida no supera las 8.000 UF ($317.823.680 al 31.12.2025), puede acceder a un beneficio tributario que le permite no pagar impuestos hasta completar dicho monto. ... Entre la fecha de adquisición y la de enajenación (venta), debe haber transcurrido un plazo superior a un año.",
+      "researchNote": "Guide read 2026-12-28. The 10% option (Impuesto Unico y Sustitutivo) on the excess is from a web-search summary of SII administrative ruling ja1839 / Circular 43 (2021), not read directly; otherwise the excess goes to Global Complementario (progressive). rate 0.10 is that optional rate. 4 years instead of 1 for flats sold by floors/subdivisions.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "rental-tax:Colombia",
+      "claim": "In Colombia rent from property is income of the general schedule (cedula general) added to the person's other income and taxed at the progressive rates.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": null,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://micrositios.dian.gov.co/renta-personas-naturales-ag-2025/todo-lo-que-usted-debe-saber-sobre-renta/",
+        "publisher": "DIAN (Colombian tax authority)",
+        "title": "Renta personas naturales AG 2025: todo lo que usted debe saber sobre renta"
+      },
+      "quote": "Arrendamientos: el valor recibido por concepto de arrendamientos de bienes muebles e inmuebles. (listed among income of the cedula general)",
+      "researchNote": "DIAN page fetched (curl) 2026-12-28. Page lists rent as income of the cedula general (arts. 335-336 ET) taxed with the progressive table (art. 241); the table and deductible costs were not read, hence actualCostsDeductible null. Year of income: AG 2025.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2026",
+      "research": "found"
+    },
+    {
+      "id": "sale-tax:Colombia",
+      "claim": "Selling a home in Colombia held more than 2 years: occasional-gain tax of 15% on the profit; the first 5,000 UVT of profit on the own home are exempt if the money is saved in an AFC account and used for another home or the mortgage.",
+      "value": {
+        "rate": 0.15,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "First 5,000 UVT of profit from selling the own house or flat exempt if all proceeds go to an AFC account for another home or to pay the mortgage; assets held 2 years or less are taxed as ordinary income",
+        "year": 2026
+      },
+      "source": {
+        "url": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr013.html",
+        "publisher": "Senado de la Republica de Colombia (Estatuto Tributario) / DIAN",
+        "title": "Estatuto Tributario art. 314 and 311-1 (Ley 2277 de 2022)"
+      },
+      "quote": "La tarifa única del impuesto correspondiente a las ganancias ocasionales de las personas naturales residentes en el país ... es quince por ciento (15%). | Estarán exentas las primeras cinco mil (5.000) UVT de la utilidad generada en la venta de la casa o apartamento de habitación ... siempre que la totalidad de los dineros recibidos ... sean depositados en las cuentas de ahorro denominadas \"Ahorro para el Fomento de la Construcción, AFC\"",
+      "researchNote": "Senate-hosted ET text fetched (curl) 2026-12-28. DIAN renta guide: 'ganancia ocasional ... venta ocasional ... de un bien que ha tenido por más de dos años'. Under 2 years the gain is ordinary income (not read in this text). Decree 1920/2023 details not read.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null,
+      "sourceUpdated": "2022",
+      "research": "found"
     }
   ]
 }
