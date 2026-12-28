@@ -16,6 +16,7 @@ import { HAPPINESS, SUN, distanceKm } from "@/lib/data/fun";
 import { LENSES, LensPicker, RouteSearch, faceFor, type LensId } from "./MapControls";
 import { Modal } from "./ui";
 import { ExplainWhy } from "./ExplainWhy";
+import { PriceCheck } from "./PriceCheck";
 import { MethodPanel } from "@/views/MethodologyView";
 import { MONTHS } from "@/lib/sim/engine";
 import { eur, plainEur, ratio, signedEur } from "@/lib/ui/format";
@@ -624,7 +625,8 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
       <div className="mt-1 font-display text-[32px] font-semibold tracking-[-0.03em]">{c.name}</div>
       {c.approx && (
         <p className="mt-1 text-[12px] leading-snug text-dim">
-          {{ precise: "", verified: "Tax, rent and salary from sources (see the Method tab). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
+          {c.xlsx ? `Pay and spending: ${c.xlsx.origin}; spending from ${c.xlsx.spendingYear}. Rent: Eurostat.` : { precise: "", verified: "Tax, rent and salary from sources (see the Method tab). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
+          {c.xlsx?.note && <span className="mt-1 block text-behind/90">{c.xlsx.note}</span>}
           {c.note && <span className="mt-1 block text-behind/90">{c.note}</span>}
         </p>
       )}
@@ -640,6 +642,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
         <Mini k="Break-even" v={be === null || be === undefined ? "not in 5 yrs" : `month ${be}`} tone={be === null || be === undefined ? "behind" : undefined} />
         <Mini k="After 5 years" v={signedEur(diff[MONTHS])} tone={diff[MONTHS] >= 0 ? "ahead" : "behind"} />
       </div>
+      <PriceCheck res={res} id={id} />
       <ExplainWhy res={res} id={id} month={month} />
       <HiddenCosts id={id} />
       <button onClick={onOpen} className="btn-acc mt-4 w-full">Compare with {LIVE_CITIES[res.home].name} <ArrowRight size={16} /></button>

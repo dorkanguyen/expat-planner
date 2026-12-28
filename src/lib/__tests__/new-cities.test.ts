@@ -1,3 +1,4 @@
+import { xlsxCity } from "../data/eurostatCities";
 import { describe, expect, it } from "vitest";
 import { ALL_LIVE, LIVE_CITIES, type LiveCityId } from "../data/cities";
 import { fact } from "../facts";
@@ -10,8 +11,8 @@ const NEW: LiveCityId[] = [
 ];
 
 describe("cities added from the official research", () => {
-  it("every new city is shown (rent, price, wage and tax all sourced)", () => {
-    expect(NEW.filter((id) => !ALL_LIVE.includes(id))).toEqual([]);
+  it("a new city is shown only when the Eurostat-only city database has it (user decision 2026-12-28)", () => {
+    expect(NEW.filter((id) => ALL_LIVE.includes(id) !== !!xlsxCity(id))).toEqual([]);
   });
 
   it("rent and price come from verified facts with an official source", () => {

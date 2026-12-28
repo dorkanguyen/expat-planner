@@ -1,0 +1,2803 @@
+{
+ "file": "european-city-database_v0.4.xlsx",
+ "imported": "2026-12-28",
+ "read": "2026-12-28",
+ "payShares": [
+  0.5,
+  0.67,
+  0.8,
+  1,
+  1.25,
+  1.67
+ ],
+ "sources": [
+  {
+   "dataset": "prc_colc_rents",
+   "what": "Rent for 1, 2 and 3-bedroom flats",
+   "year": "2026",
+   "updated": "2026-12-14",
+   "limits": "Survey of estate agents. Good-quality unfurnished flats, without charges, so above typical rents. The Dutch city is The Hague.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table?lang=en"
+  },
+  {
+   "dataset": "Rent booklet 2026",
+   "what": "Typical size range of a 1-bedroom flat",
+   "year": "2025",
+   "updated": "Edition 1/2026",
+   "limits": "Gives a range (40-60 or 60-80 m²). I use the middle, so rent per m² is an estimate. Sizes are from 2025, rents from 2026.",
+   "url": "https://ec.europa.eu/eurostat/documents/6939681/0/Booklet_2026_rents_2025_e_Final.pdf/d2cd0065-f017-16a7-dfa2-7dad9d6fa84b"
+  },
+  {
+   "dataset": "earn_nt_net",
+   "what": "Gross and net pay, single person without children",
+   "year": "2025",
+   "updated": "2026-11-10",
+   "limits": "National averages. Modelled take-home pay at six pay levels.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en"
+  },
+  {
+   "dataset": "nama_10r_2coe",
+   "what": "Total pay by region",
+   "year": "2023",
+   "updated": "2026-02-10",
+   "limits": "Regions, not exact city limits. Includes employer contributions.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2coe/default/table?lang=en"
+  },
+  {
+   "dataset": "nama_10r_3empers",
+   "what": "Employees by region",
+   "year": "2023",
+   "updated": "2026-07-31",
+   "limits": "Counts heads, not full-time jobs.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table?lang=en"
+  },
+  {
+   "dataset": "nama_10_cp18",
+   "what": "Household spending per person, ten categories",
+   "year": "2025",
+   "updated": "2026-12-18",
+   "limits": "National, not city. Includes tourists and children. Many values are provisional, marked in Database.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en"
+  },
+  {
+   "dataset": "prc_hicp_aind",
+   "what": "Consumer price and rent index",
+   "year": "2025",
+   "updated": "2026-02-06",
+   "limits": "Eurostat stopped updating this table and replaced it with prc_hicp_ainr. Use that one for 2026.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table?lang=en"
+  },
+  {
+   "dataset": "nama_10_fte",
+   "what": "Full-time salaries, for wage growth only",
+   "year": "2025",
+   "updated": "2026-11-06",
+   "limits": "No Netherlands.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table?lang=en"
+  },
+  {
+   "dataset": "ert_bil_eur_a",
+   "what": "Exchange rates, yearly average",
+   "year": "2025",
+   "updated": "2026-07-08",
+   "limits": "Average of 2025, not today's rate.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table?lang=en"
+  },
+  {
+   "dataset": "demo_gind",
+   "what": "Population, to turn OECD totals into € per person",
+   "year": "2025",
+   "updated": "2026-11-26",
+   "limits": "London, Reykjavik and Ankara only.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=en"
+  },
+  {
+   "dataset": "OECD Taxing Wages (DF_TW_COMP)",
+   "what": "Gross and net pay: UK, Iceland, Norway, Switzerland, Türkiye",
+   "year": "2025",
+   "updated": "Taxing Wages 2026",
+   "limits": "Three net pay levels (67, 100, 167%) instead of six. The levels between them are filled in on a straight line; 50% uses the tax share at 67%. Compulsory payments to private insurers and pension funds are not deducted, which matters most in Switzerland.",
+   "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COMP%40DF_TW_COMP&df[ag]=OECD.CTP.TPS"
+  },
+  {
+   "dataset": "OECD household spending (DF_TABLE5_T501)",
+   "what": "Spending: UK, Iceland",
+   "year": "2025",
+   "updated": "Read 28 Dec 2026",
+   "limits": "Older categories. 'Insurance, finance' here also includes personal care and miscellaneous, so 'Personal, misc.' is empty.",
+   "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE5_T501&df[ag]=OECD.SDD.NAD"
+  },
+  {
+   "dataset": "OECD household spending (DF_TABLE5A_T501)",
+   "what": "Spending: Türkiye",
+   "year": "2025",
+   "updated": "Read 28 Dec 2026",
+   "limits": "No energy or public transport. Fast inflation makes a yearly average rate rough.",
+   "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE5A_T501&df[ag]=OECD.SDD.NAD"
+  },
+  {
+   "dataset": "RZS, Serbia",
+   "what": "Gross and net pay, Serbia and Belgrade",
+   "year": "2025",
+   "updated": "Dec 2025 release",
+   "limits": "Average of all employees, not only full-time.",
+   "url": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261050.html"
+  },
+  {
+   "dataset": "MONSTAT, Montenegro",
+   "what": "Gross and net pay",
+   "year": "2025",
+   "updated": "Dec 2025 release",
+   "limits": "No 2025 figure found for Podgorica, so the national average is used.",
+   "url": "https://www.monstat.org/uploads/files/zarade/2025/12/RAD_EN_Decembar_2025.pdf"
+  },
+  {
+   "dataset": "Development Institute, Federation of BiH",
+   "what": "Gross and net pay, Federation and Sarajevo Canton",
+   "year": "2025",
+   "updated": "2025 edition",
+   "limits": "Base is the Federation, not all of Bosnia and Herzegovina.",
+   "url": "https://fzzpr.gov.ba/files/Makroekonomski%20pokazatelji%20po%20kantonima/Makroekonomski%20pokazatelji%20po%20kantonima%20FBiH%202025.pdf"
+  },
+  {
+   "dataset": "INSTAT, Albania",
+   "what": "Gross pay",
+   "year": "2025",
+   "updated": "2025 edition",
+   "limits": "No official net pay and no figure for Tirana. Net pay uses the net share in a Monitor.al article citing INSTAT.",
+   "url": "https://www.instat.gov.al/media/z2spcnzy/tregu-i-punes-2025____.pdf"
+  },
+  {
+   "dataset": "Monitor.al",
+   "what": "Net share of pay, Albania",
+   "year": "Q2 2025",
+   "updated": "",
+   "limits": "Press. Replace when an official figure is found.",
+   "url": "https://monitor.al/indeksi-i-perballueshmerise-rritja-e-qirave-po-rendon-familjet/"
+  },
+  {
+   "dataset": "ONS, UK",
+   "what": "London vs. UK full-time pay",
+   "year": "2026",
+   "updated": "Oct 2026",
+   "limits": "Medians. The London figure was read on salarytax.uk, which cites ONS table 5.7a; the UK figure is in the ONS bulletin.",
+   "url": "https://salarytax.uk/news/ashe-2026-median-salary-take-home"
+  },
+  {
+   "dataset": "SSB, Norway",
+   "what": "Oslo vs. Norway pay",
+   "year": "2025",
+   "updated": "2026",
+   "limits": "Averages, by place of work.",
+   "url": "https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/artikler/hvor-i-norge-er-lonna-hoyest"
+  },
+  {
+   "dataset": "BFS, Switzerland",
+   "what": "Regional vs. Swiss pay",
+   "year": "2024",
+   "updated": "Nov 2025",
+   "limits": "Medians for large regions, not the cities. Regional figures read on blick.ch, citing BFS.",
+   "url": "https://www.blick.ch/politik/bund-praesentiert-neue-zahlen-medienkonferenz-um-9-30-uhr-medianlohn-betraegt-7024-franken-id21454032.html"
+  },
+  {
+   "dataset": "World Bank ICP 2021",
+   "what": "Price levels: total, food, restaurants and hotels",
+   "year": "2021",
+   "updated": "2024-08-04",
+   "limits": "National, not city. The newest round is 2021. I update it with inflation, which is an approximation: it assumes the mix of goods stays the same.",
+   "url": "https://api.worldbank.org/v2/sources/90/series?format=json"
+  },
+  {
+   "dataset": "ECB ICP",
+   "what": "Consumer prices 2021 and 2025, 29 of the 36 countries",
+   "year": "2025",
+   "updated": "2026-12-28 (read)",
+   "limits": "Monthly index, averaged over 12 months. Matches Eurostat. No 2025 data for Iceland, Norway, Switzerland, Serbia, Türkiye, UK or Bosnia.",
+   "url": "https://data.ecb.europa.eu/data/datasets/ICP"
+  },
+  {
+   "dataset": "ECB EXR",
+   "what": "Exchange rates 2021; USD rate 2024",
+   "year": "2021, 2024",
+   "updated": "2026-12-28 (read)",
+   "limits": "Yearly averages. Albania and Serbia come from Eurostat.",
+   "url": "https://data.ecb.europa.eu/data/datasets/EXR"
+  },
+  {
+   "dataset": "World Bank WDI (FP.CPI.TOTL)",
+   "what": "Consumer prices, UK and Bosnia and Herzegovina",
+   "year": "2025",
+   "updated": "2026-12-16",
+   "limits": "Total only, so food and restaurant prices are not updated for these two.",
+   "url": "https://api.worldbank.org/v2/country/GBR;BIH/indicator/FP.CPI.TOTL?date=2021:2025&format=json"
+  },
+  {
+   "dataset": "prc_ppp_ind_1",
+   "what": "Eurostat's own 2025 price level, to test the updated World Bank figure",
+   "year": "2025",
+   "updated": "2026-12-17",
+   "limits": "Household spending, EU = 100. Better than the updated World Bank figure when you need one number.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=en"
+  },
+  {
+   "dataset": "UNECE gross average monthly wages",
+   "what": "Gross wages, 34 countries",
+   "year": "2024",
+   "updated": "2026-10-03 (copy)",
+   "limits": "Read on Trading Economics, because UNECE's site was closed for maintenance. Türkiye and Bulgaria left out: clearly wrong in the copy.",
+   "url": "https://tradingeconomics.com/country-list/gross-average-monthly-wages"
+  },
+  {
+   "dataset": "ILO (EAR_EMTA_SEX_NB_A)",
+   "what": "Average monthly pay, 34 countries",
+   "year": "2025",
+   "updated": "2026-12-28 (read)",
+   "limits": "Household surveys, so lower quality than payroll data. Germany 2022, Malta 2021, Iceland 2020. No Albania or Montenegro.",
+   "url": "https://ilostat.ilo.org/data/"
+  },
+  {
+   "dataset": "OECD Economy - FUAs (DF_ECONOMY)",
+   "what": "GDP per job in 29 urban areas, and per country",
+   "year": "2021-2023",
+   "updated": "2026-12-28 (read)",
+   "limits": "Modelled from regional data. Production, not pay.",
+   "url": "https://data-explorer.oecd.org/s/1e5"
+  },
+  {
+   "dataset": "OECD Housing prices and rents (DF_HOUSING_PRICE_DDOWN)",
+   "what": "Average rent per m² in 8 cities",
+   "year": "2022-2026",
+   "updated": "2026-12-28 (read)",
+   "limits": "National sources with different definitions and years: some include old and regulated contracts, others look like asking rents. Compare within a country, not between countries.",
+   "url": "https://data-explorer.oecd.org/"
+  }
+ ],
+ "cities": {
+  "ankara": {
+   "name": "Ankara",
+   "country": "Türkiye",
+   "payRegion": "Türkiye",
+   "regionScope": "Whole country",
+   "currency": "TRY",
+   "origin": "OECD",
+   "spendingYear": 2025,
+   "missing": "energy public transport",
+   "note": "Energy and public transport missing: not ranked. No city factor. Fast inflation makes € figures rough",
+   "rent1bed": 660.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 9.42857142857143,
+   "grossNational": 18589.7527805409,
+   "cityPayFactor": 1.0,
+   "grossCity": 18589.7527805409,
+   "netAt": [
+    7004.41857428835,
+    9385.92088954639,
+    10867.1207885207,
+    13145.8898638659,
+    15994.3512080483,
+    20779.7662662748
+   ],
+   "spendYear": {
+    "food": 2069.24392336849,
+    "energy": null,
+    "clothes": 688.951281224017,
+    "homeGoods": 677.085949499748,
+    "phone": 283.923035939476,
+    "recreation": 543.872575834392,
+    "restaurants": 927.577515740076,
+    "insurance": 284.874385768638,
+    "personal": 353.677361700979,
+    "transport": null
+   },
+   "growth": {
+    "inflation": 0.284336069622995,
+    "rent": 0.31634597300886,
+    "wage": null,
+    "currencyWeakening": 0.309373931746491
+   },
+   "prices": {
+    "eurostat": 59.3,
+    "wbTotal": 68.81514185129,
+    "wbFood": 112.114292346917,
+    "wbRestaurants": 122.843473565266,
+    "wbMinusEurostat": -11.860771340238
+   },
+   "wageCheck": {
+    "unece": null,
+    "ilo": 881.085078799806,
+    "iloYear": "2025",
+    "note": "UNECE left out: 202 USD in the copy I could read is clearly an error. Fast inflation makes every € figure rough."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "No GDP per job in the OECD city data."
+   },
+   "fxPerEur2025": 44.8161
+  },
+  "athens": {
+   "name": "Athens",
+   "country": "Greece",
+   "payRegion": "Attiki",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1200.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 17.1428571428571,
+   "grossNational": 29652.0,
+   "cityPayFactor": 1.02041450871072,
+   "grossCity": 30257.3310122904,
+   "netAt": [
+    12878.26,
+    16197.09,
+    17902.02,
+    21498.27,
+    25824.83,
+    32282.01
+   ],
+   "spendYear": {
+    "food": 2780.0,
+    "energy": 630.0,
+    "clothes": 580.0,
+    "homeGoods": 500.0,
+    "phone": 670.0,
+    "recreation": 1080.0,
+    "restaurants": 2800.0,
+    "insurance": 690.0,
+    "personal": 830.0,
+    "transport": 630.0
+   },
+   "growth": {
+    "inflation": 0.0207094840223749,
+    "rent": 0.0125294312423334,
+    "wage": 0.00995274373129429,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 84.8,
+    "wbTotal": 130.269299215925,
+    "wbFood": 163.777886901062,
+    "wbRestaurants": 151.61732829474,
+    "wbMinusEurostat": 1.88833281376485
+   },
+   "wageCheck": {
+    "unece": 1538.27676047229,
+    "ilo": 1933.671,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.24271709657234,
+    "year": "2022",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "belgrade": {
+   "name": "Belgrade",
+   "country": "Serbia",
+   "payRegion": "Belgrade region",
+   "regionScope": "City itself",
+   "currency": "RSD",
+   "origin": "National office + Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": "Take-home pay uses the average tax share for every salary",
+   "rent1bed": 850.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 12.1428571428571,
+   "grossNational": 15469.2131403228,
+   "cityPayFactor": 1.2472300544061,
+   "grossCity": 19293.6675466244,
+   "netAt": [
+    5603.73234040883,
+    7509.00133614783,
+    8965.97174465413,
+    11207.4646808177,
+    14009.3308510221,
+    18716.4660169655
+   ],
+   "spendYear": {
+    "food": 1910.0,
+    "energy": 500.0,
+    "clothes": 360.0,
+    "homeGoods": 380.0,
+    "phone": 370.0,
+    "recreation": 420.0,
+    "restaurants": 520.0,
+    "insurance": 390.0,
+    "personal": 340.0,
+    "transport": 120.0
+   },
+   "growth": {
+    "inflation": 0.046340106496833,
+    "rent": 0.059593986787067,
+    "wage": null,
+    "currencyWeakening": -0.00296317890593878
+   },
+   "prices": {
+    "eurostat": 69.0,
+    "wbTotal": 101.062495100721,
+    "wbFood": 152.097276755021,
+    "wbRestaurants": 124.957263145523,
+    "wbMinusEurostat": -1.38294372189642
+   },
+   "wageCheck": {
+    "unece": 1155.78632273324,
+    "ilo": 1379.624,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": 117.2026
+  },
+  "berlin": {
+   "name": "Berlin",
+   "country": "Germany",
+   "payRegion": "Berlin",
+   "regionScope": "City itself",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1500.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 21.4285714285714,
+   "grossNational": 58008.0,
+   "cityPayFactor": 1.07317758181072,
+   "grossCity": 62252.8851656765,
+   "netAt": [
+    20634.9,
+    26252.93,
+    30401.64,
+    36534.77,
+    44208.2,
+    56650.83
+   ],
+   "spendYear": {
+    "food": 3190.0,
+    "energy": 1280.0,
+    "clothes": 1210.0,
+    "homeGoods": 1340.0,
+    "phone": 890.0,
+    "recreation": 2640.0,
+    "restaurants": 1710.0,
+    "insurance": 1540.0,
+    "personal": 2230.0,
+    "transport": 570.0
+   },
+   "growth": {
+    "inflation": 0.0280742451910538,
+    "rent": 0.0166029848689129,
+    "wage": 0.0349602823404542,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 106.9,
+    "wbTotal": 160.777533313116,
+    "wbFood": 162.462046076853,
+    "wbRestaurants": 191.120051740331,
+    "wbMinusEurostat": 0.344412163697456
+   },
+   "wageCheck": {
+    "unece": 4186.14534636634,
+    "ilo": null,
+    "iloYear": null,
+    "note": "ILO figure is from 2022, so it is not compared."
+   },
+   "cityCheck": {
+    "oecdFactor": 0.959527154178483,
+    "year": "2022",
+    "oecdRent": 7.7,
+    "rentYear": "2022",
+    "note": "OECD rent is from 2022 and probably includes old, cheap contracts."
+   },
+   "fxPerEur2025": null
+  },
+  "bern": {
+   "name": "Bern",
+   "country": "Switzerland",
+   "payRegion": "Espace Mittelland",
+   "regionScope": "Wider region",
+   "currency": "CHF",
+   "origin": "OECD + Eurostat",
+   "spendingYear": 2025,
+   "missing": "energy public transport",
+   "note": "Energy and public transport missing: not ranked. Take-home pay is before compulsory health insurance, so it is too high",
+   "rent1bed": 1900.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 27.1428571428571,
+   "grossNational": 107486.303604056,
+   "cityPayFactor": 0.991457858769932,
+   "grossCity": 106568.140418372,
+   "netAt": [
+    45704.6398007295,
+    61244.2173329776,
+    71817.8223381844,
+    88084.9069615795,
+    106859.62464743,
+    138401.150359658
+   ],
+   "spendYear": {
+    "food": 4180.0,
+    "energy": null,
+    "clothes": 1020.0,
+    "homeGoods": 1400.0,
+    "phone": 1380.0,
+    "recreation": 2970.0,
+    "restaurants": 4410.0,
+    "insurance": 4120.0,
+    "personal": 1400.0,
+    "transport": null
+   },
+   "growth": {
+    "inflation": 0.00712702594305203,
+    "rent": 0.0127883891739888,
+    "wage": null,
+    "currencyWeakening": -0.0129914825927133
+   },
+   "prices": {
+    "eurostat": 174.8,
+    "wbTotal": 253.977122315411,
+    "wbFood": 236.436503669672,
+    "wbRestaurants": 289.747085047085,
+    "wbMinusEurostat": -4.71494812004198
+   },
+   "wageCheck": {
+    "unece": 8467.45135719433,
+    "ilo": 6902.71611526147,
+    "iloYear": "2025",
+    "note": "Database wage is for full-time work. ILO includes part-time work."
+   },
+   "cityCheck": {
+    "oecdFactor": 0.923340216010165,
+    "year": "2021",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 0.937
+  },
+  "bratislava": {
+   "name": "Bratislava",
+   "country": "Slovakia",
+   "payRegion": "Bratislavský kraj",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 960.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 13.7142857142857,
+   "grossNational": 24240.0,
+   "cityPayFactor": 1.39915897888393,
+   "grossCity": 33915.6136481465,
+   "netAt": [
+    9594.92,
+    12485.49,
+    14695.93,
+    18096.61,
+    22308.82,
+    29031.45
+   ],
+   "spendYear": {
+    "food": 2640.0,
+    "energy": 1040.0,
+    "clothes": 510.0,
+    "homeGoods": 890.0,
+    "phone": 560.0,
+    "recreation": 1190.0,
+    "restaurants": 910.0,
+    "insurance": 520.0,
+    "personal": 760.0,
+    "transport": 150.0
+   },
+   "growth": {
+    "inflation": 0.0408439301593659,
+    "rent": 0.0246162420696008,
+    "wage": 0.0576229841188745,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 85.2,
+    "wbTotal": 137.197613419882,
+    "wbFood": 164.039790915187,
+    "wbRestaurants": 162.007282218918,
+    "wbMinusEurostat": 5.63242423696343
+   },
+   "wageCheck": {
+    "unece": 1697.18583122378,
+    "ilo": 2208.978,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.39436849147711,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "brussels": {
+   "name": "Brussels",
+   "country": "Belgium",
+   "payRegion": "Brussels-Capital",
+   "regionScope": "City itself",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1200.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 17.1428571428571,
+   "grossNational": 59544.0,
+   "cityPayFactor": 1.20769975403347,
+   "grossCity": 71911.2741541691,
+   "netAt": [
+    26323.59,
+    28802.36,
+    31217.76,
+    36414.44,
+    42561.44,
+    52783.68
+   ],
+   "spendYear": {
+    "food": 2920.0,
+    "energy": 1270.0,
+    "clothes": 1170.0,
+    "homeGoods": 1260.0,
+    "phone": 820.0,
+    "recreation": 1890.0,
+    "restaurants": 1750.0,
+    "insurance": 2300.0,
+    "personal": 1630.0,
+    "transport": 250.0
+   },
+   "growth": {
+    "inflation": 0.0308387230292295,
+    "rent": 0.0268045276097755,
+    "wage": 0.0345526534890197,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 116.0,
+    "wbTotal": 169.779460353381,
+    "wbFood": 160.807622987613,
+    "wbRestaurants": 209.947660690133,
+    "wbMinusEurostat": -2.39753975288717
+   },
+   "wageCheck": {
+    "unece": 4921.56174356511,
+    "ilo": 6233.682,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.16230362828452,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "bucharest": {
+   "name": "Bucharest",
+   "country": "Romania",
+   "payRegion": "București-Ilfov",
+   "regionScope": "Wider region",
+   "currency": "RON",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 720.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 14.4,
+   "grossNational": 23722.04,
+   "cityPayFactor": 1.64051505812464,
+   "grossCity": 38916.363829435,
+   "netAt": [
+    7041.44,
+    9297.85,
+    11101.91,
+    13877.39,
+    17346.74,
+    23175.24
+   ],
+   "spendYear": {
+    "food": 2180.0,
+    "energy": 620.0,
+    "clothes": 620.0,
+    "homeGoods": 780.0,
+    "phone": 510.0,
+    "recreation": 710.0,
+    "restaurants": 650.0,
+    "insurance": 220.0,
+    "personal": 440.0,
+    "transport": 480.0
+   },
+   "growth": {
+    "inflation": 0.0481616874274882,
+    "rent": 0.0457800016244823,
+    "wage": 0.12847490401582,
+    "currencyWeakening": 0.0126809606075233
+   },
+   "prices": {
+    "eurostat": 65.8,
+    "wbTotal": 92.8732866537048,
+    "wbFood": 116.524239131302,
+    "wbRestaurants": 119.902950240931,
+    "wbMinusEurostat": -3.39069441829994
+   },
+   "wageCheck": {
+    "unece": 1709.19640052477,
+    "ilo": 1524.253,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.99755882319233,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "GDP exaggerates the gap. Pay is the better measure."
+   },
+   "fxPerEur2025": 5.0424
+  },
+  "budapest": {
+   "name": "Budapest",
+   "country": "Hungary",
+   "payRegion": "Budapest",
+   "regionScope": "City itself",
+   "currency": "HUF",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 900.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 18.0,
+   "grossNational": 23206.0,
+   "cityPayFactor": 1.07008959024135,
+   "grossCity": 24832.4990311407,
+   "netAt": [
+    7716.0,
+    10339.43,
+    12345.59,
+    15431.99,
+    19289.99,
+    25771.43
+   ],
+   "spendYear": {
+    "food": 1980.0,
+    "energy": 400.0,
+    "clothes": 460.0,
+    "homeGoods": 550.0,
+    "phone": 440.0,
+    "recreation": 910.0,
+    "restaurants": 1260.0,
+    "insurance": 710.0,
+    "personal": 430.0,
+    "transport": 130.0
+   },
+   "growth": {
+    "inflation": 0.0569268721731042,
+    "rent": 0.0746483757327527,
+    "wage": 0.102541491047435,
+    "currencyWeakening": 0.0252435202779979
+   },
+   "prices": {
+    "eurostat": 78.5,
+    "wbTotal": 109.527228496417,
+    "wbFood": 149.136980087492,
+    "wbRestaurants": 126.413627813746,
+    "wbMinusEurostat": -4.79730240133644
+   },
+   "wageCheck": {
+    "unece": 1427.40996692474,
+    "ilo": 1141.872,
+    "iloYear": "2025",
+    "note": "ILO is far lower. Household surveys often miss part of pay and include part-time work."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.09769386243519,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 397.77
+  },
+  "copenhagen": {
+   "name": "Copenhagen",
+   "country": "Denmark",
+   "payRegion": "Hovedstaden",
+   "regionScope": "Wider region",
+   "currency": "DKK",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1950.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 39.0,
+   "grossNational": 71610.26,
+   "cityPayFactor": 1.1201308412132,
+   "grossCity": 80212.8607732959,
+   "netAt": [
+    26068.08,
+    33437.09,
+    39046.22,
+    45429.63,
+    55614.73,
+    68652.93
+   ],
+   "spendYear": {
+    "food": 3540.0,
+    "energy": 1420.0,
+    "clothes": 1170.0,
+    "homeGoods": 1380.0,
+    "phone": 1450.0,
+    "recreation": 2450.0,
+    "restaurants": 1910.0,
+    "insurance": 2210.0,
+    "personal": 1450.0,
+    "transport": 320.0
+   },
+   "growth": {
+    "inflation": 0.0194973003306873,
+    "rent": 0.0162575536920973,
+    "wage": 0.0259689136400987,
+    "currencyWeakening": 6.29958007787312e-05
+   },
+   "prices": {
+    "eurostat": 141.8,
+    "wbTotal": 201.763368809756,
+    "wbFood": 180.46357649641,
+    "wbRestaurants": 252.360332835106,
+    "wbMinusEurostat": -6.34861232276042
+   },
+   "wageCheck": {
+    "unece": 5876.86394796652,
+    "ilo": 6187.68,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.18218156410965,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 7.4634
+  },
+  "dublin": {
+   "name": "Dublin",
+   "country": "Ireland",
+   "payRegion": "Eastern and Midland",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 2150.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 43.0,
+   "grossNational": 61716.0,
+   "cityPayFactor": 1.07935286585506,
+   "grossCity": 66613.3414691111,
+   "netAt": [
+    32052.35,
+    38553.55,
+    40497.22,
+    47026.77,
+    54833.67,
+    67249.69
+   ],
+   "spendYear": {
+    "food": 2670.0,
+    "energy": 1070.0,
+    "clothes": 1040.0,
+    "homeGoods": 1090.0,
+    "phone": 790.0,
+    "recreation": 1760.0,
+    "restaurants": 4770.0,
+    "insurance": 1320.0,
+    "personal": 1330.0,
+    "transport": 540.0
+   },
+   "growth": {
+    "inflation": 0.0200004669089153,
+    "rent": 0.0567079434117372,
+    "wage": 0.0371470189908505,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 137.9,
+    "wbTotal": 207.289954380379,
+    "wbFood": 175.198012334712,
+    "wbRestaurants": 212.338162482134,
+    "wbMinusEurostat": 0.378291251848893
+   },
+   "wageCheck": {
+    "unece": 4630.53641050278,
+    "ilo": 5041.263,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.14718928620984,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "Profits of multinationals distort Irish GDP. Trust the pay factor."
+   },
+   "fxPerEur2025": null
+  },
+  "geneva": {
+   "name": "Geneva",
+   "country": "Switzerland",
+   "payRegion": "Lake Geneva region",
+   "regionScope": "Wider region",
+   "currency": "CHF",
+   "origin": "OECD + Eurostat",
+   "spendingYear": 2025,
+   "missing": "energy public transport",
+   "note": "Energy and public transport missing: not ranked. Take-home pay is before compulsory health insurance, so it is too high",
+   "rent1bed": 2700.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 38.5714285714286,
+   "grossNational": 107486.303604056,
+   "cityPayFactor": 0.99629840546697,
+   "grossCity": 107088.432890259,
+   "netAt": [
+    45704.6398007295,
+    61244.2173329776,
+    71817.8223381844,
+    88084.9069615795,
+    106859.62464743,
+    138401.150359658
+   ],
+   "spendYear": {
+    "food": 4180.0,
+    "energy": null,
+    "clothes": 1020.0,
+    "homeGoods": 1400.0,
+    "phone": 1380.0,
+    "recreation": 2970.0,
+    "restaurants": 4410.0,
+    "insurance": 4120.0,
+    "personal": 1400.0,
+    "transport": null
+   },
+   "growth": {
+    "inflation": 0.00712702594305203,
+    "rent": 0.0127883891739888,
+    "wage": null,
+    "currencyWeakening": -0.0129914825927133
+   },
+   "prices": {
+    "eurostat": 174.8,
+    "wbTotal": 253.977122315411,
+    "wbFood": 236.436503669672,
+    "wbRestaurants": 289.747085047085,
+    "wbMinusEurostat": -4.71494812004198
+   },
+   "wageCheck": {
+    "unece": 8467.45135719433,
+    "ilo": 6902.71611526147,
+    "iloYear": "2025",
+    "note": "Database wage is for full-time work. ILO includes part-time work."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.05250158831004,
+    "year": "2021",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 0.937
+  },
+  "helsinki": {
+   "name": "Helsinki",
+   "country": "Finland",
+   "payRegion": "Helsinki-Uusimaa",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1150.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 23.0,
+   "grossNational": 54528.0,
+   "cityPayFactor": 1.11142733127348,
+   "grossCity": 60603.9095196803,
+   "netAt": [
+    22751.18,
+    28415.98,
+    32210.31,
+    37689.65,
+    44184.0,
+    54905.48
+   ],
+   "spendYear": {
+    "food": 3110.0,
+    "energy": 1160.0,
+    "clothes": 930.0,
+    "homeGoods": 990.0,
+    "phone": 860.0,
+    "recreation": 1960.0,
+    "restaurants": 1680.0,
+    "insurance": 1390.0,
+    "personal": 1430.0,
+    "transport": 470.0
+   },
+   "growth": {
+    "inflation": 0.0200924722544813,
+    "rent": 0.0170075212831931,
+    "wage": 0.0231287360186159,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 120.1,
+    "wbTotal": 179.31226918469,
+    "wbFood": 163.604017937894,
+    "wbRestaurants": 210.289750447572,
+    "wbMinusEurostat": -0.39280473338242
+   },
+   "wageCheck": {
+    "unece": 4082.66967238863,
+    "ilo": 5097.386,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.07232218419988,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "lisbon": {
+   "name": "Lisbon",
+   "country": "Portugal",
+   "payRegion": "Grande Lisboa",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1400.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 20.0,
+   "grossNational": 27768.0,
+   "cityPayFactor": 1.22160317137499,
+   "grossCity": 33921.4768627408,
+   "netAt": [
+    13745.16,
+    15551.35,
+    17972.93,
+    21449.05,
+    25291.44,
+    31823.84
+   ],
+   "spendYear": {
+    "food": 3420.0,
+    "energy": 460.0,
+    "clothes": 940.0,
+    "homeGoods": 870.0,
+    "phone": 440.0,
+    "recreation": 950.0,
+    "restaurants": 2940.0,
+    "insurance": 780.0,
+    "personal": 1210.0,
+    "transport": 400.0
+   },
+   "growth": {
+    "inflation": 0.0224260285152185,
+    "rent": 0.0315062982127821,
+    "wage": 0.0471180619803411,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 85.9,
+    "wbTotal": 130.946426540739,
+    "wbFood": 155.231612162641,
+    "wbRestaurants": 129.955976383468,
+    "wbMinusEurostat": 1.31373530356429
+   },
+   "wageCheck": {
+    "unece": 1930.00609767365,
+    "ilo": 1262.156,
+    "iloYear": "2025",
+    "note": "ILO is about half of the database wage. It looks like take-home pay, so don't read it as a wage gap."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.17740811594937,
+    "year": "2021",
+    "oecdRent": 15.9,
+    "rentYear": "2024",
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "ljubljana": {
+   "name": "Ljubljana",
+   "country": "Slovenia",
+   "payRegion": "Zahodna Slovenija",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 940.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 18.8,
+   "grossNational": 38964.0,
+   "cityPayFactor": 1.05500495470451,
+   "grossCity": 41107.2130551066,
+   "netAt": [
+    13120.26,
+    16914.16,
+    19815.37,
+    24278.77,
+    29514.54,
+    38001.04
+   ],
+   "spendYear": {
+    "food": 2650.0,
+    "energy": 860.0,
+    "clothes": 840.0,
+    "homeGoods": 820.0,
+    "phone": 690.0,
+    "recreation": 1440.0,
+    "restaurants": 1510.0,
+    "insurance": 1140.0,
+    "personal": 970.0,
+    "transport": 150.0
+   },
+   "growth": {
+    "inflation": 0.0274019565419807,
+    "rent": 0.0568478616414427,
+    "wage": 0.0545503350778913,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 90.2,
+    "wbTotal": 132.218688780126,
+    "wbFood": 157.232488105911,
+    "wbRestaurants": 154.427971327601,
+    "wbMinusEurostat": -1.74566749722034
+   },
+   "wageCheck": {
+    "unece": 3092.25965003049,
+    "ilo": 3269.403,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.12017040151956,
+    "year": "2023",
+    "oecdRent": 9.7,
+    "rentYear": "2026",
+    "note": "OECD rent probably includes cheaper older contracts."
+   },
+   "fxPerEur2025": null
+  },
+  "london": {
+   "name": "London",
+   "country": "United Kingdom",
+   "payRegion": "London",
+   "regionScope": "City itself",
+   "currency": "GBP",
+   "origin": "OECD",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": "Spending uses OECD's older categories",
+   "rent1bed": 2600.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 52.0,
+   "grossNational": 65339.9169621494,
+   "cityPayFactor": 1.29872161521351,
+   "grossCity": 84858.3624949994,
+   "netAt": [
+    26587.9604661133,
+    35627.8670245918,
+    41375.9643786339,
+    50219.1910771601,
+    59693.4790368353,
+    75610.2828090897
+   ],
+   "spendYear": {
+    "food": 2694.19525635051,
+    "energy": 828.654891704415,
+    "clothes": 1361.58001973783,
+    "homeGoods": 1306.01938296587,
+    "phone": 512.612817825583,
+    "recreation": 2855.50087281485,
+    "restaurants": 2963.22836086498,
+    "insurance": 3692.27060805143,
+    "personal": null,
+    "transport": 1301.78555155779
+   },
+   "growth": {
+    "inflation": null,
+    "rent": null,
+    "wage": null,
+    "currencyWeakening": 0.0167246410275037
+   },
+   "prices": {
+    "eurostat": 125.4,
+    "wbTotal": 186.882137037716,
+    "wbFood": null,
+    "wbRestaurants": null,
+    "wbMinusEurostat": -0.613150074525251
+   },
+   "wageCheck": {
+    "unece": 4408.80282340768,
+    "ilo": 3684.44309574108,
+    "iloYear": "2025",
+    "note": "Database wage is for full-time work. ILO includes part-time work."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.35036738249441,
+    "year": "2021",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 0.85679
+  },
+  "luxembourg": {
+   "name": "Luxembourg",
+   "country": "Luxembourg",
+   "payRegion": "Luxembourg",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 2000.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 28.5714285714286,
+   "grossNational": 83760.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 83760.0,
+   "netAt": [
+    36489.56,
+    42909.08,
+    47685.21,
+    55876.57,
+    66426.9,
+    84101.13
+   ],
+   "spendYear": {
+    "food": 3800.0,
+    "energy": 990.0,
+    "clothes": 1880.0,
+    "homeGoods": 2890.0,
+    "phone": 700.0,
+    "recreation": 1990.0,
+    "restaurants": 3060.0,
+    "insurance": 2330.0,
+    "personal": 4820.0,
+    "transport": 420.0
+   },
+   "growth": {
+    "inflation": 0.0249371619885392,
+    "rent": 0.013685654539646,
+    "wage": 0.033803348851511,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 133.7,
+    "wbTotal": 200.268443291553,
+    "wbFood": 180.559689804982,
+    "wbRestaurants": 210.150748121339,
+    "wbMinusEurostat": -0.0521399205555895
+   },
+   "wageCheck": {
+    "unece": 6962.43463478631,
+    "ilo": 8097.042,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.01242606148423,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "madrid": {
+   "name": "Madrid",
+   "country": "Spain",
+   "payRegion": "Comunidad de Madrid",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1300.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 26.0,
+   "grossNational": 35076.0,
+   "cityPayFactor": 1.14928540350583,
+   "grossCity": 40312.3348133704,
+   "netAt": [
+    15952.3,
+    19208.46,
+    22297.38,
+    27040.72,
+    32667.56,
+    41511.08
+   ],
+   "spendYear": {
+    "food": 2400.0,
+    "energy": 610.0,
+    "clothes": 660.0,
+    "homeGoods": 780.0,
+    "phone": 550.0,
+    "recreation": 1630.0,
+    "restaurants": 3480.0,
+    "insurance": 1140.0,
+    "personal": 970.0,
+    "transport": 330.0
+   },
+   "growth": {
+    "inflation": 0.0239070172687625,
+    "rent": 0.0128418923522289,
+    "wage": 0.0259936621262795,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 89.0,
+    "wbTotal": 140.52404060752,
+    "wbFood": 151.451805741458,
+    "wbRestaurants": 139.355204509383,
+    "wbMinusEurostat": 4.2315013453689
+   },
+   "wageCheck": {
+    "unece": 2752.26814981799,
+    "ilo": 3162.954,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.09037248718959,
+    "year": "2022",
+    "oecdRent": 13.9,
+    "rentYear": "2024",
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "munich": {
+   "name": "Munich",
+   "country": "Germany",
+   "payRegion": "Oberbayern",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1650.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 23.5714285714286,
+   "grossNational": 58008.0,
+   "cityPayFactor": 1.20508805669019,
+   "grossCity": 69904.7479924848,
+   "netAt": [
+    20634.9,
+    26252.93,
+    30401.64,
+    36534.77,
+    44208.2,
+    56650.83
+   ],
+   "spendYear": {
+    "food": 3190.0,
+    "energy": 1280.0,
+    "clothes": 1210.0,
+    "homeGoods": 1340.0,
+    "phone": 890.0,
+    "recreation": 2640.0,
+    "restaurants": 1710.0,
+    "insurance": 1540.0,
+    "personal": 2230.0,
+    "transport": 570.0
+   },
+   "growth": {
+    "inflation": 0.0280742451910538,
+    "rent": 0.0166029848689129,
+    "wage": 0.0349602823404542,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 106.9,
+    "wbTotal": 160.777533313116,
+    "wbFood": 162.462046076853,
+    "wbRestaurants": 191.120051740331,
+    "wbMinusEurostat": 0.344412163697456
+   },
+   "wageCheck": {
+    "unece": 4186.14534636634,
+    "ilo": null,
+    "iloYear": null,
+    "note": "ILO figure is from 2022, so it is not compared."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.33511799058196,
+    "year": "2022",
+    "oecdRent": 12.9,
+    "rentYear": "2022",
+    "note": "OECD rent is from 2022 and probably includes old, cheap contracts."
+   },
+   "fxPerEur2025": null
+  },
+  "nicosia": {
+   "name": "Nicosia",
+   "country": "Cyprus",
+   "payRegion": "Cyprus",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 710.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 10.1428571428571,
+   "grossNational": 34692.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 34692.0,
+   "netAt": [
+    15359.88,
+    20365.79,
+    23560.65,
+    28339.82,
+    33994.8,
+    43026.41
+   ],
+   "spendYear": {
+    "food": 2800.0,
+    "energy": 710.0,
+    "clothes": 1250.0,
+    "homeGoods": 1070.0,
+    "phone": 670.0,
+    "recreation": 1530.0,
+    "restaurants": 4460.0,
+    "insurance": 1140.0,
+    "personal": 1000.0,
+    "transport": 640.0
+   },
+   "growth": {
+    "inflation": 0.0167408620789804,
+    "rent": 0.0259580717518404,
+    "wage": 0.0362305758059913,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 90.0,
+    "wbTotal": 129.72559954731,
+    "wbFood": 157.10632594234,
+    "wbRestaurants": 151.465248134316,
+    "wbMinusEurostat": -3.04324197796547
+   },
+   "wageCheck": {
+    "unece": 2485.26395535764,
+    "ilo": 2908.82,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": null
+  },
+  "oslo": {
+   "name": "Oslo",
+   "country": "Norway",
+   "payRegion": "Oslo",
+   "regionScope": "City itself",
+   "currency": "NOK",
+   "origin": "OECD + Eurostat",
+   "spendingYear": 2023,
+   "missing": null,
+   "note": "Spending is from 2023, so it is probably too low",
+   "rent1bed": 2150.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 30.7142857142857,
+   "grossNational": 68419.7722552977,
+   "cityPayFactor": 1.13887546318672,
+   "grossCity": 77921.5998183824,
+   "netAt": [
+    26174.9010243942,
+    35074.3673726883,
+    40630.5284093916,
+    49178.4684658582,
+    58481.1393590432,
+    74109.6264595939
+   ],
+   "spendYear": {
+    "food": 2990.0,
+    "energy": 1020.0,
+    "clothes": 1200.0,
+    "homeGoods": 1630.0,
+    "phone": 1710.0,
+    "recreation": 2430.0,
+    "restaurants": 2040.0,
+    "insurance": 1560.0,
+    "personal": 1620.0,
+    "transport": 970.0
+   },
+   "growth": {
+    "inflation": 0.033627186254622,
+    "rent": 0.024431302673932,
+    "wage": null,
+    "currencyWeakening": 0.0273120740542485
+   },
+   "prices": {
+    "eurostat": 137.2,
+    "wbTotal": 182.918113174068,
+    "wbFood": 196.631106341701,
+    "wbRestaurants": 234.467990191342,
+    "wbMinusEurostat": -13.4192083895957
+   },
+   "wageCheck": {
+    "unece": 5153.45812006874,
+    "ilo": 5698.918,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 0.844558887375182,
+    "year": "2021",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "Norway's oil income sits outside Oslo and pushes the national figure up."
+   },
+   "fxPerEur2025": 11.7173
+  },
+  "paris": {
+   "name": "Paris",
+   "country": "France",
+   "payRegion": "Île-de-France",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1450.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 29.0,
+   "grossNational": 44400.0,
+   "cityPayFactor": 1.28217123795537,
+   "grossCity": 56928.4029652182,
+   "netAt": [
+    20510.62,
+    23638.42,
+    26801.1,
+    32346.04,
+    38793.96,
+    49664.27
+   ],
+   "spendYear": {
+    "food": 2790.0,
+    "energy": 960.0,
+    "clothes": 630.0,
+    "homeGoods": 830.0,
+    "phone": 800.0,
+    "recreation": 1560.0,
+    "restaurants": 2040.0,
+    "insurance": 1760.0,
+    "personal": 1400.0,
+    "transport": 540.0
+   },
+   "growth": {
+    "inflation": 0.0220979332413287,
+    "rent": 0.00931930480880561,
+    "wage": 0.0224229953872988,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 111.8,
+    "wbTotal": 159.247845103048,
+    "wbFood": 159.374697103533,
+    "wbRestaurants": 182.939588257846,
+    "wbMinusEurostat": -4.90450328942478
+   },
+   "wageCheck": {
+    "unece": 3740.83039228367,
+    "ilo": 2258.73,
+    "iloYear": "2025",
+    "note": "ILO is about 60% of the database wage. It looks like take-home pay, so don't read it as a wage gap."
+   },
+   "cityCheck": {
+    "oecdFactor": 1.30490123285548,
+    "year": "2023",
+    "oecdRent": 30.6,
+    "rentYear": "2024",
+    "note": "OECD rent is higher than the one used, so it is probably based on asking rents."
+   },
+   "fxPerEur2025": null
+  },
+  "podgorica": {
+   "name": "Podgorica",
+   "country": "Montenegro",
+   "payRegion": "Montenegro",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "National office + Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": "Take-home pay uses the average tax share for every salary. No city factor found",
+   "rent1bed": 500.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 10.0,
+   "grossNational": 14472.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 14472.0,
+   "netAt": [
+    6072.0,
+    8136.48,
+    9715.2,
+    12144.0,
+    15180.0,
+    20280.48
+   ],
+   "spendYear": {
+    "food": 2920.0,
+    "energy": 440.0,
+    "clothes": 640.0,
+    "homeGoods": 1150.0,
+    "phone": 540.0,
+    "recreation": 550.0,
+    "restaurants": 1900.0,
+    "insurance": 220.0,
+    "personal": 520.0,
+    "transport": 230.0
+   },
+   "growth": {
+    "inflation": 0.0355490765057172,
+    "rent": 0.0571938987056866,
+    "wage": null,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 65.6,
+    "wbTotal": 95.166605757731,
+    "wbFood": 136.85882429402,
+    "wbRestaurants": 114.938221557316,
+    "wbMinusEurostat": -1.856691440916
+   },
+   "wageCheck": {
+    "unece": 1082.7990169811,
+    "ilo": null,
+    "iloYear": null,
+    "note": "No ILO figure found."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": null
+  },
+  "prague": {
+   "name": "Prague",
+   "country": "Czechia",
+   "payRegion": "Praha",
+   "regionScope": "City itself",
+   "currency": "CZK",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1300.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 18.5714285714286,
+   "grossNational": 26773.49,
+   "cityPayFactor": 1.5351244757938,
+   "grossCity": 41100.6398014204,
+   "netAt": [
+    13107.24,
+    15445.8,
+    17234.11,
+    20900.93,
+    25813.87,
+    34067.6
+   ],
+   "spendYear": {
+    "food": 2090.0,
+    "energy": 960.0,
+    "clothes": 490.0,
+    "homeGoods": 680.0,
+    "phone": 610.0,
+    "recreation": 1220.0,
+    "restaurants": 1220.0,
+    "insurance": 670.0,
+    "personal": 570.0,
+    "transport": 150.0
+   },
+   "growth": {
+    "inflation": 0.0450693273673266,
+    "rent": 0.0401934508785027,
+    "wage": 0.0651838948460046,
+    "currencyWeakening": -0.00993035315462554
+   },
+   "prices": {
+    "eurostat": 89.8,
+    "wbTotal": 133.584785667337,
+    "wbFood": 145.020880815179,
+    "wbRestaurants": 125.739900784189,
+    "wbMinusEurostat": -0.58289226355015
+   },
+   "wageCheck": {
+    "unece": 1888.43105009331,
+    "ilo": 2403.911,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.35443532217556,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 24.688
+  },
+  "reykjavik": {
+   "name": "Reykjavik",
+   "country": "Iceland",
+   "payRegion": "Iceland",
+   "regionScope": "Whole country",
+   "currency": "ISK",
+   "origin": "OECD",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": "No city factor. Restaurants, hotels and recreation look very high, most likely because of tourists",
+   "rent1bed": 2000.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 40.0,
+   "grossNational": 85949.9990776856,
+   "cityPayFactor": 1.0,
+   "grossCity": 85949.9990776856,
+   "netAt": [
+    33270.3380775199,
+    44582.2530238767,
+    51680.7328037048,
+    62601.4709265174,
+    75389.2058361046,
+    96872.6004842113
+   ],
+   "spendYear": {
+    "food": 5690.24224027289,
+    "energy": 842.480296712062,
+    "clothes": 1285.63151980675,
+    "homeGoods": 1747.55240486459,
+    "phone": 962.718879912778,
+    "recreation": 5928.70082981341,
+    "restaurants": 6247.99711375384,
+    "insurance": 3321.85616813564,
+    "personal": null,
+    "transport": 675.22031912758
+   },
+   "growth": {
+    "inflation": 0.0283233923827801,
+    "rent": 0.0579913560439511,
+    "wage": null,
+    "currencyWeakening": -0.00112667948002765
+   },
+   "prices": {
+    "eurostat": 169.0,
+    "wbTotal": 240.516643400444,
+    "wbFood": 225.677700490608,
+    "wbRestaurants": 289.149082952162,
+    "wbMinusEurostat": -7.53614992072181
+   },
+   "wageCheck": {
+    "unece": 6589.18309650954,
+    "ilo": null,
+    "iloYear": null,
+    "note": "ILO figure is from 2020, so it is not compared."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "Not in the OECD city data."
+   },
+   "fxPerEur2025": 144.66
+  },
+  "riga": {
+   "name": "Riga",
+   "country": "Latvia",
+   "payRegion": "Latvia",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 910.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 13.0,
+   "grossNational": 26208.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 26208.0,
+   "netAt": [
+    10298.02,
+    13268.74,
+    15540.47,
+    19035.44,
+    23404.15,
+    30743.58
+   ],
+   "spendYear": {
+    "food": 2620.0,
+    "energy": 640.0,
+    "clothes": 610.0,
+    "homeGoods": 600.0,
+    "phone": 540.0,
+    "recreation": 1310.0,
+    "restaurants": 960.0,
+    "insurance": 550.0,
+    "personal": 670.0,
+    "transport": 300.0
+   },
+   "growth": {
+    "inflation": 0.0419683597653908,
+    "rent": 0.024816922988242,
+    "wage": 0.0651012819701762,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 83.5,
+    "wbTotal": 132.593348601283,
+    "wbFood": 171.879553197825,
+    "wbRestaurants": 153.715485483141,
+    "wbMinusEurostat": 4.41569273432582
+   },
+   "wageCheck": {
+    "unece": 1684.25137197657,
+    "ilo": 2322.449,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.24370455935313,
+    "year": "2021",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "rome": {
+   "name": "Rome",
+   "country": "Italy",
+   "payRegion": "Lazio",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1350.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 19.2857142857143,
+   "grossNational": 40056.0,
+   "cityPayFactor": 1.05629721521743,
+   "grossCity": 42311.0412527492,
+   "netAt": [
+    16826.08,
+    21901.01,
+    24742.37,
+    27787.67,
+    32122.18,
+    40201.15
+   ],
+   "spendYear": {
+    "food": 3300.0,
+    "energy": 870.0,
+    "clothes": 1190.0,
+    "homeGoods": 1350.0,
+    "phone": 550.0,
+    "recreation": 1310.0,
+    "restaurants": 2360.0,
+    "insurance": 1120.0,
+    "personal": 1390.0,
+    "transport": 380.0
+   },
+   "growth": {
+    "inflation": 0.0219910978784854,
+    "rent": 0.0119378470004265,
+    "wage": 0.016374363602585,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 98.0,
+    "wbTotal": 147.498088791486,
+    "wbFood": 157.26246739952,
+    "wbRestaurants": 178.858922011417,
+    "wbMinusEurostat": 0.378534926288467
+   },
+   "wageCheck": {
+    "unece": 2760.58315933406,
+    "ilo": 3534.346,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.10535189311464,
+    "year": "2022",
+    "oecdRent": 11.4,
+    "rentYear": "2024",
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "sarajevo": {
+   "name": "Sarajevo",
+   "country": "Bosnia and Herzegovina",
+   "payRegion": "Sarajevo Canton",
+   "regionScope": "Wider region",
+   "currency": "BAM",
+   "origin": "National office + Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": "Take-home pay uses the average tax share for every salary. Pay is for Sarajevo Canton",
+   "rent1bed": 820.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 11.7142857142857,
+   "grossNational": 15265.1304049943,
+   "cityPayFactor": 1.19824341279799,
+   "grossCity": 18291.3419532868,
+   "netAt": [
+    4889.99555176063,
+    6552.59403935925,
+    7823.99288281702,
+    9779.99110352127,
+    12224.9888794016,
+    16332.5851428805
+   ],
+   "spendYear": {
+    "food": 1840.0,
+    "energy": 340.0,
+    "clothes": 310.0,
+    "homeGoods": 350.0,
+    "phone": 280.0,
+    "recreation": 290.0,
+    "restaurants": 520.0,
+    "insurance": 160.0,
+    "personal": 330.0,
+    "transport": 60.0
+   },
+   "growth": {
+    "inflation": null,
+    "rent": null,
+    "wage": null,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 60.4,
+    "wbTotal": 88.1282855454577,
+    "wbFood": null,
+    "wbRestaurants": null,
+    "wbMinusEurostat": -1.41054185132681
+   },
+   "wageCheck": {
+    "unece": 1092.96180638962,
+    "ilo": 886.43798285127,
+    "iloYear": "2025",
+    "note": "Database wage is for the Federation, not the whole country. ILO is close to take-home pay."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": 1.95583
+  },
+  "sofia": {
+   "name": "Sofia",
+   "country": "Bulgaria",
+   "payRegion": "Yugozapaden",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2024,
+   "missing": null,
+   "note": "Spending is from 2024",
+   "rent1bed": 700.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 10.0,
+   "grossNational": 18621.54,
+   "cityPayFactor": 1.24082423538587,
+   "grossCity": 23106.0581322074,
+   "netAt": [
+    7224.97,
+    9681.46,
+    11559.95,
+    14449.94,
+    18062.42,
+    24845.5
+   ],
+   "spendYear": {
+    "food": 1930.0,
+    "energy": 450.0,
+    "clothes": 350.0,
+    "homeGoods": 570.0,
+    "phone": 460.0,
+    "recreation": 770.0,
+    "restaurants": 760.0,
+    "insurance": 230.0,
+    "personal": 440.0,
+    "transport": 340.0
+   },
+   "growth": {
+    "inflation": 0.0360518401829884,
+    "rent": 0.0403756741856007,
+    "wage": 0.0977740901834818,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 63.2,
+    "wbTotal": 89.2809724290313,
+    "wbFood": 141.368506949003,
+    "wbRestaurants": 95.0539352702665,
+    "wbMinusEurostat": -3.21089665681312
+   },
+   "wageCheck": {
+    "unece": null,
+    "ilo": 1392.171,
+    "iloYear": "2025",
+    "note": "UNECE left out: the copy shows 2,514 USD, about double the real level, most likely a lev/euro mix-up."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD left out: its Bulgarian national figure looks off by the lev/euro rate, which would make Sofia 2.4 times the country."
+   },
+   "fxPerEur2025": null
+  },
+  "stockholm": {
+   "name": "Stockholm",
+   "country": "Sweden",
+   "payRegion": "Stockholm",
+   "regionScope": "Wider region",
+   "currency": "SEK",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 2050.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 29.2857142857143,
+   "grossNational": 50559.99,
+   "cityPayFactor": 1.16728822561879,
+   "grossCity": 59018.081014404,
+   "netAt": [
+    21425.18,
+    27138.15,
+    31983.96,
+    38949.55,
+    46433.11,
+    56478.84
+   ],
+   "spendYear": {
+    "food": 3210.0,
+    "energy": 1220.0,
+    "clothes": 990.0,
+    "homeGoods": 1370.0,
+    "phone": 1170.0,
+    "recreation": 2380.0,
+    "restaurants": 1990.0,
+    "insurance": 1420.0,
+    "personal": 1520.0,
+    "transport": 580.0
+   },
+   "growth": {
+    "inflation": 0.0284244534408216,
+    "rent": 0.0229245566260303,
+    "wage": 0.0293694250738534,
+    "currencyWeakening": 0.0169575593098004
+   },
+   "prices": {
+    "eurostat": 122.4,
+    "wbTotal": 173.905716044814,
+    "wbFood": 168.205481213364,
+    "wbRestaurants": 203.547286644624,
+    "wbMinusEurostat": -5.63025895329791
+   },
+   "wageCheck": {
+    "unece": 3859.08830540106,
+    "ilo": 4232.515,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.22144655230582,
+    "year": "2023",
+    "oecdRent": 13.5998481877412,
+    "rentYear": "2026",
+    "note": "Most Swedish rents are regulated, so the average is far below a new contract. 2026 rent at the 2025 exchange rate."
+   },
+   "fxPerEur2025": 11.0663
+  },
+  "tallinn": {
+   "name": "Tallinn",
+   "country": "Estonia",
+   "payRegion": "Estonia",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 830.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 16.6,
+   "grossNational": 29364.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 29364.0,
+   "netAt": [
+    12950.21,
+    15983.54,
+    18303.15,
+    22537.46,
+    28171.82,
+    37637.55
+   ],
+   "spendYear": {
+    "food": 2970.0,
+    "energy": 1160.0,
+    "clothes": 800.0,
+    "homeGoods": 730.0,
+    "phone": 560.0,
+    "recreation": 1190.0,
+    "restaurants": 1160.0,
+    "insurance": 440.0,
+    "personal": 760.0,
+    "transport": 370.0
+   },
+   "growth": {
+    "inflation": 0.0497938895411343,
+    "rent": 0.0515245162773237,
+    "wage": 0.0738880772468558,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 98.6,
+    "wbTotal": 156.266412402573,
+    "wbFood": 175.273129003027,
+    "wbRestaurants": 172.989132383697,
+    "wbMinusEurostat": 5.03384722589446
+   },
+   "wageCheck": {
+    "unece": 1979.89615477004,
+    "ilo": 2847.39,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.15547789835081,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "thehague": {
+   "name": "The Hague",
+   "country": "Netherlands",
+   "payRegion": "Zuid-Holland",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1750.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 25.0,
+   "grossNational": 60636.0,
+   "cityPayFactor": 1.0249453144961,
+   "grossCity": 62148.5840897853,
+   "netAt": [
+    26750.34,
+    31224.96,
+    35142.37,
+    40793.43,
+    47857.26,
+    58630.2
+   ],
+   "spendYear": {
+    "food": 3250.0,
+    "energy": 1000.0,
+    "clothes": 1350.0,
+    "homeGoods": 1750.0,
+    "phone": 1040.0,
+    "recreation": 2350.0,
+    "restaurants": 2490.0,
+    "insurance": 2140.0,
+    "personal": 1640.0,
+    "transport": 640.0
+   },
+   "growth": {
+    "inflation": 0.0311198821049623,
+    "rent": 0.026005703223787,
+    "wage": null,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 116.2,
+    "wbTotal": 177.049023599737,
+    "wbFood": 150.336918359071,
+    "wbRestaurants": 211.4636170827,
+    "wbMinusEurostat": 1.72573516841112
+   },
+   "wageCheck": {
+    "unece": 4851.34610765166,
+    "ilo": 5665.609,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 0.899764450973794,
+    "year": "2022",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "The urban area is less productive than the country, but the region's pay is slightly higher."
+   },
+   "fxPerEur2025": null
+  },
+  "tirana": {
+   "name": "Tirana",
+   "country": "Albania",
+   "payRegion": "Albania",
+   "regionScope": "Whole country",
+   "currency": "ALL",
+   "origin": "National office + Eurostat",
+   "spendingYear": 2024,
+   "missing": null,
+   "note": "Weakest data: net pay partly from the press, no city factor, spending from 2024 and estimated",
+   "rent1bed": 670.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 9.57142857142857,
+   "grossNational": 10318.3806992435,
+   "cityPayFactor": 1.0,
+   "grossCity": 10318.3806992435,
+   "netAt": [
+    4150.42247991167,
+    5561.56612308164,
+    6640.67596785867,
+    8300.84495982334,
+    10376.0561997792,
+    13862.411082905
+   ],
+   "spendYear": {
+    "food": 2310.0,
+    "energy": 210.0,
+    "clothes": 190.0,
+    "homeGoods": 720.0,
+    "phone": 150.0,
+    "recreation": 2240.0,
+    "restaurants": 380.0,
+    "insurance": 100.0,
+    "personal": 260.0,
+    "transport": 70.0
+   },
+   "growth": {
+    "inflation": 0.0292528864959958,
+    "rent": 0.0185520330383604,
+    "wage": null,
+    "currencyWeakening": -0.035036931925886
+   },
+   "prices": {
+    "eurostat": 71.7,
+    "wbTotal": 109.933339205524,
+    "wbFood": 156.12150791502,
+    "wbRestaurants": 88.3465933407612,
+    "wbMinusEurostat": 1.47131625227605
+   },
+   "wageCheck": {
+    "unece": 768.676435263032,
+    "ilo": null,
+    "iloYear": null,
+    "note": "No ILO figure found."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": 97.82
+  },
+  "valletta": {
+   "name": "Valletta",
+   "country": "Malta",
+   "payRegion": "Malta",
+   "regionScope": "Whole country",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1150.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 23.0,
+   "grossNational": 32868.0,
+   "cityPayFactor": 1.0,
+   "grossCity": 32868.0,
+   "netAt": [
+    16262.46,
+    17960.46,
+    20586.36,
+    25272.86,
+    31435.61,
+    41789.03
+   ],
+   "spendYear": {
+    "food": 2580.0,
+    "energy": 330.0,
+    "clothes": 970.0,
+    "homeGoods": 850.0,
+    "phone": 720.0,
+    "recreation": 1790.0,
+    "restaurants": 4990.0,
+    "insurance": 1260.0,
+    "personal": 1270.0,
+    "transport": 690.0
+   },
+   "growth": {
+    "inflation": 0.0232990548761034,
+    "rent": 0.0435189872790178,
+    "wage": 0.0452386095497237,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 92.9,
+    "wbTotal": 129.179387680839,
+    "wbFood": 182.009687509579,
+    "wbRestaurants": 147.653795293878,
+    "wbMinusEurostat": -5.93729586135812
+   },
+   "wageCheck": {
+    "unece": 1955.87501616807,
+    "ilo": null,
+    "iloYear": null,
+    "note": "ILO figure is from 2021, so it is not compared."
+   },
+   "cityCheck": {
+    "oecdFactor": null,
+    "year": null,
+    "oecdRent": null,
+    "rentYear": null,
+    "note": "OECD city data covers member countries and a few others, not this one."
+   },
+   "fxPerEur2025": null
+  },
+  "vienna": {
+   "name": "Vienna",
+   "country": "Austria",
+   "payRegion": "Wien",
+   "regionScope": "City itself",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1350.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 19.2857142857143,
+   "grossNational": 62628.0,
+   "cityPayFactor": 1.09694019236518,
+   "grossCity": 68699.1703674463,
+   "netAt": [
+    25279.59,
+    30718.27,
+    35596.0,
+    42346.93,
+    50687.68,
+    65846.5
+   ],
+   "spendYear": {
+    "food": 2970.0,
+    "energy": 1280.0,
+    "clothes": 1330.0,
+    "homeGoods": 1760.0,
+    "phone": 960.0,
+    "recreation": 2680.0,
+    "restaurants": 3950.0,
+    "insurance": 1330.0,
+    "personal": 1730.0,
+    "transport": 620.0
+   },
+   "growth": {
+    "inflation": 0.0334860153517951,
+    "rent": 0.0394546115752401,
+    "wage": 0.0378867344592901,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 112.8,
+    "wbTotal": 169.036814553683,
+    "wbFood": 164.254013680128,
+    "wbRestaurants": 189.242209537579,
+    "wbMinusEurostat": 0.0
+   },
+   "wageCheck": {
+    "unece": 4745.09876383525,
+    "ilo": 5446.933,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.03166121765156,
+    "year": "2022",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "vilnius": {
+   "name": "Vilnius",
+   "country": "Lithuania",
+   "payRegion": "Sostinės regionas",
+   "regionScope": "Wider region",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 890.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 17.8,
+   "grossNational": 31380.0,
+   "cityPayFactor": 1.31108528016409,
+   "grossCity": 41141.8560915492,
+   "netAt": [
+    10968.32,
+    13672.96,
+    15741.22,
+    19092.56,
+    23731.13,
+    31704.78
+   ],
+   "spendYear": {
+    "food": 2900.0,
+    "energy": 520.0,
+    "clothes": 570.0,
+    "homeGoods": 850.0,
+    "phone": 650.0,
+    "recreation": 1200.0,
+    "restaurants": 930.0,
+    "insurance": 900.0,
+    "personal": 1150.0,
+    "transport": 270.0
+   },
+   "growth": {
+    "inflation": 0.0454654277452282,
+    "rent": 0.0625674456283818,
+    "wage": 0.115586829030734,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 83.5,
+    "wbTotal": 118.14728985139,
+    "wbFood": 155.616392609203,
+    "wbRestaurants": 149.578929960258,
+    "wbMinusEurostat": -4.13040936067388
+   },
+   "wageCheck": {
+    "unece": 2394.72274062714,
+    "ilo": 2331.024,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.32405207089617,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  },
+  "warsaw": {
+   "name": "Warsaw",
+   "country": "Poland",
+   "payRegion": "Warszawski stołeczny",
+   "regionScope": "Wider region",
+   "currency": "PLN",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 840.0,
+   "size1bed": [
+    40.0,
+    60.0
+   ],
+   "rentPerM2": 16.8,
+   "grossNational": 26628.3,
+   "cityPayFactor": 1.61658515589368,
+   "grossCity": 43046.9145066836,
+   "netAt": [
+    11858.12,
+    13096.05,
+    15455.85,
+    19086.3,
+    23624.37,
+    29376.11
+   ],
+   "spendYear": {
+    "food": 2480.0,
+    "energy": 1060.0,
+    "clothes": 650.0,
+    "homeGoods": 660.0,
+    "phone": 550.0,
+    "recreation": 710.0,
+    "restaurants": 660.0,
+    "insurance": 900.0,
+    "personal": 880.0,
+    "transport": 230.0
+   },
+   "growth": {
+    "inflation": 0.0439204053372944,
+    "rent": 0.0567687979121445,
+    "wage": 0.0811577819247009,
+    "currencyWeakening": 0.00132096019765515
+   },
+   "prices": {
+    "eurostat": 74.5,
+    "wbTotal": 105.923255911056,
+    "wbFood": 131.057953329055,
+    "wbRestaurants": 159.59480772207,
+    "wbMinusEurostat": -3.38326682394108
+   },
+   "wageCheck": {
+    "unece": 1772.02091686838,
+    "ilo": 2037.092,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.56358960022365,
+    "year": "2022",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": 4.2397
+  },
+  "zagreb": {
+   "name": "Zagreb",
+   "country": "Croatia",
+   "payRegion": "Grad Zagreb",
+   "regionScope": "City itself",
+   "currency": "EUR",
+   "origin": "Eurostat",
+   "spendingYear": 2025,
+   "missing": null,
+   "note": null,
+   "rent1bed": 1100.0,
+   "size1bed": [
+    60.0,
+    80.0
+   ],
+   "rentPerM2": 15.7142857142857,
+   "grossNational": 24612.0,
+   "cityPayFactor": 1.51826178489878,
+   "grossCity": 37367.4590499289,
+   "netAt": [
+    9444.08,
+    11849.82,
+    13836.1,
+    16891.93,
+    20711.71,
+    27128.95
+   ],
+   "spendYear": {
+    "food": 2870.0,
+    "energy": 720.0,
+    "clothes": 720.0,
+    "homeGoods": 770.0,
+    "phone": 780.0,
+    "recreation": 1270.0,
+    "restaurants": 2930.0,
+    "insurance": 440.0,
+    "personal": 800.0,
+    "transport": 260.0
+   },
+   "growth": {
+    "inflation": 0.0325978692637841,
+    "rent": 0.0389168687365193,
+    "wage": 0.0661492187832322,
+    "currencyWeakening": 0.0
+   },
+   "prices": {
+    "eurostat": 77.4,
+    "wbTotal": 112.917530104957,
+    "wbFood": 162.767431341085,
+    "wbRestaurants": 168.459079117362,
+    "wbMinusEurostat": -1.81646637788971
+   },
+   "wageCheck": {
+    "unece": 1820.06319407232,
+    "ilo": 2206.746,
+    "iloYear": "2025",
+    "note": null
+   },
+   "cityCheck": {
+    "oecdFactor": 1.22360000861865,
+    "year": "2023",
+    "oecdRent": null,
+    "rentYear": null,
+    "note": null
+   },
+   "fxPerEur2025": null
+  }
+ }
+}

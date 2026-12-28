@@ -8,7 +8,8 @@ describe("flat prices in other currencies", () => {
     expect(LIVE_CITIES.zurich.pricePerM2).toBe(Math.round(f.value.perM2 / f.value.fxPerEur));
   });
 
-  it("the four cities approved on 2026-12-25 are shown", () => {
-    for (const id of ["zurich", "nicosia", "tallinn", "ljubljana"]) expect(ALL_LIVE).toContain(id);
+  it("of the four cities approved on 2026-12-25, those in the Eurostat-only database are shown", () => {
+    for (const id of ["nicosia", "tallinn", "ljubljana"]) expect(ALL_LIVE).toContain(id);
+    expect(ALL_LIVE).not.toContain("zurich");
   });
 });

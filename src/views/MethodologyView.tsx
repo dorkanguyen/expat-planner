@@ -3,65 +3,51 @@ import { useState } from "react";
 import { Calculator, Dices, Receipt, ShieldOff, type LucideIcon } from "lucide-react";
 import { GradeBadge } from "@/components/Badge";
 import { FX_EUR_HUF } from "@/lib/data/cities";
+import { XLSX_FILE, XLSX_READ, XLSX_SOURCES } from "@/lib/data/eurostatCities";
 import { SCENARIOS } from "@/lib/sim/engine";
 
 type L = readonly [name: string, url?: string];
 type Row = { what: string; links: readonly L[]; g: "A" | "B" | "C" | "D" };
 
+/** Official figure read through the press or another site (quality C in the workbook) */
+const viaPress = (x: { url: string }) => /monitor\.al|tradingeconomics\.com|salarytax\.uk|blick\.ch/.test(x.url);
+
 /** Every external dataset the app uses, grouped. Links checked Dec 2026. */
 const SOURCES: { group: string; rows: Row[] }[] = [
-  { group: "Tax, contributions and benefits", rows: [
-    { what: "Hungary", g: "A", links: [["NAV", "https://nav.gov.hu"]] },
-    { what: "Austria", g: "A", links: [["WKO", "https://www.wko.at"], ["oesterreich.gv.at (Familienbeihilfe)", "https://www.oesterreich.gv.at"]] },
-    { what: "Germany", g: "A", links: [["§32a EStG", "https://www.gesetze-im-internet.de/estg/__32a.html"], ["BMF", "https://www.bundesfinanzministerium.de"], ["TK", "https://www.tk.de"], ["Haufe", "https://www.haufe.de"], ["Kindergeld", "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld"]] },
-    { what: "Netherlands", g: "A", links: [["Belastingdienst", "https://www.belastingdienst.nl"], ["KVK", "https://www.kvk.nl"], ["Baker Tilly", "https://www.bakertilly.com"]] },
-    { what: "All other EU countries, Norway, Iceland, Switzerland", g: "A", links: [["Eurostat net earnings 2025 (CH, NO, IS: 2023)", "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"]] },
-    { what: "UK, USA, Canada, Japan, South Korea, Australia, New Zealand, Israel, Chile", g: "A", links: [["OECD Taxing Wages 2025", "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_TAX_WAGES_COU%40DF_TW_COU&df[ag]=OECD.CTP.TPS"]] },
-    { what: "Balkans, Moldova, Ukraine and the other countries outside Europe", g: "B", links: [["PwC Worldwide Tax Summaries (reviewed 2026)", "https://taxsummaries.pwc.com"]] },
-    { what: "Currency conversion for tax", g: "A", links: [["ECB 2025 averages", "https://data.ecb.europa.eu/data/datasets/EXR"], ["World Bank official rates (others)", "https://data.worldbank.org/indicator/PA.NUS.FCRF"]] },
+  { group: "Pay, tax, rent and living costs: Eurostat first, then OECD, then national offices", rows: [
+    ...XLSX_SOURCES.map((x): Row => ({ what: `${x.what} (${x.year})`, g: viaPress(x) ? "C" : "A", links: [[x.url.includes("ec.europa.eu") ? `Eurostat ${x.dataset}` : x.dataset, x.url]] })),
+    { what: `Imported from ${XLSX_FILE}, read ${XLSX_READ}`, g: "A", links: [] },
   ] },
-  { group: "Salaries", rows: [
-    { what: "Hungarian average wage", g: "B", links: [["KSH", "https://www.ksh.hu"]] },
-    { what: "Average wage abroad (non-developers)", g: "A", links: [["Eurostat average earnings 2025", "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table"]] },
-    { what: "Developer salaries", g: "C", links: [["Euro Top Tech", "https://eurotoptech.com"], ["Talentup (Bratislava)"]] },
-  ] },
-  { group: "Housing", rows: [
-    { what: "Rent (asking): Budapest, Vienna, Munich, Amsterdam", g: "B", links: [["ingatlan.com via economx", "https://www.economx.hu/ingatlan/2026/05/26/sokkolo-mennyibe-kerul-ma-egy-alberlet-a-magyar-fizetesekhez-kepest/"], ["ImmoScout24 Austria", "https://www.immobilienscout24.at/unternehmen/presse/presseaussendungen/2026/13-10-2026-mietpreise.html"], ["City of Munich", "https://lhm.muenchen.swm.de/dam/jcr:37d1fda8-9941-4579-8974-5a69b20dd3b5/Wohnungsmarktbarometer_2026HJ1.pdf"], ["Pararius via NH Nieuws", "https://www.nhnieuws.nl/nieuws/356211/amsterdam-nog-steeds-met-afstand-duurste-stad-huurprijzen-stijgen-met-9-procent"]] },
-    { what: "Rent: other checked cities", g: "C", links: [["IBB (Berlin)", "https://www.ibb.de"], ["Daft.ie (Dublin)", "https://www.daft.ie"], ["Studapart (Paris)", "https://www.studapart.com"], ["Otodom (Warsaw)", "https://www.otodom.pl"], ["Investropa (Prague, Bratislava)", "https://investropa.com"], ["Dagens PS (Stockholm)", "https://www.dagensps.se"], ["Global Property Guide (Zurich)", "https://www.globalpropertyguide.com"]] },
-    { what: "Rent: Tallinn, Riga, Vilnius, Ljubljana, Nicosia, Valletta, Reykjavík, Athens, Zagreb and the Balkan capitals", g: "A", links: [["Eurostat city rents 2025, 1-bedroom (good-quality flats)", "https://ec.europa.eu/eurostat/databrowser/view/prc_colc_rents/default/table"]] },
+  { group: "Owning a flat", rows: [
     { what: "New-build prices (€/m²), transfer tax", g: "B", links: [["Deloitte Property Index 2026", "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf"]] },
     { what: "Mortgage rates", g: "A", links: [["ECB interest rate statistics (euro area)", "https://data.ecb.europa.eu/data/datasets/MIR"], ["Deloitte (HU, PL, RO, NO)", "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf"]] },
   ] },
-  { group: "Living costs", rows: [
-    { what: "Groceries, leisure, other spending, energy", g: "A", links: [["Eurostat household spending per person 2025 (nama_10_cp18)", "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en"], ["Countries without it: Eurostat price levels 2025", "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table"]] },
-    { what: "Public transport passes", g: "B", links: [["BKK", "https://bkk.hu"], ["Wiener Linien", "https://www.wienerlinien.at"], ["Deutschlandticket", "https://deutschlandticket.de"], ["GVB", "https://www.gvb.nl"]] },
-  ] },
   { group: "Map and exchange rate", rows: [
     { what: "Country borders", g: "A", links: [["Natural Earth", "https://www.naturalearthdata.com"], ["world-atlas", "https://github.com/topojson/world-atlas"]] },
-    { what: `Exchange rate (fixed ${FX_EUR_HUF} HUF/€, ECB 4 Dec 2026)`, g: "B", links: [["ECB reference rates", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"]] },
+    { what: `Exchange rate (fixed ${FX_EUR_HUF} HUF/€, Eurostat 2025 average)`, g: "A", links: [["Eurostat ert_bil_eur_a", "https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table?lang=en"]] },
   ] },
 ];
 
 /** What has no external source: our own assumptions (grade D). */
-const OWN_ESTIMATES = "None in the result. Only verified figures from reliable sources are used: a city is shown only when its rent, flat price, tax and average wage all have one. Developer pay is used only where Euro Top Tech publishes a city median; elsewhere your pay is scaled by the Eurostat average wage. Not counted at all, because no reliable source was found: moving costs, trips home, language course, job-search gap, double rent, a newcomer pay discount, Dutch child benefit. Demo cities outside Europe are removed for now.";
+const OWN_ESTIMATES = "None in the result. Every city is from the city database; a city is shown only when it is in it, its spending is complete and it has a sourced flat price. Outside the EU, pay comes from the OECD or national offices; Tirana\u2019s net pay and London\u2019s city factor were read through the press or another site. Rent per m² uses the middle of Eurostat\u2019s typical size range, so it is an estimate. Your pay, developer or not, is scaled by the city\u2019s average wage. Not in the database, so not counted: health insurance, TV/radio fee (shown only in the hidden-cost hunter), service charges on rent. Not counted at all, because no reliable source was found: moving costs, trips home, language course, job-search gap, double rent, a newcomer pay discount, Dutch child benefit. Demo cities outside Europe are removed for now.";
 
 /** Each step: the formula lines, then a one-line legend. Mirrors src/lib/sim/engine.ts. */
 const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   { n: "01", k: "Gross pay", f: [
     "gross = your offer",
-    "   or = developer median[level]",
     "   or = your gross ÷ avg_home × avg_dest",
-  ], note: "avg = average wage: KSH for Hungary (760,000 Ft/month), Eurostat for other countries, fixed in €." },
+    "avg   = national average wage × city pay factor",
+  ], note: "City pay factor = regional pay per employee ÷ national pay per employee (Eurostat 2023; London, Oslo, Belgrade, Sarajevo: national wage statistics; Podgorica, Tirana: none, national average). All in €." },
   { n: "02", k: "Net pay", f: [
-    "net = gross − income tax − social contributions",
+    "net = published net pay at your share of the average wage",
     "    + partner's net   (taxed separately)",
-  ], note: "2026 rules per country. Partner abroad: their pay ÷ avg_home × avg_dest. Hungarian reliefs only apply in Hungary. The AI never calculates tax." },
+  ], note: "Straight line between Eurostat's six levels (50–167% of the average, single, no children, 2025); outside them the nearest segment is extended. London and Oslo: three OECD levels. Balkan cities outside the EU: the average tax share for every salary. Tax and contributions are shown together. The AI never calculates tax." },
   { n: "03", k: "Monthly costs", f: [
     "rent      = 1-bed rent ÷ 45 m² × your m²",
-    "utilities = city utilities × your m² ÷ 45",
+    "energy    = Eurostat energy spending per person ÷ 12",
     "cost      = your home cost × spend_dest ÷ spend_home × h",
     "h         = 1 + 0.5 (partner) + 0.3 × children",
-  ], note: "“cost” = groceries, leisure, other; spend = average spending per person in the country (Eurostat 2025; countries without it: Eurostat price level); h = household size (OECD scale), not applied to your own entered amounts. Transport: BKK pass × Eurostat transport price level. Trips home: trips/yr × people × €228.50 return (unverified)." },
+  ], note: "“cost” = groceries, leisure, other; spend = average spending per person in the country (Eurostat 2025; countries without it: Eurostat price level); h = household size (OECD scale), not applied to your own entered amounts. Rent per m² = Eurostat 1-bed rent ÷ middle of the typical 1-bed size. Transport: Eurostat public transport spending per person, not a pass price. Trips home: trips/yr × people × €228.50 return (unverified)." },
   { n: "04", k: "Owning a flat", f: [
     "price   = m² × €/m²",
     "loan    = 80% × price   (rate r, 25 yrs)",
@@ -69,7 +55,7 @@ const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   ], note: "r = the country’s mortgage rate (ECB, central banks, Deloitte). 20% down = Hungary’s legal loan-to-value limit (MNB). Upkeep = Eurostat household spending on dwelling repairs. Only interest + upkeep count as a cost." },
   { n: "05", k: "Monthly savings", f: [
     "savings = net + child benefit − Σ costs",
-  ], note: "Wages, rent and prices grow yearly by the scenario rates." },
+  ], note: "Wages, rents and prices grow yearly by each country's own Eurostat 2015–25 average, less its currency's weakening against the €. Where a city has no figure of its own (e.g. London), the EU scenario rate is used." },
   { n: "06", k: "Wealth", f: [
     "W₀ = savings today − one-off costs (purchase tax when buying)",
     "Wₘ = Wₘ₋₁ × (1 + return ÷ 12) + savingsₘ",

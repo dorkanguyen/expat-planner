@@ -2,9 +2,8 @@ import { describe, expect, it } from "vitest";
 import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
 import { avgRent, BASE_M2, buyPlan, cashForBuying, paysCash, grossFor, mortgageRate, rentalTaxShare, SCENARIOS, simulate, upkeepMonthly } from "../engine";
 import { fact } from "../../facts";
-import { AVG_WAGE } from "../../data/eurostat";
 import { DEFAULT_PROFILE, EXAMPLES, parseProfileFallback } from "../profile";
-import { ABROAD, FX_EUR_HUF, HU_AVG_GROSS_HUF, LIVE_CITIES, findCity } from "../../data/cities";
+import { ABROAD, FX_EUR_HUF, LIVE_CITIES, findCity } from "../../data/cities";
 
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
@@ -73,12 +72,13 @@ describe("simulation", () => {
     const ids = r.cities.vienna.oneOffs.map((o) => o.id);
     for (const x of ["move", "lang", "gap", "double"]) expect(ids).not.toContain(x);
   });
-  it("non-developer pay abroad is the Eurostat average, independent of the forint rate", () => {
-    const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: HU_AVG_GROSS_HUF };
+  it("non-developer pay abroad is the same position at the city's Eurostat average", () => {
+    const bpAvg = LIVE_CITIES.budapest.xlsx!.grossCity, viAvg = LIVE_CITIES.vienna.xlsx!.grossCity;
+    const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: (bpAvg * FX_EUR_HUF) / 12 };
     const s = SCENARIOS.real.salaryFactor;
-    expect(within(grossFor("vienna", avg, SCENARIOS.real).gross, AVG_WAGE["040"].eur * s, 0.001)).toBe(true);
-    const double = { ...avg, huGrossMonthly: HU_AVG_GROSS_HUF * 2 };
-    expect(within(grossFor("vienna", double, SCENARIOS.real).gross, AVG_WAGE["040"].eur * 2 * s, 0.001)).toBe(true);
+    expect(within(grossFor("vienna", avg, SCENARIOS.real).gross, viAvg * s, 0.001)).toBe(true);
+    const double = { ...avg, huGrossMonthly: avg.huGrossMonthly * 2 };
+    expect(within(grossFor("vienna", double, SCENARIOS.real).gross, viAvg * 2 * s, 0.001)).toBe(true);
   });
   it("Vienna overtakes Budapest within 2 years", () => {
     expect(r.breakEven.vienna).not.toBeNull();
@@ -122,7 +122,7 @@ describe("fallback profile parser", () => {
     expect(p.children).toBe(2);
     expect(p.isMother).toBe(true);
     expect(p.huGrossMonthly).toBe(1400 * FX_EUR_HUF);
-    expect(p.huRentMonthly).toBe(680 * FX_EUR_HUF);
+    expect(p.huRentMonthly).toBe(Math.round(680 * FX_EUR_HUF));
     expect(p.savingsHuf).toBe(2200 * FX_EUR_HUF);
     expect(p.targetCity).toBe("vienna");
   });
@@ -216,10 +216,10 @@ describe("source-checked tax models (manual reference calculations)", () => {
 });
 
 describe("any home city, average defaults", () => {
-  it("defaults to an average Budapest employee (KSH average wage)", () => {
+  it("defaults to an average Budapest employee (Eurostat wage × city pay factor)", () => {
     const r = simulate(DEFAULT_PROFILE);
     expect(r.home).toBe("budapest");
-    expect(within(r.cities.budapest.grossAnnual, (760_000 * 12) / FX_EUR_HUF, 0.001)).toBe(true);
+    expect(within(r.cities.budapest.grossAnnual, 24832.499, 0.001)).toBe(true);
     expect(r.diff.budapest).toBeUndefined();
     expect(r.diff.vienna).toBeDefined();
   });

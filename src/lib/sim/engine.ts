@@ -7,6 +7,7 @@ import type { Profile } from "./profile";
 import { HIDDEN_ITEMS, hiddenAmount, itemApplies, type HiddenAmount, type HiddenItem } from "../data/hidden";
 import { approxNetAnnual, atNetAnnual, deNetAnnual, factNetAnnual, huNetMonthly, nl30Eligible, nlNetAnnual } from "./tax";
 import { fact, TAX_BY_ISO } from "../facts";
+import { xlsxNetAnnual } from "../data/eurostatCities";
 
 export type Scenario = "opt" | "real" | "pess";
 export const MONTHS = 60;
@@ -110,11 +111,13 @@ export const hufToEur = (huf: number) => huf / FX_EUR_HUF;
  * No Eurostat figure → estimated multiplier × the Eurostat Hungarian average (also fixed EUR).
  */
 /** Developer pay only where it is measured (Euro Top Tech city medians); elsewhere it is not estimated. */
-export const devPaySourced = (id: LiveCityId) => !LIVE_CITIES[id].approx || !!LIVE_CITIES[id].verified?.salary?.src.startsWith("Euro Top Tech");
+export const devPaySourced = (id: LiveCityId) => !LIVE_CITIES[id].xlsx && !LIVE_CITIES[id].approx || !!LIVE_CITIES[id].verified?.salary?.src.startsWith("Euro Top Tech");
 
 export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level">) {
   const c = LIVE_CITIES[id];
   if (p.occupation === "dev" && devPaySourced(id)) return c.devSalary[p.level];
+  // Eurostat-only database: national average wage × city pay factor (regional pay ÷ national pay per employee)
+  if (c.xlsx) return c.xlsx.grossCity;
   if (isHU(id)) return (HU_AVG_GROSS_HUF * 12) / FX_EUR_HUF;
   return AVG_WAGE[c.iso]?.eur ?? c.otherFactor * AVG_WAGE[LIVE_CITIES.budapest.iso].eur;
 }
@@ -229,6 +232,11 @@ export const householdScale = (p: Pick<Profile, "partner" | "children">) => 1 + 
 export const taxFact = (id: LiveCityId) => TAX_BY_ISO.get(LIVE_CITIES[id].iso);
 /** "Eurostat net earnings 2025", "OECD Taxing Wages 2025", "PwC Worldwide Tax Summaries, reviewed …" */
 export function taxSourceLabel(id: LiveCityId) {
+  const x = LIVE_CITIES[id].xlsx;
+  if (x && x.origin !== "Eurostat") return x.origin.startsWith("OECD")
+    ? "OECD Taxing Wages 2025: net pay at 67, 100 and 167% of the average wage, single person, straight line between them"
+    : "National statistics office 2025: average tax share, used for every salary";
+  if (x) return "Eurostat net pay at six levels of the average wage, 2025 (earn_nt_net), single person, straight line between them";
   const f = taxFact(id);
   if (!f) return undefined;
   const pub = f.source.publisher;
@@ -238,6 +246,12 @@ export function taxSourceLabel(id: LiveCityId) {
 }
 
 function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: Toggles, fx: number, reliefs: boolean) {
+  const x = LIVE_CITIES[id].xlsx;
+  if (x) {
+    // Eurostat gives only net pay, so tax and contributions are shown together as "tax"
+    const net = xlsxNetAnnual(x, gross);
+    return { tax: gross - net, social: 0, net, reliefs: [] as { id: string; label: string; value: number }[] };
+  }
   if (isHU(id)) {
     const r = huNetMonthly((gross * fx) / 12, { age, children: p.children, isMother: p.isMother, reliefs });
     return {
@@ -255,10 +269,33 @@ function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: To
   return approxNetAnnual(gross, tax);
 }
 
-/** Price and rent growth since today in a city: Hungarian prices grow in HUF, and in EUR less, as the forint weakens. */
-function growth(hu: boolean, sc: ScenarioParams, month: number) {
-  const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
-  const rentG = hu ? Math.pow(1 + HU_RENT_GROWTH, month / 12) / Math.pow(1 + sc.fxDrift, month / 12) : Math.pow(1 + sc.rentGrowthAbroad, month / 12);
+/**
+ * Yearly growth in € for a city of the Eurostat-only database: its own 2015–25 averages (prices, rents paid,
+ * full-time salaries, all in national currency) less its currency's weakening against the €. Realistic uses
+ * them as they are; optimistic and pessimistic add the same spread as the scenario fact. No wage growth
+ * figure (Netherlands, most non-EU cities), or no price or rent growth (London, Sarajevo): the scenario value.
+ */
+export function xlsxGrowth(id: LiveCityId, sc: ScenarioParams) {
+  const x = LIVE_CITIES[id].xlsx!, re = SCENARIOS.real, hu = isHU(id);
+  const dWage = hu ? sc.wageGrowthHu - re.wageGrowthHu : sc.wageGrowthAbroad - re.wageGrowthAbroad;
+  const dInfl = hu ? sc.inflationHuEur - re.inflationHuEur : sc.inflationAbroad - re.inflationAbroad;
+  const fx = x.growth.currencyWeakening + (hu ? sc.fxDrift - re.fxDrift : 0);
+  const wage = x.growth.wage ?? (hu ? re.wageGrowthHu : re.wageGrowthAbroad);
+  const eur = (r: number) => (1 + r) / (1 + fx) - 1;
+  return {
+    fx,
+    wage: eur(wage + dWage),
+    rent: eur((x.growth.rent ?? re.rentGrowthAbroad) + sc.rentGrowthAbroad - re.rentGrowthAbroad),
+    infl: eur((x.growth.inflation ?? re.inflationAbroad) + dInfl),
+  };
+}
+
+/** Price and rent growth since today in a city; Hungarian ones grow in HUF, and in EUR less, as the forint weakens. */
+function growth(id: LiveCityId, sc: ScenarioParams, month: number) {
+  const g = LIVE_CITIES[id].xlsx ? xlsxGrowth(id, sc) : undefined, hu = isHU(id);
+  const infl = Math.pow(1 + (g ? g.infl : hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
+  const rentG = g ? Math.pow(1 + g.rent, month / 12)
+    : hu ? Math.pow(1 + HU_RENT_GROWTH, month / 12) / Math.pow(1 + sc.fxDrift, month / 12) : Math.pow(1 + sc.rentGrowthAbroad, month / 12);
   return { infl, rentG };
 }
 
@@ -269,10 +306,11 @@ function breakdown(
   const age = p.age + month / 12;
   const c = LIVE_CITIES[id], h = LIVE_CITIES[p.home];
   const hu = isHU(id);
-  const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
+  const g = c.xlsx ? xlsxGrowth(id, sc) : undefined;
+  const fx = FX_EUR_HUF * Math.pow(1 + (LIVE_CITIES.budapest.xlsx ? xlsxGrowth("budapest", sc).fx : sc.fxDrift), month / 12);
   // Hungarian pay grows in HUF; in EUR less, as the forint weakens
-  const wageG = hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
-  const { infl, rentG } = growth(hu, sc, month);
+  const wageG = g ? g.wage : hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
+  const { infl, rentG } = growth(id, sc, month);
 
   const grossA = gross0 * Math.pow(1 + wageG, year);
   const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
@@ -300,7 +338,8 @@ function breakdown(
     const price = flatPrice(id, m2), upkeep = upkeepMonthly(id, price) * infl;
     costs.rent = paysCash(id, p) ? upkeep : ownCostMonthly(price, month, mortgageRate(id), upkeep);
   } else costs.rent = avgRent(id, m2) * rentG;
-  costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
+  // Eurostat-only database: energy is spending per person, not scaled by flat size
+  costs.bills = c.cost.bills * (c.xlsx ? 1 : m2 / BASE_M2) * infl;
   // averages are for one adult; an own figure is already the household's
   const scale = householdScale(p);
   for (const cat of SPEND_CATS) {
@@ -318,7 +357,7 @@ function breakdown(
   const incomeTax = r.tax / 12;
   const hidden = hiddenLines(id, p, t, incomeTax).reduce((a, l) => a + l.monthly, 0) * infl;
   const spend = Object.values(costs).reduce((a, b) => a + b, 0) + hidden;
-  const hg = growth(isHU(p.home), sc, month);
+  const hg = growth(p.home, sc, month);
   const flatIncome = atHome ? 0 : homeFlatIncome(p, hg.rentG, hg.infl);
   const savings = net + benefit + flatIncome - spend;
   return { gross, tax, incomeTax, social, net, benefit, flatIncome, costs, hidden, spend, savings, reliefs, nl30 };

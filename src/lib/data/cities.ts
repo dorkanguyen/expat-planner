@@ -1,6 +1,7 @@
 import type { ApproxTax } from "../sim/tax";
 import { AVG_WAGE, PLI, PLI_YEAR } from "./eurostat";
-import { LIVING_FACTS, TAX_BY_ISO, fact } from "../facts";
+import { LIVING_FACTS, fact } from "../facts";
+import { XLSX_HUF_PER_EUR, xlsxCity, xlsxComplete, xlsxMonthly, type XlsxCity } from "./eurostatCities";
 
 export type Grade = "A" | "B" | "C" | "D";
 type PreciseCityId = "budapest" | "vienna" | "munich" | "amsterdam";
@@ -103,7 +104,7 @@ export type ApproxCityId =
 export type LiveCityId = PreciseCityId | ApproxCityId;
 export type CostCat = "rent" | "bills" | "food" | "transport" | "health" | "fun" | "flights" | "other";
 
-export const FX_EUR_HUF = 370; // fixed rate: ECB reference 369.65 HUF/€ on 4 Dec 2026, rounded; flagged in the UI
+export const FX_EUR_HUF = XLSX_HUF_PER_EUR; // Eurostat 2025 average HUF/€ (ert_bil_eur_a), from the Eurostat-only city database
 /** KSH 2026 Jan–Aug average gross earnings (full-time), rounded; other cities' average wage = this × otherFactor */
 export const HU_AVG_GROSS_HUF = 760_000;
 
@@ -156,6 +157,8 @@ export interface LiveCity {
   spendingYear?: number;
   /** energy also comes from the spending fact (Switzerland publishes no energy figure) */
   spendingBills?: boolean;
+  /** the city's row in the Eurostat-only city database (eurostatCities.ts): pay, net pay, rent, spending, growth */
+  xlsx?: XlsxCity;
 }
 
 export interface Sourced { src: string; grade: Grade }
@@ -539,6 +542,21 @@ for (const id of ["budapest", "vienna", "munich", "amsterdam"] as const) {
   }
 }
 
+/**
+ * City database (user decision 2026-12-28): rent (1-bed rent per m² × 45 m²), energy, groceries,
+ * leisure, other spending and public transport replace everything above. Health insurance is not in it: 0.
+ */
+for (const c of Object.values(LIVE_CITIES)) {
+  const x = xlsxCity(c.id);
+  if (!x) continue;
+  const m = xlsxMonthly(x);
+  Object.assign(c.cost, { rent: x.rentPerM2 * RENT_BASE_M2, bills: m.bills, food: m.food, fun: m.fun, other: m.other, transport: m.transport, health: 0 });
+  c.xlsx = x;
+  c.eurostat = false;
+  c.spendingYear = x.spendingYear;
+  c.spendingBills = true;
+}
+
 /** Data tier: exact engine + verified costs / source-checked / approximate / demo */
 export type Tier = "precise" | "verified" | "approx" | "mock";
 export const tierOf = (id: LiveCityId): Tier => {
@@ -555,10 +573,8 @@ export const TIER_GRADE: Record<Tier, Grade> = { precise: "A", verified: "B", ap
  */
 function hasReliableData(id: LiveCityId): boolean {
   const c = LIVE_CITIES[id];
-  if (c.mock || !fact(`rent:${id}`) || !fact(`price:${id}`)) return false;
-  const wage = c.country === "Hungary" || !!AVG_WAGE[c.iso];
-  const tax = !c.approx || !!TAX_BY_ISO.get(c.iso);
-  return wage && tax;
+  // City database (complete spending only): rent, pay and net pay come from it; the flat price (owning) from the housing facts
+  return !c.mock && !!c.xlsx && xlsxComplete(c.xlsx) && !!fact(`price:${id}`);
 }
 
 /**
