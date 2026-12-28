@@ -84,6 +84,39 @@ Eurostat, OECD and BIS publish house price **indexes**, not prices: they cannot 
 | Wellbeing, life satisfaction | OECD Better Life Index / How's Life?; Eurostat `ilc_pw01` |
 | Unemployment, jobs | Eurostat `lfst_r_*` (by region); ILOSTAT; national labour offices |
 
+## 5. Outside Europe, country by country
+
+For the four must-haves. **Good** = official sources for all four; **partial** = one is missing or index-only;
+**hard** = no official city rent or price level found, so the city cannot be shown under the data rules.
+Not yet opened one by one: confirm each table before use.
+
+| Country (cities) | Average wage | Tax | Rent | Flat price per m² | Mortgage rate | Outlook |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hong Kong | C&SD earnings survey | IRD | Rating and Valuation Department (RVD): average rent per m² by class and district | RVD: average price per m² | HKMA | Good |
+| Singapore | MOM Occupational Wage Survey | IRAS | URA median rent (private), HDB rents | URA median price per m², HDB resale prices | MAS | Good |
+| Japan (Tokyo) | MHLW Basic Survey on Wage Structure (by prefecture, occupation) | NTA (+ local inhabitant tax) | Statistics Bureau Housing and Land Survey (rent per m², by city) | MLIT Real Estate Transaction Price Information (per m²) | Bank of Japan; JHF Flat 35 | Good |
+| South Korea (Seoul) | KOSIS / Statistics Korea | NTS | Korea Real Estate Board rent statistics | MOLIT real transaction prices (per m²) | Bank of Korea | Good |
+| United Arab Emirates (Dubai) | FCSC / Dubai Statistics Center (limited) | No personal income tax (Ministry of Finance) | Dubai Land Department / RERA rental index | Dubai Land Department transactions (per m²) | CBUAE (check) | Good if the wage holds up |
+| Israel (Tel Aviv) | CBS average wage | Israel Tax Authority | CBS average rent by city and rooms | CBS average dwelling price by city (per dwelling → allowed estimate) | Bank of Israel | Good |
+| USA (New York, San Francisco, Seattle…) | BLS OEWS (by metro and occupation) | IRS + state and city tax; OECD Taxing Wages | HUD Fair Market Rents; Census ACS median gross rent | Census ACS median home value (per dwelling → allowed estimate with Census new-home floor area) | Freddie Mac PMMS (government-sponsored, check) | Good |
+| Canada (Toronto, Vancouver…) | Statistics Canada (LFS, SEPH) | CRA + provincial tax; OECD Taxing Wages | CMHC Rental Market Survey (by city, bedrooms) | CMHC average price of new homes (per dwelling, check) | Bank of Canada | Good / partial |
+| Australia (Sydney, Melbourne) | ABS Average Weekly Earnings | ATO | State bond boards (NSW Rent and Sales Report, Homes Victoria Rental Report) | ABS mean dwelling price by state (per dwelling); state Valuer-General sales | RBA table F6 | Good / partial |
+| New Zealand (Auckland) | Stats NZ | IRD | MBIE Tenancy Services bond data (by area, bedrooms) | No official per-m² level (Stats NZ has indexes; check QV, state-owned) | RBNZ new mortgage rates | Partial |
+| China (Shanghai) | Shanghai Statistics Bureau average wage | State Taxation Administration | No official rent level (index only) | Shanghai Statistical Yearbook: average price per m² of new residential buildings | PBoC LPR | Hard (rent) |
+| Malaysia (Kuala Lumpur) | DOSM Salaries & Wages Survey | LHDN | No official rent level found | NAPIC (Valuation and Property Services Department) average prices | Bank Negara Malaysia | Hard (rent) |
+| Thailand (Bangkok) | NSO Labour Force Survey | Revenue Department | No official rent level found | Bank of Thailand indexes; REIC (Government Housing Bank) prices, check | Bank of Thailand | Hard |
+| Vietnam (Ho Chi Minh City) | GSO | General Department of Taxation | Ministry of Construction market reports, check | Ministry of Construction, check | State Bank of Vietnam | Hard |
+| India | MoSPI PLFS | Income Tax Department | No official level | RBI / NHB RESIDEX (mainly indexes, check) | RBI | Hard |
+| Mexico (Mexico City) | INEGI ENOE | SAT | No official level found | SHF (Sociedad Hipotecaria Federal) values, check | Banxico | Hard / partial |
+| Colombia (Bogotá) | DANE GEIH | DIAN | DANE indexes only | DANE building census (new-build prices, check) | Banco de la República | Hard / partial |
+| Chile (Santiago) | INE income survey | SII; OECD Taxing Wages | No official level found | Central Bank indexes only | Central Bank of Chile / CMF | Hard |
+| Argentina (Buenos Aires) | INDEC | ARCA (former AFIP) | Buenos Aires city statistics office (IDECBA) asking rents, check | IDECBA asking prices per m², check | BCRA | Partial |
+| Brazil (São Paulo) | IBGE PNAD | Receita Federal | No official level (FipeZap is private) | No official level | Banco Central do Brasil | Hard |
+| South Africa (Cape Town) | Stats SA QES | SARS | No official level (TPN is private) | No official level (Lightstone is private) | SARB | Hard |
+| Egypt, Morocco, Kenya, Nigeria | CAPMAS, HCP, KNBS, NBS; ILOSTAT | National tax authority | No official city level found | No official city level found (Bank Al-Maghrib: index only) | Central bank | Hard |
+
+Where the rule cannot be met (no official rent or price level), the city stays hidden or keeps its *Demo* label.
+
 ## Order of work for a new country
 
 1. Average wage and tax (Eurostat or OECD covers most of Europe and the OECD in one go).
