@@ -372,7 +372,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "R11: NOT an official source (trade association, kind semi-official, reliability medium); official StatCan assessment values are stale. Condo apartments only, paired with StatCan condo area below.",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Values match TRREB PDF (Toronto 3,174 sales, avg $667,916 by sales x price consistency), but TRREB is a trade association, not an official publisher; keep as candidate, not found",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "derived-area:toronto",
@@ -393,7 +397,11 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "R11: read via StatCan WDS API (official). Same dwelling type as the TRREB price (condo apartments), city level.",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "StatCan WDS API re-read: v1756803775 average condo apartment area City of Toronto 2023=840, 2024=840; v1756803776 median 750 (2024); 840 sq ft = 78.04 m2",
+        "date": "2026-12-28"
+      }
     }
   ]
 }

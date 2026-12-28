@@ -1670,7 +1670,13 @@
           "date": "2025-11 (Q3 2025)",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Advisory-firm report retold by news; page read directly. Official REGA / MoJ price indicators are interactive (Nafath login) and gave no figure. Other sites quote SAR 4,900-5,200 (unnamed sources, ignored)."
+          "why": "Advisory-firm report retold by news; page read directly. Official REGA / MoJ price indicators are interactive (Nafath login) and gave no figure. Other sites quote SAR 4,900-5,200 (unnamed sources, ignored).",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "Arab News page: Cavendish Maxwell, Riyadh apartments avg SR6,160/m2 in Q3 2025, +7.5% y/y",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,
@@ -1726,7 +1732,13 @@
           "date": "2026-10-21",
           "kind": "official",
           "reliability": "medium",
-          "why": "Official ministry bulletin (page read at QNA). Range across the Doha municipality, all property types, per sq ft; no single city figure and no apartment split, so not usable as a level."
+          "why": "Official ministry bulletin (page read at QNA). Range across the Doha municipality, all property types, per sq ft; no single city figure and no apartment split, so not usable as a level.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "QNA page: 'Average prices per square foot ranged from QR472 to QR807 in Doha' (Doha municipality); page does not state property types",
+            "date": "2026-12-28"
+          }
         },
         {
           "value": {
@@ -1742,7 +1754,13 @@
           "date": "2026-Q1",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Professional valuer index; seen only in a search result summary, original page not read."
+          "why": "Professional valuer index; seen only in a search result summary, original page not read.",
+          "check": {
+            "seen": false,
+            "matches": false,
+            "note": "Global Property Guide returned 403; value not seen",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,
@@ -1765,7 +1783,13 @@
           "date": "2026 (Q2 2026)",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Professional valuer; page read. Median monthly rent per residential unit across Qatar (not Doha only, no size stated); not per m2."
+          "why": "Professional valuer; page read. Median monthly rent per residential unit across Qatar (not Doha only, no size stated); not per m2.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "Zawya ValuStrat Q2 2026: median monthly rent QAR 8,100 (-0.9% QoQ, -4.5% YoY); page states no geography or unit basis, so Qatar-wide/per unit is not confirmed",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,
@@ -1789,7 +1813,13 @@
           "date": "2024-Q4",
           "kind": "official",
           "reliability": "medium",
-          "why": "Official survey but only the search summary was seen; wage.is gives 11,724 citing PSA. ILOSTAT has no Qatar earnings series."
+          "why": "Official survey but only the search summary was seen; wage.is gives 11,724 citing PSA. ILOSTAT has no Qatar earnings series.",
+          "check": {
+            "seen": false,
+            "matches": false,
+            "note": "legit.ng page has no QAR 12,416 or LFS Q4 2024; it cites Expatica (QR11,940) and Numbeo only",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,

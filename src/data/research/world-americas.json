@@ -993,7 +993,11 @@
       "researchNote": "R11: CSV fetched directly from the ILO API; national series, same method as wage:riodejaneiro.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "ILOSTAT CSV row PER 2025 = 2008.014 confirmed; source label is 'LFS - Permanent Employment Survey, National', so national coverage is confirmed (basis wrongly says unconfirmed); national, not Lima-specific",
+        "date": "2026-12-28"
+      }
     }
   ],
   "candidates": [
@@ -1458,7 +1462,13 @@
           "date": "2024 reference year (cube end 2024-01-01)",
           "kind": "official",
           "reliability": "low",
-          "why": "Official StatCan data but municipal ASSESSMENT values (Ontario assessments are based on a 2016 valuation date), not transaction prices, so far below market; value and area are rounded. Use only as a floor, not for price per m2."
+          "why": "Official StatCan data but municipal ASSESSMENT values (Ontario assessments are based on a 2016 valuation date), not transaction prices, so far below market; value and area are rounded. Use only as a floor, not for price per m2.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "StatCan WDS API: assessment value 710,000 and living area 2,100 sq ft (2024) confirmed; Toronto CMA, owner-occupied, assessment not sale price",
+            "date": "2026-12-28"
+          }
         },
         {
           "value": {
@@ -1473,7 +1483,13 @@
           "date": "2026 Q2",
           "kind": "semi-official",
           "reliability": "medium",
-          "why": "Real-estate board (trade association) average MLS sale price of condo apartments sold, so transactions, but not a government statistic and the average is skewed by mix; condo apartments only."
+          "why": "Real-estate board (trade association) average MLS sale price of condo apartments sold, so transactions, but not a government statistic and the average is skewed by mix; condo apartments only.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "TRREB Q2 2026 PDF: Toronto column 3,174 sales, average $667,916 (column assigned by sales/price ordering, text layer jumbled); condos only; trade association",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 1,
@@ -1547,7 +1563,13 @@
           "date": "2026 Q2",
           "kind": "official",
           "reliability": "high",
-          "why": "SHF (federal development bank) average price per home from appraisals, per dwelling; no official average floor area for the same stock found (SHF, INEGI searches), so no per-m2 estimate possible."
+          "why": "SHF (federal development bank) average price per home from appraisals, per dwelling; no official average floor area for the same stock found (SHF, INEGI searches), so no per-m2 estimate possible.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "IIEG PDF p3: Ciudad de Mexico average price 4,285,135 pesos, first place nationally; state level, per home",
+            "date": "2026-12-28"
+          }
         },
         {
           "value": {
@@ -1562,7 +1584,13 @@
           "date": "2026-06",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Bank research index built on listings/valuations; value from a search summary, not read on the page."
+          "why": "Bank research index built on listings/valuations; value from a search summary, not read on the page.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "Milenio page: CDMX highest average per m2, 58 mil 257 pesos, attributed to Banorte; page does not tie it explicitly to Inbaprevi",
+            "date": "2026-12-28"
+          }
         },
         {
           "value": {
@@ -1577,7 +1605,13 @@
           "date": "2026-10",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Large portal's published index of asking prices (listings), not transactions; read on the PDF itself. Same publisher as the rent candidate, so rent and price share one basis."
+          "why": "Large portal's published index of asking prices (listings), not transactions; read on the PDF itself. Same publisher as the rent candidate, so rent and price share one basis.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "Inmuebles24 INDEX PDF p2 and p6: city average MXN 50,924 per m2, Oct 2026 (asking, portal)",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 2,
@@ -1643,7 +1677,13 @@
           "date": "2026-10",
           "kind": "commercial",
           "reliability": "medium",
-          "why": "Large portal (Inmuebles24) published index with stated method: median asking rent of a 2-bedroom flat, 50 m2 covered area basis in the report; INEGI/SHF publish no average rent by city (INEGI only rent CPI). R11: quote read on the PDF itself."
+          "why": "Large portal (Inmuebles24) published index with stated method: median asking rent of a 2-bedroom flat, 50 m2 covered area basis in the report; INEGI/SHF publish no average rent by city (INEGI only rent CPI). R11: quote read on the PDF itself.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "Inmuebles24 PDF p12: 2-bedroom rent MXN 22,019 per month = MXN 338 per m2 (chart label says 339); 65 m2 flat, asking rents",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,
@@ -1714,7 +1754,13 @@
           "date": "2025-12",
           "kind": "semi-official",
           "reliability": "medium",
-          "why": "University-institute index with published method, based on listings (asking prices), 56 cities; widely used in Brazil. Not transactions."
+          "why": "University-institute index with published method, based on listings (asking prices), 56 cities; widely used in Brazil. Not transactions.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "FipeZAP Dec 2025 PDF p3/p4/p17: Rio de Janeiro R$ 10.830/m2; asking prices",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,
@@ -1760,7 +1806,13 @@
           "date": "2025-12",
           "kind": "semi-official",
           "reliability": "medium",
-          "why": "University-institute index with published method based on listed rents (asking), not contracts. No IBGE rent level per city."
+          "why": "University-institute index with published method based on listed rents (asking), not contracts. No IBGE rent level per city.",
+          "check": {
+            "seen": true,
+            "matches": true,
+            "note": "FipeZAP Locacao Dec 2025 PDF p3/p4/p18: Rio de Janeiro R$ 54,96/m2; asking rents",
+            "date": "2026-12-28"
+          }
         }
       ],
       "best": 0,

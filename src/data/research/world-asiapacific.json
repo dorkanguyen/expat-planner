@@ -754,7 +754,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R11: CSV downloaded from the data.taipei resource linked in the data.gov.tw dataset 171234 and the last 全市 row read directly (columns as quoted). Conversion ping to m2 only.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Official Taipei Land Administration CSV read: 全市,115Q2,110.14,0.60,1,462; apartments 1,050 also correct; 1462 x 121/400 = 442.26 ok; modelled standard rent index built on lease registrations",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "price:taipei",
@@ -783,7 +787,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R11: PDF downloaded and text of page 6 read directly. Newer months likely exist (Q2 2026) but I only read this report. Conversion ping to m2 only.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "Official PDF read, table 3: 全市 115/02 total 2,009 萬, 63.98 萬/ping; conversion ok; note it is a hedonic-model standard dwelling (31 ping), not a plain average, and not the newest month",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "wage:taipei",
@@ -812,7 +820,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R11: PDF downloaded and page 1 read directly (text as quoted).",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "DGBAS press release page 1 read: 每人全年總薪資平均數 806,448, regular monthly 50,643, median 39,890; national, domestic full-time employees in industry and services",
+    "date": "2026-12-28"
+   }
   },
   {
    "id": "wage:singapore",
@@ -841,7 +853,11 @@
    "status": "unverified",
    "research": "found",
    "researchNote": "R11: Press release page fetched and para 5 + footnote 3 read via the fetch tool (summarised text; the quote is the part it reproduced). Source of record is the MOM Labour Force in Singapore 2025 report.",
-   "review": null
+   "review": {
+    "verdict": "pass",
+    "note": "MOM page read: P50 $5,775 (2024 $5,500); footnote: gross incl. employer CPF, full-time employed residents, June reference; matches",
+    "date": "2026-12-28"
+   }
   }
  ],
  "candidates": [
@@ -947,7 +963,13 @@
      "date": "2026-09",
      "kind": "news",
      "reliability": "medium",
-     "why": "News retelling Korea Real Estate Board (R-ONE) data; average of deposit-plus-monthly-rent contracts, apartments only, mixed sizes (not per m2). Search summary only. Earlier: Dec 2025 KRW 1.476m, June 2026 1.592m."
+     "why": "News retelling Korea Real Estate Board (R-ONE) data; average of deposit-plus-monthly-rent contracts, apartments only, mixed sizes (not per m2). Search summary only. Earlier: Dec 2025 KRW 1.476m, June 2026 1.592m.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "SBS Biz page read: Korea Real Estate Board, Seoul apartment average monthly rent 164만1천 원 in August (+14% y/y); R-ONE not named; mixed sizes, not per m2",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": null,
@@ -1068,7 +1090,13 @@
      "date": "2026-08",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS."
+     "why": "Value seen only in a search-result snippet (page fetch returned 403, site block respected). CREIS is a commercial index provider sampling new-home transactions in key cities; not NBS.",
+     "check": {
+      "seen": false,
+      "matches": false,
+      "note": "Page returned 403 (Global Property Guide), value not seen",
+      "date": "2026-12-28"
+     }
     },
     {
      "value": {
@@ -1096,7 +1124,13 @@
      "date": "2026",
      "kind": "news",
      "reliability": "medium",
-     "why": "News retelling of a Shanghai Statistics Bureau figure (new-build dwellings, citywide, 2025). Original tjj.sh.gov.cn page not located; the monthly tjj.sh.gov.cn doc for Jan-Nov 2025 read gives only floor areas, no price."
+     "why": "News retelling of a Shanghai Statistics Bureau figure (new-build dwellings, citywide, 2025). Original tjj.sh.gov.cn page not located; the monthly tjj.sh.gov.cn doc for Jan-Nov 2025 read gives only floor areas, no price.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "Huanqiu page read: citing Shanghai Statistics Bureau, 2025 whole-city new-home average selling price 46268 yuan/m2 (new build only; a news retelling of official data)",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": 0,
@@ -1459,7 +1493,13 @@
      "date": "2026-Q1",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "Portal research arm (PropTiger) index; method not checked. Other 2026 readings: Address Advisors Q2 2026 base price about INR 9,450/sq ft; MagicBricks (via TradeBrains) INR 12,899 Q1 2026; Squareyards asking INR 12,100. Not comparable, all search summaries."
+     "why": "Portal research arm (PropTiger) index; method not checked. Other 2026 readings: Address Advisors Q2 2026 base price about INR 9,450/sq ft; MagicBricks (via TradeBrains) INR 12,899 Q1 2026; Squareyards asking INR 12,100. Not comparable, all search summaries.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "Tribune India (ANI) page: Bengaluru average Rs 9,785/sq ft in Q1 2026, from a PropTiger report",
+      "date": "2026-12-28"
+     }
     },
     {
      "value": {
@@ -1474,7 +1514,13 @@
      "date": "2026-Q2",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "Real-estate advisory market overview; page not read."
+     "why": "Real-estate advisory market overview; page not read.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "Address Advisors page: average residential base price 9,450/sq ft, +8% y/y (Q2 2026)",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": null,
@@ -1543,7 +1589,13 @@
      "date": "2026-10-05",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "ANAROCK is a large professional property consultancy; region is Delhi-NCR (includes Gurugram, Noida), not Delhi city."
+     "why": "ANAROCK is a large professional property consultancy; region is Delhi-NCR (includes Gurugram, Noida), not Delhi city.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "Business Today page: ANAROCK, Delhi-NCR average Rs 9,980/sq ft Q3 2026 vs 8,900; primary market, NCR region (Noida, Gurugram), not Delhi city",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": null,
@@ -1824,7 +1876,13 @@
      "date": "2026-Q3",
      "kind": "semi-official",
      "reliability": "medium",
-     "why": "Industry body of agents; median of advertised/transacted lettings (method not checked); official WA Consumer Protection bond data not found."
+     "why": "Industry body of agents; median of advertised/transacted lettings (method not checked); official WA Consumer Protection bond data not found.",
+     "check": {
+      "seen": false,
+      "matches": true,
+      "note": "REIWA page returned 403; one WebSearch of the same release shows house $750 / unit $700 unchanged, Sep quarter 2026 (snippet only, REIWA is an industry body)",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": null,
@@ -1903,7 +1961,13 @@
      "date": "2026-08",
      "kind": "semi-official",
      "reliability": "medium",
-     "why": "QV is a valuation company owned by Auckland Council; value is per dwelling (all types), no floor area found (Stats NZ consent areas only for new builds), so no per-m2 estimate possible."
+     "why": "QV is a valuation company owned by Auckland Council; value is per dwelling (all types), no floor area found (Stats NZ consent areas only for new builds), so no per-m2 estimate possible.",
+     "check": {
+      "seen": false,
+      "matches": false,
+      "note": "QV price-index page shows only a national figure $889,796 (Nov 2026); no Auckland 1.16m seen",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": null,
@@ -2242,7 +2306,13 @@
      "date": "2026",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "Colliers apartment market report, asking prices of new projects; quarter/year unclear between sources."
+     "why": "Colliers apartment market report, asking prices of new projects; quarter/year unclear between sources.",
+     "check": {
+      "seen": true,
+      "matches": true,
+      "note": "Real Estate Asia page: Colliers, average apartment asking price about IDR 36m/m2 in Q3 2026 (CBD 54m, South Jakarta 41m)",
+      "date": "2026-12-28"
+     }
     },
     {
      "value": {
@@ -2256,7 +2326,13 @@
      "date": "2026-Q2",
      "kind": "commercial",
      "reliability": "medium",
-     "why": "GPG aggregator; underlying source not confirmed."
+     "why": "GPG aggregator; underlying source not confirmed.",
+     "check": {
+      "seen": false,
+      "matches": false,
+      "note": "Global Property Guide returned 403; value not seen",
+      "date": "2026-12-28"
+     }
     }
    ],
    "best": 0,
