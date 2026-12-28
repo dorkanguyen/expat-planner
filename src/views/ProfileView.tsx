@@ -10,21 +10,18 @@ import { AREA_PRESETS, AREAS, areaWeight } from "@/lib/life";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
 import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { avgGross, BASE_M2, grossFor, householdScale, partnerGrossFor, SCENARIOS, SPEND_CATS, type SpendCat } from "@/lib/sim/engine";
-import { eur, huf } from "@/lib/ui/format";
+import { eur } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork, shortVisit } from "@/lib/visa";
 import type { Citation } from "@/lib/facts";
 
-/* ───── profile money: stored in HUF, shown in EUR for non-Hungarian homes ───── */
+/* ───── profile money: stored in HUF, entered and shown in euros (for now the whole app is in €) ───── */
 function useMoney() {
-  const { profile } = useApp();
-  const hu = profile.home === "budapest";
   return {
-    hu,
-    unit: hu ? "HUF" : "€",
-    show: (hufV: number) => Math.round(hu ? hufV : hufV / FX_EUR_HUF),
-    store: (v: number) => (hu ? v : v * FX_EUR_HUF),
-    fromEur: (e: number) => Math.round(hu ? e * FX_EUR_HUF : e),
-    fmt: (e: number) => (hu ? huf(Math.round((e * FX_EUR_HUF) / 1000) * 1000) : eur(e)),
+    unit: "€",
+    show: (hufV: number) => Math.round(hufV / FX_EUR_HUF),
+    store: (v: number) => v * FX_EUR_HUF,
+    fromEur: (e: number) => Math.round(e),
+    fmt: (e: number) => eur(e),
   };
 }
 
@@ -282,7 +279,7 @@ function AiCard({ onResult, questions }: { onResult: (r: AiResult) => void; ques
         <label htmlFor="about" className="text-[12.5px] text-fg-2">Or describe yourself in a sentence or two</label>
         <div className="relative">
           <textarea id="about" rows={3} value={sentence} onChange={(e) => setSentence(e.target.value)}
-            placeholder="e.g. 29, nurse, Hungarian, 2 kids, my husband earns 500k HUF, good English"
+            placeholder="e.g. 29, nurse, Hungarian, 2 kids, my husband earns €1,400 a month, good English"
             className="w-full resize-none rounded-[12px] border border-edge bg-bg/70 px-3 pb-11 pt-2 text-[13px] leading-snug outline-none placeholder:text-faint focus:border-acc" />
           <button disabled={busy !== null} className="btn-acc absolute bottom-2 right-2 h-8 px-3.5 text-[13px]"><Sparkles size={14} aria-hidden />{busy === "text" ? "Reading…" : "Fill it in"}</button>
         </div>

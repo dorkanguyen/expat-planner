@@ -61,7 +61,7 @@ export const EDUCATION: [Education, string][] = [
 export const isMastersOrUp = (e: Education) => e === "master" || e === "phd";
 
 export const DEMO_SENTENCE =
-  "I'm a 24-year-old junior developer earning 700k HUF gross, renting a flat, with 1.5 million HUF in savings and a €45k offer in Vienna.";
+  "I'm a 24-year-old junior developer earning €1,900 gross a month, renting a flat, with €4,000 in savings and a €45k offer in Vienna.";
 
 export const DEFAULT_PROFILE: Profile = {
   home: "budapest",
@@ -97,11 +97,11 @@ export const EXAMPLES: { label: string; text: string }[] = [
   { label: "Junior dev", text: DEMO_SENTENCE },
   {
     label: "Owns a flat",
-    text: "I'm a 28-year-old mid-level developer, 1.2 million HUF gross, I own my flat in Budapest, 6 million savings, thinking about Munich.",
+    text: "I'm a 28-year-old mid-level developer, €3,200 gross a month, I own my flat in Budapest, €16k savings, thinking about Munich.",
   },
   {
     label: "Nurse, 2 kids",
-    text: "I'm a 34-year-old nurse and a mother of two kids, 520k HUF gross, rent is 250k, 800k savings, Vienna interests me.",
+    text: "I'm a 34-year-old nurse and a mother of two kids, €1,400 gross a month, rent is €680, €2,200 savings, Vienna interests me.",
   },
 ];
 
@@ -177,7 +177,7 @@ export function parseProfileFallback(text: string): Partial<Profile> {
   const gross = money(grossM);
   if (gross && grossM) { p.huGrossMonthly = Math.round(toHufMonthly(gross, /€|eur/.test(grossM[0]))); p.salaryAuto = false; }
 
-  const savM = t.match(new RegExp(`${NUM}\\s*${UNIT}\\s*(?:€|eur\\w*|huf|ft|forint)?\\s*(?:in\\s+)?(?:savings|saved|megtakarít)`)) ??
+  const savM = t.match(new RegExp(`(?:€\\s*)?${NUM}\\s*${UNIT}\\s*(?:€|eur\\w*|huf|ft|forint)?\\s*(?:in\\s+)?(?:savings|saved|megtakarít)`)) ??
     t.match(new RegExp(`(?:savings|megtakarít\\S*)\\s*(?:of|is|van)?\\s*(?:€)?${NUM}\\s*${UNIT}`));
   const sav = money(savM);
   if (sav !== null && savM) p.savingsHuf = /€|eur/.test(savM[0]) ? sav * FX_EUR_HUF : sav;

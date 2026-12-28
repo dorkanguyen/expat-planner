@@ -101,27 +101,33 @@ describe("simulation", () => {
 });
 
 describe("fallback profile parser", () => {
-  it("reads the English demo sentence", () => {
+  it("reads the English demo sentence (amounts in euros, stored in HUF)", () => {
     const p = parseProfileFallback(EXAMPLES[0].text);
     expect(p.age).toBe(24);
-    expect(p.huGrossMonthly).toBe(700_000);
-    expect(p.savingsHuf).toBe(1_500_000);
+    expect(p.huGrossMonthly).toBe(1900 * FX_EUR_HUF);
+    expect(p.savingsHuf).toBe(4000 * FX_EUR_HUF);
     expect(p.offers?.vienna).toBe(45_000);
   });
   it("owned flat and Munich", () => {
     const p = parseProfileFallback(EXAMPLES[1].text);
     expect(p.housing).toBe("own");
     expect(p.targetCity).toBe("munich");
-    expect(p.huGrossMonthly).toBe(1_200_000);
+    expect(p.huGrossMonthly).toBe(3200 * FX_EUR_HUF);
+    expect(p.savingsHuf).toBe(16_000 * FX_EUR_HUF);
   });
   it("nurse example: children, mother, rent", () => {
     const p = parseProfileFallback(EXAMPLES[2].text);
     expect(p.age).toBe(34);
     expect(p.children).toBe(2);
     expect(p.isMother).toBe(true);
-    expect(p.huGrossMonthly).toBe(520_000);
-    expect(p.huRentMonthly).toBe(250_000);
+    expect(p.huGrossMonthly).toBe(1400 * FX_EUR_HUF);
+    expect(p.huRentMonthly).toBe(680 * FX_EUR_HUF);
+    expect(p.savingsHuf).toBe(2200 * FX_EUR_HUF);
     expect(p.targetCity).toBe("vienna");
+  });
+  it("savings written with a leading € are euros", () => {
+    expect(parseProfileFallback("I have €5,000 in savings").savingsHuf).toBe(5000 * FX_EUR_HUF);
+    expect(parseProfileFallback("I have 2 million HUF in savings").savingsHuf).toBe(2_000_000);
   });
   it("English salary in euros becomes HUF monthly", () => {
     const p = parseProfileFallback("I'm a 30-year-old teacher earning €3,000 gross a month, I live in Budapest and want to move to Lisbon");
