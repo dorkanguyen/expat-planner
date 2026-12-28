@@ -24,7 +24,7 @@ export function sourcedNotes(city: LiveCityId): Note[] {
     ["housing", fact(`price:${city}`)],
     ["housing", fact(`transfer-tax:${k}`)],
     ["housing", fact(`mortgage:${k}`)],
-    ["housing", fact(`utilities:${k}`)],
+    ["housing", c.spendingBills ? fact(`spending:${k}`) : fact(`utilities:${k}`)],
     ["papers", rightToWork(k)],
     ["work", fact(`child-benefit:${k}`)],
     ["work", fact(`health:${k}`)],

@@ -22,7 +22,9 @@ describe("data quality: facts used by the app", () => {
   });
 
   it("no verified fact comes from a banned (unofficial) site", () => {
-    const bad = verified.filter((f) => BANNED.test(f.source.url) || BANNED.test(f.source.publisher));
+    // Labelled exceptions the user approved are checked against their own list in rent-exceptions.test.ts.
+    const approved = (f: (typeof verified)[number]) => (f.value as { unofficial?: boolean })?.unofficial === true;
+    const bad = verified.filter((f) => !approved(f) && (BANNED.test(f.source.url) || BANNED.test(f.source.publisher)));
     expect(bad.map((f) => f.id)).toEqual([]);
   });
 });

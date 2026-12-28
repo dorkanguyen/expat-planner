@@ -2,291 +2,6 @@
  "about": "Living costs, transport, health insurance, child benefit, scenario parameters. See docs/SOURCING.md.",
  "facts": [
   {
-   "id": "utilities:Albania",
-   "claim": "Average household spending on electricity, gas and other fuels in Albania: €210 per person a year (2024), about €18 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 210,
-    "year": 2024,
-    "uprate2025": 1.023,
-    "monthly2025": 17.9
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, AL, 2024: 210",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Austria",
-   "claim": "Average household spending on electricity, gas and other fuels in Austria: €1180 per person a year (2022), about €113 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1180,
-    "year": 2022,
-    "uprate2025": 1.1481,
-    "monthly2025": 112.9
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, AT, 2022: 1180",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Belgium",
-   "claim": "Average household spending on electricity, gas and other fuels in Belgium: €1730 per person a year (2022), about €158 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1730,
-    "year": 2022,
-    "uprate2025": 1.099,
-    "monthly2025": 158.44
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, BE, 2022: 1730",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Bulgaria",
-   "claim": "Average household spending on electricity, gas and other fuels in Bulgaria: €470 per person a year (2022), about €45 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 470,
-    "year": 2022,
-    "uprate2025": 1.1532,
-    "monthly2025": 45.17
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, BG, 2022: 470",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Cyprus",
-   "claim": "Average household spending on electricity, gas and other fuels in Cyprus: €750 per person a year (2022), about €67 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 750,
-    "year": 2022,
-    "uprate2025": 1.0714,
-    "monthly2025": 66.96
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, CY, 2022: 750",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Czechia",
-   "claim": "Average household spending on electricity, gas and other fuels in Czechia: €730 per person a year (2022), about €72 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 730,
-    "year": 2022,
-    "uprate2025": 1.1767,
-    "monthly2025": 71.58
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, CZ, 2022: 730",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Germany",
-   "claim": "Average household spending on electricity, gas and other fuels in Germany: €1110 per person a year (2022), about €103 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1110,
-    "year": 2022,
-    "uprate2025": 1.1115,
-    "monthly2025": 102.81
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, DE, 2022: 1110",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Denmark",
-   "claim": "Average household spending on electricity, gas and other fuels in Denmark: €1730 per person a year (2022), about €154 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1730,
-    "year": 2022,
-    "uprate2025": 1.0663,
-    "monthly2025": 153.72
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, DK, 2022: 1730",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Estonia",
-   "claim": "Average household spending on electricity, gas and other fuels in Estonia: €960 per person a year (2022), about €95 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 960,
-    "year": 2022,
-    "uprate2025": 1.1857,
-    "monthly2025": 94.85
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, EE, 2022: 960",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Greece",
-   "claim": "Average household spending on electricity, gas and other fuels in Greece: €630 per person a year (2023), about €56 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 630,
-    "year": 2023,
-    "uprate2025": 1.0599,
-    "monthly2025": 55.64
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, EL, 2023: 630",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Spain",
-   "claim": "Average household spending on electricity, gas and other fuels in Spain: €690 per person a year (2022), about €63 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 690,
-    "year": 2022,
-    "uprate2025": 1.0927,
-    "monthly2025": 62.83
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, ES, 2022: 690",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Finland",
-   "claim": "Average household spending on electricity, gas and other fuels in Finland: €1230 per person a year (2024), about €104 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1230,
-    "year": 2024,
-    "uprate2025": 1.018,
-    "monthly2025": 104.35
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, FI, 2024: 1230",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:France",
-   "claim": "Average household spending on electricity, gas and other fuels in France: €910 per person a year (2022), about €83 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 910,
-    "year": 2022,
-    "uprate2025": 1.091,
-    "monthly2025": 82.74
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, FR, 2022: 910",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Croatia",
-   "claim": "Average household spending on electricity, gas and other fuels in Croatia: €710 per person a year (2023), about €64 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 710,
-    "year": 2023,
-    "uprate2025": 1.0858,
-    "monthly2025": 64.24
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, HR, 2023: 710",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Ireland",
-   "claim": "Average household spending on electricity, gas and other fuels in Ireland: €1390 per person a year (2023), about €120 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1390,
-    "year": 2023,
-    "uprate2025": 1.0343,
-    "monthly2025": 119.8
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, IE, 2023: 1390",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
    "id": "utilities:Iceland",
    "claim": "Average household spending on electricity, gas and other fuels in Iceland: €840 per person a year (2025), about €70 a month in 2025 prices.",
    "value": {
@@ -306,82 +21,6 @@
    "sourceUpdated": "1 December 2026"
   },
   {
-   "id": "utilities:Italy",
-   "claim": "Average household spending on electricity, gas and other fuels in Italy: €1110 per person a year (2022), about €101 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1110,
-    "year": 2022,
-    "uprate2025": 1.0889,
-    "monthly2025": 100.72
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, IT, 2022: 1110",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Lithuania",
-   "claim": "Average household spending on electricity, gas and other fuels in Lithuania: €590 per person a year (2023), about €51 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 590,
-    "year": 2023,
-    "uprate2025": 1.0433,
-    "monthly2025": 51.3
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LT, 2023: 590",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Luxembourg",
-   "claim": "Average household spending on electricity, gas and other fuels in Luxembourg: €930 per person a year (2024), about €79 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 930,
-    "year": 2024,
-    "uprate2025": 1.025,
-    "monthly2025": 79.44
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LU, 2024: 930",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Latvia",
-   "claim": "Average household spending on electricity, gas and other fuels in Latvia: €800 per person a year (2022), about €76 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 800,
-    "year": 2022,
-    "uprate2025": 1.1472,
-    "monthly2025": 76.48
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, LV, 2022: 800",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
    "id": "utilities:North Macedonia",
    "claim": "Average household spending on electricity, gas and other fuels in North Macedonia: €260 per person a year (2023), about €24 a month in 2025 prices.",
    "value": {
@@ -396,225 +35,6 @@
     "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
    },
    "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, MK, 2023: 260",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Malta",
-   "claim": "Average household spending on electricity, gas and other fuels in Malta: €310 per person a year (2023), about €27 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 310,
-    "year": 2023,
-    "uprate2025": 1.0486,
-    "monthly2025": 27.09
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, MT, 2023: 310",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Netherlands",
-   "claim": "Average household spending on electricity, gas and other fuels in Netherlands: €730 per person a year (2022), about €67 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 730,
-    "year": 2022,
-    "uprate2025": 1.1065,
-    "monthly2025": 67.31
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, NL, 2022: 730",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Norway",
-   "claim": "Average household spending on electricity, gas and other fuels in Norway: €1250 per person a year (2021), about €124 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1250,
-    "year": 2021,
-    "uprate2025": 1.1874,
-    "monthly2025": 123.69
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, NO, 2021: 1250",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Poland",
-   "claim": "Average household spending on electricity, gas and other fuels in Poland: €870 per person a year (2023), about €78 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 870,
-    "year": 2023,
-    "uprate2025": 1.0712,
-    "monthly2025": 77.66
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, PL, 2023: 870",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Portugal",
-   "claim": "Average household spending on electricity, gas and other fuels in Portugal: €470 per person a year (2022), about €43 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 470,
-    "year": 2022,
-    "uprate2025": 1.1052,
-    "monthly2025": 43.29
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, PT, 2022: 470",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Romania",
-   "claim": "Average household spending on electricity, gas and other fuels in Romania: €310 per person a year (2022), about €32 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 310,
-    "year": 2022,
-    "uprate2025": 1.2395,
-    "monthly2025": 32.02
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, RO, 2022: 310",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Serbia",
-   "claim": "Average household spending on electricity, gas and other fuels in Serbia: €420 per person a year (2023), about €38 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 420,
-    "year": 2023,
-    "uprate2025": 1.091,
-    "monthly2025": 38.18
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, RS, 2023: 420",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Sweden",
-   "claim": "Average household spending on electricity, gas and other fuels in Sweden: €1490 per person a year (2022), about €138 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 1490,
-    "year": 2022,
-    "uprate2025": 1.1083,
-    "monthly2025": 137.61
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SE, 2022: 1490",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Slovenia",
-   "claim": "Average household spending on electricity, gas and other fuels in Slovenia: €830 per person a year (2022), about €78 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 830,
-    "year": 2022,
-    "uprate2025": 1.1208,
-    "monthly2025": 77.52
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SI, 2022: 830",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "utilities:Slovakia",
-   "claim": "Average household spending on electricity, gas and other fuels in Slovakia: €990 per person a year (2024), about €86 a month in 2025 prices.",
-   "value": {
-    "perCapitaYear": 990,
-    "year": 2024,
-    "uprate2025": 1.042,
-    "monthly2025": 85.96
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3, CP045 (electricity, gas and other fuels), uprated with HICP (prc_hicp_aind)"
-   },
-   "quote": "nama_10_co3_p3, CP_EUR_HAB, CP045, SK, 2024: 990",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "1 December 2026"
-  },
-  {
-   "id": "basket:Hungary",
-   "claim": "Average spending per person in Hungary (2022, uprated to 2025 with HICP): groceries, leisure (recreation + restaurants), other (clothing, furnishings, communication, miscellaneous), energy.",
-   "value": {
-    "currency": "HUF",
-    "monthly2025": {
-     "food": 60003,
-     "fun": 60298,
-     "other": 71324,
-     "bills": 13598
-    },
-    "annual2022": {
-     "food": 568450,
-     "fun": 571240,
-     "other": 675700,
-     "bills": 128820
-    },
-    "uprate2025": 1.2667
-   },
-   "source": {
-    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
-    "publisher": "Eurostat",
-    "title": "nama_10_co3_p3 (CP_NAC_HAB), Hungary, 2022"
-   },
-   "quote": "HU 2022, HUF per capita: CP01 568450; CP09 254690; CP11 316550; CP03 102730; CP05 169590; CP08 77100; CP12 326280; CP045 128820",
    "checked": "2026-12-05",
    "status": "verified",
    "sourceUpdated": "1 December 2026"
@@ -1085,6 +505,1386 @@
    "checked": "2026-12-05",
    "status": "unverified",
    "sourceUpdated": "22 May 2026"
+  },
+  {
+   "id": "spending:Hungary",
+   "claim": "Average spending per person in Hungary (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "HUF",
+    "year": 2025,
+    "monthly": {
+     "food": 65755.83,
+     "fun": 71981.67,
+     "other": 86077.5,
+     "bills": 13331.67
+    },
+    "annual": {
+     "CP01": 789070,
+     "CP09": 362920,
+     "CP11": 500860,
+     "CP03": 184250,
+     "CP05": 218330,
+     "CP08": 176330,
+     "CP12": 284050,
+     "CP13": 169970,
+     "CP045": 159980
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_NAC_HAB, HU, 2025: CP01 789070; CP09 362920; CP11 500860; CP03 184250; CP05 218330; CP08 176330; CP12 284050; CP13 169970; CP045 159980",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Austria",
+   "claim": "Average spending per person in Austria (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 247.5,
+     "fun": 552.5,
+     "other": 592.5,
+     "bills": 106.67
+    },
+    "annual": {
+     "CP01": 2970,
+     "CP09": 2680,
+     "CP11": 3950,
+     "CP03": 1330,
+     "CP05": 1760,
+     "CP08": 960,
+     "CP12": 1330,
+     "CP13": 1730,
+     "CP045": 1280
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, AT, 2025: CP01 2970; CP09 2680; CP11 3950; CP03 1330; CP05 1760; CP08 960; CP12 1330; CP13 1730; CP045 1280",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Germany",
+   "claim": "Average spending per person in Germany (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 265.83,
+     "fun": 362.5,
+     "other": 600.83,
+     "bills": 106.67
+    },
+    "annual": {
+     "CP01": 3190,
+     "CP09": 2640,
+     "CP11": 1710,
+     "CP03": 1210,
+     "CP05": 1340,
+     "CP08": 890,
+     "CP12": 1540,
+     "CP13": 2230,
+     "CP045": 1280
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, DE, 2025: CP01 3190; CP09 2640; CP11 1710; CP03 1210; CP05 1340; CP08 890; CP12 1540; CP13 2230; CP045 1280",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Netherlands",
+   "claim": "Average spending per person in Netherlands (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 270.83,
+     "fun": 403.33,
+     "other": 660.0,
+     "bills": 83.33
+    },
+    "annual": {
+     "CP01": 3250,
+     "CP09": 2350,
+     "CP11": 2490,
+     "CP03": 1350,
+     "CP05": 1750,
+     "CP08": 1040,
+     "CP12": 2140,
+     "CP13": 1640,
+     "CP045": 1000
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, NL, 2025: CP01 3250; CP09 2350; CP11 2490; CP03 1350; CP05 1750; CP08 1040; CP12 2140; CP13 1640; CP045 1000",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Belgium",
+   "claim": "Average spending per person in Belgium (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 243.33,
+     "fun": 303.33,
+     "other": 598.33,
+     "bills": 105.83
+    },
+    "annual": {
+     "CP01": 2920,
+     "CP09": 1890,
+     "CP11": 1750,
+     "CP03": 1170,
+     "CP05": 1260,
+     "CP08": 820,
+     "CP12": 2300,
+     "CP13": 1630,
+     "CP045": 1270
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, BE, 2025: CP01 2920; CP09 1890; CP11 1750; CP03 1170; CP05 1260; CP08 820; CP12 2300; CP13 1630; CP045 1270",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Bulgaria",
+   "claim": "Average spending per person in Bulgaria (2024), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2024,
+    "monthly": {
+     "food": 160.83,
+     "fun": 127.5,
+     "other": 170.83,
+     "bills": 37.5
+    },
+    "annual": {
+     "CP01": 1930,
+     "CP09": 770,
+     "CP11": 760,
+     "CP03": 350,
+     "CP05": 570,
+     "CP08": 460,
+     "CP12": 230,
+     "CP13": 440,
+     "CP045": 450
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, BG, 2024: CP01 1930; CP09 770; CP11 760; CP03 350; CP05 570; CP08 460; CP12 230; CP13 440; CP045 450",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Croatia",
+   "claim": "Average spending per person in Croatia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 239.17,
+     "fun": 350.0,
+     "other": 292.5,
+     "bills": 60.0
+    },
+    "annual": {
+     "CP01": 2870,
+     "CP09": 1270,
+     "CP11": 2930,
+     "CP03": 720,
+     "CP05": 770,
+     "CP08": 780,
+     "CP12": 440,
+     "CP13": 800,
+     "CP045": 720
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, HR, 2025: CP01 2870; CP09 1270; CP11 2930; CP03 720; CP05 770; CP08 780; CP12 440; CP13 800; CP045 720",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Cyprus",
+   "claim": "Average spending per person in Cyprus (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 233.33,
+     "fun": 499.17,
+     "other": 427.5,
+     "bills": 59.17
+    },
+    "annual": {
+     "CP01": 2800,
+     "CP09": 1530,
+     "CP11": 4460,
+     "CP03": 1250,
+     "CP05": 1070,
+     "CP08": 670,
+     "CP12": 1140,
+     "CP13": 1000,
+     "CP045": 710
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, CY, 2025: CP01 2800; CP09 1530; CP11 4460; CP03 1250; CP05 1070; CP08 670; CP12 1140; CP13 1000; CP045 710",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Czechia",
+   "claim": "Average spending per person in Czechia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 174.17,
+     "fun": 203.33,
+     "other": 251.67,
+     "bills": 80.0
+    },
+    "annual": {
+     "CP01": 2090,
+     "CP09": 1220,
+     "CP11": 1220,
+     "CP03": 490,
+     "CP05": 680,
+     "CP08": 610,
+     "CP12": 670,
+     "CP13": 570,
+     "CP045": 960
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, CZ, 2025: CP01 2090; CP09 1220; CP11 1220; CP03 490; CP05 680; CP08 610; CP12 670; CP13 570; CP045 960",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Denmark",
+   "claim": "Average spending per person in Denmark (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 295.0,
+     "fun": 363.33,
+     "other": 638.33,
+     "bills": 118.33
+    },
+    "annual": {
+     "CP01": 3540,
+     "CP09": 2450,
+     "CP11": 1910,
+     "CP03": 1170,
+     "CP05": 1380,
+     "CP08": 1450,
+     "CP12": 2210,
+     "CP13": 1450,
+     "CP045": 1420
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, DK, 2025: CP01 3540; CP09 2450; CP11 1910; CP03 1170; CP05 1380; CP08 1450; CP12 2210; CP13 1450; CP045 1420",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Estonia",
+   "claim": "Average spending per person in Estonia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 247.5,
+     "fun": 195.83,
+     "other": 274.17,
+     "bills": 96.67
+    },
+    "annual": {
+     "CP01": 2970,
+     "CP09": 1190,
+     "CP11": 1160,
+     "CP03": 800,
+     "CP05": 730,
+     "CP08": 560,
+     "CP12": 440,
+     "CP13": 760,
+     "CP045": 1160
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, EE, 2025: CP01 2970; CP09 1190; CP11 1160; CP03 800; CP05 730; CP08 560; CP12 440; CP13 760; CP045 1160",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Finland",
+   "claim": "Average spending per person in Finland (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 259.17,
+     "fun": 303.33,
+     "other": 466.67,
+     "bills": 96.67
+    },
+    "annual": {
+     "CP01": 3110,
+     "CP09": 1960,
+     "CP11": 1680,
+     "CP03": 930,
+     "CP05": 990,
+     "CP08": 860,
+     "CP12": 1390,
+     "CP13": 1430,
+     "CP045": 1160
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, FI, 2025: CP01 3110; CP09 1960; CP11 1680; CP03 930; CP05 990; CP08 860; CP12 1390; CP13 1430; CP045 1160",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:France",
+   "claim": "Average spending per person in France (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 232.5,
+     "fun": 300.0,
+     "other": 451.67,
+     "bills": 80.0
+    },
+    "annual": {
+     "CP01": 2790,
+     "CP09": 1560,
+     "CP11": 2040,
+     "CP03": 630,
+     "CP05": 830,
+     "CP08": 800,
+     "CP12": 1760,
+     "CP13": 1400,
+     "CP045": 960
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, FR, 2025: CP01 2790; CP09 1560; CP11 2040; CP03 630; CP05 830; CP08 800; CP12 1760; CP13 1400; CP045 960",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Greece",
+   "claim": "Average spending per person in Greece (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 231.67,
+     "fun": 323.33,
+     "other": 272.5,
+     "bills": 52.5
+    },
+    "annual": {
+     "CP01": 2780,
+     "CP09": 1080,
+     "CP11": 2800,
+     "CP03": 580,
+     "CP05": 500,
+     "CP08": 670,
+     "CP12": 690,
+     "CP13": 830,
+     "CP045": 630
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, EL, 2025: CP01 2780; CP09 1080; CP11 2800; CP03 580; CP05 500; CP08 670; CP12 690; CP13 830; CP045 630",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Ireland",
+   "claim": "Average spending per person in Ireland (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 222.5,
+     "fun": 544.17,
+     "other": 464.17,
+     "bills": 89.17
+    },
+    "annual": {
+     "CP01": 2670,
+     "CP09": 1760,
+     "CP11": 4770,
+     "CP03": 1040,
+     "CP05": 1090,
+     "CP08": 790,
+     "CP12": 1320,
+     "CP13": 1330,
+     "CP045": 1070
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, IE, 2025: CP01 2670; CP09 1760; CP11 4770; CP03 1040; CP05 1090; CP08 790; CP12 1320; CP13 1330; CP045 1070",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Italy",
+   "claim": "Average spending per person in Italy (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 275.0,
+     "fun": 305.83,
+     "other": 466.67,
+     "bills": 72.5
+    },
+    "annual": {
+     "CP01": 3300,
+     "CP09": 1310,
+     "CP11": 2360,
+     "CP03": 1190,
+     "CP05": 1350,
+     "CP08": 550,
+     "CP12": 1120,
+     "CP13": 1390,
+     "CP045": 870
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, IT, 2025: CP01 3300; CP09 1310; CP11 2360; CP03 1190; CP05 1350; CP08 550; CP12 1120; CP13 1390; CP045 870",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Latvia",
+   "claim": "Average spending per person in Latvia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 218.33,
+     "fun": 189.17,
+     "other": 247.5,
+     "bills": 53.33
+    },
+    "annual": {
+     "CP01": 2620,
+     "CP09": 1310,
+     "CP11": 960,
+     "CP03": 610,
+     "CP05": 600,
+     "CP08": 540,
+     "CP12": 550,
+     "CP13": 670,
+     "CP045": 640
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, LV, 2025: CP01 2620; CP09 1310; CP11 960; CP03 610; CP05 600; CP08 540; CP12 550; CP13 670; CP045 640",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Lithuania",
+   "claim": "Average spending per person in Lithuania (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 241.67,
+     "fun": 177.5,
+     "other": 343.33,
+     "bills": 43.33
+    },
+    "annual": {
+     "CP01": 2900,
+     "CP09": 1200,
+     "CP11": 930,
+     "CP03": 570,
+     "CP05": 850,
+     "CP08": 650,
+     "CP12": 900,
+     "CP13": 1150,
+     "CP045": 520
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, LT, 2025: CP01 2900; CP09 1200; CP11 930; CP03 570; CP05 850; CP08 650; CP12 900; CP13 1150; CP045 520",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Luxembourg",
+   "claim": "Average spending per person in Luxembourg (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 316.67,
+     "fun": 420.83,
+     "other": 1051.67,
+     "bills": 82.5
+    },
+    "annual": {
+     "CP01": 3800,
+     "CP09": 1990,
+     "CP11": 3060,
+     "CP03": 1880,
+     "CP05": 2890,
+     "CP08": 700,
+     "CP12": 2330,
+     "CP13": 4820,
+     "CP045": 990
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, LU, 2025: CP01 3800; CP09 1990; CP11 3060; CP03 1880; CP05 2890; CP08 700; CP12 2330; CP13 4820; CP045 990",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Malta",
+   "claim": "Average spending per person in Malta (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 215.0,
+     "fun": 565.0,
+     "other": 422.5,
+     "bills": 27.5
+    },
+    "annual": {
+     "CP01": 2580,
+     "CP09": 1790,
+     "CP11": 4990,
+     "CP03": 970,
+     "CP05": 850,
+     "CP08": 720,
+     "CP12": 1260,
+     "CP13": 1270,
+     "CP045": 330
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, MT, 2025: CP01 2580; CP09 1790; CP11 4990; CP03 970; CP05 850; CP08 720; CP12 1260; CP13 1270; CP045 330",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Poland",
+   "claim": "Average spending per person in Poland (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 206.67,
+     "fun": 114.17,
+     "other": 303.33,
+     "bills": 88.33
+    },
+    "annual": {
+     "CP01": 2480,
+     "CP09": 710,
+     "CP11": 660,
+     "CP03": 650,
+     "CP05": 660,
+     "CP08": 550,
+     "CP12": 900,
+     "CP13": 880,
+     "CP045": 1060
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, PL, 2025: CP01 2480; CP09 710; CP11 660; CP03 650; CP05 660; CP08 550; CP12 900; CP13 880; CP045 1060",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Portugal",
+   "claim": "Average spending per person in Portugal (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 285.0,
+     "fun": 324.17,
+     "other": 353.33,
+     "bills": 38.33
+    },
+    "annual": {
+     "CP01": 3420,
+     "CP09": 950,
+     "CP11": 2940,
+     "CP03": 940,
+     "CP05": 870,
+     "CP08": 440,
+     "CP12": 780,
+     "CP13": 1210,
+     "CP045": 460
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, PT, 2025: CP01 3420; CP09 950; CP11 2940; CP03 940; CP05 870; CP08 440; CP12 780; CP13 1210; CP045 460",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Romania",
+   "claim": "Average spending per person in Romania (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 181.67,
+     "fun": 113.33,
+     "other": 214.17,
+     "bills": 51.67
+    },
+    "annual": {
+     "CP01": 2180,
+     "CP09": 710,
+     "CP11": 650,
+     "CP03": 620,
+     "CP05": 780,
+     "CP08": 510,
+     "CP12": 220,
+     "CP13": 440,
+     "CP045": 620
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, RO, 2025: CP01 2180; CP09 710; CP11 650; CP03 620; CP05 780; CP08 510; CP12 220; CP13 440; CP045 620",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Slovakia",
+   "claim": "Average spending per person in Slovakia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 220.0,
+     "fun": 175.0,
+     "other": 270.0,
+     "bills": 86.67
+    },
+    "annual": {
+     "CP01": 2640,
+     "CP09": 1190,
+     "CP11": 910,
+     "CP03": 510,
+     "CP05": 890,
+     "CP08": 560,
+     "CP12": 520,
+     "CP13": 760,
+     "CP045": 1040
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, SK, 2025: CP01 2640; CP09 1190; CP11 910; CP03 510; CP05 890; CP08 560; CP12 520; CP13 760; CP045 1040",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Slovenia",
+   "claim": "Average spending per person in Slovenia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 220.83,
+     "fun": 245.83,
+     "other": 371.67,
+     "bills": 71.67
+    },
+    "annual": {
+     "CP01": 2650,
+     "CP09": 1440,
+     "CP11": 1510,
+     "CP03": 840,
+     "CP05": 820,
+     "CP08": 690,
+     "CP12": 1140,
+     "CP13": 970,
+     "CP045": 860
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, SI, 2025: CP01 2650; CP09 1440; CP11 1510; CP03 840; CP05 820; CP08 690; CP12 1140; CP13 970; CP045 860",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Spain",
+   "claim": "Average spending per person in Spain (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 200.0,
+     "fun": 425.83,
+     "other": 341.67,
+     "bills": 50.83
+    },
+    "annual": {
+     "CP01": 2400,
+     "CP09": 1630,
+     "CP11": 3480,
+     "CP03": 660,
+     "CP05": 780,
+     "CP08": 550,
+     "CP12": 1140,
+     "CP13": 970,
+     "CP045": 610
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, ES, 2025: CP01 2400; CP09 1630; CP11 3480; CP03 660; CP05 780; CP08 550; CP12 1140; CP13 970; CP045 610",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Sweden",
+   "claim": "Average spending per person in Sweden (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 267.5,
+     "fun": 364.17,
+     "other": 539.17,
+     "bills": 101.67
+    },
+    "annual": {
+     "CP01": 3210,
+     "CP09": 2380,
+     "CP11": 1990,
+     "CP03": 990,
+     "CP05": 1370,
+     "CP08": 1170,
+     "CP12": 1420,
+     "CP13": 1520,
+     "CP045": 1220
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, SE, 2025: CP01 3210; CP09 2380; CP11 1990; CP03 990; CP05 1370; CP08 1170; CP12 1420; CP13 1520; CP045 1220",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Norway",
+   "claim": "Average spending per person in Norway (2023), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2023,
+    "monthly": {
+     "food": 249.17,
+     "fun": 372.5,
+     "other": 643.33,
+     "bills": 85.0
+    },
+    "annual": {
+     "CP01": 2990,
+     "CP09": 2430,
+     "CP11": 2040,
+     "CP03": 1200,
+     "CP05": 1630,
+     "CP08": 1710,
+     "CP12": 1560,
+     "CP13": 1620,
+     "CP045": 1020
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, NO, 2023: CP01 2990; CP09 2430; CP11 2040; CP03 1200; CP05 1630; CP08 1710; CP12 1560; CP13 1620; CP045 1020",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Serbia",
+   "claim": "Average spending per person in Serbia (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 159.17,
+     "fun": 78.33,
+     "other": 153.33,
+     "bills": 41.67
+    },
+    "annual": {
+     "CP01": 1910,
+     "CP09": 420,
+     "CP11": 520,
+     "CP03": 360,
+     "CP05": 380,
+     "CP08": 370,
+     "CP12": 390,
+     "CP13": 340,
+     "CP045": 500
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, RS, 2025: CP01 1910; CP09 420; CP11 520; CP03 360; CP05 380; CP08 370; CP12 390; CP13 340; CP045 500",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Bosnia and Herzegovina",
+   "claim": "Average spending per person in Bosnia and Herzegovina (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 153.33,
+     "fun": 67.5,
+     "other": 119.17,
+     "bills": 28.33
+    },
+    "annual": {
+     "CP01": 1840,
+     "CP09": 290,
+     "CP11": 520,
+     "CP03": 310,
+     "CP05": 350,
+     "CP08": 280,
+     "CP12": 160,
+     "CP13": 330,
+     "CP045": 340
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, BA, 2025: CP01 1840; CP09 290; CP11 520; CP03 310; CP05 350; CP08 280; CP12 160; CP13 330; CP045 340",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Montenegro",
+   "claim": "Average spending per person in Montenegro (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 243.33,
+     "fun": 204.17,
+     "other": 255.83,
+     "bills": 36.67
+    },
+    "annual": {
+     "CP01": 2920,
+     "CP09": 550,
+     "CP11": 1900,
+     "CP03": 640,
+     "CP05": 1150,
+     "CP08": 540,
+     "CP12": 220,
+     "CP13": 520,
+     "CP045": 440
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, ME, 2025: CP01 2920; CP09 550; CP11 1900; CP03 640; CP05 1150; CP08 540; CP12 220; CP13 520; CP045 440",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Albania",
+   "claim": "Average spending per person in Albania (2024), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.), energy (electricity, gas, other fuels).",
+   "value": {
+    "currency": "EUR",
+    "year": 2024,
+    "monthly": {
+     "food": 192.5,
+     "fun": 218.33,
+     "other": 118.33,
+     "bills": 17.5
+    },
+    "annual": {
+     "CP01": 2310,
+     "CP09": 2240,
+     "CP11": 380,
+     "CP03": 190,
+     "CP05": 720,
+     "CP08": 150,
+     "CP12": 100,
+     "CP13": 260,
+     "CP045": 210
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, AL, 2024: CP01 2310; CP09 2240; CP11 380; CP03 190; CP05 720; CP08 150; CP12 100; CP13 260; CP045 210",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "spending:Switzerland",
+   "claim": "Average spending per person in Switzerland (2025), a month: food, leisure (recreation + restaurants), other (clothing, furnishings, communication, insurance and finance, personal care and misc.). Energy (CP045) is not published.",
+   "value": {
+    "currency": "EUR",
+    "year": 2025,
+    "monthly": {
+     "food": 348.33,
+     "fun": 615.0,
+     "other": 776.67
+    },
+    "annual": {
+     "CP01": 4180,
+     "CP03": 1020,
+     "CP05": 1400,
+     "CP08": 1380,
+     "CP09": 2970,
+     "CP11": 4410,
+     "CP12": 4120,
+     "CP13": 1400
+    }
+   },
+   "source": {
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en",
+    "publisher": "Eurostat",
+    "title": "Household final consumption expenditure by purpose (COICOP 2018), nama_10_cp18"
+   },
+   "quote": "nama_10_cp18, CP_EUR_HAB, CH, 2025: CP01 4180; CP03 1020; CP05 1400; CP08 1380; CP09 2970; CP11 4410; CP12 4120; CP13 1400; CP045 not available",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "18 December 2026"
+  },
+  {
+   "id": "health:Switzerland",
+   "claim": "Average monthly basic health insurance premium for adults (26+) in the canton of Zurich, 2027: CHF 477.0, about €509.",
+   "value": {
+    "monthly": 509,
+    "monthlyCHF": 477.0,
+    "fxPerEur": 0.9370309803922,
+    "year": 2027,
+    "basis": "mittlere Prämie, adults 26+, canton ZH, incl. optional deductibles and models; CHF converted with the same rate as price:zurich"
+   },
+   "source": {
+    "url": "https://www.bag.admin.ch/dam/de/sd-web/J6IJ1GWn3TP9/kantonale%20monatliche%20mittlere%20Pr%C3%A4mie%20pro%20Altersklasse_PG2027.pdf",
+    "publisher": "Federal Office of Public Health (BAG)",
+    "title": "Kantonale monatliche mittlere Prämien 2026/2027 der oblig. Krankenpflegeversicherung inkl. Wahlfranchisen und Modelle"
+   },
+   "quote": "ZH  451.3  477.0  25.7  5.7 (Erwachsene ab 26 Jahre: 2026, 2027, Veränderung CHF, %)",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "29 September 2026"
+  },
+  {
+   "id": "wage:688",
+   "claim": "Average gross wage in Serbia, 2025: 151,086 RSD a month, about €15,469 a year.",
+   "value": {
+    "iso": "688",
+    "eur": 15469,
+    "year": 2025,
+    "local": 151086,
+    "currency": "RSD",
+    "period": "monthly",
+    "fxPerEur": 117.2026,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261050.html",
+    "publisher": "Statistical Office of the Republic of Serbia",
+    "title": "Average salaries and wages per employee, December 2025"
+   },
+   "quote": "Total 169921 151086 159272 (Gross: XII 2025, I–XII 2025, IV quarter)",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "25 February 2026"
+  },
+  {
+   "id": "wage:070",
+   "claim": "Average gross wage in Bosnia and Herzegovina, 2025: 2,436 BAM a month, about €14,946 a year.",
+   "value": {
+    "iso": "070",
+    "eur": 14946,
+    "year": 2025,
+    "local": 2436,
+    "currency": "BAM",
+    "period": "monthly",
+    "fxPerEur": 1.95583,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://bhas.gov.ba/data/Publikacije/Saopstenja/2026/LAB_05_2025_H2_1_BS.pdf",
+    "publisher": "Agency for Statistics of Bosnia and Herzegovina (BHAS)",
+    "title": "Average gross wage, second half of 2025"
+   },
+   "quote": "in 2025 the average monthly gross wage per person in employment in legal entities was 2 436 KM",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:499",
+   "claim": "Average gross wage in Montenegro, 2025: 1,206 EUR a month, about €14,472 a year.",
+   "value": {
+    "iso": "499",
+    "eur": 14472,
+    "year": 2025,
+    "local": 1206,
+    "currency": "EUR",
+    "period": "monthly",
+    "fxPerEur": 1,
+    "fxSource": null,
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://monstat.org/uploads/files/zarade/2025/12/RAD_EN_Decembar_2025.pdf",
+    "publisher": "Statistical Office of Montenegro (MONSTAT)",
+    "title": "Average earnings, December 2025"
+   },
+   "quote": "At the level of 2025 average gross earnings were 1 206 Euro while the average net earnings were 1 012 Euro",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:807",
+   "claim": "Average gross wage in North Macedonia, 2025: 67,951 MKD a month, about €13,240 a year.",
+   "value": {
+    "iso": "807",
+    "eur": 13240,
+    "year": 2025,
+    "local": 67951,
+    "currency": "MKD",
+    "period": "monthly",
+    "fxPerEur": 61.589,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://makstat.stat.gov.mk/PXWeb/pxweb/en/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/225_PazTrud_Mk_GodPros_ml.px/",
+    "publisher": "State Statistical Office of North Macedonia",
+    "title": "Annual average, gross and net wage by sections and divisions of activity, by NACE Rev.2"
+   },
+   "quote": "PxWeb API 225_PazTrud_Mk_GodPros_ml.px: Total (annual average wage in denars), Gross, 2025 = 67951",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:XK",
+   "claim": "Average gross wage in Kosovo, 2025: 713 EUR a month, about €8,556 a year.",
+   "value": {
+    "iso": "XK",
+    "eur": 8556,
+    "year": 2025,
+    "local": 713,
+    "currency": "EUR",
+    "period": "monthly",
+    "fxPerEur": 1,
+    "fxSource": null,
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://askapi.rks-gov.net/Custom/6710f2b6-7a5e-48cd-bded-80d9df03c8b7.pdf",
+    "publisher": "Kosovo Agency of Statistics (ASK)",
+    "title": "Wage level in Kosovo 2025"
+   },
+   "quote": "Në vitin 2025, paga mesatare bruto në Kosovë ishte 713 euro, krahasuar me 639 euro në vitin 2024",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:498",
+   "claim": "Average gross wage in Moldova, 2025: 15,594.5 MDL a month, about €9,552 a year.",
+   "value": {
+    "iso": "498",
+    "eur": 9552,
+    "year": 2025,
+    "local": 15594.5,
+    "currency": "MDL",
+    "period": "monthly",
+    "fxPerEur": 19.59107,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "official national average gross wage; monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://statistica.gov.md/en/statistica-releases-9644.html",
+    "publisher": "National Bureau of Statistics of the Republic of Moldova",
+    "title": "Earnings and labour force cost in 2025"
+   },
+   "quote": "the average gross monthly earnings of an employee amounted to 15594,5 lei, increasing with 11,5% (or 1604,5 lei) compared to 2024",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:826",
+   "claim": "Average gross wage in United Kingdom, 2026: 52,109.3 GBP a year, about €60,819 a year.",
+   "value": {
+    "iso": "826",
+    "eur": 60819,
+    "year": 2026,
+    "local": 52109.3,
+    "currency": "GBP",
+    "period": "annual",
+    "fxPerEur": 0.85679,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "official mean gross annual pay of full-time employees"
+   },
+   "source": {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/allemployeesashetable1",
+    "publisher": "Office for National Statistics (ONS)",
+    "title": "ASHE Table 1.7a, Annual pay – Gross, full-time employee jobs, UK, 2026 provisional"
+   },
+   "quote": "All Employees | 18184 | Median 40911.2 | 4.5 | Mean 52109.3 | 6.5",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "22 October 2026"
+  },
+  {
+   "id": "wage:008",
+   "claim": "Average gross wage in Albania, 2025: 84,108 ALL a month (average of INSTAT's four 2025 quarters), about €10,318 a year.",
+   "value": {
+    "iso": "008",
+    "eur": 10318,
+    "year": 2025,
+    "local": 84107.5,
+    "currency": "ALL",
+    "period": "monthly",
+    "fxPerEur": 97.82,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "calculated: simple average of the four official 2025 quarterly averages (INSTAT publishes no annual figure); monthly × 12; user decision 2026-12-26",
+    "derived": {
+     "quarters": [
+      82210,
+      83906,
+      83330,
+      86984
+     ]
+    }
+   },
+   "source": {
+    "url": "https://www.instat.gov.al/en/themes/labour-market-and-education/wages/publications/2025/wage-statistics-q4-2025/",
+    "publisher": "INSTAT (Institute of Statistics, Albania)",
+    "title": "Wage Statistics Q1–Q4 2025"
+   },
+   "quote": "Q1: the average gross monthly wage per employee in Albania is 82,210 ALL · Q2: 83,906 ALL · Q3: 83,330 ALL · Q4: the average monthly gross wage per employee in Albania was 86,984 ALL",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "10 March 2026"
+  },
+  {
+   "id": "wage:804",
+   "claim": "Average gross wage in Ukraine, 2025: 25,958 UAH a month (average of the 12 official monthly figures), about €6,614 a year.",
+   "value": {
+    "iso": "804",
+    "eur": 6614,
+    "year": 2025,
+    "local": 25957.8,
+    "currency": "UAH",
+    "period": "monthly",
+    "fxPerEur": 47.09322,
+    "fxSource": "Eurostat ert_bil_eur_a, 2025 annual average (updated 8 July 2026)",
+    "basis": "calculated: simple average of the 12 official 2025 monthly averages (no annual figure in the dataset), same method as Albania (user decision 2026-12-26); monthly × 12",
+    "derived": {
+     "months": [
+      22992,
+      23132,
+      24763,
+      25160,
+      25262,
+      26145,
+      26499,
+      25911,
+      26623,
+      26913,
+      27167,
+      30926
+     ]
+    }
+   },
+   "source": {
+    "url": "https://stat.gov.ua/en/explorer?urn=SSSU%3ADF_ENTERPRISE_LABOR_STATISTICS%28~%29&filter=AVG_SALARY_UAH.UA00000000000000000._Z._T.SEX._T.M",
+    "publisher": "State Statistics Service of Ukraine",
+    "title": "Enterprise labour statistics: average salary per month (UAH), Ukraine, 2025"
+   },
+   "quote": "SDMX DF_ENTERPRISE_LABOR_STATISTICS AVG_SALARY_UAH UA, monthly 2025-M01…M12: 22992, 23132, 24763, 25160, 25262, 26145, 26499, 25911, 26623, 26913, 27167, 30926",
+   "checked": "2026-12-25",
+   "status": "verified",
+   "sourceUpdated": "2026"
   }
  ]
 }

@@ -1,6 +1,6 @@
 import type { ApproxTax } from "../sim/tax";
 import { AVG_WAGE, PLI, PLI_YEAR } from "./eurostat";
-import { TAX_BY_ISO, fact } from "../facts";
+import { LIVING_FACTS, TAX_BY_ISO, fact } from "../facts";
 
 export type Grade = "A" | "B" | "C" | "D";
 type PreciseCityId = "budapest" | "vienna" | "munich" | "amsterdam";
@@ -150,8 +150,12 @@ export interface LiveCity {
   verified?: Verified;
   /** non-European demo city: illustrative, not a real calculation */
   mock?: boolean;
-  /** groceries, leisure and other are scaled from Budapest by Eurostat price levels */
+  /** groceries, leisure and other are scaled from Budapest by Eurostat price levels (no own-country spending data) */
   eurostat?: boolean;
+  /** groceries, leisure, other and energy are the country's own average spending (Eurostat nama_10_cp18), this year */
+  spendingYear?: number;
+  /** energy also comes from the spending fact (Switzerland publishes no energy figure) */
+  spendingBills?: boolean;
 }
 
 export interface Sourced { src: string; grade: Grade }
@@ -362,8 +366,20 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.016]], sscDeductible: false, brackets: [[10000, 0.105], [45000, 0.175], [I, 0.33]] } },
 ];
 
-/** Budapest basket per person in HUF a month (Eurostat, basket:Hungary) and the BKK monthly pass (transport:Budapest). */
-const BASKET = (fact<{ monthly2025: Record<"food" | "fun" | "other" | "bills", number> }>("basket:Hungary")!).value.monthly2025;
+/** Spending per person a month by category, from Eurostat nama_10_cp18 (fact spending:<country>). */
+export type SpendingFact = { currency: string; year: number; monthly: Record<"food" | "fun" | "other", number> & { bills?: number } };
+export const spendingFact = (country: string) => fact<SpendingFact>(`spending:${country}`);
+/** Budapest basket per person in HUF a month (spending:Hungary) and the BKK monthly pass (transport:Budapest). */
+const BASKET = spendingFact("Hungary")!.value.monthly;
+
+/** Average wage where Eurostat has none: wage:<iso> facts from national statistics offices (living.json). */
+export type WageFact = { iso: string; eur: number; year: number };
+for (const f of LIVING_FACTS) {
+  if (!f.id.startsWith("wage:") || f.status !== "verified") continue;
+  const v = f.value as unknown as WageFact;
+  if (!AVG_WAGE[v.iso]) AVG_WAGE[v.iso] = { eur: v.eur, year: v.year };
+}
+
 const BUDAPEST_PASS = fact<{ monthly: number }>("transport:Budapest")!.value.monthly;
 /** Budapest costs are set in HUF (the source currency) and converted at the app's rate. */
 const hufCosts = (huf: Record<CostCat, number>) =>
@@ -373,7 +389,7 @@ const PRECISE: Record<PreciseCityId, LiveCity> = {
   budapest: {
     id: "budapest", en: "budapest", tripCost: 0, lang: null, name: "Budapest", inName: "in Budapest", country: "Hungary", iso: "348", abbr: "BP", lon: 19.04, lat: 47.5,
     pricePerM2: 4291, buyCost: 0.04,
-    cost: hufCosts({ rent: 220_000, bills: BASKET.bills, food: BASKET.food, transport: BUDAPEST_PASS, health: 0, fun: BASKET.fun, flights: 0, other: BASKET.other }),
+    cost: hufCosts({ rent: 220_000, bills: BASKET.bills!, food: BASKET.food, transport: BUDAPEST_PASS, health: 0, fun: BASKET.fun, flights: 0, other: BASKET.other }),
     devSalary: { junior: 21500, mid: 33800, senior: 46000 }, otherFactor: 1,
     childBenefit: 0, childBenefitLabel: "Family tax allowance (included in net)",
     quality: { democracy: 6.58, gpiRank: 15, efEpi: 585, electricity: 0.114, liveability: "36." },
@@ -464,6 +480,22 @@ export const PLI_CATS = ["food", "fun", "other"] as const;
 }
 export const PLI_SRC = `Eurostat price level ${PLI_YEAR}, national: Budapest × country ÷ Hungary`;
 
+/**
+ * Own-country spending (user decision 2026-12-25): where Eurostat publishes what an average person in the country
+ * spends (nama_10_cp18, latest complete year), groceries, leisure, other and energy use it instead of the
+ * Budapest × price-level scaling above. Countries without it keep the scaling.
+ */
+for (const c of Object.values(LIVE_CITIES)) {
+  if (c.mock || c.id === "budapest") continue;
+  const f = spendingFact(c.country);
+  if (!f || f.value.currency !== "EUR") continue;
+  const m = f.value.monthly;
+  c.cost.food = Math.round(m.food); c.cost.fun = Math.round(m.fun); c.cost.other = Math.round(m.other);
+  c.eurostat = false;
+  c.spendingYear = f.value.year;
+  if (m.bills !== undefined) { c.cost.bills = Math.round(m.bills); c.spendingBills = true; }
+}
+
 /** Sourced housing facts (src/data/facts/housing.json) replace the built-in rent, flat price and transfer tax. */
 const RENT_BASE_M2 = 45; // same as engine BASE_M2: city rent refers to a 45 m² flat
 for (const c of Object.values(LIVE_CITIES)) {
@@ -472,8 +504,12 @@ for (const c of Object.values(LIVE_CITIES)) {
     const v = rent.value, fx = v.currency === "HUF" ? FX_EUR_HUF : v.fxPerEur ?? 1;
     c.cost.rent = Math.round((v.perM2 !== undefined ? v.perM2 * RENT_BASE_M2 : v.perFlat!) / fx);
   }
-  const price = fact<{ perM2: number }>(`price:${c.id}`);
-  if (price) c.pricePerM2 = price.value.perM2;
+  const price = fact<{ perM2: number; currency?: string; fxPerEur?: number }>(`price:${c.id}`);
+  if (price) {
+    const v = price.value, fx = !v.currency || v.currency === "EUR" ? 1 : v.currency === "HUF" ? FX_EUR_HUF : v.fxPerEur;
+    if (!fx) throw new Error(`price:${c.id} in ${v.currency} has no fxPerEur`);
+    c.pricePerM2 = Math.round(v.perM2 / fx);
+  }
   const tt = fact<{ rate: number }>(`transfer-tax:${c.country}`);
   if (tt) c.buyCost = tt.value.rate;
 }
@@ -491,7 +527,7 @@ for (const id of ["budapest", "vienna", "munich", "amsterdam"] as const) {
   const tpli = fact<{ pli: Record<string, number> }>("transport-pli")!.value.pli;
   for (const c of Object.values(LIVE_CITIES)) {
     if (c === bp) continue;
-    const util = fact<{ monthly2025: number }>(`utilities:${c.country}`);
+    const util = c.spendingBills ? undefined : fact<{ monthly2025: number }>(`utilities:${c.country}`);
     if (util) c.cost.bills = Math.round(util.value.monthly2025);
     const geo = PLI[c.iso]?.country;
     if (geo && tpli[geo] && tpli.HU) c.cost.transport = Math.round((bp.cost.transport * tpli[geo]) / tpli.HU);
@@ -538,13 +574,13 @@ export const isLiveCity = (s: unknown): s is LiveCityId => typeof s === "string"
 
 export const COST_CATS: { id: CostCat; label: string; src: string; grade: Grade }[] = [
   { id: "rent", label: "Housing", src: "Rent: 1-bedroom average scaled per m² (Eurostat, Pararius, KSH); owned: mortgage interest (per-country rate: ECB, central banks, Deloitte) + upkeep", grade: "B" },
-  { id: "bills", label: "Utilities", src: "Eurostat electricity and gas prices 2026 H1 × estimated consumption, scaled by m²", grade: "C" },
-  { id: "food", label: "Groceries", src: "Budapest basket (estimate) × Eurostat food price level, country vs. Hungary", grade: "B" },
+  { id: "bills", label: "Utilities", src: "Eurostat: average spending per person on electricity, gas and other fuels in the country (nama_10_cp18), scaled by m²", grade: "B" },
+  { id: "food", label: "Groceries", src: "Eurostat: average spending per person on food in the country (nama_10_cp18); no data: Budapest × Eurostat food price level", grade: "B" },
   { id: "transport", label: "Transport", src: "Monthly pass: BKK, Wiener Linien, Deutschlandticket, GVB", grade: "B" },
-  { id: "health", label: "Health insurance", src: "Included in social contributions in most countries; NL: mandatory basic insurance premium (sourced fact)", grade: "D" },
-  { id: "fun", label: "Leisure & sport", src: "Budapest basket (estimate) × Eurostat recreation and restaurant price levels", grade: "B" },
+  { id: "health", label: "Health insurance", src: "Included in social contributions in most countries; NL and CH: mandatory basic insurance premium (Rijksoverheid; BAG average adult premium, canton Zurich)", grade: "D" },
+  { id: "fun", label: "Leisure & sport", src: "Eurostat: average spending per person on recreation and restaurants in the country (nama_10_cp18); no data: Budapest × price levels", grade: "B" },
   { id: "flights", label: "Trips home", src: "Not counted for now: no reliable source for the fare", grade: "D" },
-  { id: "other", label: "Other", src: "Budapest basket (estimate) × Eurostat overall consumer price level", grade: "B" },
+  { id: "other", label: "Other", src: "Eurostat: average spending per person on clothing, furnishings, communication, insurance and personal care in the country (nama_10_cp18); no data: Budapest × price level", grade: "B" },
 ];
 
 /** City name in free text (English, local or Hungarian stem). The last match wins. */

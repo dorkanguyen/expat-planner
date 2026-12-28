@@ -33,8 +33,7 @@ const SOURCES: { group: string; rows: Row[] }[] = [
     { what: "Mortgage rates", g: "A", links: [["ECB interest rate statistics (euro area)", "https://data.ecb.europa.eu/data/datasets/MIR"], ["Deloitte (HU, PL, RO, NO)", "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf"]] },
   ] },
   { group: "Living costs", rows: [
-    { what: "Groceries, leisure, other spending", g: "B", links: [["Eurostat price level indices 2025", "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table"]] },
-    { what: "Electricity and gas", g: "C", links: [["Eurostat energy prices", "https://ec.europa.eu/eurostat"]] },
+    { what: "Groceries, leisure, other spending, energy", g: "A", links: [["Eurostat household spending per person 2025 (nama_10_cp18)", "https://ec.europa.eu/eurostat/databrowser/view/nama_10_cp18/default/table?lang=en"], ["Countries without it: Eurostat price levels 2025", "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table"]] },
     { what: "Public transport passes", g: "B", links: [["BKK", "https://bkk.hu"], ["Wiener Linien", "https://www.wienerlinien.at"], ["Deutschlandticket", "https://deutschlandticket.de"], ["GVB", "https://www.gvb.nl"]] },
   ] },
   { group: "Map and exchange rate", rows: [
@@ -60,9 +59,9 @@ const FORMULAS: { n: string; k: string; f: string[]; note: string }[] = [
   { n: "03", k: "Monthly costs", f: [
     "rent      = 1-bed rent ÷ 45 m² × your m²",
     "utilities = city utilities × your m² ÷ 45",
-    "cost      = your home cost × PLI_dest ÷ PLI_home × h",
+    "cost      = your home cost × spend_dest ÷ spend_home × h",
     "h         = 1 + 0.5 (partner) + 0.3 × children",
-  ], note: "“cost” = groceries, leisure, other; PLI = Eurostat country price level; h = household size (OECD scale), not applied to your own entered amounts. Transport: BKK pass × Eurostat transport price level. Trips home: trips/yr × people × €228.50 return (unverified)." },
+  ], note: "“cost” = groceries, leisure, other; spend = average spending per person in the country (Eurostat 2025; countries without it: Eurostat price level); h = household size (OECD scale), not applied to your own entered amounts. Transport: BKK pass × Eurostat transport price level. Trips home: trips/yr × people × €228.50 return (unverified)." },
   { n: "04", k: "Owning a flat", f: [
     "price   = m² × €/m²",
     "loan    = 80% × price   (rate r, 25 yrs)",
