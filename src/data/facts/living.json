@@ -1885,6 +1885,33 @@
    "checked": "2026-12-25",
    "status": "verified",
    "sourceUpdated": "2026"
+  },
+  {
+   "id": "utilities:Switzerland",
+   "claim": "Unofficial (bank guideline): utilities for a 45 m² flat in Zurich about CHF 195 a month: ancillary costs CHF 3 per m² (heating, hot water, water, building electricity) plus CHF 60 electricity for one person.",
+   "value": {
+    "monthly2025": 208.1,
+    "monthlyCHF": 195,
+    "fxPerEur": 0.9370309803922,
+    "fxSource": "Eurostat ert_bil_eur_a 2025",
+    "year": 2024,
+    "derived": {
+     "ancillaryPerM2CHF": 3,
+     "m2": 45,
+     "electricityCHF": 60
+    },
+    "unofficial": true,
+    "exception": "Unofficial: no usable official figure for a single flat; UBS guideline used as an exception approved by the user on 2026-12-28."
+   },
+   "source": {
+    "url": "https://www.ubs.com/ch/en/wealth-management/womens-wealth/magazine/articles/costs-first-apartment.html",
+    "publisher": "UBS (bank; not an official statistic)",
+    "title": "Your first apartment – how much will it cost?"
+   },
+   "quote": "living space in m² * CHF 3 = CHF XX … A rough guide for one person in a two-room apartment is CHF 40 to 90 per month … Electricity costs 720 per year (60 per month)",
+   "checked": "2026-12-28",
+   "status": "verified",
+   "sourceUpdated": "2024-10-23"
   }
  ]
 }
