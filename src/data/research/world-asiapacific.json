@@ -726,6 +726,122 @@
     "note": "Same MBIE CSV: 2026-10-01 Wellington City, 726 lodged bonds, median 580 NZD per week, LQ 450, UQ 725. New bonds, all dwelling types; basis correct. No fxPerEur.",
     "date": "2026-12-28"
    }
+  },
+  {
+   "id": "rent:taipei",
+   "claim": "Taipei City standard residential rent, NT$ 1,462 per ping per month in Q2 2026 (converted to per m2)",
+   "value": {
+    "perM2": 442.26,
+    "currency": "TWD",
+    "year": 2026,
+    "period": "Q2 2026 (115Q2)",
+    "basis": "Taipei City Land Administration residential rent index, row 全市 115Q2: standard rent NT$1,462 per ping per month; 1 ping = 400/121 m2 = 3.305785 m2, so 1462 x 121 / 400 = 442.26 TWD/m2. Built on the real-price registration database (actual lease registrations). Apartments (公寓) Q2: NT$1,050 per ping. No fxPerEur given (ECB publishes no TWD rate).",
+    "city": {
+     "name": "Taipei",
+     "country": "Taiwan",
+     "lat": 25.0478,
+     "lon": 121.5319
+    }
+   },
+   "source": {
+    "url": "https://data.gov.tw/dataset/171234",
+    "publisher": "Department of Land Administration, Taipei City Government (via data.gov.tw / data.taipei)",
+    "title": "臺北市住宅租金指數 (Taipei City Residential Rent Index), CSV"
+   },
+   "quote": "全市,115Q2,110.14,0.60,\"1,462\"  (columns: 住宅租金指數類別, 期別, 季指數, 季變動率, 標準租金單價（新台幣元每坪每月）)",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2026-11-13",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R11: CSV downloaded from the data.taipei resource linked in the data.gov.tw dataset 171234 and the last 全市 row read directly (columns as quoted). Conversion ping to m2 only.",
+   "review": null
+  },
+  {
+   "id": "price:taipei",
+   "claim": "Taipei City standard dwelling price, NT$ 639,800 per ping in Feb 2026 (converted to per m2)",
+   "value": {
+    "perM2": 193539.5,
+    "currency": "TWD",
+    "year": 2026,
+    "period": "Feb 2026",
+    "basis": "Taipei City Land Administration monthly report, standard dwelling (標準住宅) unit price all types 63.98 萬元/ping = NT$639,800 per ping; 1 ping = 400/121 m2, so 639800 x 121 / 400 = 193,539.5 TWD/m2. Based on real-price registration transactions. Same table: elevator buildings 81.12, apartments 47.47, small units 78.07 萬元/ping; standard total price 2,009 萬元. Land Administration press release for Q1 2026 reports NT$650k/ping (news retelling, not read on page). No fxPerEur given (ECB publishes no TWD rate).",
+    "city": {
+     "name": "Taipei",
+     "country": "Taiwan",
+     "lat": 25.0478,
+     "lon": 121.5319
+    }
+   },
+   "source": {
+    "url": "https://www-ws.gov.taipei/001/Upload/305/relfile/11455/134257/97b34c2c-9ab9-41b7-9bcf-1ffa27454b0a.pdf",
+    "publisher": "Department of Land Administration, Taipei City Government",
+    "title": "臺北市115年5月不動產市場動態月報 (property market monthly report), table 住宅價格指數動態及標準住宅價格"
+   },
+   "quote": "全市 126.81 | 標準住宅價格 總價(萬元) 2,009 | 單價(萬元/坪) 63.98 (大樓 2,896 / 81.12; 公寓 1,424 / 47.47; 小宅 1,093 / 78.07), period 115/02",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2026-05",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R11: PDF downloaded and text of page 6 read directly. Newer months likely exist (Q2 2026) but I only read this report. Conversion ping to m2 only.",
+   "review": null
+  },
+  {
+   "id": "wage:taipei",
+   "claim": "Taiwan average annual total pay of full-time domestic employees in industry and services, 2025: NT$ 806,448 (national figure, used for Taipei)",
+   "value": {
+    "amount": 806448,
+    "period": "year",
+    "currency": "TWD",
+    "year": 2025,
+    "basis": "DGBAS wage statistics, industry and services, domestic-nationality full-time employees, average total pay (regular + bonuses and overtime) per person for the year 2025; national figure. Regular pay average NT$50,643 per month, median NT$39,890. No fxPerEur given (ECB publishes no TWD rate).",
+    "city": {
+     "name": "Taipei",
+     "country": "Taiwan",
+     "lat": 25.0478,
+     "lon": 121.5319
+    }
+   },
+   "source": {
+    "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235863/1-薪資及生產力統計新聞稿11412.pdf",
+    "publisher": "Directorate-General of Budget, Accounting and Statistics (DGBAS), Taiwan",
+    "title": "114年12月暨全年工業及服務業薪資統計結果 (press release 2026-02-11)"
+   },
+   "quote": "114 年每人每月經常性薪資平均數為 50,643 元，年增 3.22%；經常性薪資中位數為 39,890 元，年增 3.09%；每人全年總薪資平均數為 806,448 元，年增 3.89%。",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2026-02-11",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R11: PDF downloaded and page 1 read directly (text as quoted).",
+   "review": null
+  },
+  {
+   "id": "wage:singapore",
+   "claim": "Singapore median gross monthly income from employment of full-time employed residents, 2025: S$5,775",
+   "value": {
+    "amount": 5775,
+    "period": "month",
+    "currency": "SGD",
+    "year": 2025,
+    "basis": "Median (P50) gross monthly income from employment incl. employer CPF contributions, full-time employed residents (citizens and PRs); 2024 was S$5,500. MOM footnote: resident data cover the June period each year (reference month not stated explicitly on the page). No fxPerEur given.",
+    "city": {
+     "name": "Singapore",
+     "country": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198
+    }
+   },
+   "source": {
+    "url": "https://www.mom.gov.sg/newsroom/press-releases/2025/1128-labour-force-in-singapore-advance-release-2025",
+    "publisher": "Ministry of Manpower (MOM), Singapore",
+    "title": "Labour Force in Singapore Advance Release 2025 (press release)"
+   },
+   "quote": "Workers at both the 20th percentile (P20) and median (P50) saw higher nominal income levels (P20: $3,164, P50: $5,775)",
+   "checked": "2026-12-28",
+   "sourceUpdated": "2025-11-28",
+   "status": "unverified",
+   "research": "found",
+   "researchNote": "R11: Press release page fetched and para 5 + footnote 3 read via the fetch tool (summarised text; the quote is the part it reproduced). Source of record is the MOM Labour Force in Singapore 2025 report.",
+   "review": null
   }
  ],
  "candidates": [
@@ -817,9 +933,25 @@
   },
   {
    "id": "rent:seoul",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "avgMonthlyRent": 1641000,
+      "currency": "KRW",
+      "note": "Seoul apartments, monthly-rent contracts (with deposit avg KRW 195.65m), Aug 2026"
+     },
+     "url": "https://biz.sbs.co.kr/amp/article/20000338450",
+     "publisher": "SBS Biz (news) citing Korea Real Estate Board",
+     "title": "'월급 받아 월세 내면 끝?'…서울 아파트 월세 164만원",
+     "quote": "지난 8월 서울 아파트 평균 월세는 164만1천 원 (as summarised by the search tool; page not read)",
+     "date": "2026-09",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling Korea Real Estate Board (R-ONE) data; average of deposit-plus-monthly-rent contracts, apartments only, mixed sizes (not per m2). Search summary only. Earlier: Dec 2025 KRW 1.476m, June 2026 1.592m."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. KB Kookmin jeonse/monthly-rent series and REB R-ONE are the sources; no 2025 figure seen. Note Korean rent is mostly jeonse (deposit), not comparable to monthly rent. R10: Official R-ONE rent statistics give per-dwelling monthly rent (avg deposit 1.96億 / rent 1.661M KRW Sept 2026 per SBS Biz citing Korea Real Estate Board, snippet) with no floor area; not per m2 and no official floor area found."
+   "note": "R8-2: nothing found. KB Kookmin jeonse/monthly-rent series and REB R-ONE are the sources; no 2025 figure seen. Note Korean rent is mostly jeonse (deposit), not comparable to monthly rent. R10: Official R-ONE rent statistics give per-dwelling monthly rent (avg deposit 1.96億 / rent 1.661M KRW Sept 2026 per SBS Biz citing Korea Real Estate Board, snippet) with no floor area; not per m2 and no official floor area found. R11: R-ONE/KOSIS pages are JS apps; only news figures citing the Real Estate Board found."
   },
   {
    "id": "price:seoul",
@@ -900,9 +1032,25 @@
   },
   {
    "id": "rent:shanghai",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perM2": 262.0,
+      "currency": "CNY",
+      "note": "Shanghai serviced apartments, Q2 2026 (luxury residential 398.6)"
+     },
+     "url": "https://www.savills.com/research_articles/255800/238364-1",
+     "publisher": "Savills",
+     "title": "Shanghai serviced apartment / luxury residential leasing, Q2 2026",
+     "quote": "Serviced apartment rents fell 1.3% in the quarter to RMB262.0 per sqm per month; luxury rents rose 1.6% to RMB398.6 per sqm per month (search summary only; page not read)",
+     "date": "2026-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Professional research with method, but covers serviced apartments/luxury segment only, not the typical Shanghai flat. Search summary only."
+    }
+   ],
    "best": null,
-   "note": "R8 Shanghai: nothing recorded as a figure. Leads: NBS publishes only 70-city price INDICES, not yuan per m2. Absolute levels: Shanghai Municipal Bureau of Statistics yearbook (average sold new commercial housing yuan per m2) and the Shanghai Housing Security and Management Bureau; not found. Global Property Guide re-publishes CREIS (China Real Estate Information Corp, commercial) new-home price about 65,058 CNY per m2 (Aug 2026) as seen in search snippet - medium at best, not read from page. Official site: https://www.stats.gov.cn R10: No official rent level found (index only)."
+   "note": "R8 Shanghai: nothing recorded as a figure. Leads: NBS publishes only 70-city price INDICES, not yuan per m2. Absolute levels: Shanghai Municipal Bureau of Statistics yearbook (average sold new commercial housing yuan per m2) and the Shanghai Housing Security and Management Bureau; not found. Global Property Guide re-publishes CREIS (China Real Estate Information Corp, commercial) new-home price about 65,058 CNY per m2 (Aug 2026) as seen in search snippet - medium at best, not read from page. Official site: https://www.stats.gov.cn R10: No official rent level found (index only). R11: NBS publishes only price indices; no statistics-bureau rent level found."
   },
   {
    "id": "price:shanghai",
@@ -934,10 +1082,25 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official but an index, not a level. City statistical-yearbook yuan/m2 figure not found/reachable in this pass."
+    },
+    {
+     "value": {
+      "perM2": 46268,
+      "currency": "CNY",
+      "note": "2025 average new-home (新建住宅) selling price, whole city"
+     },
+     "url": "https://m.huanqiu.com/article/4QhU5d1dZB8",
+     "publisher": "Global Times (Huanqiu) citing Shanghai Municipal Bureau of Statistics",
+     "title": "2025年全市新建住宅销售均价为46268元/平方米",
+     "quote": "环球网援引上海市统计局公布的数据称，2025年全市新建住宅销售均价为46268元/平方米 (search summary only; page not read)",
+     "date": "2026",
+     "kind": "news",
+     "reliability": "medium",
+     "why": "News retelling of a Shanghai Statistics Bureau figure (new-build dwellings, citywide, 2025). Original tjj.sh.gov.cn page not located; the monthly tjj.sh.gov.cn doc for Jan-Nov 2025 read gives only floor areas, no price."
     }
    ],
    "best": 0,
-   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found. R10: Only NBS price index found; no yearbook level located."
+   "note": "R8-2: NBS publishes only price indices; city statistics-bureau yearbook per-m2 prices not found. R10: Only NBS price index found; no yearbook level located. R11: official NBS index only; Shanghai statistics bureau value seen only via news."
   },
   {
    "id": "rent:beijing",
@@ -1049,9 +1212,25 @@
   },
   {
    "id": "rent:bangkok",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perM2": 581,
+      "currency": "THB",
+      "note": "Grade A apartments average asking rent per sqm per month, year unclear"
+     },
+     "url": "https://mktgdocs.cbre.com/2299/572f56cb-8f5b-4103-b239-5257a6109fa2-1936958774/Bangkok-Overall-Figures-Q2-202.pdf",
+     "publisher": "CBRE Thailand",
+     "title": "Bangkok Overall Figures Q2 202x (PDF)",
+     "quote": "average asking rent for Grade A apartments THB 581 per sqm per month, -0.5% QoQ, -0.4% YoY (search summary only; PDF not read, year of the report not confirmed)",
+     "date": "unknown (Q2)",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Grade A (luxury) rental apartments only; PDF not read and year unconfirmed."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found (no official rent series). R10: No official rent level found."
+   "note": "R8-2: nothing found (no official rent series). R10: No official rent level found. R11: no REIC/official rent level; Knight Frank condo report gives sale prices only."
   },
   {
    "id": "price:bangkok",
@@ -1109,7 +1288,7 @@
    "id": "rent:hochiminh",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. R10: No official rent level found."
+   "note": "R8-2: nothing found. R10: No official rent level found. R11: searched CBRE/Savills/Cushman/JLL; only office/industrial rents and sale prices found, no residential rent per m2."
   },
   {
    "id": "price:hochiminh",
@@ -1148,7 +1327,7 @@
    "id": "rent:kualalumpur",
    "sources": [],
    "best": null,
-   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read. R10: No official rent level found."
+   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read. R10: No official rent level found. R11: searched NAPIC/Knight Frank/Savills/CBRE/Henry Butcher: only individual listings found, no market average rent. Not used."
   },
   {
    "id": "price:kualalumpur",
@@ -1244,21 +1423,68 @@
   },
   {
    "id": "rent:bangalore",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perSqftMonth": 34,
+      "currency": "INR",
+      "note": "Bengaluru average rent; 2BHK average INR 34,350 per month"
+     },
+     "url": "https://www.squareyards.com/property-rates-in-bangalore",
+     "publisher": "Square Yards (portal)",
+     "title": "Property rates in Bangalore",
+     "quote": "average rental of INR 34/sq.ft, rental yield 3.37%, 2 BHK apartments averaging INR 34,350 per month (search summary only)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Portal listing data, method not stated; page not read."
+    }
+   ],
    "best": null,
-   "note": "R8 Bengaluru: nothing recorded as a figure. Leads: India: RBI residential property price index covers only 10 big cities (index, not absolute; Bengaluru included); NHB RESIDEX stopped. No official absolute per-m2 price or rent found. Official site: https://www.rbi.org.in"
+   "note": "R8 Bengaluru: nothing recorded as a figure. Leads: India: RBI residential property price index covers only 10 big cities (index, not absolute; Bengaluru included); NHB RESIDEX stopped. No official absolute per-m2 price or rent found. Official site: https://www.rbi.org.in R11: no official or professional-research rent found; portal only."
   },
   {
    "id": "price:bangalore",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perSqft": 9785,
+      "currency": "INR",
+      "note": "Bengaluru average housing price Q1 2026, +24% YoY"
+     },
+     "url": "https://www.tribuneindia.com/news/business/bengaluru-housing-prices-jump-24-in-q1-2026-amid-strong-demand-report/",
+     "publisher": "PropTiger (via Tribune India)",
+     "title": "Bengaluru housing prices jump 24% in Q1 2026",
+     "quote": "average housing prices in Bengaluru increased by 24 per cent year-on-year and 3 per cent sequentially to INR 9,785 per sq ft during January-March (search summary only)",
+     "date": "2026-Q1",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Portal research arm (PropTiger) index; method not checked. Other 2026 readings: Address Advisors Q2 2026 base price about INR 9,450/sq ft; MagicBricks (via TradeBrains) INR 12,899 Q1 2026; Squareyards asking INR 12,100. Not comparable, all search summaries."
+    },
+    {
+     "value": {
+      "perSqft": 9450,
+      "currency": "INR",
+      "note": "Bengaluru average base price Q2 2026"
+     },
+     "url": "https://addressadvisors.com/market-insights/bengaluru-residential-market-overview-q2-2026",
+     "publisher": "Address Advisors",
+     "title": "Bengaluru Residential Market Overview - Q2 2026",
+     "quote": "average base price about INR 9,450 per sq ft, up 8% YoY (search summary only)",
+     "date": "2026-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Real-estate advisory market overview; page not read."
+    }
+   ],
    "best": null,
-   "note": "R8 Bengaluru: nothing recorded as a figure. Leads: India: RBI residential property price index covers only 10 big cities (index, not absolute; Bengaluru included); NHB RESIDEX stopped. No official absolute per-m2 price or rent found. Official site: https://www.rbi.org.in"
+   "note": "R8 Bengaluru: nothing recorded as a figure. Leads: India: RBI residential property price index covers only 10 big cities (index, not absolute; Bengaluru included); NHB RESIDEX stopped. No official absolute per-m2 price or rent found. Official site: https://www.rbi.org.in R11: no official absolute level (RBI/NHB are indices)."
   },
   {
    "id": "rent:mumbai",
    "sources": [],
    "best": null,
-   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official rent level; HCES 2023-24 reports consumption expenditure not rent levels per dwelling for Mumbai."
+   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official rent level; HCES 2023-24 reports consumption expenditure not rent levels per dwelling for Mumbai. R11: no residential rent per sq ft found (Knight Frank coverage is office rents)."
   },
   {
    "id": "price:mumbai",
@@ -1275,22 +1501,53 @@
      "kind": "official",
      "reliability": "high",
      "why": "Index only, no price level."
+    },
+    {
+     "value": {
+      "perSqft": 15672,
+      "currency": "INR",
+      "note": "MMR average price Q3 2026, +8.9% YoY"
+     },
+     "url": "https://www.businesstoday.in/real-estate/story/housing-sales-in-top-seven-cities-rise-3-percent-on-year-in-q3-mumbai-records-highest-sales-558274-2026-09-29",
+     "publisher": "Business Today (news)",
+     "title": "Housing sales in top seven cities rise 3% on year in Q3",
+     "quote": "MMR prices rose 8.9% to INR 15,672 per sq ft (search summary only; consultant not named)",
+     "date": "2026-Q3",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Source consultant not named in the summary; ANAROCK top-7 average is INR 9,714/sq ft Q3 2026 (not MMR). MMR is the wider region, not Mumbai city."
     }
    ],
    "best": null,
-   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official price level."
+   "note": "R8 Mumbai: nothing recorded as a figure. Leads: India: RBI RPPI index only (Mumbai included). Maharashtra IGR registration data has transaction values but no ready per-m2 table. Nothing absolute found. Official site: https://www.rbi.org.in R10: No official price level. R11: official RBI/NHB are indices only."
   },
   {
    "id": "rent:delhi",
    "sources": [],
    "best": null,
-   "note": "R8 Delhi: nothing recorded as a figure. Leads: India: RBI RPPI index only (Delhi included). Nothing absolute found. Official site: https://www.rbi.org.in"
+   "note": "R8 Delhi: nothing recorded as a figure. Leads: India: RBI RPPI index only (Delhi included). Nothing absolute found. Official site: https://www.rbi.org.in R11: no residential rent per sq ft found."
   },
   {
    "id": "price:delhi",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perSqft": 9980,
+      "currency": "INR",
+      "note": "Delhi-NCR average residential price Q3 2026, +12% YoY (Q3 2025: 8,900)"
+     },
+     "url": "https://www.businesstoday.in/real-estate/story/delhi-ncr-housing-prices-jump-12-in-q3-2026-average-rate-hits-rs9980-per-sq-ft-559350-2026-10-05",
+     "publisher": "ANAROCK (via Business Today)",
+     "title": "Delhi-NCR housing prices jump 12% in Q3 2026, average rate hits Rs 9,980 per sq ft",
+     "quote": "average residential property price in Delhi-NCR increased to Rs 9,980 per sq ft in Q3 2026, compared to Rs 8,900 per sq ft in the same quarter last year (search summary only)",
+     "date": "2026-10-05",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "ANAROCK is a large professional property consultancy; region is Delhi-NCR (includes Gurugram, Noida), not Delhi city."
+    }
+   ],
    "best": null,
-   "note": "R8 Delhi: nothing recorded as a figure. Leads: India: RBI RPPI index only (Delhi included). Nothing absolute found. Official site: https://www.rbi.org.in"
+   "note": "R8 Delhi: nothing recorded as a figure. Leads: India: RBI RPPI index only (Delhi included). Nothing absolute found. Official site: https://www.rbi.org.in R11: official RBI index only."
   },
   {
    "id": "rent:hyderabad",
@@ -1337,7 +1594,7 @@
     }
    ],
    "best": 0,
-   "note": "R8-2: official NSW Rent and Sales Report (DCJ) and NSW rental bond lodgement data exist; my URL 404 and no value read. R10: Official source exists but blocked to automated access."
+   "note": "R8-2: official NSW Rent and Sales Report (DCJ) and NSW rental bond lodgement data exist; my URL 404 and no value read. R10: Official source exists but blocked to automated access. R11: official NSW DCJ Rent and Sales Report page 404 / not reachable; no figure read."
   },
   {
    "id": "price:sydney",
@@ -1406,10 +1663,25 @@
      "kind": "official",
      "reliability": "high",
      "why": "Official bond data, all new lettings; seen in search snippet only; dffh.vic.gov.au returns 403 to the automated reader; June 2026 quarter exists as XLSX by LGA (data.vic.gov.au) but could not be downloaded."
+    },
+    {
+     "value": {
+      "medianWeeklyRent": 600,
+      "currency": "AUD",
+      "note": "Melbourne, June quarter 2026"
+     },
+     "url": "https://greens.org.au/vic/news/media-release/fastest-rent-hikes-australia-show-why-victoria-needs-rent-caps-saving",
+     "publisher": "Victorian Greens (party media release)",
+     "title": "Fastest rent hikes in Australia show why Victoria needs rent caps",
+     "quote": "Melbourne's median weekly rent rose by more than $20 (3.5%) to $600 in the June quarter (search summary only)",
+     "date": "2026-07-09",
+     "kind": "news",
+     "reliability": "low",
+     "why": "Political party release; unclear whether it uses the DFFH measure (DFFH June 2026 data exists, release 2026-10-29, pages return 403 to automated access). REIV June 2026 median unit rent $600, house $595."
     }
    ],
    "best": 0,
-   "note": "R8-2: official figure likely good, needs re-read by checker. R10: Official; not page-read, newer quarter exists."
+   "note": "R8-2: official figure likely good, needs re-read by checker. R10: Official; not page-read, newer quarter exists. R11: DFFH data (data.vic.gov.au resource 4665f1d4-...) blocked (403); Sep 2025 official candidate remains."
   },
   {
    "id": "price:melbourne",
@@ -1535,9 +1807,28 @@
   },
   {
    "id": "rent:perth",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "medianWeeklyRent": {
+       "house": 750,
+       "unit": 700
+      },
+      "currency": "AUD",
+      "note": "Perth (greater), September quarter 2026, per week"
+     },
+     "url": "https://reiwa.com.au/news/perth-property-price-growth-slowed-significantly-in-the-september-2026-quarter",
+     "publisher": "Real Estate Institute of Western Australia (REIWA)",
+     "title": "Perth property price growth slowed significantly in the September 2026 quarter",
+     "quote": "The median weekly house and unit rent prices were unchanged at $750 and $700 respectively (search summary only)",
+     "date": "2026-Q3",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry body of agents; median of advertised/transacted lettings (method not checked); official WA Consumer Protection bond data not found."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. Leads: WA Dept of Mines, Industry Regulation and Safety bond data; REIWA (industry body, medium). R10: No WA source searched beyond the round brief (WA Consumer Protection bond data not located)."
+   "note": "R8-2: nothing found. Leads: WA Dept of Mines, Industry Regulation and Safety bond data; REIWA (industry body, medium). R10: No WA source searched beyond the round brief (WA Consumer Protection bond data not located). R11: official WA bond data not located."
   },
   {
    "id": "price:perth",
@@ -1598,9 +1889,25 @@
   },
   {
    "id": "price:auckland",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "avgValue": 1160000,
+      "currency": "NZD",
+      "note": "Auckland region average home value, Aug 2026 (about)"
+     },
+     "url": "https://www.qv.co.nz/price-index/",
+     "publisher": "Quotable Value (QV), Auckland Council-owned valuer (figures via Interest.co.nz summary)",
+     "title": "QV House Price Index",
+     "quote": "Auckland's average home value fell 2.7% in the quarter to roughly NZ$1.16 million (search summary only; QV page itself shows no regional figure without selecting the region)",
+     "date": "2026-08",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "QV is a valuation company owned by Auckland Council; value is per dwelling (all types), no floor area found (Stats NZ consent areas only for new builds), so no per-m2 estimate possible."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read. R10: No official per-m2 or per-dwelling price level searched at Stats NZ/QV in this pass; not-found for now."
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read. R10: No official per-m2 or per-dwelling price level searched at Stats NZ/QV in this pass; not-found for now. R11: no per-m2 and no official average floor area for existing Auckland dwellings found."
   },
   {
    "id": "rent:wellington",
@@ -1878,10 +2185,26 @@
      "kind": "official",
      "reliability": "high",
      "why": "URA statistics, per project in S$ per sq ft per month (needs unit conversion and an own aggregation over projects to get a city figure, which the rules forbid). URA press release pr26-73 gives only rental INDEX changes, no median levels."
+    },
+    {
+     "value": {
+      "perFlat": 4600,
+      "period": "month",
+      "currency": "SGD",
+      "note": "HDB 4-room flat, Central Area, Q2 2026 (district, not island-wide)"
+     },
+     "url": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260724-2nd-quarter-2026-public-housing-data-and-upcoming-flat-supply/Annex-D.pdf",
+     "publisher": "Housing & Development Board (HDB)",
+     "title": "Annex D: Median rents by town and flat type, approved applications to rent out HDB flats, 2nd quarter 2026",
+     "quote": "CENTRAL AREA - * $3,300 $4,600 $5,100 -  (1-room, 2-room, 3-room, 4-room, 5-room, Executive); e.g. Bedok 4-room $3,400, Queenstown 4-room $4,130",
+     "date": "2026-07-24",
+     "kind": "official",
+     "reliability": "high",
+     "why": "Official HDB medians per town and flat type from owner-declared rental applications (PDF text read). HDB gives no island-wide median and no floor area; HDB flats only, no private rents. Central Area is the city-centre district, so it is a district figure, not a city average; do not average towns."
     }
    ],
    "best": 0,
-   "note": "R10: URA publishes no island-wide median rent level openly (REALIS is subscription); the open dataset is per project. HDB rent medians failed in round 8 (own calculation)."
+   "note": "R10: URA publishes no island-wide median rent level openly (REALIS is subscription); the open dataset is per project. HDB rent medians failed in round 8 (own calculation). R11: official HDB town-level medians exist (data.gov.sg dataset d_23000a00c52996c55106084ed0339566 has Q3 2026: Central 3-room 3,300, 4-room 4,800) but no island-wide figure; URA releases give only rent indices (release pr26-73 read)."
   },
   {
    "id": "price:singapore",
@@ -1901,7 +2224,61 @@
     }
    ],
    "best": 0,
-   "note": "R10: No official median price per m2 found; data.gov.sg has the price INDEX by locality (d_8e4c50283fb7052a391dfb746a05c853) only."
+   "note": "R10: No official median price per m2 found; data.gov.sg has the price INDEX by locality (d_8e4c50283fb7052a391dfb746a05c853) only. R11: URA release pr26-73 (Q3 2026) read: only price/rent index changes, no median psf; REALIS is subscription. No official level found."
+  },
+  {
+   "id": "price:jakarta",
+   "sources": [
+    {
+     "value": {
+      "perM2": 36000000,
+      "currency": "IDR",
+      "note": "Jakarta apartment average asking price, about, Q3 (2025 or 2026 per sources)"
+     },
+     "url": "https://realestateasia.com/residential/news/six-in-10-jakarta-apartment-projects-offer-promotions-despite-stable-asking-prices",
+     "publisher": "Colliers Indonesia (via Real Estate Asia)",
+     "title": "Six in 10 Jakarta apartment projects offer promotions despite stable asking prices",
+     "quote": "average asking price roughly IDR 36 million per sqm; CBD about IDR 54 million, South Jakarta IDR 41 million (search summary only)",
+     "date": "2026",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Colliers apartment market report, asking prices of new projects; quarter/year unclear between sources."
+    },
+    {
+     "value": {
+      "perM2_USD": 2045,
+      "note": "Q2 2026"
+     },
+     "url": "https://www.globalpropertyguide.com/asia/indonesia/price-history",
+     "publisher": "Global Property Guide",
+     "title": "Indonesia price history",
+     "quote": "US$2,045/m2 in Q2 2026, +1.1% YoY (search summary only)",
+     "date": "2026-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "GPG aggregator; underlying source not confirmed."
+    }
+   ],
+   "best": 0,
+   "note": "R11: Bank Indonesia publishes survey indices only."
+  },
+  {
+   "id": "rent:jakarta",
+   "sources": [],
+   "best": 0,
+   "note": "R11: only aggregator/blog rents found (about Rp170,000/m2); not used."
+  },
+  {
+   "id": "price:manila",
+   "sources": [],
+   "best": 0,
+   "note": "R11: only portal asking prices (Housal, Lamudi, Bambooroutes) found; BSP publishes indices. Colliers reports not page-read."
+  },
+  {
+   "id": "rent:manila",
+   "sources": [],
+   "best": 0,
+   "note": "R11: no usable rent per m2; only portal listings and news on falling rents."
   }
  ]
 }
