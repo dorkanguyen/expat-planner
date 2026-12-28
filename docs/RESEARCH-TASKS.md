@@ -271,3 +271,19 @@ Same rules as round 11 (official first, then graded candidate; never Numbeo or s
 - **wage:doha**: Qatar Planning and Statistics Authority (PSA) Labour Force Survey average monthly wage; else a candidate not citing Numbeo.
 - **rent** for seoul (R-ONE / KOSIS average monthly rent with deposit stated), delhi, bangalore, jakarta, riyadh, kualalumpur, hochiminh, bangkok, mumbai: read the page itself; per m² or per flat with size.
 - **price** for perth and auckland (city level: REIWA / Landgate, REINZ, QV Auckland), plus floor area if per dwelling.
+
+## Round 12 (2026-12-28): tax on renting out and selling your flat at home, every home country
+
+User goal: the app must work with any home city, not only Budapest. For every country below, find from the **tax authority or the law** (official only; if impossible, a graded candidate from PwC Worldwide Tax Summaries / KPMG / EY guides, labelled) how a resident individual is taxed when they:
+
+1. **Rent out a flat** (long-term residential letting) — id `rental-tax:<country>` (country name exactly as in the list), value:
+   `{ "regime": "flat" | "progressive", "rate": <flat rate, or null if progressive>, "taxableShare": <share of gross rent that is taxable after a fixed cost allowance, 1 if none>, "actualCostsDeductible": true|false, "socialContributions": <rate or 0>, "year": 2026 }`
+   "progressive" = rental income is added to employment income and taxed at the normal income-tax rates (the app then uses the country's own tax rules). Quote the sentence that says so.
+2. **Sell the flat** — id `sale-tax:<country>`, value:
+   `{ "rate": <flat rate on the gain, or null if taxed with income>, "regime": "flat" | "progressive" | "exempt", "freeAfterYears": <years after which the gain is tax-free, or null>, "mainHomeExempt": true|false, "mainHomeRule": "one line", "year": 2026 }`
+
+Format: like `rental-tax:Hungary` / `sale-tax:Hungary` in src/data/facts/housing.json (claim, value, source, quote — exact text from the official page, checked, status "unverified"). Write `found` entries into src/data/research/staging.json; candidates in round-6 format into src/data/research/candidates-tax.json. Budget 4 searches + 4 page reads per id. Commit + push every ~10 countries.
+
+Countries (most popular first):
+- **Europe:** Austria, Germany, Netherlands, Switzerland, United Kingdom, Ireland, France, Belgium, Luxembourg, Spain, Portugal, Italy, Malta, Cyprus, Greece, Denmark, Sweden, Norway, Finland, Iceland, Estonia, Latvia, Lithuania, Poland, Czechia, Slovakia, Slovenia, Croatia, Romania, Bulgaria, Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia, Albania, Kosovo, Moldova, Ukraine.
+- **Outside Europe:** USA, Canada, Australia, New Zealand, Japan, South Korea, Singapore, China (Hong Kong), China, United Arab Emirates, Türkiye, Israel, Brazil, Mexico, Argentina, Chile, Colombia, India, Thailand, Vietnam, Malaysia, South Africa, Kenya, Nigeria, Egypt, Morocco.
