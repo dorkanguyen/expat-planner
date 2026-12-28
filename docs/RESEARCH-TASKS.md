@@ -263,3 +263,11 @@ Budget: 8 searches + 8 page reads per id. Commit + push to data-research every ~
 **B. Popular cities not yet in the app (second, as budget allows):** losangeles, chicago, boston, miami, washington, montreal, beijing, shenzhen, taipei, mumbai, delhi, jakarta, manila, doha, riyadh, abudhabi, riodejaneiro, lima, brisbane, perth — rent, price (per m² or per dwelling + area) and wage. Use ids exactly as written; add `city: {name, country, lat, lon}` to the value. Round-10 results for osaka, calgary, wellington, jerusalem and the other US metros stay; only fill what is missing for them.
 
 After the researchers, run the checker on every new `found` entry and on candidates marked `high`. Nothing reaches the app until the user approves; less-verified items go in labelled unofficial.
+
+## Round 11b (2026-12-28): close the last gaps
+
+Same rules as round 11 (official first, then graded candidate; never Numbeo or sites citing it).
+- **tax:Taiwan** and **tax:Qatar** (tax.json format of existing country tax facts, e.g. tax:Japan / tax:United Arab Emirates): employee income tax and social contributions at the average wage; Taiwan — Ministry of Finance (NTA) rates and deductions, Bureau of Labor Insurance / NHI contributions, or OECD Taxing Wages if Taiwan is covered; Qatar — no personal income tax on salaries (General Tax Authority), say so with a quote. FX: TWD and QAR per EUR, 2025 annual average (central bank or World Bank PA.NUS.FCRF ÷ EUR per USD), unit conversion only.
+- **wage:doha**: Qatar Planning and Statistics Authority (PSA) Labour Force Survey average monthly wage; else a candidate not citing Numbeo.
+- **rent** for seoul (R-ONE / KOSIS average monthly rent with deposit stated), delhi, bangalore, jakarta, riyadh, kualalumpur, hochiminh, bangkok, mumbai: read the page itself; per m² or per flat with size.
+- **price** for perth and auckland (city level: REIWA / Landgate, REINZ, QV Auckland), plus floor area if per dwelling.
