@@ -24,6 +24,7 @@ export function explainInput(res: SimResult, id: LiveCityId, month: number): Exp
     ["Gross pay", r(h.month1.gross), r(d.month1.gross)],
     ["Net pay", r(h.month1.net), r(d.month1.net)],
     ["Child benefit", r(h.month1.benefit), r(d.month1.benefit)],
+    ["Your flat at home (rent after tax, upkeep)", r(h.month1.flatIncome), r(d.month1.flatIncome)],
     ...COST_CATS.map((c) => [c.label, r(h.month1.costs[c.id]), r(d.month1.costs[c.id])] as [string, number, number]),
     ["Hidden costs", r(h.month1.hidden), r(d.month1.hidden)],
     ["Left over (saved)", r(h.month1.savings), r(d.month1.savings)],

@@ -4530,6 +4530,42 @@
    "checked": "2026-12-28",
    "status": "verified",
    "sourceUpdated": "2024-10-23"
+  },
+  {
+   "id": "rental-tax:Hungary",
+   "claim": "Renting out a flat in Hungary: 15% personal income tax on 90% of the rent (10% cost share); no social contribution tax.",
+   "value": {
+    "rate": 0.15,
+    "taxableShare": 0.9,
+    "year": 2026
+   },
+   "source": {
+    "url": "https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2Frejtett%2FInformacios-fuzetek---Aktualis%2F10.-Ingatlan-berbeadasanak-es-egyeb-hasznositasanak-adozasa",
+    "publisher": "Nemzeti Adó- és Vámhivatal (NAV)",
+    "title": "Információs füzet 10: Ingatlan bérbeadásának és egyéb hasznosításának adózása (2026. 02. 03.)"
+   },
+   "quote": "Ennél a jövedelemmegállapítási módszernél a bevétel 90 százalékát kell jövedelemnek tekinteni, s ezután kell a 15 százalékos személyi jövedelemadót megfizetni. … az ingatlan-bérbeadásból származó jövedelem után szociális hozzájárulási adót nem kell fizetni.",
+   "checked": "2026-12-28",
+   "status": "verified",
+   "sourceUpdated": "3 February 2026"
+  },
+  {
+   "id": "sale-tax:Hungary",
+   "claim": "Selling a flat in Hungary: 15% personal income tax on the gain; no taxable income after 5 years of ownership (2026).",
+   "value": {
+    "rate": 0.15,
+    "freeAfterYears": 5,
+    "year": 2026
+   },
+   "source": {
+    "url": "https://nav.gov.hu/pfile/file?path=/ugyfeliranytu/nezzen-utana/inf_fuz/2026/09.-Az-ingatlanertekesitesbol-es-a-vagyoni-erteku-jog-atruhazasabol-szarmazo-jovedelem-2026.02.04",
+    "publisher": "Nemzeti Adó- és Vámhivatal (NAV)",
+    "title": "Információs füzet 09: Az ingatlanértékesítésből és a vagyoni értékű jog átruházásából származó jövedelmek (2026. 02. 04.)"
+   },
+   "quote": "A 2021-ben vagy azt megelőzően megszerzett ingatlan 2026-ban történő értékesítésekor már nem keletkezik adóköteles jövedelem. … jövedelem után 2026-ban 15 százalék személyi jövedelemadót kell fizetni.",
+   "checked": "2026-12-28",
+   "status": "verified",
+   "sourceUpdated": "4 February 2026"
   }
  ]
 }

@@ -14,9 +14,9 @@ export const Extracted = z.object({
   hasWorkPermit: z.boolean().nullable(),
   huGrossMonthlyHuf: z.number().nullable(),
   savingsHuf: z.number().nullable(),
-  housing: z.enum(["rent", "own", "unknown"]),
+  housing: z.enum(["rent", "own", "unknown"]).describe("the home they live in now: rented or their own"),
   huRentMonthlyHuf: z.number().nullable(),
-  flatM2: z.number().nullable().describe("flat size in m², if stated"),
+  flatM2: z.number().nullable().describe("size of the home they live in now, m², if stated"),
   children: z.number().nullable(),
   isMother: z.boolean().nullable(),
   partner: z.boolean().nullable().describe("moving together with a partner/spouse"),
@@ -75,10 +75,11 @@ export function toPatch(e: z.infer<typeof Extracted>): Partial<Profile> {
   if (e.hasWorkPermit !== null) p.hasWorkPermit = e.hasWorkPermit;
   if (e.huGrossMonthlyHuf !== null && e.huGrossMonthlyHuf > 0) { p.huGrossMonthly = e.huGrossMonthlyHuf; p.salaryAuto = false; }
   if (e.savingsHuf !== null) p.savingsHuf = e.savingsHuf;
-  if (e.housing !== "unknown") p.housing = e.housing;
+  // these describe the home they live in now; the home they want abroad is chosen in the Profile
+  if (e.housing !== "unknown") p.homeNow = e.housing;
   if (e.housing === "own") p.huRentMonthly = 0;
   else if (e.huRentMonthlyHuf !== null) p.huRentMonthly = e.huRentMonthlyHuf;
-  if (e.flatM2 !== null) p.flatM2 = e.flatM2;
+  if (e.flatM2 !== null) p.homeM2 = e.flatM2;
   if (e.children !== null) p.children = e.children;
   if (e.isMother !== null) p.isMother = e.isMother;
   if (e.partner !== null) p.partner = e.partner;

@@ -145,6 +145,49 @@ export function upkeepMonthly(id: LiveCityId, price: number) {
 /** Legal maximum rental deposit in months (deposit:<country>); 0 = no sourced rule, nothing shown. */
 export const depositMonths = (id: LiveCityId) => fact<{ months: number }>(`deposit:${LIVE_CITIES[id].country}`)?.value.months ?? 0;
 
+/** Average rent for a flat of m² in the city (official rent per m²), today, EUR a month. */
+export const avgRent = (id: LiveCityId, m2: number) => (LIVE_CITIES[id].cost.rent / BASE_M2) * m2;
+
+/**
+ * Share of the rent paid as tax when you rent out a flat in that country (rental-tax:<country>):
+ * rate × taxable share, e.g. Hungary 15% on 90% of the rent (NAV). null = no sourced rule.
+ */
+export function rentalTaxShare(id: LiveCityId): number | null {
+  const f = fact<{ rate: number; taxableShare: number }>(`rental-tax:${LIVE_CITIES[id].country}`);
+  return f ? f.value.rate * f.value.taxableShare : null;
+}
+
+/** Buying a flat of m² in the city with a mortgage (20% down, 25 years) or all from savings: the numbers the Profile shows. */
+export function buyPlan(id: LiveCityId, m2: number) {
+  const price = flatPrice(id, m2), costs = price * LIVE_CITIES[id].buyCost, rate = mortgageRate(id);
+  const down = price * MORTGAGE.down, loan = price - down;
+  const i = rate / 12, n = MORTGAGE.years * 12;
+  const payment = (loan * i) / (1 - Math.pow(1 + i, -n));
+  return { price, costs, rate, down, loan, payment, interest: payment * n - loan, cashMortgage: down + costs, cashFull: price + costs };
+}
+
+/**
+ * Your own flat at home while you live abroad, a month, EUR: rent it out (official average rent for its size,
+ * after the sourced rental tax, minus upkeep); keep it or sell it: nothing a month (a kept home may be family's,
+ * so it is not charged). Wealth counts neither the flat nor a sale: selling turns the flat into the same amount of money.
+ */
+export function homeFlatIncome(p: Profile, rentG = 1, infl = 1) {
+  if (p.homeNow !== "own" || p.homePlan !== "rentOut") return 0;
+  // without a sourced rental tax rule the income is not counted at all (never assume 0% tax)
+  const tax = rentalTaxShare(p.home);
+  if (tax === null) return 0;
+  const upkeep = upkeepMonthly(p.home, flatPrice(p.home, p.homeM2)) * infl;
+  return avgRent(p.home, p.homeM2) * rentG * (1 - tax) - upkeep;
+}
+
+/** Money you can put into a flat there: savings, plus your home now if you sell it (sale tax not deducted). */
+export const cashForBuying = (p: Profile) =>
+  p.savingsHuf / FX_EUR_HUF + (p.homeNow === "own" && p.homePlan === "sell" ? flatPrice(p.home, p.homeM2) : 0);
+
+/** Buying there from savings only counts where that money covers the price and purchase costs; otherwise it is a mortgage. */
+export const paysCash = (id: LiveCityId, p: Profile) =>
+  p.housing === "own" && p.buyWith === "cash" && cashForBuying(p) >= flatPrice(id, p.flatM2) * (1 + LIVE_CITIES[id].buyCost);
+
 function ownCostMonthly(price: number, month: number, rate = MORTGAGE.rate, upkeep = (price * MORTGAGE.upkeep) / 12) {
   const i = rate / 12, n = MORTGAGE.years * 12;
   const L0 = price * (1 - MORTGAGE.down);
@@ -212,6 +255,13 @@ function netAnnual(id: LiveCityId, gross: number, p: Profile, age: number, t: To
   return approxNetAnnual(gross, tax);
 }
 
+/** Price and rent growth since today in a city: Hungarian prices grow in HUF, and in EUR less, as the forint weakens. */
+function growth(hu: boolean, sc: ScenarioParams, month: number) {
+  const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
+  const rentG = hu ? Math.pow(1 + HU_RENT_GROWTH, month / 12) / Math.pow(1 + sc.fxDrift, month / 12) : Math.pow(1 + sc.rentGrowthAbroad, month / 12);
+  return { infl, rentG };
+}
+
 function breakdown(
   id: LiveCityId, p: Profile, t: Toggles, sc: ScenarioParams, month: number, gross0: number,
 ): MonthlyBreakdown & { reliefs: CityResult["reliefs"]; nl30: boolean } {
@@ -222,9 +272,7 @@ function breakdown(
   const fx = FX_EUR_HUF * Math.pow(1 + sc.fxDrift, month / 12);
   // Hungarian pay grows in HUF; in EUR less, as the forint weakens
   const wageG = hu ? (1 + sc.wageGrowthHu) / (1 + sc.fxDrift) - 1 : sc.wageGrowthAbroad;
-  const infl = Math.pow(1 + (hu ? sc.inflationHuEur : sc.inflationAbroad), month / 12);
-  // Hungarian rents grow in HUF; in EUR they grow less, as the forint weakens
-  const rentG = hu ? Math.pow(1 + HU_RENT_GROWTH, month / 12) / Math.pow(1 + sc.fxDrift, month / 12) : Math.pow(1 + sc.rentGrowthAbroad, month / 12);
+  const { infl, rentG } = growth(hu, sc, month);
 
   const grossA = gross0 * Math.pow(1 + wageG, year);
   const reliefsActive = isOn(t, "huRelief") && (sc.huReliefsEndYear === null || year < sc.huReliefsEndYear);
@@ -240,11 +288,18 @@ function breakdown(
   const reliefs = r.reliefs.map((x) => ({ id: x.id, label: x.label, monthly: x.value / 12 }));
   const benefit = !hu && isOn(t, "benefit") ? c.childBenefit * p.children : 0;
 
-  const m2 = p.flatM2;
+  // at home: the home you live in now; elsewhere: the home you want there
+  const atHome = id === p.home;
+  const m2 = atHome ? p.homeM2 : p.flatM2;
   const costs = {} as Record<CostCat, number>;
-  if (p.housing === "own") costs.rent = ownCostMonthly(flatPrice(id, m2), month, mortgageRate(id), upkeepMonthly(id, flatPrice(id, m2)) * infl);
-  else if (id === p.home && p.huRentMonthly > 0) costs.rent = (p.huRentMonthly / FX_EUR_HUF) * rentG;
-  else costs.rent = (c.cost.rent / BASE_M2) * m2 * rentG;
+  if (atHome) {
+    // an own flat at home: upkeep only (a loan still on it is not asked)
+    if (p.homeNow === "own") costs.rent = upkeepMonthly(id, flatPrice(id, m2)) * infl;
+    else costs.rent = p.huRentMonthly > 0 ? (p.huRentMonthly / FX_EUR_HUF) * rentG : avgRent(id, m2) * rentG;
+  } else if (p.housing === "own") {
+    const price = flatPrice(id, m2), upkeep = upkeepMonthly(id, price) * infl;
+    costs.rent = paysCash(id, p) ? upkeep : ownCostMonthly(price, month, mortgageRate(id), upkeep);
+  } else costs.rent = avgRent(id, m2) * rentG;
   costs.bills = c.cost.bills * (m2 / BASE_M2) * infl;
   // averages are for one adult; an own figure is already the household's
   const scale = householdScale(p);
@@ -263,8 +318,10 @@ function breakdown(
   const incomeTax = r.tax / 12;
   const hidden = hiddenLines(id, p, t, incomeTax).reduce((a, l) => a + l.monthly, 0) * infl;
   const spend = Object.values(costs).reduce((a, b) => a + b, 0) + hidden;
-  const savings = net + benefit - spend;
-  return { gross, tax, incomeTax, social, net, benefit, flatIncome: 0, costs, hidden, spend, savings, reliefs, nl30 };
+  const hg = growth(isHU(p.home), sc, month);
+  const flatIncome = atHome ? 0 : homeFlatIncome(p, hg.rentG, hg.infl);
+  const savings = net + benefit + flatIncome - spend;
+  return { gross, tax, incomeTax, social, net, benefit, flatIncome, costs, hidden, spend, savings, reliefs, nl30 };
 }
 
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
@@ -282,7 +339,8 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     const b1 = id === home ? h1 : breakdown(id, p, t, sc, 0, gross);
     const oneOffs: CityResult["oneOffs"] = [];
     if (id !== home) {
-      if (p.housing === "rent" && isOn(t, "double") && sc.doubleRentMonths > 0 && isOn(t, "cost_rent"))
+      // the old rent runs on while the new one starts: only when you rent now and there
+      if (p.homeNow === "rent" && p.housing === "rent" && isOn(t, "double") && sc.doubleRentMonths > 0 && isOn(t, "cost_rent"))
         oneOffs.push({ id: "double", label: `Double rent (${sc.doubleRentMonths} mo)`, amount: b1.costs.rent * sc.doubleRentMonths });
       if (p.housing === "own" && isOn(t, "buy"))
         oneOffs.push({ id: "buy", label: "Home purchase costs (transfer tax, agent)", amount: flatPrice(id, p.flatM2) * LIVE_CITIES[id].buyCost });
@@ -305,7 +363,7 @@ export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real
     }
     cities[id] = {
       id, grossAnnual: gross, grossSource: source,
-      month1: { gross: b1.gross, tax: b1.tax, incomeTax: b1.incomeTax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: 0, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
+      month1: { gross: b1.gross, tax: b1.tax, incomeTax: b1.incomeTax, social: b1.social, net: b1.net, benefit: b1.benefit, flatIncome: b1.flatIncome, costs: b1.costs, hidden: b1.hidden, spend: b1.spend, savings: b1.savings },
       oneOffs, oneOffTotal,
       deposit: id === home || p.housing === "own" ? 0 : b1.costs.rent * depositMonths(id),
       wealth, reliefs: b1.reliefs, nl30: b1.nl30,

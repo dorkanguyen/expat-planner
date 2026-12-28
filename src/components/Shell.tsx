@@ -1,11 +1,11 @@
 "use client";
 import { useEffect } from "react";
-import { Map as MapGlyph, StickyNote, Trophy, UserRound, X } from "lucide-react";
+import { StickyNote, Trophy, UserRound, X } from "lucide-react";
 import { useApp, type View } from "./AppState";
 import { MapView } from "./MapView";
 
-const NAV: { v: View; label: string; icon: typeof MapGlyph; soon?: boolean }[] = [
-  { v: "map", label: "Map", icon: MapGlyph },
+/** The map is the base screen, so it has no button: these open on top of it. */
+const NAV: { v: Exclude<View, "map">; label: string; icon: typeof UserRound }[] = [
   { v: "profile", label: "Profile", icon: UserRound },
   { v: "community", label: "Community", icon: StickyNote },
   { v: "ranking", label: "Ranking", icon: Trophy },
@@ -17,29 +17,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") go("map"); };
+    // Escape closes the tab, unless it is closing an open dropdown (city search, lens picker) first
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector('[aria-expanded="true"]')) go("map"); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, go]);
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-bg">
-      <MapView interactive={!open} />
+      <MapView docked={open} />
 
       {open && (
-        <>
-          <div aria-hidden onClick={() => go("map")} className="fade-in fixed inset-0 z-20 bg-bg/60 backdrop-blur-[3px]" />
-          <section key={view} role="dialog" aria-modal="true" aria-label={NAV.find((n) => n.v === view)?.label}
-            className="sheet-in thin-scroll fixed inset-x-0 bottom-0 top-0 z-30 mx-auto overflow-y-auto overscroll-contain border-edge bg-panel md:top-5 md:max-w-[1180px] md:rounded-t-[32px] md:border-x md:border-t">
-            <div className="pointer-events-none sticky top-0 z-10 flex justify-end p-3 md:p-5">
-              <button onClick={() => go("map")} aria-label="Back to the map"
-                className="glass pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full text-fg-2 hover:text-fg">
-                <X size={18} />
-              </button>
-            </div>
-            <div className="-mt-16 px-5 pb-36 pt-8 md:-mt-20 md:px-10 md:pb-28 md:pt-9">{children}</div>
-          </section>
-        </>
+        // On a laptop the panel takes the right half and the map stays usable on the left;
+        // on narrow screens it covers the map, as there is no room for both.
+        <section key={view} role="region" aria-label={NAV.find((n) => n.v === view)?.label}
+          className="panel-in thin-scroll fixed inset-x-0 bottom-[84px] top-0 z-30 overflow-y-auto overscroll-contain border-edge bg-panel shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] lg:bottom-[96px] lg:left-1/2 lg:right-4 lg:top-[76px] lg:rounded-[28px] lg:border">
+          <button onClick={() => go("map")} aria-label="Back to the map"
+            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-panel-2 text-fg-2 hover:text-fg lg:right-4 lg:top-4">
+            <X size={17} />
+          </button>
+          <div className="px-5 pb-6 pt-6 lg:px-7 lg:pb-5 lg:pt-5">{children}</div>
+        </section>
       )}
 
       <nav aria-label="Main menu" className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 md:bottom-5">
@@ -49,14 +47,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
             const Icon = n.icon;
             return (
               <li key={n.v} className="shrink-0">
-                <a href={`#${n.v === "map" ? "" : n.v}`} onClick={(e) => { e.preventDefault(); go(n.v); }}
-                  aria-current={active ? "page" : undefined} aria-label={n.label} title={n.label}
+                {/* the open tab's button closes it again, back to the bare map */}
+                <a href={active ? "#" : `#${n.v}`} onClick={(e) => { e.preventDefault(); go(active ? "map" : n.v); }}
+                  aria-current={active ? "page" : undefined} aria-label={active ? `${n.label} (open, click to close)` : n.label} title={n.label}
                   className={`flex h-12 items-center gap-2 rounded-full px-3.5 text-[13.5px] font-medium transition-colors md:px-4 ${
-                    active ? "bg-acc text-bg" : n.soon ? "text-faint hover:text-dim" : "text-fg-2 hover:bg-white/[0.06] hover:text-fg"
+                    active ? "bg-acc text-bg" : "text-fg-2 hover:bg-white/[0.06] hover:text-fg"
                   }`}>
                   <Icon size={18} strokeWidth={1.9} aria-hidden />
-                  <span className={active ? "inline" : "hidden md:inline"}>{n.label}</span>
-                  {n.soon && <span className="hidden rounded-full border border-edge px-1.5 py-px font-mono text-[9px] uppercase tracking-wider md:inline">soon</span>}
+                  <span className="hidden sm:inline">{n.label}</span>
                 </a>
               </li>
             );

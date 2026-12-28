@@ -62,7 +62,8 @@ function layoutLabels(items: { id: LiveCityId; x: number; y: number; w: number }
 const SCENARIO_NAME = { opt: "optimistic", real: "realistic", pess: "pessimistic" } as const;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-export function MapView({ interactive }: { interactive: boolean }) {
+/** docked: a tab is open on the right half; the map stays usable on the left, its bottom controls step aside */
+export function MapView({ docked }: { docked: boolean }) {
   const { setCity, scenario, go, patchProfile, profile, openDuel } = useApp();
   const res = useResult();
   const wrap = useRef<HTMLDivElement>(null);
@@ -137,6 +138,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     const pts = (w < 640 ? EUROPE_FRAME_NARROW : EUROPE_FRAME).map((p) => proj0(p)!);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    // the same frame with or without a tab open: opening a tab must not move the map
     const area = wide
       ? { l: 440, r: w - 410, t: 40, b: h - 170 }
       : { l: 12, r: w - 12, t: 170, b: h - 170 };
@@ -188,7 +190,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
   useEffect(() => { tRef.current = t; });
   useEffect(() => {
     const el = wrap.current;
-    if (!el || !interactive) return;
+    if (!el) return;
     const onWheel = (e: WheelEvent) => {
       // zoom over the map itself and over city symbols/labels, not over panels (header, card, controls)
       const tg = e.target as Element;
@@ -202,7 +204,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [interactive, key, europe, path]);
+  }, [key, europe, path]);
 
   const onDown = (e: RPointerEvent<SVGSVGElement>) => {
     stopAnim();
@@ -376,6 +378,8 @@ export function MapView({ interactive }: { interactive: boolean }) {
     return out;
   })();
   const pickCity = (id: LiveCityId) => { setPicked(id); setCity(id); };
+  /** a city clicked on the map: with a tab open, close it so the city card can show */
+  const clickCity = (id: LiveCityId) => { if (docked) go("map"); pickCity(id); };
   /** To: select it and fly there */
   const onDest = (id: LiveCityId | null) => {
     if (!id) { setPicked(null); if (europe) flyTo(europe, 750, 0); return; }
@@ -383,7 +387,8 @@ export function MapView({ interactive }: { interactive: boolean }) {
     const pp = proj?.([LIVE_CITIES[id].lon, LIVE_CITIES[id].lat]);
     if (pp && europe) {
       const k = Math.max(t.k, europe.k * 1.15);
-      const cx = wide ? (440 + (w - 410)) / 2 : w / 2, cy = wide ? h * 0.45 : h * 0.4;
+      // with a tab open on the right half, centre it in the free left half
+      const cx = wide ? (docked ? w / 4 : (440 + (w - 410)) / 2) : w / 2, cy = wide ? h * 0.45 : h * 0.4;
       flyTo({ k, x: cx - pp[0] * k, y: cy - pp[1] * k });
     }
   };
@@ -394,12 +399,14 @@ export function MapView({ interactive }: { interactive: boolean }) {
     if (europe && Math.abs(t.k - europe.k) / europe.k > 0.4) flyTo(europe, 750, 0);
   };
   const pct = (step / MONTHS) * 100;
-  const ui = interactive ? "opacity-100" : "pointer-events-none opacity-0";
+  const ui = "opacity-100";
+  /** controls that would sit under the open tab: hidden while it is open */
+  const side = docked ? "pointer-events-none opacity-0" : "opacity-100";
 
   return (
     <div ref={wrap} className="absolute inset-0 select-none">
-      <svg ref={svgRef} width={w} height={h} className={`absolute inset-0 touch-none ${interactive ? "cursor-grab active:cursor-grabbing" : ""}`}
-        onPointerDown={interactive ? onDown : undefined} onPointerMove={interactive ? onMove : undefined}
+      <svg ref={svgRef} width={w} height={h} className="absolute inset-0 touch-none cursor-grab active:cursor-grabbing"
+        onPointerDown={onDown} onPointerMove={onMove}
         onPointerUp={onUp} onPointerCancel={onUp}
         role="img" aria-label="World map. Each city's colour shows whether you would be ahead there compared with your home city.">
         <defs>
@@ -439,7 +446,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const col = neg ? COL.behind : id === home && lens === "far" ? COL.home : rankColor(n);
         const sel = picked === id;
         return (
-          <button key={id} data-map-mark onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
+          <button key={id} data-map-mark onClick={() => clickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
             aria-label={`${LIVE_CITIES[id].name}: ${lensText(id)}`}
             className={`pop-in absolute z-[2] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,opacity] duration-500 ${ui} ${sel ? "ring-2" : ""}`}
             style={{ left: x, top: y, width: size + 4, height: size + 4, ["--tw-ring-color" as string]: col, background: `radial-gradient(circle, ${col}2e 0%, ${col}10 55%, transparent 72%)` }}>
@@ -468,7 +475,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
                 style={{ width: 2 * r, height: 2 * r, background: `radial-gradient(circle, ${col}33 0%, ${col}10 45%, ${col}00 70%)` }} />
             )}
             {sel && <span aria-hidden className="pulse pointer-events-none absolute left-0 top-0 h-6 w-6 rounded-full border" style={{ borderColor: col }} />}
-            <button onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
+            <button onClick={() => clickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
               aria-label={`${LIVE_CITIES[id].name}: ${valueText(id)}`}
               className={`absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-300 ${precise ? "h-3.5 w-3.5" : "h-2.5 w-2.5"}`}
               style={mock
@@ -485,7 +492,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
         const col = lens === "money" ? colorOf(id) : lens === "save" && (lensRaw(id) ?? 0) < 0 ? COL.behind : rankColor(lensGood(id));
         const sel = picked === id;
         return (
-          <button key={id} onClick={() => pickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
+          <button key={id} onClick={() => clickCity(id)} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover((h0) => (h0 === id ? null : h0))}
             tabIndex={-1} aria-hidden data-map-mark
             className={`glass absolute z-[3] flex items-center gap-2 whitespace-nowrap rounded-lg px-2 text-left transition-opacity ${ui} ${sel ? "ring-1" : ""}`}
             style={{ left: pos.x, top: pos.y, height: LABEL_H, ["--tw-ring-color" as string]: col }}>
@@ -507,7 +514,7 @@ export function MapView({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* lens picker */}
-      <div className={`absolute right-3 top-3 z-[12] transition-opacity md:right-5 md:top-5 ${ui}`}>
+      <div className={`absolute right-3 top-3 z-[12] transition-opacity md:right-5 md:top-5 lg:z-[35] ${ui}`}>
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => setMethodOpen(true)} className="glass hidden h-11 items-center gap-2 rounded-full px-4 text-[13.5px] text-fg-2 hover:text-fg sm:flex">
             <Calculator size={15} aria-hidden />How we calculate
@@ -520,19 +527,19 @@ export function MapView({ interactive }: { interactive: boolean }) {
       </Modal>
 
       {/* legend */}
-      <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden flex-col gap-2 transition-opacity ${lens === "money" ? "lg:flex" : ""} ${ui}`}>
+      <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden flex-col gap-2 transition-opacity ${lens === "money" ? "lg:flex" : ""}`}>
         <Key color={COL.ahead} label="ahead of home" />
         <Key color={COL.behind} label="behind home" />
         <Key color={COL.home} label={`${homeC.name}, the base`} />
         <span className="flex items-center gap-2.5 font-mono text-[11px] text-dim"><span className="h-1.5 w-1.5 rounded-full bg-fg-2" />small dot: approximate data</span>
         <span className="mt-1 font-mono text-[10.5px] text-faint">drag · scroll · click a city</span>
       </div>
-      <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden rounded-xl bg-bg/60 px-3 py-2 transition-opacity ${lens !== "money" ? "lg:flex" : ""} ${ui}`}>
+      <div className={`pointer-events-none absolute bottom-[172px] left-9 hidden rounded-xl bg-bg/60 px-3 py-2 transition-opacity ${lens !== "money" ? "lg:flex" : ""}`}>
         <RankLegend label={L.label} />
       </div>
 
       {/* zoom */}
-      <div className={`absolute bottom-[172px] right-5 hidden flex-col gap-1.5 transition-opacity md:flex ${ui}`}>
+      <div className={`absolute bottom-[172px] right-5 hidden flex-col gap-1.5 transition-opacity md:flex ${side}`}>
         <MapBtn label="Zoom in" onClick={() => flyTo(zoomAt(t, 1.6, w / 2, h / 2), 300)}><Plus size={16} /></MapBtn>
         <MapBtn label="Zoom out" onClick={() => flyTo(zoomAt(t, 1 / 1.6, w / 2, h / 2), 300)}><Minus size={16} /></MapBtn>
         <MapBtn label="Europe" onClick={() => europe && flyTo(europe, 750, 0)}><Locate size={16} /></MapBtn>
@@ -540,10 +547,10 @@ export function MapView({ interactive }: { interactive: boolean }) {
       </div>
 
       {/* city card */}
-      {picked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => { patchProfile({ targetCity: picked }); setCity(picked); openDuel(picked); }} onProfile={() => go("profile")} />}
+      {picked && !docked && <CityCard key={picked} id={picked} step={step} ui={ui} onClose={() => setPicked(null)} onOpen={() => { patchProfile({ targetCity: picked }); setCity(picked); openDuel(picked); }} onProfile={() => go("profile")} />}
 
       {/* time machine */}
-      <div style={{ width: "min(780px, calc(100% - 24px))" }} className={`glass absolute bottom-[84px] left-1/2 flex -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-1 rounded-[22px] py-2.5 pl-2.5 pr-4 transition-opacity md:bottom-[96px] ${ui}`}>
+      <div style={{ width: "min(780px, calc(100% - 24px))" }} className={`glass absolute bottom-[84px] left-1/2 flex -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-1 rounded-[22px] py-2.5 pl-2.5 pr-4 transition-opacity md:bottom-[96px] ${side}`}>
         <button onClick={play} aria-label={playing ? "Pause" : "Play"}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-acc text-bg transition-shadow hover:shadow-[0_0_0_5px_rgba(200,255,46,.16)]">
           {playing ? <Pause size={18} fill="currentColor" /> : step >= MONTHS ? <RotateCcw size={18} /> : <Play size={18} fill="currentColor" className="translate-x-px" />}

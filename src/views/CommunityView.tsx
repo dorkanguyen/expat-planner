@@ -21,11 +21,14 @@ function loadOwn(): Note[] {
   try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") as Note[]; } catch { return []; }
 }
 
-/** One row of notes on short screens, two on taller ones, so the wall never needs scrolling. */
+/** One row of notes on short screens, two on taller ones, so the wall never needs scrolling.
+ *  On a laptop the tab is the right half of the screen: three notes a row there. */
 const onResize = (cb: () => void) => { window.addEventListener("resize", cb); return () => window.removeEventListener("resize", cb); };
 function usePageSize() {
   const tall = useSyncExternalStore(onResize, () => window.innerHeight >= 820, () => true);
-  return tall ? 10 : 5;
+  // as many notes as the grid has columns: 1 / 2 (sm) / 3 (md and the half-screen panel)
+  const cols = useSyncExternalStore(onResize, () => (window.innerWidth >= 768 ? 3 : window.innerWidth >= 640 ? 2 : 1), () => 3);
+  return cols * (tall ? 2 : 1);
 }
 
 export function CommunityView() {
@@ -51,28 +54,18 @@ export function CommunityView() {
   };
 
   return (
-    <div className="flex flex-col gap-3.5">
-      <header className="flex flex-wrap items-end justify-between gap-3 pr-12 md:pr-14">
-        <div className="min-w-0">
-          <span className="label">Community · {LIVE_CITIES[profile.home].name} → {target.name}</span>
-          <h1 className="mt-1.5 text-[26px] font-semibold leading-[1.05] tracking-[-0.025em] md:text-[30px] xl:text-[34px]">Notes from people who moved to {target.name}.</h1>
-          <p className="mt-1.5 text-[13.5px] text-fg-2">Demo data: notes marked “Demo” come from the app’s sourced facts (official statistics, laws, market data), each with its source link. Member notes will appear here once posting is live.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <CitySelect value={city} onChange={(c) => { setCity(c); setPage(0); }} label="City" exclude={profile.home} />
-          <button type="button" onClick={() => setWriting(true)} className="btn-acc"><Plus size={16} aria-hidden />Pin your tip</button>
-        </div>
+    <div className="flex flex-col gap-3">
+      <header className="pr-12">
+        <span className="label">Community · {LIVE_CITIES[profile.home].name} → {target.name}</span>
+        <h1 className="mt-1 text-[24px] font-semibold leading-[1.1] tracking-[-0.02em]">Notes from people who moved to {target.name}.</h1>
+        <p className="mt-1 text-[12.5px] leading-snug text-fg-2">Demo data: notes marked “Demo” come from the app’s sourced facts (official statistics, laws, market data), each with its source link. Member notes will appear here once posting is live.</p>
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="radiogroup" aria-label="Topic" className="flex flex-wrap gap-1.5">
-          {([["all", "All"], ...TOPICS] as [Topic | "all", string][]).map(([v, l]) => (
-            <button key={v} type="button" role="radio" aria-checked={topic === v} onClick={() => { setTopic(v); setPage(0); }}
-              className={`h-9 rounded-full px-3.5 text-[13px] transition-colors ${topic === v ? "bg-fg font-semibold text-bg" : "border border-edge text-fg-2 hover:text-fg"}`}>{l}</button>
-          ))}
-        </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <CitySelect value={city} onChange={(c) => { setCity(c); setPage(0); }} label="City" exclude={profile.home} />
+        <button type="button" onClick={() => setWriting(true)} className="btn-acc h-10"><Plus size={16} aria-hidden />Pin your tip</button>
         {pages > 1 && (
-          <div className="flex items-center gap-2 text-[13px] text-fg-2">
+          <div className="ml-auto flex items-center gap-2 text-[13px] text-fg-2">
             <button type="button" onClick={() => setPage(at - 1)} disabled={at === 0} aria-label="Previous notes" className="btn-ghost h-9 w-9 px-0 disabled:opacity-30"><ChevronLeft size={16} /></button>
             <span className="font-mono">{at + 1} / {pages}</span>
             <button type="button" onClick={() => setPage(at + 1)} disabled={at >= pages - 1} aria-label="More notes" className="btn-ghost h-9 w-9 px-0 disabled:opacity-30"><ChevronRight size={16} /></button>
@@ -80,15 +73,22 @@ export function CommunityView() {
         )}
       </div>
 
+      <div role="radiogroup" aria-label="Topic" className="flex flex-wrap gap-1.5">
+        {([["all", "All"], ...TOPICS] as [Topic | "all", string][]).map(([v, l]) => (
+          <button key={v} type="button" role="radio" aria-checked={topic === v} onClick={() => { setTopic(v); setPage(0); }}
+            className={`h-8 rounded-full px-3 text-[12.5px] transition-colors ${topic === v ? "bg-fg font-semibold text-bg" : "border border-edge text-fg-2 hover:text-fg"}`}>{l}</button>
+        ))}
+      </div>
+
       <section aria-label="Notes"
-        className="rounded-[24px] bg-[#10151c] bg-[radial-gradient(#1c232d_1px,transparent_1px)] [background-size:18px_18px] px-5 py-6 md:px-7">
+        className="rounded-[22px] bg-[#10151c] bg-[radial-gradient(#1c232d_1px,transparent_1px)] [background-size:18px_18px] px-5 py-5">
         {shown.length === 0 ? (
-          <div className="mx-auto flex min-h-[300px] max-w-[420px] flex-col items-center justify-center gap-4 text-center">
+          <div className="mx-auto flex min-h-[220px] max-w-[420px] flex-col items-center justify-center gap-4 text-center">
             <p className="text-[17px] text-fg-2">No notes about {target.name}{topic === "all" ? "" : " on this topic"} yet.</p>
             <button type="button" onClick={() => setWriting(true)} className="btn-acc"><Plus size={16} aria-hidden />Be the first to pin one</button>
           </div>
         ) : (
-          <ul className="grid gap-x-6 gap-y-7 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <ul className="grid gap-x-5 gap-y-6 sm:grid-cols-2 md:grid-cols-3">
             {shown.map((n, i) => <PostIt key={n.id} note={n} i={i} />)}
           </ul>
         )}
@@ -108,13 +108,13 @@ function PostIt({ note, i }: { note: Note; i: number }) {
   const paper = note.member && !note.demo ? "bg-acc text-[#1d2a10]" : PAPER[i % PAPER.length];
   const topic = TOPICS.find(([t]) => t === note.topic)?.[1];
   return (
-    <li className={`relative flex min-h-[172px] flex-col gap-2 px-4 pb-3 pt-6 shadow-[0_14px_24px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:z-10 hover:rotate-0 hover:scale-[1.03] ${paper}`}
+    <li className={`relative flex min-h-[172px] flex-col gap-2 px-4 pb-3 pt-6 lg:min-h-[150px] lg:gap-1.5 lg:px-3.5 lg:pt-5 shadow-[0_14px_24px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:z-10 hover:rotate-0 hover:scale-[1.03] ${paper}`}
       style={{ transform: `rotate(${TILT[i % TILT.length]}deg) translateY(${LIFT[i % LIFT.length]}px)` }}>
       <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full shadow-[0_2px_3px_rgba(0,0,0,0.5)]" style={{ background: PIN[i % PIN.length] }} />
       <span className="flex justify-between gap-2 text-[10.5px] font-bold uppercase tracking-[0.06em] opacity-75">
         {topic}{note.demo ? <span>Demo</span> : note.member && <span>Member</span>}
       </span>
-      <p className="font-hand text-[16.5px] leading-[1.28]">{note.text}</p>
+      <p className="font-hand text-[16.5px] leading-[1.28] lg:text-[15px] lg:leading-[1.25]">{note.text}</p>
       <span className="mt-auto text-[10.5px] leading-snug opacity-80">
         {note.source ? (
           <>{note.demo ? "Demo · " : "Summarised from "}{note.source.label} · <a href={note.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">source</a></>

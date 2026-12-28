@@ -75,6 +75,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         const s = JSON.parse(raw);
         if (s.profile) {
           const p = { ...DEFAULT_PROFILE, ...s.profile };
+          // profiles saved before "home now" and "home there" were split: the old housing and size were the home now
+          if (!s.profile.homeNow) { p.homeNow = s.profile.housing === "own" ? "own" : "rent"; p.homeM2 = s.profile.flatM2 ?? DEFAULT_PROFILE.homeM2; }
           if (!isLiveCity(p.home)) p.home = DEFAULT_PROFILE.home;
           if (!isLiveCity(p.targetCity) || p.targetCity === p.home) p.targetCity = p.home === "vienna" ? "budapest" : "vienna";
           p.spend = p.spend && typeof p.spend === "object" ? p.spend : {};

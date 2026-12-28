@@ -120,8 +120,9 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <div role="radiogroup" aria-label="Housing" className="glass inline-flex gap-0.5 rounded-full p-[3px]">
-          {([["rent", "Renting"], ["own", "Owning"]] as const).map(([v, l]) => (
+        {/* the home you want there; your home now is set in the Profile */}
+        <div role="radiogroup" aria-label="Your home there" className="glass inline-flex gap-0.5 rounded-full p-[3px]">
+          {([["rent", "Rent there"], ["own", "Buy there"]] as const).map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={profile.housing === v} onClick={() => patchProfile({ housing: v })}
               className={`h-7 rounded-full px-3 text-[12px] transition-colors ${profile.housing === v ? "bg-fg font-semibold text-bg" : "text-fg-2 hover:text-fg"}`}>{l}</button>
           ))}

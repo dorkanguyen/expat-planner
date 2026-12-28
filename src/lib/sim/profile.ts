@@ -14,11 +14,20 @@ export interface Profile {
   huGrossMonthly: number;
   /** savings, HUF */
   savingsHuf: number;
+  /** your home in the city you move to: rent it, or buy it */
   housing: "rent" | "own";
-  /** monthly rent in HUF when renting (0 = m² × city average) */
-  huRentMonthly: number;
-  /** flat size in m²: the same size is used everywhere */
+  /** buying there: with a mortgage (20% down) or all from savings */
+  buyWith: "mortgage" | "cash";
+  /** size of the home you want there, m² */
   flatM2: number;
+  /** your home now, in the home city */
+  homeNow: "rent" | "own";
+  /** size of your home now, m² */
+  homeM2: number;
+  /** monthly rent in HUF when renting now (0 = m² × city average) */
+  huRentMonthly: number;
+  /** an own flat when you move: rent it out, sell it or keep it (no cost: family may live there) */
+  homePlan: "rentOut" | "sell" | "keep";
   /** own monthly spending in HUF per category; missing ones use the home average */
   spend: Partial<Record<"food" | "transport" | "fun" | "other", number>>;
   children: number;
@@ -73,8 +82,12 @@ export const DEFAULT_PROFILE: Profile = {
   huGrossMonthly: 760_000,
   savingsHuf: 2_000_000,
   housing: "rent",
-  huRentMonthly: 0,
+  buyWith: "mortgage",
   flatM2: 50,
+  homeNow: "rent",
+  homeM2: 50,
+  huRentMonthly: 0,
+  homePlan: "rentOut",
   spend: {},
   children: 0,
   isMother: false,
@@ -183,17 +196,17 @@ export function parseProfileFallback(text: string): Partial<Profile> {
   if (sav !== null && savM) p.savingsHuf = /€|eur/.test(savM[0]) ? sav * FX_EUR_HUF : sav;
 
   if (/\bown (?:a |my )?(?:flat|apartment|home|house)|homeowner|saját lakás/.test(t)) {
-    p.housing = "own";
+    p.homeNow = "own";
     p.huRentMonthly = 0;
   } else {
     const rentM = t.match(new RegExp(`(?:rent(?:\\s+is)?|albérlet\\S*)\\s*(?:€)?${NUM}\\s*${UNIT}`));
     const rent = money(rentM);
-    if (rent && rentM) { p.housing = "rent"; p.huRentMonthly = Math.round(toHufMonthly(rent, /€|eur/.test(rentM[0]))); }
-    else if (/\brent(?:ing)?\b|tenant|albérlet/.test(t)) { p.housing = "rent"; p.huRentMonthly = 0; }
+    if (rent && rentM) { p.homeNow = "rent"; p.huRentMonthly = Math.round(toHufMonthly(rent, /€|eur/.test(rentM[0]))); }
+    else if (/\brent(?:ing)?\b|tenant|albérlet/.test(t)) { p.homeNow = "rent"; p.huRentMonthly = 0; }
   }
 
   const m2 = t.match(/(\d{2,3})\s*(?:m2|m²|sqm|square met|nm|négyzetméter)/);
-  if (m2) p.flatM2 = parseInt(m2[1]);
+  if (m2) p.homeM2 = parseInt(m2[1]);
 
   const kids = t.match(/(one|two|three|four|egy|két|kettő|három|\d)\s*(?:kids?|child(?:ren)?|gyerek)/);
   if (kids) p.children = WORDNUM[kids[1]] ?? parseInt(kids[1]);
