@@ -267,7 +267,11 @@
       "researchNote": "R10b: re-fetched from TCMB EVDS public API, same numbers as R10; reproduce with POST https://evds3.tcmb.gov.tr/igmevdsms-dis/fe, JSON body {\"type\":\"json\",\"series\":\"TP.BIRIMFIYAT.IST\",\"aggregationTypes\":\"avg\",\"formulas\":\"0\",\"startDate\":\"01-01-2025\",\"endDate\":\"31-12-2026\",\"frequency\":\"3\",\"decimalSeperator\":\".\",\"decimal\":\"2\",\"dateFormat\":\"0\",\"lang\":\"TR\",\"yon\":\"\",\"sira\":\"\",\"ozelFormuller\":[],\"groupSeperator\":false,\"isRaporSayfasi\":false} (the request the EVDS web app itself sends). EVDS chart pages are JS-only, so there is no static official page text; TCMB KFE.pdf/KFE-Tablo.pdf list the table names but carry no values.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "pass",
+        "note": "Re-ran TCMB EVDS API: TP_BIRIMFIYAT_IST 2026-Q3 = 90739.70 TRY/m2; publisher TCMB; TCMB note confirms median of appraisal-based gross-area unit prices; basis honest.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "rent:istanbul",
@@ -298,7 +302,11 @@
       "researchNote": "R10b: values re-fetched from EVDS API (reproduce with POST https://evds3.tcmb.gov.tr/igmevdsms-dis/fe, JSON body {\"type\":\"json\",\"series\":\"TP.BK.ISTANBUL\",\"aggregationTypes\":\"avg\",\"formulas\":\"0\",\"startDate\":\"01-01-2025\",\"endDate\":\"31-12-2026\",\"frequency\":\"3\",\"decimalSeperator\":\".\",\"decimal\":\"2\",\"dateFormat\":\"0\",\"lang\":\"TR\",\"yon\":\"\",\"sira\":\"\",\"ozelFormuller\":[],\"groupSeperator\":false,\"isRaporSayfasi\":false} (the request the EVDS web app itself sends)). TCMB confirms per m2 (rental value / gross area) and the blog confirms Istanbul Q4 2025 = 100 m2 -> ~37k TL, matching 367.86/m2. TCMB text does NOT say \"monthly\"; the period is unstated, so a checker may still fail it on period. Value basis kept as TCMB unit rent per m2, period not stated by TCMB.",
       "checked": "2026-12-28",
       "status": "unverified",
-      "review": null
+      "review": {
+        "verdict": "fail",
+        "note": "Value 475.23 TRY/m2 (Q3 2026) confirmed in TCMB EVDS, but TCMB text (EVDS note, YKKE blog) never states the rent period; blog 37k TL for 100 m2 gives no 'monthly'; monthly is assumed, so not supported.",
+        "date": "2026-12-28"
+      }
     },
     {
       "id": "price:telaviv",
