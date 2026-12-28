@@ -5741,6 +5741,399 @@
       "status": "unverified",
       "research": "found",
       "researchNote": "R11b: PwC page read (Last reviewed 17 September 2026). Same source type as the verified tax:United Arab Emirates entry, but NOT official: GTA homepage (gta.gov.qa) read, only lists 'Income tax' as a category; the official law text (Law 24/2018 Art. 4 exempt income: salaries/wages) not read - WIPO page returned the repealed Law 21/2009 whose Art. 2 item 3 reads 'Salaries, wages, allowances and the like' (unofficial translation). Social security for non-Qataris: not stated on the page; the existing UAE entry's wording is not transferable - checker verify. Grade: candidate, medium (secondary professional source). FX peg not read on a page this session."
+    },
+    {
+      "id": "rental-tax:Austria",
+      "claim": "Renting out a flat in Austria: rental income (net of expenses) is added to other income and taxed at the normal income-tax rates; no social contributions on it.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=2",
+        "publisher": "Rechtsinformationssystem des Bundes (RIS) - EStG 1988",
+        "title": "Einkommensteuergesetz 1988, par. 2 Einkunftsarten, Einkünfte, Einkommen"
+      },
+      "quote": "Der Einkommensteuer unterliegen nur ... 6. Einkünfte aus Vermietung und Verpachtung (§ 28) ... Einkünfte im Sinne des Abs. 3 sind: ... 2. Der Überschuss der Einnahmen über die Werbungskosten bei Einkünften aus nichtselbständiger Arbeit, Kapitalvermögen, Vermietung und Verpachtung und sonstigen Einkünften.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Law text fetched by curl from RIS par. 2 EStG (Abs 3 Z 6, Abs 4 Z 2): rental income is one of the seven income types that make up the taxed Einkommen (progressive tariff, par. 33); surplus over Werbungskosten. No flat rate exists. Quote joined from two places on the page (ellipses). Social contributions on private rental: none stated in EStG (0).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Austria",
+      "claim": "Selling a flat in Austria: 30% special tax (Immobilienertragsteuer) on the gain; no time limit after which it is free; the seller's own main residence is exempt (2 years since purchase, or 5 of the last 10 years).",
+      "value": {
+        "rate": 0.3,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exempt if the flat was your main residence continuously for at least 2 years from purchase until sale, or for at least 5 continuous years within the last 10 years before the sale.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.oesterreich.gv.at/themen/steuern_und_finanzen/immobilienertragsteuer/Seite.2420002",
+        "publisher": "oesterreich.gv.at (Austrian federal government portal)",
+        "title": "Höhe des Steuersatzes der Immobilienertragsteuer / Ausnahmen von der Immobilienertragsteuer"
+      },
+      "quote": "Einkünfte aus der Veräußerung von Grundstücken unterliegen ab dem Jahr 2016 einem besonderen Steuersatz von 30 Prozent ... seit der Anschaffung und bis zur Veräußerung durchgehend für mindestens zwei Jahre gewohnt hat ... innerhalb der letzten zehn Jahre (vor der Veräußerung) mindestens fünf Jahre durchgehend",
+      "sourceUpdated": "1 January 2026",
+      "research": "found",
+      "researchNote": "Rate quote read on Seite.2420002; main-home quotes on Seite.2420007 (https://www.oesterreich.gv.at/de/themen/steuern_und_finanzen/immobilienertragsteuer/Seite.2420007), both fetched. Ellipses join the two pages.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Germany",
+      "claim": "Renting out a flat in Germany: rental income (rent minus actual costs) is one of the seven income types added up and taxed at the normal income-tax rates; no social contributions on it.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.gesetze-im-internet.de/estg/__2.html",
+        "publisher": "Bundesministerium der Justiz - Gesetze im Internet (EStG)",
+        "title": "Einkommensteuergesetz (EStG) par. 2 Umfang der Besteuerung, Begriffsbestimmungen"
+      },
+      "quote": "Der Einkommensteuer unterliegen ... 6. Einkünfte aus Vermietung und Verpachtung ... Einkünfte sind ... bei den anderen Einkunftsarten der Überschuss der Einnahmen über die Werbungskosten (§§ 8 bis 9a). ... Die Summe der Einkünfte ... ist der Gesamtbetrag der Einkünfte.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "EStG par. 2 text fetched by curl; rental income (Z 6) is summed with other income and taxed under the progressive tariff of par. 32a; costs deductible as Werbungskosten. Ellipses join parts of the page.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Germany",
+      "claim": "Selling a flat in Germany: gain taxed with other income (normal rates) only if sold within 10 years of purchase; tax-free after 10 years; own-home use exempts it.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": 10,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Gain is tax-free if the flat was used only as your own home from purchase to sale, or as your own home in the year of sale and the two years before.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.gesetze-im-internet.de/estg/__23.html",
+        "publisher": "Bundesministerium der Justiz - Gesetze im Internet (EStG)",
+        "title": "Einkommensteuergesetz (EStG) par. 23 Private Veräußerungsgeschäfte"
+      },
+      "quote": "Private Veräußerungsgeschäfte (§ 22 Nummer 2) sind 1. Veräußerungsgeschäfte bei Grundstücken und Rechten ... bei denen der Zeitraum zwischen Anschaffung und Veräußerung nicht mehr als zehn Jahre beträgt. ... Ausgenommen sind Wirtschaftsgüter, die im Zeitraum zwischen Anschaffung oder Fertigstellung und Veräußerung ausschließlich zu eigenen Wohnzwecken ... im Jahr der Veräußerung und in den beiden vorangegangenen Jahren zu eigenen Wohnzwecken genutzt wurden",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Law text par. 23 EStG fetched by curl and WebFetch. Gain is Einkünfte (par. 22 Nr. 2) added to income = progressive; no separate flat rate.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:United Kingdom",
+      "claim": "Renting out a flat in the UK: you pay Income Tax on the rental profit after allowable expenses (or a GBP 1,000 property allowance); no National Insurance on it.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.gov.uk/renting-out-a-property/paying-tax",
+        "publisher": "HM Revenue & Customs / GOV.UK",
+        "title": "Renting out a property: paying tax"
+      },
+      "quote": "Residential properties You or your company must pay tax on the profit you make from renting out the property, after deductions for 'allowable expenses'. ... You cannot do this if you're an individual landlord who pays Income Tax.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "GOV.UK page fetched by curl. Individual landlords are taxed on profit at Income Tax rates (progressive, added to other income); the page says tax on profit and 'individual landlord who pays Income Tax', it does not print the rate table. Class 4 NI not applicable to ordinary letting (not stated on page: 0 assumed from page silence - checker verify).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:United Kingdom",
+      "claim": "Selling a flat in the UK: Capital Gains Tax on the gain at 18% (within the basic income-tax band) or 24% (above it) from 6 April 2026; main home exempt under Private Residence Relief; no time limit.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "No Capital Gains Tax if it is your only home, you lived in it as your main home the whole time you owned it, and the grounds are under 5,000 square metres (Private Residence Relief).",
+        "year": 2026,
+        "rates": [
+          0.18,
+          0.24
+        ]
+      },
+      "source": {
+        "url": "https://www.gov.uk/capital-gains-tax/rates",
+        "publisher": "HM Revenue & Customs / GOV.UK",
+        "title": "Capital Gains Tax rates; Tax when you sell your home: Private Residence Relief"
+      },
+      "quote": "If you're a higher or additional rate taxpayer, you'll pay 24% on your gains from 6 April 2026. ... If this amount is within the basic Income Tax band, you'll pay 18% on your gains made from 6 April 2026. For any amount above the basic Income Tax band, you'll pay 24% ... You do not pay Capital Gains Tax when you sell (or 'dispose of') your home if all of the following apply: you have one home and you've lived in it as your main home for all the time you've owned it",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Two GOV.UK pages fetched by curl (capital-gains-tax/rates; tax-sell-home). Rate depends on income band so regime marked progressive with rates 18%/24%; annual exempt amount also applies (GBP, see rates page).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:France",
+      "claim": "Renting out an unfurnished flat in France: under the micro-foncier regime (rent up to EUR 15,000) 70% of rent is taxed at the normal income-tax rates after a 30% flat allowance, plus 17.2% social levies; real regime lets you deduct actual costs.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.7,
+        "actualCostsDeductible": true,
+        "socialContributions": 0.172,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1991?lang=en",
+        "publisher": "service-public.gouv.fr (French government)",
+        "title": "Income tax - Rental income (unfurnished rental)"
+      },
+      "quote": "Your property income is subject to income tax. ... social levies (at the rate 17.2%). ... If your income does not exceed EUR 15,000, you will be automatically submitted to the micro-land tenure. It entitles you to one abatement from 30%. However, you can choose the actual regime.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "English service-public page fetched by curl (also confirmed by BOFiP via search). Income tax part is progressive scale (page says 'subject to income tax'); social levies 17.2% on net rental income.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:France",
+      "claim": "Selling a flat in France: 19% income tax on the gain (plus 17.2% social levies, plus 2-6% surcharge on gains over EUR 50,000); free of income tax after 22 years and of social levies after 30 years; main residence exempt.",
+      "value": {
+        "rate": 0.19,
+        "regime": "flat",
+        "freeAfterYears": 22,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Fully exempt if it is your main residence at the time of sale (your usual home, the one you occupy most of the year); no minimum period.",
+        "year": 2026,
+        "socialRate": 0.172,
+        "socialFreeAfterYears": 30
+      },
+      "source": {
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10864?lang=en",
+        "publisher": "service-public.gouv.fr (French government)",
+        "title": "Income tax - Real estate capital gain"
+      },
+      "quote": "The capital gain on real estate, after deduction of the allowance(s), is taxed at the rate of 19%. ... You are exempt from tax on real estate capital gains for any well held for more than 22 years. Please note Capital gains realized on the sale of property held for more than 30 years are also exempt from social security contributions. ... You are fully exempt if you realize a capital gain on the sale of your primary residence",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "English service-public page fetched by curl. Social levies rate 17.2% in extra field socialRate (rate stated on the rental page F1991, same levy); allowances reduce the gain from year 6 (not captured).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Netherlands",
+      "claim": "Renting out a flat in the Netherlands: no tax on the rent itself; the flat counts as a box 3 asset taxed on a deemed return (36% tax on the deemed profit).",
+      "value": {
+        "regime": "other",
+        "rate": null,
+        "taxableShare": null,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026,
+        "deemedReturnTaxRate": 0.36,
+        "taxFreeAssets2026": 59357
+      },
+      "source": {
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2026",
+        "publisher": "Belastingdienst (Dutch Tax Administration)",
+        "title": "Hoe is het box 3-inkomen op mijn voorlopige aanslag 2026 berekend?"
+      },
+      "quote": "een 2e woning in Nederland ... een woning die u verhuurt ... Vermenigvuldig het belastingtarief voor box 3 in 2026 (36%) met het voordeel uit sparen en beleggen",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Belastingdienst pages fetched by curl (berekening-box-3-inkomen-2026 and box_3 tariff page 2026 36%). Rented-out flat is listed under 'beleggingen en andere bezittingen' (fictive return 6.00% in the page example, minus debts 2.70%, tax-free allowance 59,357 per person, per search summary of the same page). Not flat/progressive on rent: regime 'other' = deemed-return tax on net asset value; taxableShare/actualCostsDeductible are N/A. Law changing to actual return from 2028/2029. App cannot use rate directly.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Netherlands",
+      "claim": "Selling a flat in the Netherlands: no capital gains tax; a main home sale is not taxed; a second/rented flat is taxed only through the yearly box 3 deemed return, not on the sale gain.",
+      "value": {
+        "rate": null,
+        "regime": "exempt",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "No tax on the sale gain of your main home; the proceeds only count as wealth in box 3 afterwards.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/huis-verkopen-en-geen-nieuwe-woning-kopen-gevolgen-overwaarde",
+        "publisher": "Belastingdienst (Dutch Tax Administration)",
+        "title": "Ik verkoop mijn huis en koop geen nieuwe woning - moet ik iets doen met de overwaarde?"
+      },
+      "quote": "Dan betaalt u bij de verkoop geen extra belasting over het geld dat u krijgt. Wel rekenen wij de overwaarde tot uw vermogen.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Page fetched by curl. Quote covers the main home only; for a second/rented flat the statement 'no capital gains tax' is not printed on an official page I read (box 3 taxes deemed return, 2e woning listed as box 3 asset) - checker verify.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Ireland",
+      "claim": "Renting out a flat in Ireland: rental profit is taxed as income (Income Tax, plus USC and PRSI on top); there is a EUR 1,000 landlord relief in 2026.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": null,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rprir/index.aspx",
+        "publisher": "Revenue Commissioners (Ireland)",
+        "title": "Residential Premises Rental Income Relief (RPRIR)"
+      },
+      "quote": "A new relief is available for individual landlords of rented residential premises. ... The maximum amount of relief for each year is as follows: EUR 600 in 2024 EUR 800 in 2025 EUR 1,000 in 2026 and EUR 1,000 in 2027. The relief applies to Income Tax only. It will not reduce your liability to Universal Social Charge (USC) or Pay Related Social Insurance (PRSI).",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Revenue page fetched by curl; confirms rental income of individuals is liable to Income Tax, USC and PRSI (progressive, no flat rate; the rate table itself is not on this page). socialContributions null = USC (banded) and PRSI apply, no single rate read. Euro sign replaced by EUR in quote.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Ireland",
+      "claim": "Selling a flat in Ireland: Capital Gains Tax 31% on the gain (after EUR 1,270 yearly exemption); no free-after period; your main home is exempt if lived in the whole time you owned it.",
+      "value": {
+        "rate": 0.31,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exempt if you owned it and lived in it as your main residence for the entire period of ownership (partial relief otherwise).",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx",
+        "publisher": "Revenue Commissioners (Ireland)",
+        "title": "How to calculate CGT; Principal Private Residence (PPR) Relief"
+      },
+      "quote": "The rate of CGT is 31% for most gains. ... You will be exempt from CGT if you dispose of a property that, for the entire period of ownership, you: lived in it as your main residence used all the property as your home.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Two Revenue pages fetched by curl (how-to-calculate-cgt; https://www.revenue.ie/en/gains-gifts-and-inheritance/cgt-reliefs/principal-private-residence-ppr-relief.aspx). Rate 31% applies to disposals on/after 7 Oct 2026 per Revenue; 33% before that date.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Spain",
+      "claim": "Renting out a flat in Spain: net rent (after actual costs) is reduced by 50% for a long-term home lease signed from 26 May 2023, then added to other income and taxed at the normal IRPF rates; no social contributions.",
+      "value": {
+        "regime": "progressive",
+        "rate": null,
+        "taxableShare": 0.5,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/reducciones-rendimiento-neto/arrendamiento-inmuebles-destinados-vivienda.html",
+        "publisher": "Agencia Tributaria (Spain)",
+        "title": "Manual practico de Renta 2025 - Arrendamiento de inmuebles destinados a vivienda"
+      },
+      "quote": "Contratos de arrendamiento de vivienda celebrados a partir del 26 de mayo de 2023 Con carácter general, se fija una reducción del 50 por 100.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "AEAT manual page fetched by curl. The 50% applies to the NET rental yield (rent minus deductible costs), hence taxableShare 0.5 of net not of gross rent; higher reductions (60-90%) for rehabilitated/social-rent homes; page notes different percentages for leases from 1 Dec 2026 (not read in detail). Net yield is added to general base = progressive.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Italy",
+      "claim": "Selling a flat in Italy: gain taxed only if sold within 5 years of purchase; optional 26% substitute tax via the notary (otherwise taxed with income); main home exempt.",
+      "value": {
+        "rate": 0.26,
+        "regime": "flat",
+        "freeAfterYears": 5,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Gain is not taxed on a flat that was the seller's (or family's) main home for most of the period between purchase and sale.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/tassazioneplusvalenze/cosa-tassazione-plusvalenze-immobiliari",
+        "publisher": "Agenzia delle Entrate (Italy)",
+        "title": "Tassazione plusvalenze immobiliari - Che cos'e"
+      },
+      "quote": "Il venditore ... imposta sostitutiva dell'imposta sul reddito pari al 26%. La disposizione riguarda le plusvalenze realizzate per le cessioni a titolo oneroso di beni immobili (fabbricati e terreni agricoli) acquistati, costruiti o ricevuti in donazione da non più di cinque anni.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "AdE page fetched by curl for 26% and 5 years. The main-home exclusion ('per la maggior parte del periodo tra acquisto e cessione abitazione principale del cedente o dei familiari') is from a search summary of AdE circolari 23/E 2020 and 13/E 2024 and 730 instructions, not read directly - checker verify.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Italy",
+      "claim": "Renting out a flat in Italy: optional 'cedolare secca' flat tax of 21% of the annual rent (10% for agreed-rent contracts) instead of normal income tax; no cost deduction.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.21,
+        "taxableShare": 1,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/affitto/cedolare-secca",
+        "publisher": "Agenzia delle Entrate (Italy)",
+        "title": "Cedolare secca"
+      },
+      "quote": "L'imposta sostitutiva è pari al 21% del canone di locazione annuo stabilito dalle parti, salvo che per i contratti a canone concordato, per cui si applica un'aliquota del 10%.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "AdE page fetched by curl. Cedolare secca is optional; the alternative is IRPEF progressive on 95% of rent. Short lets: 21% first flat, 26% second (search summary of circolare 730/2026).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Luxembourg",
+      "claim": "Selling a flat in Luxembourg: gain is taxed at normal progressive income-tax rates (max 42%, before employment-fund contribution) if sold within 5 years of purchase; after 5 years a revalued-gain rule applies; main residence exempt.",
+      "value": {
+        "rate": null,
+        "regime": "progressive",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Sale of the main residence is exempt from income tax whatever the holding period.",
+        "year": 2026,
+        "speculationYears": 5
+      },
+      "source": {
+        "url": "https://guichet.public.lu/fr/citoyens/fiscalite/immobilier/impots-taxes-plus-value/declaration-vente.html",
+        "publisher": "Guichet.lu (Luxembourg government) / Administration des contributions directes",
+        "title": "Declarer la vente ou l'echange d'un bien immobilier; Vente d'un immeuble bati ou non bati"
+      },
+      "quote": "La vente ou l'échange de la résidence principale est exempté de l'impôt sur le revenu, quelle que soit la durée de détention de l'immeuble ... La vente d'un immeuble bâti ou non bâti est imposable: comme bénéfice de spéculation ... lorsque l'intervalle entre l'acquisition (ou la constitution) et la vente ne dépasse pas cinq ans. ... Le taux d'impôt maximal s'élève à 42% (tarif ordinaire)",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Two official pages fetched by curl (guichet.lu and https://impotsdirects.public.lu/fr/az/v/vente_immeuble.html). After 5 years the gain (cession profit, art. 99ter LIR) is still taxable but on inflation-revalued price at reduced rate (half rate), so 'freeAfterYears 5' means end of the speculation regime, NOT tax-free: checker/app must treat Luxembourg as not tax-free after 5 years.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
     }
   ]
 }

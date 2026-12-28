@@ -1,0 +1,291 @@
+{
+  "about": "Round 12 candidates (2026-12-28): rental and sale tax for a home country where no official page could be read; sources are PwC Worldwide Tax Summaries or an official page seen only through a search summary. NOT verified facts; not used by the app.",
+  "candidates": [
+    {
+      "id": "sale-tax:Belgium",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.165,
+            "regime": "flat",
+            "freeAfterYears": 5,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Primary residence not taxed if actually occupied continuously at least 12 months, 6 of them in the 12 months before the sale.",
+            "year": 2026,
+            "note": "Non-primary built property sold within 5 years of purchase: 16.5% plus communal tax; outside private-estate management 33%."
+          },
+          "url": "https://taxsummaries.pwc.com/belgium/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Belgium - Individual - Income determination",
+          "quote": "In case the building is not the primary residence and the sale occurs within five years following the acquisition of the building, the capital gain will be taxed at 16.5% to be increased with communal tax. ... Capital gains realised on the sale of the primary residence are not taxed provided that the taxpayer has actually occupied the residence continuously for at least 12 months.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; official tax authority page not readable (bot challenge or not found)."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Belgium",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": null,
+            "taxableShare": null,
+            "actualCostsDeductible": false,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Let to a private individual: taxed on indexed cadastral income x 1.4 (not actual rent) at progressive rates; let to a business/company: net rent after 40% flat cost allowance."
+          },
+          "url": "https://taxsummaries.pwc.com/belgium/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Belgium - Individual - Income determination",
+          "quote": "Properties rented out are taxed on the notional rental income or on the net rental income received (after deducting lump-sum rental expenses).",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC sentence read by curl. The x1.4 cadastral formula and the income-year-2026 indexation coefficient 2.3000 come from a search summary of the official FPS Finance page https://fin.belgium.be/fr/particuliers/habitation/louer-donner-location/revenus-locatifs/particulier, which could not be fetched (bot challenge)."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Spain",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "progressive",
+            "freeAfterYears": null,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Gain on the habitual home is exempt if the whole proceeds are reinvested in another habitual home within 2 years (or if seller is over 65).",
+            "year": 2026,
+            "note": "Gain taxed on savings scale 19%-30%."
+          },
+          "url": "https://taxsummaries.pwc.com/spain/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Spain - Individual - Income determination",
+          "quote": "Capital gains arising from transfers of assets are included in savings income and are taxed at the corresponding progressive tax rates of between 19% and 30%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "Rate from PwC (read by curl). Main-home rule from AEAT page https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c11-ganancias-perdidas-patrimoniales/ganancias-excluidas-gravamen-supuestos-reinversion/transmision-vivienda-habitual-reinversion-importe/exencion.html: 'Las ganancias patrimoniales obtenidas en la transmisión de la vivienda habitual del contribuyente pueden resultar exentas, cuando el importe total obtenido por la transmisión se reinvierta en ...' (read by curl). Official AEAT rate page not found."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Luxembourg",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": null,
+            "taxableShare": 1,
+            "actualCostsDeductible": true,
+            "socialContributions": 0,
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/luxembourg/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Luxembourg - Individual - Income determination",
+          "quote": "Income from real estate located in Luxembourg is subject to progressive income tax rates (maximum 45.78%, including solidarity tax). ... The net rental income is determined by deducting rental expenses from the gross rental income.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; official tax authority page not readable (bot challenge or not found)."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Portugal",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.25,
+            "taxableShare": 1,
+            "actualCostsDeductible": null,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Autonomous rate 25% on residential rent; option to aggregate with other income; 10% for rents up to EUR 2,300 under agreed regime until 2029"
+          },
+          "url": "https://taxsummaries.pwc.com/portugal/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Portugal - Individual - income-determination",
+          "quote": "Rental income As a rule, rental income earned by tax residents and non-tax residents is liable to a special tax rate of 28%. In general, rental income from residential rentals is taxed at 25%. The taxpayers have the option for the inclusion of such income in the total aggregated income in some situations.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Portugal",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "progressive",
+            "freeAfterYears": null,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Exempt if it was your primary residence in the last 12 months and the net proceeds are reinvested in another primary residence in Portugal/EU within 36 months after (or 24 months before) the sale.",
+            "year": 2026,
+            "note": "Only 50% of the gain is taxed, at marginal rates 12.20%-48% (+solidarity)."
+          },
+          "url": "https://taxsummaries.pwc.com/portugal/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Portugal - Individual - income-determination",
+          "quote": "only 50% of capital gains arising from the sale of real estate is taxed. This income is taxed at the marginal rates varying between 12.20% and 48% (plus the solidarity rate, if applicable) for 2026. ... such as in case the property being sold was the taxpayer's primary residence in the last 12 months and the sale proceeds ... are reinvested in the acquisition, improvement, or construction of another primary residence in Portugal or within the European Union (EU) within 36 months from the sale or in the period of 24 months previous to the sale",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Malta",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.15,
+            "taxableShare": 1,
+            "actualCostsDeductible": false,
+            "socialContributions": null,
+            "year": 2026,
+            "note": "Optional final tax 15% on gross rent for residential leases of at least two years registered with the authority; otherwise normal progressive rates with special deduction rules."
+          },
+          "url": "https://taxsummaries.pwc.com/malta/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Malta - Individual - income-determination",
+          "quote": "Any person who derived rental income from a private residential lease with a duration of a least two years and registers such lease as a long private residential lease with the relevant authority, if they opt to be taxed on such gross rental income at 15%, may also be entitled to a tax rebate. Otherwise, the rental income is subject to normal rates of tax, but special tax deduction rules apply.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Malta",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.08,
+            "regime": "flat",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "Own-residence exemption not read.",
+            "year": 2026,
+            "note": "Final withholding tax 8% of the transfer value (10% if acquired before 1 Jan 2004) collected by the notary; or tax on the gain at marginal rates."
+          },
+          "url": "https://taxsummaries.pwc.com/malta/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Malta - Individual - income-determination",
+          "quote": "In the case of transfers of Maltese immovable property (or any rights thereon) made on or after 1 January 2015, the withholding tax (WHT) on such transfers should in general be 8% or 10% of the transfer value (the latter rate applying in the case where the property was acquired before 1 January 2004). ... The rate of tax is the marginal rate of tax applicable to the particular taxpayer.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC page read by curl; CFR Malta (official) pages found by search confirm 'final withholding tax of 8% on the transfer value ... collected by the notary' (search summary only, 2015 example); own-residence exemption not found."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Cyprus",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": null,
+            "taxableShare": 0.8,
+            "actualCostsDeductible": false,
+            "socialContributions": 0.0225,
+            "year": 2026,
+            "note": "Gross rent less 20% deemed deduction, taxed at normal PIT bands; the 2.25% SDC on gross rent applied up to 31 Dec 2025 only."
+          },
+          "url": "https://taxsummaries.pwc.com/cyprus/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Cyprus - Individual - income-determination",
+          "quote": "Gross rental income, less a deemed deduction of 20% for buildings (in lieu of actual building repairs and related maintenance expenses), a deduction for capital allowances for buildings, and interest expense for the acquisition of the building/land, is subject to PIT under the normal PIT bands ... Up to 31 December 2025, gross rental income (without deductions) was also subject to SDC at an effective rate of 2.25%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Cyprus",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.2,
+            "regime": "flat",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "No main-home exemption read; lifetime exemption of EUR 85,430 for sale of own home (EUR 150,000 overall lifetime cap from 1 Jan 2026).",
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/cyprus/individual/other-taxes",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Cyprus - Individual - other-taxes",
+          "quote": "CGT at the rate of 20% is imposed on gains arising from the disposal of immovable property situated in Cyprus ... The above lifetime exemptions are subject to an overall lifetime maximum of EUR 150,000 (EUR 85,430 up to 31 December 2025).",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Greece",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": null,
+            "taxableShare": 1,
+            "actualCostsDeductible": null,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Rent is taxed on a separate real-estate scale: 15% to EUR 12,000, 25% next 12,000, 35% next 12,000, 45% above 36,000; not added to employment income."
+          },
+          "url": "https://taxsummaries.pwc.com/greece/individual/taxes-on-personal-income",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Greece - Individual - taxes-on-personal-income",
+          "quote": "Income tax scale (rental) First 12,000 15 ... Next 12,000 25 ... Next 12,000 35 ... Above 36,000 45",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Greece",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "exempt",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "Not read.",
+            "year": 2026,
+            "note": "Capital gains tax on immovable property suspended until 31 Dec 2026 (Law 5162/2024 art. 90); regime from 2027 unknown."
+          },
+          "url": "https://taxsummaries.pwc.com/greece/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Greece - Individual - income-determination",
+          "quote": "the taxation of capital gains on the transfer of immovable property has been suspended until 31 December 2026 pursuant to Article 90 of Law 5162/2024.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
+        }
+      ]
+    }
+  ]
+}
