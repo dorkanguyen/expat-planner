@@ -1320,9 +1320,26 @@
   },
   {
    "id": "rent:hochiminh",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perM2": 10,
+      "currency": "USD",
+      "period": "about Q1 2024",
+      "note": "HCMC apartments average rent USD per sqm per month"
+     },
+     "url": "https://e.vnexpress.net/news/business/property/hcmc-apartment-rents-rise-by-15-as-supply-slumps-to-15-year-low-4758656.html",
+     "publisher": "VnExpress citing JLL",
+     "title": "HCMC apartment rents rise by 15% as supply slumps to 15-year low",
+     "quote": "JLL: average monthly rent was '$10 per square meter last quarter' (+1.6% q/q, +5.9% y/y); article dated 17 June 2024",
+     "date": "2024-06-17",
+     "kind": "news",
+     "reliability": "low",
+     "why": "News retelling of JLL, about Q1 2024, quarter not named in article: two years old."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. R10: No official rent level found. R11: searched CBRE/Savills/Cushman/JLL; only office/industrial rents and sale prices found, no residential rent per m2."
+   "note": "R8-2: nothing found. R10: No official rent level found. R11: searched CBRE/Savills/Cushman/JLL; only office/industrial rents and sale prices found, no residential rent per m2. R11b: page read; no newer CBRE/Savills/Cushman rent level found."
   },
   {
    "id": "price:hochiminh",
@@ -1359,9 +1376,26 @@
   },
   {
    "id": "rent:kualalumpur",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "avgMonthlyRent": 1808,
+      "currency": "MYR",
+      "period": "Q1 2025",
+      "note": "Kuala Lumpur affordable segment (<RM2,500) only, per unit, no size"
+     },
+     "url": "https://www.starproperty.my/news/kl-retains-crown-as-nation-s-most-expensive-rental-market/132577",
+     "publisher": "Juwai IQI (agency research) via StarProperty",
+     "title": "KL retains crown as nation's most expensive rental market",
+     "quote": "Kuala Lumpur's average rent in the affordable segment was RM1,808, 8% higher than the national average. ... based on an analysis of over 4,500 IQI rental transactions across the country per quarter.",
+     "date": "2025-07-21",
+     "kind": "commercial",
+     "reliability": "low",
+     "why": "Agency rental transactions, only the affordable tier is given for KL, per unit with no size, so not a city average."
+    }
+   ],
    "best": null,
-   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read. R10: No official rent level found. R11: searched NAPIC/Knight Frank/Savills/CBRE/Henry Butcher: only individual listings found, no market average rent. Not used."
+   "note": "R8-2: nothing found. NAPIC rental yield/ median rent tables not read. R10: No official rent level found. R11: searched NAPIC/Knight Frank/Savills/CBRE/Henry Butcher: only individual listings found, no market average rent. Not used. R11b: NAPIC rent not found; JLL KL housing page has no rent level; only this agency tier figure."
   },
   {
    "id": "price:kualalumpur",
@@ -1918,10 +1952,26 @@
      "kind": "official",
      "reliability": "high",
      "why": "State-level, per dwelling; ABS offline, not read."
+    },
+    {
+     "value": {
+      "medianHousePrice": 950000,
+      "currency": "AUD",
+      "period": "12 months to July 2026",
+      "note": "Perth median HOUSE price, per dwelling, no floor area"
+     },
+     "url": "https://www.wa.gov.au/organisation/department-of-treasury-and-finance/housing-market",
+     "publisher": "Government of Western Australia, Dept of Treasury and Finance (data from REIWA)",
+     "title": "Housing market",
+     "quote": "'$950,000 Perth median house price over 12 months to July 2026'; 'Rental and house price data are sourced from REIWA, as at 3 August 2026.'",
+     "date": "2026-08-03",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "State-government page republishing REIWA (industry body) sales median, houses only; per dwelling; no average floor area found, so not usable per m2."
     }
    ],
    "best": 0,
-   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: See price:sydney."
+   "note": "R8-2: official Greater-capital mean price is in ABS Total Value of Dwellings tables; only state figure read. R10: See price:sydney. R11b: page read. ABS Greater Perth mean price not found (ABS offline earlier)."
   },
   {
    "id": "rent:auckland",
@@ -1968,10 +2018,26 @@
       "note": "QV price-index page shows only a national figure $889,796 (Nov 2026); no Auckland 1.16m seen",
       "date": "2026-12-28"
      }
+    },
+    {
+     "value": {
+      "medianPrice": 1040000,
+      "currency": "NZD",
+      "period": "March 2026",
+      "note": "Auckland median sale price per dwelling, all types, REINZ"
+     },
+     "url": "https://www.reinz.co.nz/Web/Web/News/News-Articles/Market-updates/REINZ_January_2026_Data.aspx",
+     "publisher": "Real Estate Institute of New Zealand (industry body)",
+     "title": "REINZ monthly data (March 2026 release)",
+     "quote": "'The median price for Auckland increased by 0.5% year-on-year to $1,040,000' - search summary only, page not opened",
+     "date": "2026-03",
+     "kind": "semi-official",
+     "reliability": "medium",
+     "why": "Industry body median of sales, per dwelling; no official average floor area for Auckland dwellings found, so no per-m2."
     }
    ],
    "best": null,
-   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read. R10: No official per-m2 or per-dwelling price level searched at Stats NZ/QV in this pass; not-found for now. R11: no per-m2 and no official average floor area for existing Auckland dwellings found."
+   "note": "R8-2: nothing found. Stats NZ / REINZ median price not read. R10: No official per-m2 or per-dwelling price level searched at Stats NZ/QV in this pass; not-found for now. R11: no per-m2 and no official average floor area for existing Auckland dwellings found. R11b: REINZ median only from search summary; no floor area."
   },
   {
    "id": "rent:wellington",
@@ -2340,9 +2406,26 @@
   },
   {
    "id": "rent:jakarta",
-   "sources": [],
+   "sources": [
+    {
+     "value": {
+      "perM2": 171800,
+      "currency": "IDR",
+      "period": "Q2 2025",
+      "note": "Rental apartments Jakarta, average base rent per sqm per month"
+     },
+     "url": "https://www.cushmanwakefield.com/en/Indonesia/insights/jakarta-marketbeat",
+     "publisher": "Cushman & Wakefield Indonesia (professional research)",
+     "title": "Jakarta MarketBeat, rental apartments",
+     "quote": "'average base rent about Rp171,800 per sqm per month by end of June 2025' - seen only in a search summary; the page I opened (Q3 2026 card) says only 'average rental rates increasing +0.1% QoQ'",
+     "date": "2025-Q2",
+     "kind": "commercial",
+     "reliability": "medium",
+     "why": "Broker research with stated series on purpose-built rental apartments; figure seen only in a search summary, not on the page read; purpose-built stock only."
+    }
+   ],
    "best": 0,
-   "note": "R11: only aggregator/blog rents found (about Rp170,000/m2); not used."
+   "note": "R11: only aggregator/blog rents found (about Rp170,000/m2); not used. R11b: C&W Q2 2025 figure only from search summary; page read has no rent level."
   },
   {
    "id": "price:manila",

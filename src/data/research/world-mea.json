@@ -1686,7 +1686,7 @@
       "id": "rent:riyadh",
       "sources": [],
       "best": 0,
-      "note": "R11: REGA rental market indicator (Ejar data, official) page read: describes price range/averages/transactions but figures need Nafath login; no usable public figure. Cavendish Maxwell only gives growth (+11.8% y/y apartment rents), no level."
+      "note": "R11: REGA rental market indicator (Ejar data, official) page read: describes price range/averages/transactions but figures need Nafath login; no usable public figure. Cavendish Maxwell only gives growth (+11.8% y/y apartment rents), no level. R11b: not re-searched; REGA figures need login."
     },
     {
       "id": "wage:riyadh",
@@ -1823,7 +1823,7 @@
         }
       ],
       "best": 0,
-      "note": "R11: Qatar NPC LFS Q4 2024 QAR 12,416/month, national, search-summary only."
+      "note": "R11: Qatar NPC LFS Q4 2024 QAR 12,416/month, national, search-summary only. R11b: re-tried: gulfmigration.grc.net mirrors (p=11135, p=11550) read: headcounts only, no wage; kostat/mods mirrors of the PSA bulletin blocked/404; NPC site not reachable. QAR 12,416 stays unconfirmed (the legit.ng source does not contain it)."
     }
   ]
 }

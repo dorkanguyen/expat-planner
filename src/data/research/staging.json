@@ -5635,6 +5635,112 @@
       "research": "not-found",
       "researchNote": "No official city-wide average flat price per m2 found within budget (Gutachterausschuss reports not located as static text). | R5: City press release gives only ranges (existing flats EUR 1,800-6,800/m2); report sample PDF has no data; full report is paid; not-found. | R7: city Wohnungsmarktbeobachtung 2025 PDF read: only new-build median >6,000 EUR/m2 and charts; no city-wide resale EUR/m2; full Gutachterausschuss report is paid.",
       "review": null
+    },
+    {
+      "id": "tax:Taiwan",
+      "claim": "Income tax and employee social contributions in Taiwan for a single employee (2025 tax rules; rates and deductions from the Ministry of Finance, social shares from government publications).",
+      "value": {
+        "kind": "rules",
+        "iso": "158",
+        "year": 2025,
+        "currency": "TWD",
+        "fxPerEur": 35.2168,
+        "fxSource": {
+          "url": "https://www.cbc.gov.tw/en/cp-480-1879-66035-2.html",
+          "publisher": "Central Bank of the Republic of China (Taiwan)",
+          "title": "2025 annual average 31.166 TWD per USD (seen in a search snippet of the CBC table), converted to EUR with the ECB 2025 USD rate (1 EUR = 1.12997 USD, as in tax:United Arab Emirates); unit conversion only"
+        },
+        "rules": {
+          "ssc": [
+            [
+              549600,
+              0.04051
+            ],
+            [
+              null,
+              0.01551
+            ]
+          ],
+          "sscDeductible": false,
+          "deduction": 446000,
+          "brackets": [
+            [
+              590000,
+              0.05
+            ],
+            [
+              1330000,
+              0.12
+            ],
+            [
+              2660000,
+              0.2
+            ],
+            [
+              4980000,
+              0.3
+            ],
+            [
+              null,
+              0.4
+            ]
+          ]
+        },
+        "simplified": "Deduction = personal exemption 97,000 + standard deduction (single) 131,000 + salary special deduction 218,000. Social: labor+employment insurance 12.5% x 20% employee share = 2.5% up to insured salary NT$45,800/month (549,600/year) plus NHI 5.17% x 30% = 1.551% on all pay; dependants' NHI premiums, 2.11% supplementary premium on bonuses, and the employer-only labor pension are not modelled."
+      },
+      "source": {
+        "url": "https://roc-taiwan.org/uploads/sites/20/2025/09/Guide_to_ROC_Taxes_2025.pdf",
+        "publisher": "Ministry of Finance, Republic of China (Taiwan), Guide to ROC Taxes 2025 (published by the ROC Ministry of Foreign Affairs site)",
+        "title": "Guide to ROC Taxes 2025, IV.B special deduction for wage income, IV.H standard deduction, V Tax Rates (Table 2, taxable year 2025)"
+      },
+      "quote": "Table 2 Individual Income Tax Rates for the Taxable Year 2025: 0-590,000 5%; 590,001-1,330,000 12%; 1,330,001-2,660,000 20%; 2,660,001-4,980,000 30%; 4,980,001 and over 40% (NT$). 'A special deduction of NT$218,000 against wage income is available for each taxpayer for 2025.' 'standard deduction of NT$131,000 for 2025' (NT$262,000 filing with spouse). 'personal exemption ... NT$97,000' (p.14 area).",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2025-09",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R11b: income tax rules read from the MOF Guide to ROC Taxes 2025 PDF (downloaded, text extracted); exemption 97,000/standard 131,000/wage 218,000 also match NTA etax.nat.gov.tw English exemption-deduction table (page read). OFFICIAL for income tax. Social contributions: Taiwan is not in OECD Taxing Wages. Labor and employment insurance: Invest Taiwan (Bravo Taiwan 2024 ebook page 51, government) says insured-salary cap NT$45,800, employee share 20%, employment insurance 1%, labor insurance 11% in 2023-2024; the 2025 total labor-insurance rate 12.5% comes from Focus Taiwan/CNA headline (news) and is NOT confirmed on bli.gov.tw - checker please verify. NHI: 5.17% rate and 30% employee share seen only in a search snippet of the NHIA worked example (nhi.gov.tw returns 403 to automated readers). Grade: income-tax part official; social part official-adjacent/medium. FX: CBC 31.166 seen only in a search snippet. Average-wage tax at 100% = wage 806,448 (DGBAS)."
+    },
+    {
+      "id": "tax:Qatar",
+      "claim": "Employment income tax and employee social contributions in Qatar for expatriate employees (PwC Worldwide Tax Summaries; no personal income tax on salaries).",
+      "value": {
+        "kind": "rules",
+        "iso": "634",
+        "year": 2026,
+        "currency": "QAR",
+        "fxPerEur": 4.113105,
+        "fxSource": {
+          "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+          "publisher": "Qatar Central Bank peg 3.64 QAR per USD (fixed since 2001; not re-read this session), converted to EUR with the ECB 2025 USD rate (1 EUR = 1.12997 USD, as in tax:United Arab Emirates); unit conversion only",
+          "title": "QAR per EUR = 3.64 x 1.12997"
+        },
+        "rules": {
+          "ssc": [
+            [
+              null,
+              0
+            ]
+          ],
+          "brackets": [
+            [
+              null,
+              0
+            ]
+          ]
+        },
+        "simplified": "No personal income tax on salaries, wages and allowances; no employee social contribution for non-Qatari expatriates."
+      },
+      "source": {
+        "url": "https://taxsummaries.pwc.com/qatar/individual/taxes-on-personal-income",
+        "publisher": "PwC Worldwide Tax Summaries (not an official source; GTA site gta.gov.qa lists income tax but gives no text on salaries)",
+        "title": "Qatar - Individual - Taxes on personal income"
+      },
+      "quote": "Income tax is not imposed on employed individuals' salaries, wages, and allowances.",
+      "checked": "2026-12-28",
+      "sourceUpdated": "2026-09-17",
+      "status": "unverified",
+      "research": "found",
+      "researchNote": "R11b: PwC page read (Last reviewed 17 September 2026). Same source type as the verified tax:United Arab Emirates entry, but NOT official: GTA homepage (gta.gov.qa) read, only lists 'Income tax' as a category; the official law text (Law 24/2018 Art. 4 exempt income: salaries/wages) not read - WIPO page returned the repealed Law 21/2009 whose Art. 2 item 3 reads 'Salaries, wages, allowances and the like' (unofficial translation). Social security for non-Qataris: not stated on the page; the existing UAE entry's wording is not transferable - checker verify. Grade: candidate, medium (secondary professional source). FX peg not read on a page this session."
     }
   ]
 }
