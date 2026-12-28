@@ -347,7 +347,7 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.12]], sscDeductible: false, brackets: [[8000, 0], [I, 0.2]] } },
   { id: "singapore", name: "Singapore", inName: "in Singapore", en: "singapore|szingapúr", country: "Singapore", iso: "702", lon: 103.82, lat: 1.35, m2: 14000, cost: [2800, 176, 405, 81, 60, 270, 202], dev: [56000, 80000, 104000], other: 2.35, trip: 650, child: 0, mock: true,
     tax: { ssc: [[I, 0.2]], sscDeductible: false, brackets: [[20000, 0], [80000, 0.07], [I, 0.15]] } },
-  { id: "hongkong", name: "Hong Kong", inName: "in Hong Kong", en: "hong kong|hongkong", country: "China (Hong Kong)", iso: "344", lon: 114.17, lat: 22.32, m2: 20000, cost: [2200, 169, 390, 78, 60, 260, 195], dev: [56000, 80000, 104000], other: 1.5, trip: 600, child: 0, mock: true,
+  { id: "hongkong", name: "Hong Kong", inName: "in Hong Kong", en: "hong kong|hongkong", country: "China (Hong Kong)", iso: "344", lon: 114.17, lat: 22.32, m2: 20000, cost: [2200, 169, 390, 78, 60, 260, 195], dev: [56000, 80000, 104000], other: 1.5, trip: 600, child: 0,
     tax: { ssc: [[I, 0.05]], sscDeductible: false, brackets: [[I, 0.15]] } },
   { id: "shanghai", name: "Shanghai", inName: "in Shanghai", en: "shanghai|sanghaj|china", country: "China", iso: "156", lon: 121.47, lat: 31.23, m2: 9000, cost: [1200, 110, 255, 51, 60, 170, 128], dev: [35000, 50000, 65000], other: 0.77, trip: 550, child: 0, mock: true,
     tax: { ssc: [[I, 0.1]], sscDeductible: false, brackets: [[8000, 0], [33000, 0.2], [I, 0.3]] } },

@@ -1912,6 +1912,30 @@
    "checked": "2026-12-28",
    "status": "verified",
    "sourceUpdated": "2024-10-23"
+  },
+  {
+   "id": "wage:344",
+   "claim": "Hong Kong median monthly wage of employees: HK$21,200 (May–June 2025).",
+   "value": {
+    "iso": "344",
+    "eur": 28875,
+    "year": 2025,
+    "local": 21200,
+    "currency": "HKD",
+    "period": "monthly",
+    "fxPerEur": 8.8104156862745,
+    "fxSource": "ECB reference rate, annual average 2025, HKD per EUR",
+    "basis": "official median monthly wage (C&SD publishes no mean in this survey); monthly × 12 for a year"
+   },
+   "source": {
+    "url": "https://www.info.gov.hk/gia/general/202603/23/P2026032300370.htm",
+    "publisher": "Census and Statistics Department, HKSAR",
+    "title": "Press release 23 March 2026 (2025 Annual Earnings and Hours Survey)"
+   },
+   "quote": "the median monthly wage of employees in Hong Kong in May - June 2025 was $21,200.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-03-23"
   }
  ]
 }

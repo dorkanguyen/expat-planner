@@ -175,6 +175,8 @@ describe("fallback parser: only what the text says", () => {
   });
 });
 
+const LOW_TAX = new Set<string>(["hongkong"]);
+
 describe("all European cities", () => {
   it("gives finite results with realistic net pay for every city", () => {
     const r = simulate({ ...DEFAULT_PROFILE, offers: {}, level: "mid" });
@@ -184,7 +186,8 @@ describe("all European cities", () => {
       expect(Number.isFinite(c.wealth[60]), id).toBe(true);
       const netShare = (c.month1.net * 12) / c.grossAnnual;
       expect(netShare, id).toBeGreaterThan(0.5);
-      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : 0.92);
+      // Hong Kong really keeps ~93%: salaries tax is low and the pension contribution (MPF, 5%) is capped
+      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : LOW_TAX.has(id) ? 0.96 : 0.92);
     }
   });
   it("recognises city names, including inflected Hungarian ones", () => {

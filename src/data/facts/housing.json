@@ -4566,6 +4566,50 @@
    "checked": "2026-12-28",
    "status": "verified",
    "sourceUpdated": "4 February 2026"
+  },
+  {
+   "id": "rent:hongkong",
+   "claim": "Hong Kong private domestic average rent per m2 per month, class B (40-69.9 m2), Kowloon, Apr-Jun 2026",
+   "value": {
+    "perM2": 391,
+    "currency": "HKD",
+    "year": 2026,
+    "period": "Q2 2026 (Apr-Jun)",
+    "fxPerEur": 8.8104156862745,
+    "fxSource": "ECB reference rate, annual average 2025, HKD per EUR",
+    "basis": "R&VD average rent per m² of saleable area, class B (40 to 69.9 m²), Kowloon, used as the middle district and size. Same quarter, class B: Hong Kong Island 436, New Territories 287 (checker reading of the sheet)."
+   },
+   "source": {
+    "url": "https://www.rvd.gov.hk/doc/en/statistics/his_data_1.xls",
+    "publisher": "Rating and Valuation Department (HK Government)",
+    "title": "Private Domestic - Average Rents by Class (his_data_1.xls, sheet 'Quarterly(from99)')"
+   },
+   "quote": "Row 2026 Apr-Jun, Class B (40 m2 to 69.9 m2): Kowloon 391 (HK$ per m2 per month)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-11 (file saved 2026-11-23)"
+  },
+  {
+   "id": "price:hongkong",
+   "claim": "Hong Kong private domestic average price per m2, class B (40-69.9 m2), Kowloon, Apr-Jun 2026",
+   "value": {
+    "perM2": 138544,
+    "currency": "HKD",
+    "year": 2026,
+    "period": "Q2 2026 (Apr-Jun)",
+    "fxPerEur": 8.8104156862745,
+    "fxSource": "ECB reference rate, annual average 2025, HKD per EUR",
+    "basis": "R&VD average price per m2 of saleable area, secondary sales, class B (40 to 69.9 m2), Kowloon. Same quarter: Hong Kong Island 154,518, New Territories 116,780. Q4 2025 class B Kowloon: 129,058."
+   },
+   "source": {
+    "url": "https://www.rvd.gov.hk/doc/en/statistics/his_data_2.xls",
+    "publisher": "Rating and Valuation Department (HK Government)",
+    "title": "Private Domestic - Average Prices by Class (his_data_2.xls, sheet 'Quarterly(from 99)')"
+   },
+   "quote": "Row 2026 Apr-Jun, Class B (40 m2 to 69.9 m2): Hong Kong 154,518 | Kowloon 138,544 | New Territories 116,780 (HK$ per m2)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-11 (file saved 2026-11-23)"
   }
  ]
 }
