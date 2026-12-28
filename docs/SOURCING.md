@@ -87,3 +87,16 @@ If no official source was found, the app makes no claim: it says it has no sourc
 - Rent for Tallinn, Riga, Vilnius, Ljubljana, Nicosia, Valletta, Reykjavík, Belgrade, Sarajevo, Podgorica, Skopje, Pristina, Athens, Zagreb, Tirana: Eurostat `prc_colc_rents` 2025, 1-bedroom flat. The survey covers good-quality flats (used for EU staff housing), so it tends to sit above typical market rents (Budapest: €910 there vs €632 from ingatlan.com).
 - Rent for Kyiv: LUN via Glavcom (Oct 2026); Chișinău: real-imobil.md median of active listings (`unverified`, may refer to one district).
 - **Demo cities outside Europe (30):** 19 shown again, labelled *Demo*. Their rent is Numbeo's crowd-sourced average for a 1-bedroom flat in the city centre (`unverified`, fetched by script on 2026-12-05; Numbeo rate-limited the other 11: Cairo, Hong Kong, Shanghai, Tokyo, Seoul, Bangkok, Ho Chi Minh City, Kuala Lumpur, Sydney, Melbourne, Auckland, which show with the estimated rent from cities.ts); their salaries, taxes and other costs are still estimates. A city without a rent fact stays hidden; a test enforces it.
+
+## Cities outside Europe (2026-12-28)
+
+User decision: where no official figure exists, less verified data may be used, always labelled (`value.unofficial`, claim starting "Unofficial", listed in `rent-exceptions.test.ts`).
+- Hong Kong: official (R&VD rent and price, C&SD wage).
+- Istanbul: price TCMB (official); rent TCMB, monthly period inferred (unofficial). Wage OECD.
+- Dubai: rent and price Dubai Land Department (official); wage Expatica citing FCSC (unofficial, no official average wage).
+- São Paulo: FipeZAP rent and price (unofficial). Wage ILOSTAT.
+- Santiago: Inciti/UC rent, Toctoc price, in UF (unofficial; UF rate Banco Central de Chile). Wage OECD. Chile's OECD tax figure leaves out the mandatory private pension (AFP), so net pay looks high.
+- Bogotá: Fincaraíz-based rent, Camacol price via Portafolio (unofficial). Wage OECD.
+- Tokyo: rent official per tatami, converted at 1.62 m² (estimate); price from a private aggregation of MLIT data (unofficial). Wage MHLW.
+- Vancouver: rent Statistics Canada (official); price = assessed value ÷ living area, Statistics Canada inputs (estimate). Wage OECD. Toronto left out: its assessed values date from 2016 and are far below market.
+- Work rules for these countries are not sourced yet.

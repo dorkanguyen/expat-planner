@@ -7,7 +7,8 @@ import visaFree from "../../data/facts/visa-free.json";
 import countries from "../../data/facts/countries.json";
 
 /** Destinations with no official source found yet (docs/SOURCING.md). The app makes no claim for them. */
-const NO_SOURCE_YET = new Set(["North Macedonia", "Albania", "Kosovo", "Ukraine", "China (Hong Kong)"]);
+const NO_SOURCE_YET = new Set(["North Macedonia", "Albania", "Kosovo", "Ukraine", "China (Hong Kong)",
+  "Canada", "United Arab Emirates", "Türkiye", "Brazil", "Chile", "Colombia", "Japan"]);
 const today = new Date().toISOString().slice(0, 10);
 
 describe("sourcing rules: every fact has a link, a checked date and a status", () => {
