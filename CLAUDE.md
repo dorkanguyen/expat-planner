@@ -23,4 +23,5 @@ Next.js app (laptop, 1366×700): where to move, what you'd earn, pay and keep. A
 - Show UI ideas as a mockup first, code after approval.
 
 ## Git
-- Commit and push regularly to `origin/main` (research work stays on `data-research`).
+- Never push to `main` directly (user decision 2026-12-28). Every change goes on its own branch and into `main` through a pull request (`gh pr create`); the user merges it.
+- Commit and push the branch regularly. Research work stays on `data-research`.
