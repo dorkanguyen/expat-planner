@@ -590,10 +590,26 @@
           "kind": "official",
           "reliability": "high",
           "why": "Government regulator's registered lease data (Tawtheeq), but only per district/project; a citywide level would need averaging districts, which the rules forbid. Read from the PDF text."
+        },
+        {
+          "value": {
+            "averageAnnualRentApartment": 66375,
+            "currency": "AED",
+            "period": "year",
+            "year": 2024
+          },
+          "url": "https://www.khaleejtimes.com/business/property/abu-dhabi-sees-highest-rent-increase-in-more-than-10-years-report",
+          "publisher": "CBRE via Khaleej Times (search summary only)",
+          "title": "Abu Dhabi rents",
+          "quote": "average annual apartment and villa rents in Abu Dhabi at Dh66,375 and Dh166,261 (seen in a search summary; 2024, page not opened)",
+          "date": "2024",
+          "kind": "commercial",
+          "reliability": "low",
+          "why": "Per flat per year, all sizes, 2024; page not read."
         }
       ],
       "best": null,
-      "note": "ADREC is official but district-level only; no citywide rent. R10.",
+      "note": "ADREC is official but district-level only; no citywide rent. R10. R11: ADREC rental index (official) is district/project level only; no citywide figure.",
       "id": "rent:abudhabi"
     },
     {
@@ -616,7 +632,7 @@
         }
       ],
       "best": 0,
-      "note": "UAE has no official average wage found; see wage:dubai candidate (survey estimate, low).",
+      "note": "UAE has no official average wage found; see wage:dubai candidate (survey estimate, low). R11: searched again: FCSC/SCAD publish no average wage; AED 16,000 figure circulating is unverified (HR Stacks says it could not find it in the official release). Nothing official.",
       "id": "wage:abudhabi"
     },
     {
@@ -671,7 +687,7 @@
         }
       ],
       "best": 0,
-      "note": "CBS per-m2 table not found (CBS page tried was a not-found page).",
+      "note": "CBS per-m2 table not found (CBS page tried was a not-found page). R11: floor area not found (see derived-area:telaviv); CBS tables, Tel Aviv municipality transparency PDFs (blocked for automated access) tried.",
       "id": "price:telaviv"
     },
     {
@@ -1112,7 +1128,7 @@
         }
       ],
       "best": 0,
-      "note": "Only crowd-sourced figure found"
+      "note": "Only crowd-sourced figure found R11: searched again: no Stats SA/City valuation-roll level; only aggregator/Numbeo-based figures (ignored)."
     },
     {
       "id": "price:nairobi",
@@ -1161,10 +1177,24 @@
           "kind": "official",
           "reliability": "high",
           "why": "Official survey, but by Nairobi region and dwelling type with no floor area; no city-wide figure and no per-m2."
+        },
+        {
+          "value": {
+            "index": 88.7,
+            "note": "apartments Q1 2026, annual change -3.0%; no level"
+          },
+          "url": "https://www.knbs.or.ke/wp-content/uploads/2026/07/Kenya-Residential-Property-Price-Index-First-Quarter-2026.pdf",
+          "publisher": "Kenya National Bureau of Statistics",
+          "title": "Kenya Residential Property Price Index, First Quarter 2026",
+          "quote": "the index for apartments declined from 91.5 in the first quarter of 2025 to 88.7 in the first quarter of 2026 (search summary; PDF not opened)",
+          "date": "2026-07",
+          "kind": "official",
+          "reliability": "high",
+          "why": "Official but an INDEX only (no KES/m2 level). HassConsult reports land per acre and suburb price changes, no apartment KES/m2 level."
         }
       ],
       "best": 0,
-      "note": "Only crowd-sourced figure found"
+      "note": "Only crowd-sourced figure found R11: No official KES/m2 for Nairobi apartments (KNBS index only; HassConsult no level). Cytonn Westlands remains the only per-m2 level (medium, one suburb)."
     },
     {
       "id": "price:lagos",
@@ -1202,7 +1232,7 @@
         }
       ],
       "best": 0,
-      "note": "Only crowd-sourced figure found"
+      "note": "Only crowd-sourced figure found R11: searched again: only land prices (Lagos Realty report via Nairametrics, Ikoyi N2.5m/m2 land) and asking-price blogs; no apartment price level, nothing official."
     },
     {
       "id": "price:cairo",
@@ -1222,10 +1252,24 @@
           "kind": "community",
           "reliability": "low",
           "why": "Crowd-sourced user entries (168 / 28 / 12m = entries/contributors/window), not transactions; known to be volatile and skewed."
+        },
+        {
+          "value": {
+            "note": "district/project asking prices only",
+            "currency": "EGP"
+          },
+          "url": "https://www.knightfrank.ae/site-assets/research/gated-reports/2025/cairo-residential-market-review-q1-2025.pdf",
+          "publisher": "Knight Frank Egypt",
+          "title": "Cairo Residential Market Review Q1 2025",
+          "quote": "Apartment prices range from EGP 47,500 psm (in Nest by Nawassy Development) and climb to as high as EGP 260,000 psm; El Sheikh Zayed (EGP 114,500 psm) and New Zayed (EGP 111,200 psm) command the highest pricing",
+          "date": "2025-Q1",
+          "kind": "commercial",
+          "reliability": "medium",
+          "why": "PDF read directly; asking prices of developer stock by district and project; no Greater-Cairo average apartment figure given, so not a city level."
         }
       ],
       "best": 0,
-      "note": "Only crowd-sourced figure found"
+      "note": "Only crowd-sourced figure found R11: No CAPMAS/CBE price level found; Knight Frank gives district ranges only. Numbeo-based figure ignored."
     },
     {
       "id": "price:casablanca",
@@ -1245,10 +1289,25 @@
           "kind": "community",
           "reliability": "low",
           "why": "Crowd-sourced user entries (124 / 18 / 18m = entries/contributors/window), not transactions; known to be volatile and skewed."
+        },
+        {
+          "value": {
+            "perM2": 13500,
+            "currency": "MAD",
+            "period": "2026"
+          },
+          "url": "https://wafir.ma/fr/guide/marche-immobilier-casablanca-2026-prix-par-quartier",
+          "publisher": "Wafir (Moroccan property guide) via search summary",
+          "title": "Marche immobilier Casablanca 2026",
+          "quote": "prix moyen pondere toute zone de 13 500 MAD/m2, contre 12 800 MAD/m2 fin 2024 (search summary only, page not opened)",
+          "date": "2026",
+          "kind": "commercial",
+          "reliability": "low",
+          "why": "Property guide, method unclear, summary only. ANCFCC/Bank Al-Maghrib index is an index, no MAD/m2 level found."
         }
       ],
       "best": 0,
-      "note": "Only crowd-sourced figure found"
+      "note": "Only crowd-sourced figure found R11: No official level; portal-type figure only."
     },
     {
       "id": "wage:nairobi",
@@ -1269,10 +1328,27 @@
           "kind": "news",
           "reliability": "medium",
           "why": "News retelling of the official KNBS Economic Survey; national figure only, no Nairobi table found. One commercial guide cites KSh 988,200/yr which conflicts, so verify in the KNBS PDF."
+        },
+        {
+          "value": {
+            "amount": 694253.3,
+            "period": "year",
+            "currency": "KES",
+            "year": 2025,
+            "scope": "NATIONAL nominal average earnings per employee"
+          },
+          "url": "https://allafrica.com/stories/202604300121.html",
+          "publisher": "Capital FM via AllAfrica, citing KNBS Economic Survey 2026",
+          "title": "Kenyan Workers Post First Real Wage Growth Since 2020",
+          "quote": "average annual earnings per employee increased to Sh694,253.3 in 2025",
+          "date": "2026-04-30",
+          "kind": "official",
+          "reliability": "medium",
+          "why": "KNBS is the official publisher but the figure was read in a news page; knbs.or.ke PDF fails certificate check for automated access. National figure per employee in the modern sector (not Nairobi), nominal. ILOSTAT (household survey 2019) shows mean monthly earnings KES 13,932.9, stale."
         }
       ],
       "best": 0,
-      "note": "KNBS national only; Nairobi-specific table (if any) is inside the Economic Survey PDF, not read."
+      "note": "KNBS national only; Nairobi-specific table (if any) is inside the Economic Survey PDF, not read. R11: KNBS national 2025 average earnings KES 694,253/year via Capital FM; official PDF not readable."
     },
     {
       "id": "wage:casablanca",
@@ -1468,7 +1544,7 @@
         }
       ],
       "best": 0,
-      "note": "Per-dwelling average only."
+      "note": "Per-dwelling average only. R11: PayProp Q2 2026 R12,561/month per dwelling (EWN, already listed); per-m2 blog figures are derived from assumed sizes, ignored."
     },
     {
       "id": "rent:nairobi",
@@ -1531,7 +1607,7 @@
         }
       ],
       "best": 0,
-      "note": "Portal median per flat; no official source."
+      "note": "Portal median per flat; no official source. R11: searched again: no per-m2 or official rent figure; Guardian summary has no number."
     },
     {
       "id": "rent:cairo",
@@ -1554,7 +1630,7 @@
         }
       ],
       "best": 0,
-      "note": "Listing-based index only."
+      "note": "Listing-based index only. R11: searched: no official Egyptian rent level (CAPMAS/CBE); Marsad Omran listing index remains the only (low) figure."
     },
     {
       "id": "rent:casablanca",
@@ -1575,7 +1651,149 @@
         }
       ],
       "best": 0,
-      "note": "Weak: unclear basis."
+      "note": "Weak: unclear basis. R11: searched again: no rent per m2 level found (only yield estimates 5.7-7%); nothing official."
+    },
+    {
+      "id": "price:riyadh",
+      "sources": [
+        {
+          "value": {
+            "perM2": 6160,
+            "currency": "SAR",
+            "period": "Q3 2025",
+            "basis": "Riyadh average apartment sales price per m2"
+          },
+          "url": "https://www.arabnews.pk/node/2627654",
+          "publisher": "Cavendish Maxwell (real estate advisory) via Arab News",
+          "title": "Saudi residential sales rise in Q3 as Riyadh leads quarterly rebound",
+          "quote": "apartment prices rose 7.5 percent year on year in the third quarter to an average of SR6,160 per sq. meter (page names Cavendish Maxwell as the source)",
+          "date": "2025-11 (Q3 2025)",
+          "kind": "commercial",
+          "reliability": "medium",
+          "why": "Advisory-firm report retold by news; page read directly. Official REGA / MoJ price indicators are interactive (Nafath login) and gave no figure. Other sites quote SAR 4,900-5,200 (unnamed sources, ignored)."
+        }
+      ],
+      "best": 0,
+      "note": "R11: official REGA real estate indicators (rei.rega.gov.sa) need Nafath login, no figure visible; best is Cavendish Maxwell Q3 2025 via Arab News (page read)."
+    },
+    {
+      "id": "rent:riyadh",
+      "sources": [],
+      "best": 0,
+      "note": "R11: REGA rental market indicator (Ejar data, official) page read: describes price range/averages/transactions but figures need Nafath login; no usable public figure. Cavendish Maxwell only gives growth (+11.8% y/y apartment rents), no level."
+    },
+    {
+      "id": "wage:riyadh",
+      "sources": [
+        {
+          "value": {
+            "saudis": 11103,
+            "foreigners": 4131,
+            "period": "month",
+            "currency": "SAR",
+            "year": "Q4 2025"
+          },
+          "url": "https://www.okaz.com.sa/economy/na/2246131",
+          "publisher": "Okaz (news) citing GASTAT Labour Market Statistics Q4 2025",
+          "title": "متوسط الأجر الشهري",
+          "quote": "بلغ متوسط الأجر الشهري للمشتغلين السعوديين خلال الفترة 11,103 ريالات ... وبلغ متوسط الأجر الشهري للأجانب 4,131 ريالاً",
+          "date": "2026-04-28",
+          "kind": "official",
+          "reliability": "medium",
+          "why": "GASTAT is the official publisher, but the figure was read in a news article, not the bulletin (stats.gov.sa PDF blocked to automated access). Two separate groups (Saudis / foreigners), NO combined average given; do not average them."
+        }
+      ],
+      "best": 0,
+      "note": "R11: GASTAT Q4 2025 split into Saudis 11,103 and non-Saudis 4,131 SAR/month; no combined figure found."
+    },
+    {
+      "id": "price:doha",
+      "sources": [
+        {
+          "value": {
+            "perSqftRange": [
+              472,
+              807
+            ],
+            "currency": "QAR",
+            "period": "September 2026",
+            "basis": "all property types, Doha municipality, per sq ft; unit conversion only"
+          },
+          "url": "https://qna.org.qa/en/News-Area/News/2026-10/21/qatars-real-estate-transactions-reach-qr1754-billion-in-september",
+          "publisher": "Ministry of Justice Real Estate Analytical Bulletin via Qatar News Agency",
+          "title": "Qatar real estate transactions reach QR1.754 billion in September",
+          "quote": "Average prices per square foot ranged from QR472 to QR807 in Doha, QR248 to QR459 in Al Wakrah, ...",
+          "date": "2026-10-21",
+          "kind": "official",
+          "reliability": "medium",
+          "why": "Official ministry bulletin (page read at QNA). Range across the Doha municipality, all property types, per sq ft; no single city figure and no apartment split, so not usable as a level."
+        },
+        {
+          "value": {
+            "perM2": 10475,
+            "currency": "QAR",
+            "period": "Q1 2026",
+            "basis": "Qatar apartments, The Pearl 10,615 / Lusail 10,330"
+          },
+          "url": "https://www.globalpropertyguide.com/middle-east/qatar/square-meter-prices",
+          "publisher": "ValuStrat (valuer) as quoted in a search summary",
+          "title": "Qatar residential Q1 2026",
+          "quote": "apartment capital values averaged QAR 10,475 per square metre, unchanged both quarterly and annually (search summary only, page not opened)",
+          "date": "2026-Q1",
+          "kind": "commercial",
+          "reliability": "medium",
+          "why": "Professional valuer index; seen only in a search result summary, original page not read."
+        }
+      ],
+      "best": 0,
+      "note": "R11: Official MoJ bulletin gives only a range per municipality (not apartments); ValuStrat apartment average QAR 10,475/m2 (Q1 2026) seen only in a search summary."
+    },
+    {
+      "id": "rent:doha",
+      "sources": [
+        {
+          "value": {
+            "medianMonthlyRentPerUnit": 8100,
+            "currency": "QAR",
+            "period": "Q2 2026",
+            "scope": "Qatar residential, all sizes"
+          },
+          "url": "https://www.zawya.com/en/press-release/research-studies/valustrat-qatar-real-estate-review-q2-2026-425783",
+          "publisher": "ValuStrat via Zawya",
+          "title": "ValuStrat Qatar Real Estate Review Q2 2026",
+          "quote": "residential ... settling at a median monthly rent of QAR 8,100 (down 0.9% QoQ and 4.5% YoY)",
+          "date": "2026 (Q2 2026)",
+          "kind": "commercial",
+          "reliability": "medium",
+          "why": "Professional valuer; page read. Median monthly rent per residential unit across Qatar (not Doha only, no size stated); not per m2."
+        }
+      ],
+      "best": 0,
+      "note": "R11: ValuStrat median QAR 8,100/month Qatar-wide per unit; no official Doha rent found."
+    },
+    {
+      "id": "wage:doha",
+      "sources": [
+        {
+          "value": {
+            "amount": 12416,
+            "period": "month",
+            "currency": "QAR",
+            "year": "Q4 2024",
+            "scope": "NATIONAL average monthly wage, Qatar"
+          },
+          "url": "https://www.legit.ng/world/1714497-full-list-qatars-minimum-wage-average-salaries-released-2026/",
+          "publisher": "Qatar National Planning Council Labour Force Sample Survey (as described in a search summary)",
+          "title": "Average monthly wage Qatar",
+          "quote": "newest published Labour Force Sample Survey average is QAR 12,416 a month for Q4 2024 (search summary of an analysis; original table not opened)",
+          "date": "2024-Q4",
+          "kind": "official",
+          "reliability": "medium",
+          "why": "Official survey but only the search summary was seen; wage.is gives 11,724 citing PSA. ILOSTAT has no Qatar earnings series."
+        }
+      ],
+      "best": 0,
+      "note": "R11: Qatar NPC LFS Q4 2024 QAR 12,416/month, national, search-summary only."
     }
   ]
 }
