@@ -286,6 +286,268 @@
           "why": "PwC Worldwide Tax Summaries page read in full by curl; no official tax-authority page could be read within the budget."
         }
       ]
+    },
+    {
+      "id": "rental-tax:Slovenia",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.25,
+            "taxableShare": null,
+            "actualCostsDeductible": null,
+            "socialContributions": 0,
+            "year": 2026,
+            "note": "Final tax at flat 25% on rental income; deduction rules not read"
+          },
+          "url": "https://taxsummaries.pwc.com/slovenia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Slovenia - Individual - income-determination",
+          "quote": "Capital gains, interest, dividends, and rental income are generally taxed at a flat rate of 25%. ... The tax on capital gains and rental income is treated as a final tax for residents and non-residents alike.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Slovenia",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.25,
+            "regime": "flat",
+            "freeAfterYears": 15,
+            "mainHomeExempt": null,
+            "mainHomeRule": "Not read.",
+            "year": 2026,
+            "note": "Rate falls with holding period: 25% (0-5 y), 20% (5-10), 15% (10-15), 0% after 15 years."
+          },
+          "url": "https://taxsummaries.pwc.com/slovenia/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Slovenia - Individual - income-determination",
+          "quote": "The tax rate is 25% for a holding period from 0 to 5 years, 20% for a holding period from 5 to 10 years, 15% for a holding period from 10 to 15 years, and 0% for a holding period greater than 15 years.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Romania",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.1,
+            "taxableShare": 0.8,
+            "actualCostsDeductible": false,
+            "socialContributions": null,
+            "year": 2026,
+            "note": "10% tax on gross rent less 20% deductible expenses; health insurance contribution (CASS) applies above income thresholds."
+          },
+          "url": "https://taxsummaries.pwc.com/romania/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Romania - Individual - income-determination",
+          "quote": "Rental income is subject to the 10% tax rate and 20% deductible expenses are allowed for assessing the net rental income to be taxed.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Romania",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.03,
+            "regime": "flat",
+            "freeAfterYears": null,
+            "mainHomeExempt": null,
+            "mainHomeRule": "Not read.",
+            "year": 2026,
+            "note": "Tax on the transaction value (not on the gain): 3% if held up to 3 years, 1% if held longer than 3 years; withheld by the notary."
+          },
+          "url": "https://taxsummaries.pwc.com/romania/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Romania - Individual - income-determination",
+          "quote": "Income from the transfer of real estate is taxed at the following tax rates applicable on the transaction value, depending on the period for which the property was owned/held: 3% ... held for a period of up to three years inclusive. 1% for the buildings described above, held for a period longer than three years.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Bulgaria",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.1,
+            "taxableShare": null,
+            "actualCostsDeductible": null,
+            "socialContributions": null,
+            "year": 2026,
+            "note": "Quarterly advance PIT and final annual flat tax 10%; deduction rules not read"
+          },
+          "url": "https://taxsummaries.pwc.com/bulgaria/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Bulgaria - Individual - income-determination",
+          "quote": "Income from rent or other rights of use against consideration (except for rent from agricultural land), as well as income from annuities and leases, is subject to quarterly advance PIT at 10% and a final tax on an annual basis at the flat rate of 10%.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Bulgaria",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.1,
+            "regime": "flat",
+            "freeAfterYears": 3,
+            "mainHomeExempt": null,
+            "mainHomeRule": "One residential property per year after more than 3 years of ownership (up to two other properties after more than 5 years) is exempt for Bulgarian/EU-EEA residents.",
+            "year": 2026,
+            "note": "Taxable base: gain reduced by 10% statutory deductions; the 10% rate itself is from the PwC rental/capital sections, not quoted on this page."
+          },
+          "url": "https://taxsummaries.pwc.com/bulgaria/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Bulgaria - Individual - income-determination",
+          "quote": "The taxable base for income from disposal or exchange of immovable property ... is the positive difference between the sales price and the acquisition price, reduced by 10% statutory deductions. ... Capital gains realised by Bulgarian tax residents and residents of EU/EEA member states on disposal of one residential real estate property per year if it was in the possession of the individual for more than three years and up to two other real estate properties if they were in the possession of the individual for more than five years",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Czechia",
+      "sources": [
+        {
+          "value": {
+            "regime": "progressive",
+            "rate": 0.15,
+            "taxableShare": 0.7,
+            "actualCostsDeductible": true,
+            "socialContributions": null,
+            "year": 2026,
+            "note": "Rent is taxed with other non-employment income at 15% (23% above the higher threshold, not read); costs either actual or 30% lump sum capped at CZK 600,000."
+          },
+          "url": "https://taxsummaries.pwc.com/czech-republic/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Czech-Republic - Individual - income-determination",
+          "quote": "Income from the lease of real estate ... Deductible expenditures can be determined either as actual expenses or as a lump-sum percentage of taxable income (30%). Annual lump-sum expenses are limited to CZK 600,000.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Czechia",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.15,
+            "regime": "flat",
+            "freeAfterYears": 10,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Exempt if it was your residence used for living immediately before the sale for 2 years.",
+            "year": 2026,
+            "note": "10-year time test for property bought from 2021 (5 years for property bought up to 2020); 15% rate not quoted on this page."
+          },
+          "url": "https://taxsummaries.pwc.com/czech-republic/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Czech-Republic - Individual - income-determination",
+          "quote": "Two years for one's personal residence used for living immediately prior to the sale (five years for real estate in other cases - purchased until 2020). Ten years for real estate not stated above (this limit does not apply if one uses the funds to provide for one's own housing needs) - applicable for real estate purchased as of 2021.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Denmark",
+      "sources": [
+        {
+          "value": {
+            "rate": null,
+            "regime": "progressive",
+            "freeAfterYears": null,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Gain on a private property that has been the owner's primary home for the whole ownership is tax-free if the lot is under 1,400 m2 (parcelhusreglen).",
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/denmark/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Denmark - Individual - income-determination",
+          "quote": "Gains from the sale of a privately owned property, which has served as the primary place of living for the owner (during the period of ownership), will not be subject to capital gain taxation if the property is located on a lot/land that is less than 1,400 square metres in size.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "rental-tax:Iceland",
+      "sources": [
+        {
+          "value": {
+            "regime": "flat",
+            "rate": 0.22,
+            "taxableShare": 0.75,
+            "actualCostsDeductible": false,
+            "socialContributions": null,
+            "year": 2026
+          },
+          "url": "https://taxsummaries.pwc.com/iceland/individual/income-determination",
+          "publisher": "PwC Worldwide Tax Summaries",
+          "title": "Iceland - Individual - income-determination",
+          "quote": "Rental income from residential properties and liquid assets is subject to 22% capital income tax. Note that only 75% of rental income is subject to taxation.",
+          "date": "2026-12-28",
+          "kind": "secondary",
+          "reliability": "medium",
+          "why": "PwC Worldwide Tax Summaries page read by curl; no official tax-authority page could be read in the session budget."
+        }
+      ]
+    },
+    {
+      "id": "sale-tax:Latvia",
+      "sources": [
+        {
+          "value": {
+            "rate": 0.255,
+            "regime": "flat",
+            "freeAfterYears": 5,
+            "mainHomeExempt": true,
+            "mainHomeRule": "Exempt if owned more than 60 months (from land-register entry) and residence was declared there for at least 12 consecutive months in the last 60 months before the sale; not exempt if it was the only real estate, per VID wording seen in summary.",
+            "year": 2026,
+            "note": "Rate 25.5% from the VID summary; check against the 2026 law."
+          },
+          "url": "https://www.vid.gov.lv/lv/media/33596/download?attachment=",
+          "publisher": "Valsts ienemumu dienests (VID, Latvian State Revenue Service)",
+          "title": "Iedzivotaju ienakuma nodoklis no nekustama ipasuma atsavinasanas ienakuma",
+          "quote": "Ienākumam no nekustamā īpašuma pārdošanas vispārīgā gadījumā piemēro nodokļa 25,5 % likmi. ... Ar nodokli neapliek ienākumu no tāda nekustamā īpašuma atsavināšanas, kas fiziskās personas īpašumā ... ir ilgāk par 60 mēnešiem un vismaz 12 mēnešus pēc kārtas (minētajā 60 mēnešu periodā) ...",
+          "date": "2026-12-28",
+          "kind": "official-seen-via-search",
+          "reliability": "medium",
+          "why": "Seen only in a search-result summary of VID documents (page itself not fetched); medium confidence, checker must open the VID PDF."
+        }
+      ]
     }
   ]
 }

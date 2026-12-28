@@ -6134,6 +6134,558 @@
       "status": "unverified",
       "review": null,
       "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Finland",
+      "claim": "Renting out a flat in Finland: net rent (after costs such as housing-company charges) is capital income taxed at 30% up to EUR 30,000 of capital income and 34% above; no social contribution on it.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.3,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.vero.fi/en/individuals/property/rental_income/how-much-tax-must-i-pay-for-the-received-rent/",
+        "publisher": "Verohallinto (Finnish Tax Administration)",
+        "title": "How much tax must I pay for the received rent?"
+      },
+      "quote": "For tax purposes, rental income is treated as income from investments or capital. The capital income tax rate applies. Tax rates on capital income Capital gains tax rates Up to EUR 30,000 30% For amounts above EUR 30,000 34% The base of income tax is your net amount of rental income Subtract the tax-deductible expenses of renting",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "vero.fi page fetched by curl. The 30%/34% threshold applies to total capital income of the year, not rent alone. Social contributions on rent: none stated (0 by page silence - checker verify).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Finland",
+      "claim": "Selling a flat in Finland: gain is capital income taxed at 30% (34% above EUR 30,000 of capital income); no free-after period for other flats; own permanent home exempt after 2 years of ownership and living there.",
+      "value": {
+        "rate": 0.3,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exempt if you owned the home for at least 2 years and you or your family lived in it permanently and continuously for at least 2 years during your ownership.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.vero.fi/en/individuals/property/selling-your-home/selling-your-home/",
+        "publisher": "Verohallinto (Finnish Tax Administration)",
+        "title": "Selling your home"
+      },
+      "quote": "You can sell your own permanent home exempt from capital gains tax if both of the following requirements are fulfilled at the same time: You have owned the house or apartment for at least 2 years. During your ownership, you or a member of your family (your spouse or a child under 18) lived in it for at least 2 years on a permanent, continuous basis. ... any capital gain you receive for selling your home becomes taxable capital income.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "vero.fi sale page fetched by curl; rates 30%/34% from the rental page https://www.vero.fi/en/individuals/property/rental_income/how-much-tax-must-i-pay-for-the-received-rent/ (capital income rates, same for gains).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Norway",
+      "claim": "Renting out a flat in Norway: net rent (after costs) is general income taxed at 22% in 2026; no extra social contribution on it was found.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.22,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://lovdata.no/lov/1999-03-26-14/§7-2",
+        "publisher": "Lovdata (Norwegian official legal database) - skatteloven; Skatteetaten rates page",
+        "title": "Skatteloven § 7-2 Utleieinntekt mv.; Skatteetaten: Alminnelig inntekt"
+      },
+      "quote": "§ 7-2. Utleieinntekt mv. (1) Utleieinntekt fra egen bolig er skattepliktig, unntatt når leieforholdet varer sammenhengende minst 30 dager og a. eieren benytter minst halvparten av boligen til egen bruk ... General income ... Persons 22.0 percent",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Law text fetched by curl from lovdata; rate 22.0% for persons (2026) from https://www.skatteetaten.no/en/rates/general-income/ fetched by curl ('All types of taxable income, after the deduction of all deductible expenses, are covered'). Trygdeavgift (social) on rental income not checked: 0 assumed from absence on pages - checker verify.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Norway",
+      "claim": "Selling a flat in Norway: gain taxed at 22% (general income); own home exempt if owned over 1 year and lived in for at least 1 of the last 2 years.",
+      "value": {
+        "rate": 0.22,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Exempt if you owned it for more than one year at sale or agreement and used the whole property as your own home for at least one of the two last years before the sale.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://lovdata.no/lov/1999-03-26-14/§9-3",
+        "publisher": "Lovdata (Norwegian official legal database) - skatteloven; Skatteetaten rates page",
+        "title": "Skatteloven § 9-3 (2); Skatteetaten: Alminnelig inntekt"
+      },
+      "quote": "(2) Gevinst ved realisasjon av boligeiendom, herunder ... selveierleilighet ... er unntatt fra skatteplikt når følgende betingelser er oppfylt: a. Eieren har eid eiendommen ... i mer enn ett år når realisasjonen finner sted eller avtales ... b. eieren har brukt hele eiendommen som egen bolig i minst ett av de to siste årene før realisasjonen.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Law text fetched by curl; 22% general-income rate from Skatteetaten rates page (curl), gains on other property are general income (not explicitly read on page - checker verify).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Sweden",
+      "claim": "Renting out a flat in Sweden: the surplus (rent minus a standard deduction of up to SEK 40,000 per home, plus 20% of rent for houses/owner-apartments) is capital income taxed at 30%.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.3,
+        "taxableShare": 1,
+        "actualCostsDeductible": true,
+        "socialContributions": 0,
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.skatteverket.se/privat/fastigheterochbostad/inkomsterfranbostad/hyrautprivatbostadbostadsrattsmahusochhyresratt.4.233f91f71260075abe8800033479.html",
+        "publisher": "Skatteverket (Swedish Tax Agency)",
+        "title": "Hyra ut privatbostad - bostadsratt, hus och hyresratt"
+      },
+      "quote": "ska du ta upp överskottet som en kapitalinkomst i din inkomstdeklaration. ... Skatten är 30 procent. ... du får göra ett schablonavdrag på högst 40 000 kronor från hyresintäkten. ... Förutom schablonavdraget får du göra ett avdrag med 20 procent av hyresintäkten.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Page read through WebFetch (curl returned empty). Deduction is a standard allowance (rent minus schablon), so actual costs are NOT deducted (actualCostsDeductible false), taxableShare 1 is gross before the allowance; the allowance is a fixed SEK amount, not a share. No social contributions on it (not stated; 0 by page silence).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Sweden",
+      "claim": "Selling a flat in Sweden: 22% effective tax on the gain (30% on 22/30 of the gain); no free-after period and no main-home exemption, but the tax can be deferred when buying a new home.",
+      "value": {
+        "rate": 0.22,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": false,
+        "mainHomeRule": "No exemption for a main home: private homes are taxed on 22/30 of the gain at 30% (effective 22%); you may defer the tax (uppskov) if you buy a new home.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.skatteverket.se/privat/fastigheterochbostad/forsaljningavbostad/raknautvinstforlustochskatt/forsaljningavbostadsratt.4.233f91f71260075abe8800033855.html",
+        "publisher": "Skatteverket (Swedish Tax Agency)",
+        "title": "Forsaljning av bostadsratt"
+      },
+      "quote": "Om du har sålt en privatbostad med vinst ska du betala 30 procent skatt på 22/30 av vinsten. ... Det innebär att skatten på vinsten är 22 procent.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "Page read through WebFetch. Deferral (uppskov) rules summarised from a search result list of Skatteverket pages, not read in detail. mainHomeExempt false = no exemption exists (page describes none).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Estonia",
+      "claim": "Renting out a flat in Estonia: rent is taxed with income tax at the flat rate (22% on the 2025 return); 20% of the rent is deducted automatically for costs, so 80% is taxed.",
+      "value": {
+        "regime": "flat",
+        "rate": 0.22,
+        "taxableShare": 0.8,
+        "actualCostsDeductible": false,
+        "socialContributions": 0,
+        "year": 2025
+      },
+      "source": {
+        "url": "https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/income-lease-and-rent-licence-fees",
+        "publisher": "Eesti Maksu- ja Tolliamet (Estonian Tax and Customs Board)",
+        "title": "Income from lease and rent, licence fees"
+      },
+      "quote": "Income from lease and rent as well as licence fees are taxable with income tax. ... A natural person may deduct 20% from the income from lease for covering the expenses related to letting out a residential building or apartment. There is no need to submit expense receipts for this.",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "EMTA pages fetched by curl. Rate 22% is the 2025-return rate printed on the EMTA property-sale page ('The income tax rate is 22% in the 2025 income tax return'); the 2026 rate was not read on an official page (law raises it to 24% from 2026 - not verified here) so value.year is 2025-return basis; checker must confirm 2026 rate. Basic exemption EUR 8,400/yr from 2026 (search summary). Social contributions on rent: none stated (0).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Estonia",
+      "claim": "Selling a flat in Estonia: gain taxed at the flat income-tax rate (22% on the 2025 return); no free-after period; the home you live in is exempt.",
+      "value": {
+        "rate": 0.22,
+        "regime": "flat",
+        "freeAfterYears": null,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Sale of a flat you used as your place of residence is exempt (the exemption can be used for one sale per two years); a flat that is not your residence, or a residence sold within 2 years of the previous exempt sale, is taxed on the gain.",
+        "year": 2025
+      },
+      "source": {
+        "url": "https://emta.ee/en/private-client/taxes-and-payment/taxable-income/transfer-immovable-property/calculation-taxable-gains-sale-property",
+        "publisher": "Eesti Maksu- ja Tolliamet (Estonian Tax and Customs Board)",
+        "title": "Transfer of immovable property - calculation of taxable gains on sale of property"
+      },
+      "quote": "The gain from the sale of the apartment subject to income tax is calculated as follows: 60,000 – 40,000 – 3,000 = 17,000 euros. The income tax rate is 22% in the 2025 income tax return. ... Real estate ... is not the residence and/or has sold the residence in less than two years ... the difference between the acquisition cost and the sales price of the sold property",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "EMTA page fetched by curl (last updated 17.03.2026). Residence exemption wording 'If a person transfers a dwelling, which he or she used until the transfer as his or her place of residence, the gains are exempt' and 'one sale within two years' come from a search summary of EMTA text; the page table was read only partly - checker verify. 2026 rate not read.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Lithuania",
+      "claim": "Selling a flat in Lithuania: gain taxed at 15% (20% on the part above 12 times the average wage, EUR 27,745.80 in 2026); exempt after the holding period.",
+      "value": {
+        "rate": 0.15,
+        "regime": "flat",
+        "freeAfterYears": 10,
+        "mainHomeExempt": true,
+        "mainHomeRule": "Sale income of a home is exempt if you held it for the exemption period (10 years for sales up to 2025; 5 years from 2026 for property bought later - see note) or it was your declared residence and other conditions are met.",
+        "year": 2026
+      },
+      "source": {
+        "url": "https://www.vmi.lt/evmi/kaip-apmokestinamos-nekilnojamojo-turto-pardavimo-pajamos-",
+        "publisher": "Valstybine mokesciu inspekcija (VMI, Lithuanian tax authority)",
+        "title": "Kaip apmokestinamos nekilnojamojo turto pardavimo pajamos?"
+      },
+      "quote": "2026 – 2027 m. Jeigu nekilnojamojo turto pardavimo ir kitų su darbo santykiais nesusijusių ir ne individualios veiklos apmokestinamųjų pajamų ... metinė suma neviršija 12 VDU (... 2026 m. 12 VDU 27 745,80 Eur), tuomet taikomas 15 proc. pajamų mokesčio tarifas. ... tuomet šį dydį viršijanti suma apmokestinama taikant: 20 proc. pajamų mokesčio tarifą",
+      "sourceUpdated": null,
+      "research": "found",
+      "researchNote": "VMI page fetched by curl (rates only). The 10-year exemption (5 years in 2026) and the 'declared residence' conditions come from a search summary of VMI slides/Q&A and were not read on a page - checker verify freeAfterYears (could be 5 for 2026 sales of newly bought property).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Switzerland",
+      "claim": "Not found: rental-tax:Switzerland",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Federal ESTV pages read via search only; rent is taxed as normal income (federal+cantonal) and gains tax (Grundstueckgewinnsteuer) is cantonal with 26 different rate schedules, so no single national rate exists; no cantonal page read.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Switzerland",
+      "claim": "Not found: sale-tax:Switzerland",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Federal ESTV pages read via search only; rent is taxed as normal income (federal+cantonal) and gains tax (Grundstueckgewinnsteuer) is cantonal with 26 different rate schedules, so no single national rate exists; no cantonal page read.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Latvia",
+      "claim": "Not found: rental-tax:Latvia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Official VID rental-income rates not found in the 4 searches/4 reads; sale rule only as a candidate (candidates-tax.json).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Poland",
+      "claim": "Not found: rental-tax:Poland",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "podatki.gov.pl pages not readable by curl and PwC page had no rental/CGT figures; not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Poland",
+      "claim": "Not found: sale-tax:Poland",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "podatki.gov.pl pages not readable by curl and PwC page had no rental/CGT figures; not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Slovakia",
+      "claim": "Not found: rental-tax:Slovakia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "PwC page had no usable real-estate section; official pages not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Slovakia",
+      "claim": "Not found: sale-tax:Slovakia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "PwC page had no usable real-estate section; official pages not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Croatia",
+      "claim": "Not found: rental-tax:Croatia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "PwC page had no usable real-estate section; official Porezna uprava pages not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Croatia",
+      "claim": "Not found: sale-tax:Croatia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "PwC page had no usable real-estate section; official Porezna uprava pages not reached.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Serbia",
+      "claim": "Not found: rental-tax:Serbia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget (no official page read).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Serbia",
+      "claim": "Not found: sale-tax:Serbia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget (no official page read).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Bosnia and Herzegovina",
+      "claim": "Not found: rental-tax:Bosnia and Herzegovina",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached; taxes are entity/canton-level (FBiH, RS, Brcko), so no single national rule.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Bosnia and Herzegovina",
+      "claim": "Not found: sale-tax:Bosnia and Herzegovina",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached; taxes are entity/canton-level (FBiH, RS, Brcko), so no single national rule.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Montenegro",
+      "claim": "Not found: rental-tax:Montenegro",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Montenegro",
+      "claim": "Not found: sale-tax:Montenegro",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:North Macedonia",
+      "claim": "Not found: rental-tax:North Macedonia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:North Macedonia",
+      "claim": "Not found: sale-tax:North Macedonia",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Albania",
+      "claim": "Not found: rental-tax:Albania",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Albania",
+      "claim": "Not found: sale-tax:Albania",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Kosovo",
+      "claim": "Not found: rental-tax:Kosovo",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Kosovo",
+      "claim": "Not found: sale-tax:Kosovo",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Moldova",
+      "claim": "Not found: rental-tax:Moldova",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Moldova",
+      "claim": "Not found: sale-tax:Moldova",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Ukraine",
+      "claim": "Not found: rental-tax:Ukraine",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Ukraine",
+      "claim": "Not found: sale-tax:Ukraine",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Not reached within the session budget.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Denmark",
+      "claim": "Not found: rental-tax:Denmark",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "Danish rental income taxation not found on a readable official page (info.skat.dk pages seen only via search: private letting profit taxed as capital income/personal income depending on case; no rate read).",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sale-tax:Iceland",
+      "claim": "Not found: sale-tax:Iceland",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "No sale/CGT section found in the PwC page; Skatturinn not read.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rental-tax:Lithuania",
+      "claim": "Not found: rental-tax:Lithuania",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "research": "not-found",
+      "researchNote": "VMI rental page not read; only sale page read.",
+      "status": "unverified",
+      "review": null,
+      "checked": "2026-12-28"
     }
   ]
 }
