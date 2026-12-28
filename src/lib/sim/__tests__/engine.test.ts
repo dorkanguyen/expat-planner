@@ -175,7 +175,8 @@ describe("fallback parser: only what the text says", () => {
   });
 });
 
-const LOW_TAX = new Set<string>(["hongkong"]);
+// Chile: OECD Taxing Wages leaves out the mandatory private pension (AFP), so its net share looks high
+const LOW_TAX = new Set<string>(["hongkong", "dubai", "santiago"]);
 
 describe("all European cities", () => {
   it("gives finite results with realistic net pay for every city", () => {
@@ -186,8 +187,8 @@ describe("all European cities", () => {
       expect(Number.isFinite(c.wealth[60]), id).toBe(true);
       const netShare = (c.month1.net * 12) / c.grossAnnual;
       expect(netShare, id).toBeGreaterThan(0.5);
-      // Hong Kong really keeps ~93%: salaries tax is low and the pension contribution (MPF, 5%) is capped
-      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : LOW_TAX.has(id) ? 0.96 : 0.92);
+      // low-tax places: Hong Kong keeps ~93% (low salaries tax, MPF capped), Dubai 100% (no income tax)
+      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : LOW_TAX.has(id) ? 1.001 : 0.92);
     }
   });
   it("recognises city names, including inflected Hungarian ones", () => {
