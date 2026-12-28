@@ -170,13 +170,45 @@ export const depositMonths = (id: LiveCityId) => fact<{ months: number }>(`depos
 /** Average rent for a flat of m² in the city (official rent per m²), today, EUR a month. */
 export const avgRent = (id: LiveCityId, m2: number) => (LIVE_CITIES[id].cost.rent / BASE_M2) * m2;
 
+/** The sourced rule for renting out a flat in a country (rental-tax:<country>). */
+type RentalTaxRule = {
+  regime?: "flat" | "progressive" | "exempt" | "other"; rate: number | null; taxableShare?: number; socialContributions?: number;
+};
+
 /**
- * Share of the rent paid as tax when you rent out a flat in that country (rental-tax:<country>):
- * rate × taxable share, e.g. Hungary 15% on 90% of the rent (NAV). null = no sourced rule.
+ * Share of the rent paid as tax when you rent out your flat at home while you work abroad (rental-tax:<country>).
+ * flat: rate (+ social contributions) on the taxable share, e.g. Hungary 15% on 90% of the rent (NAV).
+ * progressive: the taxable share is taxed with the country's normal income-tax rules; as you earn your wage
+ * abroad, the rent is the only income taxed there (tax treaties and foreign tax credits are not modelled).
+ * exempt: 0. null = no sourced rule, or a rule the app cannot model (e.g. the Dutch deemed return).
  */
-export function rentalTaxShare(id: LiveCityId): number | null {
-  const f = fact<{ rate: number; taxableShare: number }>(`rental-tax:${LIVE_CITIES[id].country}`);
-  return f ? f.value.rate * f.value.taxableShare : null;
+export function rentalTaxShare(id: LiveCityId, rentMonthly: number): number | null {
+  const f = fact<RentalTaxRule>(`rental-tax:${LIVE_CITIES[id].country}`);
+  if (!f) return null;
+  const v = f.value, share = v.taxableShare ?? 1, social = (v.socialContributions ?? 0) * share;
+  const regime = v.regime ?? "flat";
+  if (regime === "exempt") return 0;
+  if (regime === "flat") return v.rate === null ? null : v.rate * share + social;
+  if (regime === "progressive") {
+    if (!(rentMonthly > 0)) return social;
+    const taxable = rentMonthly * 12 * share;
+    // a single person without reliefs; only the income tax counts (no wage contributions on rent)
+    const r = netAnnual(id, taxable, { children: 0, isMother: false, hasMasters: false } as Profile, 40, {}, FX_EUR_HUF, false);
+    return r.tax / (rentMonthly * 12) + social;
+  }
+  return null;
+}
+
+/** The sourced rule for selling your flat at home, in one plain line; null = no sourced rule. */
+export function saleTaxLine(id: LiveCityId): string | null {
+  const f = fact<{ regime?: string; rate: number | null; freeAfterYears: number | null; mainHomeExempt?: boolean; mainHomeRule?: string }>(`sale-tax:${LIVE_CITIES[id].country}`);
+  if (!f) return null;
+  const v = f.value, pctS = (x: number) => `${Math.round(x * 1000) / 10}%`;
+  if (v.regime === "exempt") return "No tax on the gain";
+  const rate = v.rate !== null && v.rate !== undefined ? `${pctS(v.rate)} of the gain` : "taxed with your income";
+  const parts = [v.freeAfterYears ? `none after ${v.freeAfterYears} years; before: ${rate}` : rate[0].toUpperCase() + rate.slice(1)];
+  if (v.mainHomeExempt) parts.push(v.mainHomeRule ? `main home: ${v.mainHomeRule}` : "none on your main home");
+  return parts.join("; ");
 }
 
 /** Buying a flat of m² in the city with a mortgage (20% down, 25 years) or all from savings: the numbers the Profile shows. */
@@ -196,10 +228,11 @@ export function buyPlan(id: LiveCityId, m2: number) {
 export function homeFlatIncome(p: Profile, rentG = 1, infl = 1) {
   if (p.homeNow !== "own" || p.homePlan !== "rentOut") return 0;
   // without a sourced rental tax rule the income is not counted at all (never assume 0% tax)
-  const tax = rentalTaxShare(p.home);
+  const rent = avgRent(p.home, p.homeM2) * rentG;
+  const tax = rentalTaxShare(p.home, rent);
   if (tax === null) return 0;
   const upkeep = upkeepMonthly(p.home, flatPrice(p.home, p.homeM2)) * infl;
-  return avgRent(p.home, p.homeM2) * rentG * (1 - tax) - upkeep;
+  return rent * (1 - tax) - upkeep;
 }
 
 /** Money you can put into a flat there: savings, plus your home now if you sell it (sale tax not deducted). */

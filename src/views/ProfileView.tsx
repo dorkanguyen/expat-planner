@@ -8,7 +8,7 @@ import { Modal } from "@/components/ui";
 import { WhatMatters } from "@/components/WhatMatters";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
 import { LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
-import { avgGross, avgRent, BASE_M2, flatPrice, grossFor, homeFlatIncome, householdScale, MORTGAGE, partnerGrossFor, rentalTaxShare, SCENARIOS, SPEND_CATS, upkeepMonthly, type SpendCat } from "@/lib/sim/engine";
+import { avgGross, avgRent, BASE_M2, flatPrice, grossFor, homeFlatIncome, householdScale, MORTGAGE, partnerGrossFor, rentalTaxShare, saleTaxLine, SCENARIOS, SPEND_CATS, upkeepMonthly, type SpendCat } from "@/lib/sim/engine";
 import { eur } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork, shortVisit } from "@/lib/visa";
 import { cite, fact, type Citation } from "@/lib/facts";
@@ -487,10 +487,10 @@ function HomeSection({ hot, set }: { hot: (...k: (keyof Profile)[]) => boolean; 
   // home now
   const rentNow = avgRent(p.home, p.homeM2);
   const flatIncome = homeFlatIncome(p);
-  const taxShare = rentalTaxShare(p.home);
+  const taxShare = rentalTaxShare(p.home, rentNow);
   const salePrice = flatPrice(p.home, p.homeM2);
   const upkeepNow = upkeepMonthly(p.home, salePrice);
-  const saleTax = fact<{ rate: number; freeAfterYears: number }>(`sale-tax:${home.country}`);
+  const saleTax = saleTaxLine(p.home);
 
   // home there: any city, so the box shows the rules, not one city's prices
   const buy = p.housing === "own", cash = buy && p.buyWith === "cash";
@@ -507,7 +507,7 @@ function HomeSection({ hot, set }: { hot: (...k: (keyof Profile)[]) => boolean; 
     ] as [string, string][] : []),
     ...(p.homeNow === "own" && p.homePlan === "sell" ? [
       [`Sale price, ${p.homeM2} m² × ${eur(home.pricePerM2)}`, eur(salePrice)],
-      ["Tax on the sale", saleTax ? `none after ${saleTax.value.freeAfterYears} years; before: ${pct(saleTax.value.rate)} of the gain` : "no reliable data"],
+      ["Tax on the sale", saleTax ?? "no reliable data"],
     ] as [string, string][] : []),
   ];
   const thereRows: [string, string][] = !buy ? [

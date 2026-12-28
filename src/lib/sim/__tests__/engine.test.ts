@@ -310,7 +310,7 @@ describe("your own flat at home when you move", () => {
   const upkeepBp = upkeepMonthly("budapest", LIVE_CITIES.budapest.pricePerM2 * 55);
 
   it("Hungarian rental income: 15% tax on 90% of the rent (NAV), no social tax", () => {
-    expect(rentalTaxShare("budapest")).toBeCloseTo(0.135, 6);
+    expect(rentalTaxShare("budapest", 1000)).toBeCloseTo(0.135, 6);
     expect(fact("sale-tax:Hungary")).toBeDefined();
   });
   it("at home an own flat costs only upkeep", () => {
@@ -325,7 +325,7 @@ describe("your own flat at home when you move", () => {
   });
   it("no sourced rental tax in the home country: the rent is not counted", () => {
     const vie = { ...DEFAULT_PROFILE, home: "vienna" as const, targetCity: "budapest" as const, homeNow: "own" as const, homePlan: "rentOut" as const };
-    expect(rentalTaxShare("vienna")).toBeNull();
+    expect(rentalTaxShare("vienna", 1000)).toBeNull();
     expect(simulate(vie).cities.munich.month1.flatIncome).toBe(0);
   });
   it("kept or sold: nothing a month (a kept home may be the family's)", () => {
