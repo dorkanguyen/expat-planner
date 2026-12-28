@@ -4,10 +4,10 @@ import { ALL_LIVE, LIVE_CITIES, spendingFact } from "../data/cities";
 
 /** User decision 2026-12-25: each city uses its own country's average spending (Eurostat nama_10_cp18) where published. */
 describe("own-country spending", () => {
-  it("every shown city takes groceries, leisure, other, energy and transport from the Eurostat-only database", () => {
+  it("every shown database city takes groceries, leisure, other, energy and transport from the Eurostat-only database", () => {
     const bad = ALL_LIVE.filter((id) => {
       const c = LIVE_CITIES[id], x = xlsxCity(id);
-      if (!x) return true;
+      if (!x || !c.xlsx) return false;
       const m = xlsxMonthly(x);
       return c.cost.food !== m.food || c.cost.fun !== m.fun || c.cost.other !== m.other || c.cost.bills !== m.bills || c.cost.transport !== m.transport;
     });

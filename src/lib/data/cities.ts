@@ -1,6 +1,6 @@
 import type { ApproxTax } from "../sim/tax";
 import { AVG_WAGE, PLI, PLI_YEAR } from "./eurostat";
-import { LIVING_FACTS, fact } from "../facts";
+import { LIVING_FACTS, TAX_BY_ISO, fact } from "../facts";
 import { XLSX_HUF_PER_EUR, xlsxCity, xlsxComplete, xlsxMonthly, type XlsxCity } from "./eurostatCities";
 
 export type Grade = "A" | "B" | "C" | "D";
@@ -548,7 +548,8 @@ for (const id of ["budapest", "vienna", "munich", "amsterdam"] as const) {
  */
 for (const c of Object.values(LIVE_CITIES)) {
   const x = xlsxCity(c.id);
-  if (!x) continue;
+  // an incomplete row would count the missing spending as 0: such a city keeps its own sourced data
+  if (!x || !xlsxComplete(x)) continue;
   const m = xlsxMonthly(x);
   Object.assign(c.cost, { rent: x.rentPerM2 * RENT_BASE_M2, bills: m.bills, food: m.food, fun: m.fun, other: m.other, transport: m.transport, health: 0 });
   c.xlsx = x;
@@ -573,13 +574,20 @@ export const TIER_GRADE: Record<Tier, Grade> = { precise: "A", verified: "B", ap
  */
 function hasReliableData(id: LiveCityId): boolean {
   const c = LIVE_CITIES[id];
+  if (c.mock || !fact(`price:${id}`)) return false;
   // City database (complete spending only): rent, pay and net pay come from it; the flat price (owning) from the housing facts
-  return !c.mock && !!c.xlsx && xlsxComplete(c.xlsx) && !!fact(`price:${id}`);
+  if (c.xlsx) return true;
+  // every other city (user decision 2026-12-28): its own sourced rent, average wage and tax, as before the city database
+  if (!fact(`rent:${id}`)) return false;
+  const wage = c.country === "Hungary" || !!AVG_WAGE[c.iso];
+  const tax = !c.approx || !!TAX_BY_ISO.get(c.iso);
+  return wage && tax;
 }
 
 /**
- * Cities shown in the app: only those whose rent has a source (rent:<city> in the database) and that are not
- * demo cities. The others stay in the data so they can be restored once sourced (docs/SOURCING.md).
+ * Cities shown in the app: those in the city database with complete spending (its data), and every other city
+ * whose rent, flat price, average wage and tax are sourced (its own facts). Demo cities never. The others stay in
+ * the data so they can be restored once sourced (docs/SOURCING.md).
  */
 export const HIDDEN = new Set((Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !hasReliableData(id)));
 export const ALL_LIVE = (Object.keys(LIVE_CITIES) as LiveCityId[]).filter((id) => !HIDDEN.has(id));

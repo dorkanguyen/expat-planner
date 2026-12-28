@@ -11,8 +11,9 @@ const NEW: LiveCityId[] = [
 ];
 
 describe("cities added from the official research", () => {
-  it("a new city is shown only when the Eurostat-only city database has it (user decision 2026-12-28)", () => {
-    expect(NEW.filter((id) => ALL_LIVE.includes(id) !== !!xlsxCity(id))).toEqual([]);
+  it("every new city is shown; those in the city database use its data (user decision 2026-12-28)", () => {
+    expect(NEW.filter((id) => !ALL_LIVE.includes(id))).toEqual([]);
+    expect(NEW.filter((id) => !!xlsxCity(id) !== !!LIVE_CITIES[id].xlsx)).toEqual([]);
   });
 
   it("rent and price come from verified facts with an official source", () => {

@@ -2,15 +2,18 @@ import { describe, expect, it } from "vitest";
 import { XLSX_CITIES, XLSX_SOURCES, xlsxCity, xlsxComplete, xlsxMonthly, xlsxNetAnnual, priceVsHome, worthAtHome } from "../data/eurostatCities";
 import { ALL_LIVE, FX_EUR_HUF, LIVE_CITIES } from "../data/cities";
 import { simulate } from "../sim/engine";
+import { fact } from "../facts";
 import { DEFAULT_PROFILE } from "../sim/profile";
 
 /** Values from the workbook's Compare sheet: Budapest → Vienna, 50 m², empty salaries (city averages). */
 describe("city database (v0.4)", () => {
   const bp = xlsxCity("budapest")!, vi = xlsxCity("vienna")!;
 
-  it("every shown city is in the database, and nothing else is shown", () => {
-    expect(ALL_LIVE.filter((id) => !XLSX_CITIES[id])).toEqual([]);
-    expect(ALL_LIVE.length).toBeGreaterThanOrEqual(20);
+  it("database cities use the database; every other shown city has its own sourced rent (user decision 2026-12-28)", () => {
+    const complete = Object.keys(XLSX_CITIES).filter((id) => xlsxComplete(XLSX_CITIES[id]) && id in LIVE_CITIES && ALL_LIVE.includes(id as never));
+    expect(complete.length).toBeGreaterThanOrEqual(20);
+    expect(complete.filter((id) => !LIVE_CITIES[id as keyof typeof LIVE_CITIES].xlsx)).toEqual([]);
+    expect(ALL_LIVE.filter((id) => !LIVE_CITIES[id].xlsx && !fact(`rent:${id}`))).toEqual([]);
   });
 
   it("every source has a link", () => {
@@ -25,9 +28,9 @@ describe("city database (v0.4)", () => {
     }
   });
 
-  it("cities with missing energy or transport spending are not shown", () => {
+  it("a database row with missing energy or transport spending is never used (it would count them as 0)", () => {
     expect(Object.keys(XLSX_CITIES).filter((id) => !xlsxComplete(XLSX_CITIES[id])).sort()).toEqual(["ankara", "bern", "geneva"]);
-    expect(ALL_LIVE.filter((id) => !xlsxComplete(XLSX_CITIES[id]))).toEqual([]);
+    expect(Object.values(LIVE_CITIES).filter((c) => c.xlsx && !xlsxComplete(c.xlsx)).map((c) => c.id)).toEqual([]);
   });
 
   it("every shown city has finite results in every scenario, also without its own growth figures", () => {
