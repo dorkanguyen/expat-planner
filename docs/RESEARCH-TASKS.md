@@ -232,3 +232,34 @@ Later (not this round): countries not yet in tax.json need a tax source before t
 ## Round 9 (2026-12-11): price per m² from price per dwelling (user-approved estimate)
 
 Where the official price is only per dwelling (USA, UK, Israel, Australia, Mexico, Moldova, Canada), find two official inputs — price per dwelling and the average floor area of the same dwelling type (city > region > country) — in src/data/research/world-derived.json. The result (price ÷ area) is computed in code, not by the researcher, and is labelled an estimate in the app.
+
+## Round 11 (2026-12-28): every big, popular city gets data — official first, then less verified
+
+User goal: every bigger city, especially popular ones, should have rent, flat price and wage. **Order per item: first look for an official source (statistics office, central bank, ministry, land registry, OECD/ILO); only if none exists, record the best less-verified source.** Numbeo, Expatistan and other crowd-sourced sites are never used.
+
+Where to write: the same `world-<region>.json` files (upsert by id, never touch `pass` entries, append `R11:` to researchNote).
+- Official figure → a `found` entry (round-8 format), quote read on the page itself (not from a search summary).
+- No official figure → a **candidate** (round-6 format: value, url, publisher, quote, date, kind, reliability high/medium/low, why). Prefer, in order: official-adjacent (land registry associations, state valuers, university institutes), professional research with a method (Knight Frank, Savills, JLL, CBRE, Colliers), large portals' published indices with method notes (e.g. Zillow, Zumper, Property Guru, 99acres, MagicBricks, DDproperty), then news citing one of those. Read the page itself where possible; if only a search summary was seen, say so in `quote`.
+- Rent should be per m² a month, or per flat with rooms/size stated. Price should be per m²; if only per dwelling, also find the average floor area of the same dwelling type (official first, then less verified) and put both inputs in `world-derived.json` (price ÷ area is computed in code).
+- Unit conversion only (sq ft, pyeong, tsubo); no other computing.
+
+Budget: 8 searches + 8 page reads per id. Commit + push to data-research every ~10 ids.
+
+**A. Cities already on the map without data (priority):**
+- newyork, sanfrancisco, seattle, telaviv: floor area for the per-dwelling price (Census AHS / ACS, CBS Israel; else portal/professional average size).
+- toronto: price per m² or a current per-dwelling price + area (CREA/TRREB, CMHC; Statistics Canada assessment values date from 2016 — not usable).
+- sydney, melbourne: price per dwelling for the city (not state) + area, or per m² (ABS, Valuer-General, CoreLogic/Cotality, Domain).
+- mexicocity: price per m² (SHF) or per dwelling + area; rent better than a portal if any exists.
+- nairobi: price per m² for flats (KNBS, HassConsult); rent check.
+- kualalumpur: rent (NAPIC, portal index) and price per m² (NAPIC / Brickz / PropertyGuru).
+- seoul: rent (R-ONE / KOSIS monthly rent) — price already has a candidate.
+- bangkok, hochiminh: rent (REIC, Ministry of Construction; else CBRE/Savills/portal).
+- shanghai: rent (statistics bureau; else CREIS / portal).
+- singapore: URA median rent and price for private non-landed homes (ura.gov.sg / data.gov.sg), or HDB resale and rent statistics — a level, not an index.
+- bangalore: rent and price per m² (NHB RESIDEX gives indices; try Knight Frank/ANAROCK/MagicBricks for levels); wage if missing.
+- auckland: price (Stats NZ, QV as state-owned valuer, REINZ median price + area).
+- capetown, lagos, cairo, casablanca: price and rent from anything except Numbeo (Lightstone, FNB, Knight Frank, Bayut/Property Finder indices, Nigerian/Egyptian/Moroccan statistics, ANCFCC/Bank Al-Maghrib index levels).
+
+**B. Popular cities not yet in the app (second, as budget allows):** losangeles, chicago, boston, miami, washington, montreal, beijing, shenzhen, taipei, mumbai, delhi, jakarta, manila, doha, riyadh, abudhabi, riodejaneiro, lima, brisbane, perth — rent, price (per m² or per dwelling + area) and wage. Use ids exactly as written; add `city: {name, country, lat, lon}` to the value. Round-10 results for osaka, calgary, wellington, jerusalem and the other US metros stay; only fill what is missing for them.
+
+After the researchers, run the checker on every new `found` entry and on candidates marked `high`. Nothing reaches the app until the user approves; less-verified items go in labelled unofficial.
