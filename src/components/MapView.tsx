@@ -630,7 +630,7 @@ function CityCard({ id, step, ui, onClose, onOpen, onProfile }: {
       <div className="mt-1 font-display text-[32px] font-semibold tracking-[-0.03em]">{c.name}</div>
       {c.approx && (
         <p className="mt-1 text-[12px] leading-snug text-dim">
-          {c.xlsx ? `Pay and spending: ${c.xlsx.origin}; spending from ${c.xlsx.spendingYear}. Rent: Eurostat.` : { precise: "", verified: "Tax, rent and salary from sources (see the Method tab). Other costs are estimated.", approx: "Estimated tax model and costs, hackathon-level approximation.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
+          {c.xlsx ? `Pay and spending: ${c.xlsx.origin}; spending from ${c.xlsx.spendingYear}. Rent: Eurostat.` : { precise: "", verified: "Tax, rent and salary from sources (see the Method tab). Other costs are estimated.", approx: "Rent, flat price, average wage and tax from sources (see the Method tab), some labelled unofficial. Bills, food, transport and going out are our estimates.", mock: "Illustrative demo data so the world map is complete. Not a real calculation." }[tierOf(id)]}
           {c.xlsx?.note && <span className="mt-1 block text-behind/90">{c.xlsx.note}</span>}
           {c.note && <span className="mt-1 block text-behind/90">{c.note}</span>}
         </p>

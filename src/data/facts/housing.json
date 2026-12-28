@@ -275,24 +275,6 @@
    "sourceUpdated": "October 2026"
   },
   {
-   "id": "price:istanbul",
-   "claim": "Average new-dwelling price in Istanbul: €1,339/m² (2025).",
-   "value": {
-    "perM2": 1339,
-    "currency": "EUR",
-    "year": 2025
-   },
-   "source": {
-    "url": "https://www.deloitte.com/content/dam/assets-zone2/at/de/docs/studien/2026/deloitte-property-index-2026.pdf",
-    "publisher": "Deloitte Property Index 2026",
-    "title": "Property Index, 15th edition (October 2026)"
-   },
-   "quote": "Average Bid Prices of a New Dwelling (€/sqm), 2025: Istanbul 1,339",
-   "checked": "2026-12-05",
-   "status": "verified",
-   "sourceUpdated": "October 2026"
-  },
-  {
    "id": "price:lisbon",
    "claim": "Average new-dwelling price in Lisbon: €6,320/m² (2025).",
    "value": {
@@ -2616,158 +2598,6 @@
    "sourceUpdated": "5 December 2026"
   },
   {
-   "id": "rent:toronto",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Toronto: about €1,476 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 1476,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Toronto",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Toronto"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €1,476.48",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:vancouver",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Vancouver: about €1,525 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 1525,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Vancouver",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Vancouver"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €1,525.23",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:mexicocity",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Mexico City: about €973 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 973,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Mexico-City",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Mexico City"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €973.27",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:saopaulo",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of São Paulo: about €534 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 534,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Sao-Paulo",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in São Paulo"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €533.50",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:buenosaires",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Buenos Aires: about €643 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 643,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Buenos-Aires",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Buenos Aires"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €642.72",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:bogota",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Bogotá: about €614 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 614,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Bogota",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Bogotá"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €613.57",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:santiago",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Santiago: about €474 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 474,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Santiago",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Santiago"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €473.57",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:dubai",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Dubai: about €2,127 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 2127,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Dubai",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Dubai"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €2,126.67",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
    "id": "rent:telaviv",
    "claim": "Average rent for a 1-bedroom flat in the city centre of Tel Aviv: about €2,099 a month (Numbeo, crowd-sourced).",
    "value": {
@@ -2782,25 +2612,6 @@
     "title": "Cost of Living in Tel Aviv"
    },
    "quote": "1 Bedroom Apartment in City Centre €2,098.79",
-   "checked": "2026-12-05",
-   "status": "unverified",
-   "sourceUpdated": "5 December 2026"
-  },
-  {
-   "id": "rent:istanbul",
-   "claim": "Average rent for a 1-bedroom flat in the city centre of Istanbul: about €933 a month (Numbeo, crowd-sourced).",
-   "value": {
-    "perFlat": 933,
-    "currency": "EUR",
-    "fxPerEur": 1,
-    "basis": "average rent, 1-bedroom flat in the city centre (Numbeo, crowd-sourced)"
-   },
-   "source": {
-    "url": "https://www.numbeo.com/cost-of-living/in/Istanbul",
-    "publisher": "Numbeo",
-    "title": "Cost of Living in Istanbul"
-   },
-   "quote": "1 Bedroom Apartment in City Centre €933.44",
    "checked": "2026-12-05",
    "status": "unverified",
    "sourceUpdated": "5 December 2026"
@@ -4610,6 +4421,474 @@
    "checked": "2026-12-11",
    "status": "verified",
    "sourceUpdated": "2026-11 (file saved 2026-11-23)"
+  },
+  {
+   "id": "price:istanbul",
+   "claim": "Median housing unit price in Istanbul province was TRY 90,739.70 per m2 in Q3 2026 (TCMB, appraisal-based).",
+   "value": {
+    "perM2": 90739.7,
+    "currency": "TRY",
+    "year": 2026,
+    "period": "Q3 2026",
+    "fxPerEur": 44.8161349019608,
+    "fxSource": "ECB reference rate, annual average 2025, TRY per EUR (data-api.ecb.europa.eu EXR.A.TRY.EUR.SP00.A); unit conversion only",
+    "basis": "TCMB Konut Birim Fiyatlari (quarterly): median of per-m2 unit prices (property value / gross usable area) from appraisal reports of dwellings, outliers removed (Tukey hinges), Istanbul province. Appraised values, not registered transaction prices. Q2 2026 = 87,153.40; Q4 2025 = 74,100.70."
+   },
+   "source": {
+    "url": "https://evds3.tcmb.gov.tr/charts/portlet/Njk3OWZjOTJjYmJhMzQwMGNjZmMzNGRh/tr",
+    "publisher": "Central Bank of the Republic of Turkiye (TCMB), EVDS",
+    "title": "Konut Birim Fiyatlari (Ceyreklik) - series TP.BIRIMFIYAT.IST, Istanbul Housing Unit Prices"
+   },
+   "quote": "TCMB EVDS API response (series name \"Housing Unit Prices for Istanbul\"): {\"Tarih\":\"2026-Q3\",\"TP_BIRIMFIYAT_IST\":\"90739.70\"}; also 2026-Q2 87153.40, 2026-Q1 79305.80, 2025-Q4 74100.70. TCMB note (GET .../igmevdsms-dis/dataGroupNotes?dataGroupCode=bie_birimfiyat, noteEng): \"Housing unit price is calculated by dividing the value of a property by its gross area of use. It is the median price calculated from the dataset comprising the m2 unit prices for the reference quarter, by excluding the extreme values in each province which has sufficient number of data.\"",
+   "checked": "2026-12-28",
+   "status": "verified",
+   "sourceUpdated": "2026-Q3"
+  },
+  {
+   "id": "rent:istanbul",
+   "claim": "Unofficial: median unit rent of appraised dwellings in Istanbul, TRY 475.23 per m², Q3 2026 (TCMB); taken as monthly, which TCMB does not state.",
+   "value": {
+    "perM2": 475.23,
+    "currency": "TRY",
+    "year": 2026,
+    "period": "Q3 2026",
+    "fxPerEur": 44.816135,
+    "basis": "TCMB median rental value per m² of appraised dwellings (gross usable area), Istanbul. TCMB does not state the period; monthly is inferred from TCMB's own blog (a 100 m² Istanbul flat ≈ 37 thousand TL in Q4 2025 = 367.86 × 100).",
+    "unofficial": true,
+    "exception": "official TCMB figure, but the monthly period is our inference (failed review on that point) — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://evds3.tcmb.gov.tr/charts/portlet/Njk5NDEzNTFjNjAxMWY0MDU2MDdmZjJm/tr",
+    "publisher": "Central Bank of the Republic of Turkiye (TCMB), EVDS",
+    "title": "Degerlemesi Yapilan Konutlarin Birim Kiralari (Ceyreklik) - series TP.BK.ISTANBUL, Istanbul Housing Unit Rents"
+   },
+   "quote": "TCMB EVDS API response (series name \"Housing Unit Rents for Istanbul\"): {\"Tarih\":\"2026-Q3\",\"TP_BK_ISTANBUL\":\"475.23\"}; also 2026-Q2 442.57, 2026-Q1 404.53, 2025-Q4 367.86. TCMB note (dataGroupCode=bie_bk, noteEng): \"Unit rent for appraised residential properties is calculated by dividing the rental value of residential property by its gross area of use. It is the median rent price calculated from the dataset comprising the m2 unit rents for the reference quarter, by excluding the extreme values in each city which has sufficient number of data.\" TCMB blog (tcmb.gov.tr, Merkezin Gucesi, \"Kiralar icin yeni bir gosterge: Yeni Kiraci Kira Endeksi\"): \"2025 yilinin son ceyreginde, 100 metrekare bir konutun ortanca kira degeri, yaklasik olarak Turkiye geneli icin 22 bin TL, Istanbul, Ankara ve Izmir icin sirasiyla 37 bin TL, 21 bin TL ve 25 bin TL\" (= 367.86 x 100 = 36,786 for Istanbul Q4 2025).",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:dubai",
+   "claim": "Dubai average residential freehold unit rent: AED 1,141 per m2 a year in 2025, about AED 95 a month.",
+   "value": {
+    "perM2": 95.08333333333333,
+    "currency": "AED",
+    "fxPerEur": 4.149863,
+    "basis": "Dubai Land Department citywide average residential FREEHOLD unit rent AED 1,141 per sq.m per annum (2025) divided by 12 for a monthly value; freehold areas only; fx not given",
+    "fxSource": "World Bank official rate 2025 annual average via ECB USD rate (same as tax:United Arab Emirates)"
+   },
+   "source": {
+    "url": "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
+    "publisher": "Dubai Land Department",
+    "title": "Dubai Real Estate Market Annual Data Review 2025, p.17 Fig 4.3"
+   },
+   "quote": "Residential freehold unit rents recorded stronger growth of 63.5%, rising from AED 698 to AED 1,141 per sq.m per annum ... residential freehold unit rents rose by 13.5% to AED 1,141 per sq.m per annum.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "price:dubai",
+   "claim": "Average residential unit price in Dubai was AED 20,666 per m2 in 2025.",
+   "value": {
+    "perM2": 20666,
+    "currency": "AED",
+    "year": 2025,
+    "note": "Average residential unit price across the emirate of Dubai (all residential units), Dubai Land Department 2025 annual data review; villas AED 16,791/m2 per the same review.",
+    "fxPerEur": 4.149863,
+    "fxSource": "World Bank official rate 2025 annual average via ECB USD rate (same as tax:United Arab Emirates)"
+   },
+   "source": {
+    "url": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025/",
+    "publisher": "Dubai Land Department",
+    "title": "Dubai Real Estate Market - Annual Data Review 2025"
+   },
+   "quote": "Average residential unit prices reached AED 20,666 per sq.m",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "rent:saopaulo",
+   "claim": "Unofficial: average asking rent in São Paulo, BRL 65.78 per m² a month (September 2026), FipeZAP index.",
+   "value": {
+    "perM2": 65.78,
+    "currency": "BRL",
+    "year": 2026,
+    "period": "September 2026",
+    "fxPerEur": 6.307167,
+    "basis": "FipeZAP asking rents from listings, São Paulo city; seen via Istoé Dinheiro",
+    "unofficial": true,
+    "exception": "IBGE and the central bank publish no rent level; university institute + portal index with a published method — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://istoedinheiro.com.br/preco-do-aluguel-sobe-quase-o-dobro-da-inflacao-veja-valor-medio-do-m%C2%B2-nas-capitais",
+    "publisher": "Índice FipeZAP (FIPE + ZAP) via IstoÉ Dinheiro",
+    "title": "Preço do aluguel sobe quase o dobro da inflação"
+   },
+   "quote": "Com R$ 65,78 por metro quadrado em setembro, São Paulo continua na liderança",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:saopaulo",
+   "claim": "Unofficial: average asking price in São Paulo, BRL 11,900 per m² (December 2025), FipeZAP index.",
+   "value": {
+    "perM2": 11900,
+    "currency": "BRL",
+    "year": 2025,
+    "fxPerEur": 6.307167,
+    "basis": "FipeZAP residential sale index, asking prices from listings, all dwellings, São Paulo city",
+    "unofficial": true,
+    "exception": "no official price level in Brazil; university institute + portal index with a published method — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202512-residencial-venda-pub.pdf",
+    "publisher": "FIPE (Fundação Instituto de Pesquisas Econômicas, USP) and ZAP",
+    "title": "Índice FipeZAP residencial venda, December 2025"
+   },
+   "quote": "São Paulo SP +0,15% +0,41% +4,56% +4,56% 11.900 (preço médio R$/m²)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:santiago",
+   "claim": "Unofficial: average asking rent in Santiago, 0.27 UF per m² a month (Q1 2026), Inciti/UC study.",
+   "value": {
+    "perM2": 0.27,
+    "currency": "CLF",
+    "year": 2026,
+    "period": "Q1 2026",
+    "fxPerEur": 0.02631880935120489,
+    "fxSource": "UF 40844.79 CLP on 31 July 2026 (Banco Central de Chile) and CLP per EUR 1074.986241 (World Bank 2025, as tax:Chile)",
+    "basis": "listings study by Inciti / Universidad Católica, Santiago; seen in a search summary of CNN Chile",
+    "unofficial": true,
+    "exception": "INE Chile and the central bank publish no rent level — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.cnnchile.com/pais/oferta-de-arriendos-en-santiago-se-desploma-un-37-y-los-precios-quiebran-tres-anos-de-estabilidad-a-la-baja/",
+    "publisher": "CNN Chile citing Inciti/UC urban studies",
+    "title": "Oferta de arriendos en Santiago se desploma un 37%"
+   },
+   "quote": "pasar de 0,26 a 0,27 UF por metro cuadrado (search summary)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:santiago",
+   "claim": "Unofficial: average price of new apartments in the Santiago region, 83 UF per m² (quarter to July 2026), Toctoc.",
+   "value": {
+    "perM2": 83,
+    "currency": "CLF",
+    "year": 2026,
+    "fxPerEur": 0.02631880935120489,
+    "fxSource": "UF 40844.79 CLP on 31 July 2026 (Banco Central de Chile) and CLP per EUR 1074.986241 (World Bank 2025, as tax:Chile)",
+    "basis": "portal data, new apartments without subsidy, Santiago Metropolitan Region; seen in a search summary of CNN Chile",
+    "unofficial": true,
+    "exception": "no official price level in Chile; property portal data for new flats — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.cnnchile.com/negocios/venta-departamentos-nuevos-rm-precios-vitacura-las-condes-providencia-toctoc/",
+    "publisher": "Toctoc InfoInmobiliario via CNN Chile",
+    "title": "Venta departamentos nuevos RM"
+   },
+   "quote": "average 83 UF/m2, +5.4% (search summary)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:bogota",
+   "claim": "Unofficial: average asking rent in Bogotá, COP 47,572 per m² a month (March 2026), from Fincaraíz listings.",
+   "value": {
+    "perM2": 47572,
+    "currency": "COP",
+    "year": 2026,
+    "period": "March 2026",
+    "fxPerEur": 4579.975145,
+    "basis": "aggregator of Fincaraíz asking rents, Bogotá",
+    "unofficial": true,
+    "exception": "DANE publishes rent CPI only; portal asking rents — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://cuantomecuesta.com/co/arriendo-bogota/",
+    "publisher": "Cuánto me cuesta (aggregator) using Fincaraíz",
+    "title": "Precios actualizados: abril 2026"
+   },
+   "quote": "$47.572 COP/m2 (marzo 2026) (search summary)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:bogota",
+   "claim": "Unofficial: average price of new housing on offer in Bogotá, COP 8.6 million per m² (2026), Camacol via Portafolio.",
+   "value": {
+    "perM2": 8600000,
+    "currency": "COP",
+    "year": 2026,
+    "fxPerEur": 4579.975145,
+    "basis": "builders' chamber (Camacol Bogotá) figure for new-build asking prices, retold in the news; average area on offer 48.4 m²",
+    "unofficial": true,
+    "exception": "DANE publishes only an index; low-reliability news figure — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.portafolio.co/mis-finanzas/vivienda/hogares-bogotanos-invirtieron-18-2-billones-en-vivienda-nueva-en-2026-el-equivalente-a-un-punto-del-pib-nacional-507159",
+    "publisher": "Portafolio (news), interview with Camacol Bogotá y Cundinamarca",
+    "title": "Hogares bogotanos invirtieron 18,2 billones en vivienda nueva en 2026"
+   },
+   "quote": "El metro cuadrado promedio cuesta $8,6 millones",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:tokyo",
+   "claim": "Unofficial: average condominium price in Tokyo, JPY 3.8446 million per tsubo (to 31 March 2026), private aggregation of MLIT transaction data.",
+   "value": {
+    "perM2": 1162993,
+    "currency": "JPY",
+    "year": 2026,
+    "fxPerEur": 169.043451,
+    "basis": "tochi-d.com average of 8,080 condominium deals from MLIT raw transaction data, per tsubo ÷ 3.30578 m² (unit conversion); seen in a search summary",
+    "unofficial": true,
+    "exception": "MLIT publishes transactions but no average; low-reliability private aggregation — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.tochi-d.com/mansion/13/",
+    "publisher": "tochi-d.com (private site) from MLIT Real Estate Information Library data",
+    "title": "東京都マンション価格 平均坪単価一覧"
+   },
+   "quote": "マンション価格384.46万円/坪 2026年(令和8年3月31日時点)8,080件の平均 (search summary)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:vancouver",
+   "claim": "Average asking rent for a two-bedroom flat in Vancouver was CAD 3,190 a month in Q3 2025 (Statistics Canada).",
+   "value": {
+    "perFlat": 3190,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2025,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "Statistics Canada quarterly rent statistics, average asking rent of 2-bedroom apartments, Q3 2025, CMA; asking rents from listings, not per m2"
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+    "publisher": "Statistics Canada",
+    "title": "The Daily: Quarterly rent statistics, third quarter 2025"
+   },
+   "quote": "the average asking rent for a two-bedroom apartment decreased 5.9% ... to $3,190 in the third quarter of 2025.",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-02"
+  },
+  {
+   "id": "price:vancouver",
+   "claim": "Unofficial: Vancouver price per m² estimated from the average assessed value of owner-occupied homes (CAD 1.47 million) ÷ average living area (1,800 sq ft), 2024, Statistics Canada.",
+   "value": {
+    "perM2": 8791,
+    "currency": "CAD",
+    "year": 2024,
+    "fxPerEur": 1.578726,
+    "estimate": true,
+    "basis": "BC Assessment values (close to market, not sale prices) for all owner-occupied property types, Vancouver CMA; value ÷ area computed by us",
+    "derived": {
+     "pricePerFlat": 1470000,
+     "avgM2": 167.2,
+     "source": "Statistics Canada table 46-10-0093-01"
+    },
+    "unofficial": true,
+    "exception": "official inputs, but assessed values of houses and flats together and our own ratio — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4610009301",
+    "publisher": "Statistics Canada, Canadian Housing Statistics Program",
+    "title": "Table 46-10-0093-01 Residential properties by characteristics, property use and ownership type"
+   },
+   "quote": "2024: average assessment value, owner-occupied, all types, Vancouver CMA = 1,470,000; average total living area = 1,800 sq ft",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:buenosaires",
+   "claim": "Asking rent of 2-room flats (2 ambientes, 41 m2) in Buenos Aires city is ARS 17,779 per m2 a month (Q2 2026, provisional).",
+   "value": {
+    "perM2": 17779,
+    "currency": "ARS",
+    "period": "month",
+    "year": 2026,
+    "fxPerEur": 1402.141,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, Argenprop asking rents per m2 by flat size, Q2 2026 provisional (1 amb. 18,855; 3 amb. 16,776); 2 ambientes (41 m2) chosen as middle size. Peso inflation is high so the EUR value moves quickly."
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2049.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de alquiler de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Precio por m2 ($): 2 ambientes 17.779 (41 m2)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-08-10"
+  },
+  {
+   "id": "price:buenosaires",
+   "claim": "Asking price of used 2-room flats (2 ambientes, 42 m2) in Buenos Aires city is USD 2,343 per m2 (Q2 2026, provisional).",
+   "value": {
+    "perM2": 2343,
+    "currency": "USD",
+    "year": 2026,
+    "fxPerEur": 1.13,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "City statistics office, average listing price per m2 of USED 2-ambientes flats (42 m2 average), Q2 2026 provisional; other sizes: 1 amb. 2,561, 3 amb. 2,160; new-build 3,215-3,349. Asking prices from Argenprop, not deeds. 2 ambientes chosen as the middle size, no weighting."
+   },
+   "source": {
+    "url": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2026/08/ir_2026_2052.pdf",
+    "publisher": "Instituto de Estadística y Censos de la Ciudad de Buenos Aires (GCBA)",
+    "title": "Dinámica del mercado de venta de departamentos, 2do trimestre 2026, cuadro C.2"
+   },
+   "quote": "Usados 2 ambientes 2.343 1,4 42 36 98.406 (precio m2 USD; var. interanual 1,4%; 42 m2; antigüedad 36; precio por unidad USD 98.406)",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026-08"
+  },
+  {
+   "id": "price:toronto",
+   "claim": "Unofficial: Toronto condo price per m² estimated from the average TRREB sale price of City of Toronto condo apartments (CAD 667,916, Q2 2026) ÷ their average living area (840 sq ft, Statistics Canada 2024).",
+   "value": {
+    "perM2": 8559,
+    "currency": "CAD",
+    "year": 2026,
+    "fxPerEur": 1.578726,
+    "estimate": true,
+    "basis": "MLS sale prices (real-estate board, not a government statistic) ÷ official average living area of condo apartments, City of Toronto",
+    "derived": {
+     "pricePerFlat": 667916,
+     "priceSource": "https://trreb.ca/wp-content/files/market-stats/condo-reports/condo_report_Q2-2026.pdf",
+     "avgM2": 78.04,
+     "areaSource": "Statistics Canada table 46-10-0093-01, City of Toronto, condominium apartments, 2024: 840 sq ft"
+    },
+    "unofficial": true,
+    "exception": "no official sale price per m²; real-estate board price with an official floor area — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://trreb.ca/wp-content/files/market-stats/condo-reports/condo_report_Q2-2026.pdf",
+    "publisher": "Toronto Regional Real Estate Board (TRREB) and Statistics Canada",
+    "title": "Condominium Apartment Market Summary 2026 Q2; Table 46-10-0093-01"
+   },
+   "quote": "City of Toronto row: Sales 3,174, Dollar Volume $2,119,966,005, Average Price $667,916 — StatCan: average total living area, condominium apartment, City of Toronto, 2024 = 840 sq ft",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:mexicocity",
+   "claim": "Unofficial: average asking rent of two-bedroom flats in Mexico City, MXN 338 per m² a month (October 2026), Inmuebles24.",
+   "value": {
+    "perM2": 338,
+    "currency": "MXN",
+    "year": 2026,
+    "period": "October 2026",
+    "fxPerEur": 21.670477,
+    "basis": "portal asking rents, Mexico City; 2-bedroom average MXN 22,019 a month",
+    "unofficial": true,
+    "exception": "INEGI publishes rent CPI only; portal index — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf",
+    "publisher": "Inmuebles24 (property portal)",
+    "title": "Index CDMX, report October 2026"
+   },
+   "quote": "La renta media de un apartamento de dos recamaras se ubica en MXN 22.019, o MXN 338 por m2",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:mexicocity",
+   "claim": "Unofficial: average asking price of flats in Mexico City, MXN 50,924 per m² (October 2026), Inmuebles24.",
+   "value": {
+    "perM2": 50924,
+    "currency": "MXN",
+    "year": 2026,
+    "period": "October 2026",
+    "fxPerEur": 21.670477,
+    "basis": "portal asking prices, flats, Mexico City; the official SHF figure is per home without floor area (MXN 4,285,135, Q2 2026)",
+    "unofficial": true,
+    "exception": "SHF publishes only a price per home without floor area; portal index — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.inmuebles24.com/blog/wp-content/uploads/2026/11/INDEX_CDMX_REPORTE_2026-10.pdf",
+    "publisher": "Inmuebles24 (property portal)",
+    "title": "Index CDMX, report October 2026"
+   },
+   "quote": "El precio medio de la ciudad se ubica en MXN 50,924 por m2, baja 1.9% en octubre",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:riodejaneiro",
+   "claim": "Unofficial: average asking rent in Rio de Janeiro, BRL 54.96 per m² a month (December 2025), FipeZAP index.",
+   "value": {
+    "perM2": 54.96,
+    "currency": "BRL",
+    "year": 2025,
+    "period": "December 2025",
+    "fxPerEur": 6.307167,
+    "basis": "FipeZAP residential rent index, asking rents from listings, Rio de Janeiro city",
+    "unofficial": true,
+    "exception": "IBGE and the central bank publish no rent level; university institute + portal index with a published method — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202512-residencial-locacao.pdf",
+    "publisher": "FIPE (Fundação Instituto de Pesquisas Econômicas, USP) and Grupo OLX",
+    "title": "Índice FipeZAP residencial locação, December 2025"
+   },
+   "quote": "Rio de Janeiro (R$ 54,96/m²)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "price:riodejaneiro",
+   "claim": "Unofficial: average asking price in Rio de Janeiro, BRL 10,830 per m² (December 2025), FipeZAP index.",
+   "value": {
+    "perM2": 10830,
+    "currency": "BRL",
+    "year": 2025,
+    "fxPerEur": 6.307167,
+    "basis": "FipeZAP residential sale index, asking prices from listings, all dwellings, Rio de Janeiro city",
+    "unofficial": true,
+    "exception": "no official price level in Brazil; university institute + portal index with a published method — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202512-residencial-venda-pub.pdf",
+    "publisher": "FIPE (Fundação Instituto de Pesquisas Econômicas, USP) and ZAP",
+    "title": "Índice FipeZAP residencial venda, December 2025"
+   },
+   "quote": "Rio de Janeiro RJ +0,27% +0,51% +5,21% +5,21% 10.830",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "rent:toronto",
+   "claim": "Average asking rent for a two-bedroom flat in Toronto was CAD 2,720 a month in Q3 2025 (Statistics Canada).",
+   "value": {
+    "perFlat": 2720,
+    "rooms": "2 bedrooms",
+    "currency": "CAD",
+    "period": "month",
+    "year": 2025,
+    "fxPerEur": 1.5798,
+    "fxSource": "World Bank PA.NUS.FCRF 2025 annual average (LCU per USD) divided by World Bank EUR per USD 2025 (0.88497); unit conversion only",
+    "basis": "Statistics Canada quarterly rent statistics, average asking rent of 2-bedroom apartments, Q3 2025, CMA; asking rents from listings, not per m2"
+   },
+   "source": {
+    "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251202/dq251202b-eng.htm",
+    "publisher": "Statistics Canada",
+    "title": "The Daily: Quarterly rent statistics, third quarter 2025"
+   },
+   "quote": "In the third quarter of 2025, the average asking rent for a two-bedroom apartment was $2,720",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2025-12-02"
   }
  ]
 }

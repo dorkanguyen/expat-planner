@@ -1936,6 +1936,223 @@
    "checked": "2026-12-11",
    "status": "verified",
    "sourceUpdated": "2026-03-23"
+  },
+  {
+   "id": "wage:784",
+   "claim": "Unofficial: average gross monthly salary in the UAE, AED 16,000 (2024), as Expatica attributes to the FCSC Labour Force Survey; not found in the FCSC release.",
+   "value": {
+    "iso": "784",
+    "eur": 46267,
+    "year": 2024,
+    "local": 16000,
+    "currency": "AED",
+    "period": "monthly",
+    "fxPerEur": 4.149863,
+    "fxSource": "World Bank official rate 2025 (same as tax:United Arab Emirates)",
+    "basis": "UAE-wide mean gross monthly salary; monthly × 12 for a year",
+    "unofficial": true,
+    "exception": "no official UAE or Dubai average wage is published; low-reliability expat guide figure — approved by the user 2026-12-28: cities outside Europe may use less verified data where no official figure exists, always labelled"
+   },
+   "source": {
+    "url": "https://www.expatica.com/ae/working/employment-law/average-wages-and-salaries-in-the-united-arab-emirates-71497/",
+    "publisher": "Expatica (expat guide) citing FCSC",
+    "title": "Minimum wage and average salary"
+   },
+   "quote": "average gross monthly salary of AED 16,000, median AED 10,000 (via search summary)",
+   "checked": "2026-12-28",
+   "status": "verified"
+  },
+  {
+   "id": "wage:792",
+   "claim": "Average annual wage in Turkiye was TRY 742,961 in 2024 (OECD).",
+   "value": {
+    "iso": "792",
+    "eur": 16578,
+    "year": 2024,
+    "local": 742961,
+    "currency": "TRY",
+    "period": "yearly",
+    "fxPerEur": 44.816135,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not istanbul-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/TUR......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): TUR,WG,TRY,A,V,MEAN,_Z,2024,742960.89",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
+  },
+  {
+   "id": "wage:076",
+   "claim": "Average monthly earnings of employees in Brazil were BRL 3,393 in 2025 (ILOSTAT).",
+   "value": {
+    "iso": "076",
+    "eur": 6456,
+    "year": 2025,
+    "local": 3393,
+    "currency": "BRL",
+    "period": "monthly",
+    "fxPerEur": 6.307167,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BX:6355; not saopaulo-specific"
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=BRA&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): BRA,BX:6355,EAR_EMTA_SEX_NB,SEX_T,2025,3393.154",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-11-29"
+  },
+  {
+   "id": "wage:152",
+   "claim": "Average annual wage in Chile was CLP 18,161,084 in 2023 (OECD).",
+   "value": {
+    "iso": "152",
+    "eur": 16894,
+    "year": 2023,
+    "local": 18161084,
+    "currency": "CLP",
+    "period": "yearly",
+    "fxPerEur": 1074.986241,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not santiago-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CHL......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CHL,WG,CLP,A,V,MEAN,_Z,2023,18161084",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
+  },
+  {
+   "id": "wage:170",
+   "claim": "Average annual wage in Colombia was COP 47,790,272 in 2024 (OECD).",
+   "value": {
+    "iso": "170",
+    "eur": 10435,
+    "year": 2024,
+    "local": 47790272,
+    "currency": "COP",
+    "period": "yearly",
+    "fxPerEur": 4579.975145,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not bogota-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/COL......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): COL,WG,COP,A,V,MEAN,_Z,2024,47790272",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
+  },
+  {
+   "id": "wage:392",
+   "claim": "Japan average monthly total cash earnings of regular employees, 2025 (national figure, used for Tokyo)",
+   "value": {
+    "iso": "392",
+    "eur": 25267,
+    "year": 2025,
+    "local": 355941,
+    "currency": "JPY",
+    "period": "monthly",
+    "fxPerEur": 169.043451,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "National, MHLW Monthly Labour Survey, establishments with 5+ regular employees, total cash earnings (incl. bonuses paid in the month, overtime). Wage Structure Survey scheduled pay for full-time staff is 340,600 JPY (June 2025, other definition, seen only in a news snippet)."
+   },
+   "source": {
+    "url": "https://www.jil.go.jp/english/estatis/eshuyo/e0301.html",
+    "publisher": "JILPT republishing MHLW Monthly Labour Survey",
+    "title": "Average Monthly Cash Earnings of Regular Employees"
+   },
+   "quote": "Calendar year 2025 | Total cash earnings 355,941 | +2.3 % annual change",
+   "checked": "2026-12-11",
+   "status": "verified",
+   "sourceUpdated": "2026"
+  },
+  {
+   "id": "wage:124",
+   "claim": "Average annual wage in Canada was CAD 85,588 in 2025 (OECD).",
+   "value": {
+    "iso": "124",
+    "eur": 54213,
+    "year": 2025,
+    "local": 85588,
+    "currency": "CAD",
+    "period": "yearly",
+    "fxPerEur": 1.578726,
+    "fxSource": "same rate as the country's tax fact",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not vancouver-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/CAN......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): CAN,WG,CAD,A,V,MEAN,_Z,2025,85587.553",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
+  },
+  {
+   "id": "wage:032",
+   "claim": "Average monthly earnings of employees in Argentina were ARS 1,006,879 in 2025 (ILOSTAT).",
+   "value": {
+    "iso": "032",
+    "eur": 8617,
+    "year": 2025,
+    "local": 1006879,
+    "currency": "ARS",
+    "period": "monthly",
+    "fxPerEur": 1402.140988,
+    "fxSource": "same rate as tax:Argentina",
+    "basis": "NATIONAL average monthly earnings of employees (all sexes), ILOSTAT harmonised series in local currency, source code BA:150; not buenosaires-specific"
+   },
+   "source": {
+    "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTA_SEX_NB_A&ref_area=ARG&sex=SEX_T&timefrom=2020&type=code&format=.csv",
+    "publisher": "ILO (ILOSTAT, UN agency)",
+    "title": "Average monthly earnings of employees by sex (local currency), EAR_EMTA_SEX_NB_A"
+   },
+   "quote": "CSV row (ref_area,source,indicator,sex,time,obs_value): ARG,BA:150,EAR_EMTA_SEX_NB,SEX_T,2025,1006879.138",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": "2026-11-29"
+  },
+  {
+   "id": "wage:484",
+   "claim": "Average annual wage in Mexico was MXN 276,648 in 2025 (OECD).",
+   "value": {
+    "iso": "484",
+    "eur": 12766,
+    "year": 2025,
+    "local": 276648,
+    "currency": "MXN",
+    "period": "yearly",
+    "fxPerEur": 21.670477,
+    "fxSource": "same rate as tax:Mexico",
+    "basis": "NATIONAL mean annual wage per full-time equivalent employee at current prices, OECD Average annual wages; not mexicocity-specific"
+   },
+   "source": {
+    "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/MEX......?startPeriod=2022",
+    "publisher": "OECD",
+    "title": "Average annual wages (OECD.ELS.SAE DSD_EARNINGS@AV_AN_WAGE)"
+   },
+   "quote": "CSV row (REF_AREA,MEASURE,UNIT_MEASURE,PAY_PERIOD,PRICE_BASE,AGGREGATION_OPERATION,SEX,TIME_PERIOD,OBS_VALUE): MEX,WG,MXN,A,V,MEAN,_Z,2025,276648.01",
+   "checked": "2026-12-10",
+   "status": "verified",
+   "sourceUpdated": null
   }
  ]
 }

@@ -49,6 +49,7 @@ export type ApproxCityId =
   | "vancouver"
   | "mexicocity"
   | "saopaulo"
+  | "riodejaneiro"
   | "buenosaires"
   | "bogota"
   | "santiago"
@@ -313,25 +314,28 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.0765]], sscDeductible: false, brackets: [[14600, 0], [74600, 0.19], [I, 0.36]] } },
   { id: "seattle", name: "Seattle", inName: "in Seattle", en: "seattle", country: "USA", iso: "840", lon: -122.33, lat: 47.61, m2: 8500, cost: [2300, 169, 390, 78, 300, 260, 195], dev: [105000, 150000, 195000], other: 3.34, trip: 500, child: 0, mock: true,
     tax: { ssc: [[I, 0.0765]], sscDeductible: false, brackets: [[14600, 0], [74600, 0.12], [I, 0.27]] } },
-  { id: "toronto", name: "Toronto", inName: "in Toronto", en: "toronto|kanada|canada", country: "Canada", iso: "124", lon: -79.38, lat: 43.65, m2: 9000, cost: [1800, 150, 345, 69, 0, 230, 172], dev: [52500, 75000, 97500], other: 2.14, trip: 400, child: 0, mock: true,
+  { id: "toronto", name: "Toronto", inName: "in Toronto", en: "toronto|kanada|canada", country: "Canada", iso: "124", lon: -79.38, lat: 43.65, m2: 9000, cost: [1800, 150, 345, 69, 0, 230, 172], dev: [52500, 75000, 97500], other: 2.14, trip: 400, child: 0,
     tax: { ssc: [[I, 0.07]], sscDeductible: false, brackets: [[11000, 0], [51000, 0.2], [96000, 0.3], [I, 0.43]] } },
-  { id: "vancouver", name: "Vancouver", inName: "in Vancouver", en: "vancouver", country: "Canada", iso: "124", lon: -123.12, lat: 49.28, m2: 10000, cost: [1900, 150, 345, 69, 0, 230, 172], dev: [54600, 78000, 101400], other: 2.14, trip: 450, child: 0, mock: true,
+  { id: "vancouver", name: "Vancouver", inName: "in Vancouver", en: "vancouver", country: "Canada", iso: "124", lon: -123.12, lat: 49.28, m2: 10000, cost: [1900, 150, 345, 69, 0, 230, 172], dev: [54600, 78000, 101400], other: 2.14, trip: 450, child: 0,
     tax: { ssc: [[I, 0.07]], sscDeductible: false, brackets: [[11000, 0], [51000, 0.2], [96000, 0.3], [I, 0.43]] } },
-  { id: "mexicocity", name: "Mexico City", inName: "in Mexico City", en: "mexico city|mexikó|mexico|mexikóváros", country: "Mexico", iso: "484", lon: -99.13, lat: 19.43, m2: 2500, cost: [900, 78, 180, 36, 60, 120, 90], dev: [26600, 38000, 49400], other: 0.38, trip: 450, child: 0, mock: true,
+  { id: "mexicocity", name: "Mexico City", inName: "in Mexico City", en: "mexico city|mexikó|mexico|mexikóváros", country: "Mexico", iso: "484", lon: -99.13, lat: 19.43, m2: 2500, cost: [900, 78, 180, 36, 60, 120, 90], dev: [26600, 38000, 49400], other: 0.38, trip: 450, child: 0,
     tax: { ssc: [[I, 0.03]], sscDeductible: false, brackets: [[8000, 0.1], [30000, 0.21], [I, 0.3]] } },
-  { id: "saopaulo", name: "São Paulo", inName: "in São Paulo", en: "são paulo|sao paulo|brazil|brazília", country: "Brazil", iso: "076", lon: -46.63, lat: -23.55, m2: 2200, cost: [600, 72, 165, 33, 60, 110, 82], dev: [21000, 30000, 39000], other: 0.38, trip: 550, child: 0, mock: true,
+  { id: "saopaulo", name: "São Paulo", inName: "in São Paulo", en: "são paulo|sao paulo|brazil|brazília", country: "Brazil", iso: "076", lon: -46.63, lat: -23.55, m2: 2200, cost: [600, 72, 165, 33, 60, 110, 82], dev: [21000, 30000, 39000], other: 0.38, trip: 550, child: 0,
     tax: { ssc: [[I, 0.11]], sscDeductible: false, brackets: [[5000, 0], [I, 0.275]] } },
-  { id: "buenosaires", name: "Buenos Aires", inName: "in Buenos Aires", en: "buenos aires|argentin", country: "Argentina", iso: "032", lon: -58.38, lat: -34.6, m2: 2600, cost: [550, 72, 165, 33, 60, 110, 82], dev: [19600, 28000, 36400], other: 0.34, trip: 600, child: 0, mock: true,
+  // estimated fields (cost basket, salaries, trip) copied from São Paulo, same country
+  { id: "riodejaneiro", name: "Rio de Janeiro", inName: "in Rio de Janeiro", en: "rio de janeiro", country: "Brazil", iso: "076", lon: -43.17, lat: -22.91, m2: 2200, cost: [600, 72, 165, 33, 60, 110, 82], dev: [21000, 30000, 39000], other: 0.38, trip: 550, child: 0,
+    tax: { ssc: [[I, 0.11]], sscDeductible: false, brackets: [[5000, 0], [I, 0.275]] } },
+  { id: "buenosaires", name: "Buenos Aires", inName: "in Buenos Aires", en: "buenos aires|argentin", country: "Argentina", iso: "032", lon: -58.38, lat: -34.6, m2: 2600, cost: [550, 72, 165, 33, 60, 110, 82], dev: [19600, 28000, 36400], other: 0.34, trip: 600, child: 0,
     tax: { ssc: [[I, 0.17]], sscDeductible: false, brackets: [[10000, 0.1], [I, 0.3]] } },
-  { id: "bogota", name: "Bogotá", inName: "in Bogotá", en: "bogotá|bogota|kolumbia|colombia", country: "Colombia", iso: "170", lon: -74.07, lat: 4.71, m2: 1600, cost: [450, 58, 135, 27, 40, 90, 68], dev: [18200, 26000, 33800], other: 0.26, trip: 550, child: 0, mock: true,
+  { id: "bogota", name: "Bogotá", inName: "in Bogotá", en: "bogotá|bogota|kolumbia|colombia", country: "Colombia", iso: "170", lon: -74.07, lat: 4.71, m2: 1600, cost: [450, 58, 135, 27, 40, 90, 68], dev: [18200, 26000, 33800], other: 0.26, trip: 550, child: 0,
     tax: { ssc: [[I, 0.08]], sscDeductible: false, brackets: [[10000, 0], [I, 0.25]] } },
-  { id: "santiago", name: "Santiago", inName: "in Santiago", en: "santiago|chile", country: "Chile", iso: "152", lon: -70.67, lat: -33.45, m2: 2400, cost: [600, 78, 180, 36, 60, 120, 90], dev: [22400, 32000, 41600], other: 0.47, trip: 600, child: 0, mock: true,
+  { id: "santiago", name: "Santiago", inName: "in Santiago", en: "santiago|chile", country: "Chile", iso: "152", lon: -70.67, lat: -33.45, m2: 2400, cost: [600, 78, 180, 36, 60, 120, 90], dev: [22400, 32000, 41600], other: 0.47, trip: 600, child: 0,
     tax: { ssc: [[I, 0.18]], sscDeductible: false, brackets: [[9000, 0], [I, 0.15]] } },
-  { id: "dubai", name: "Dubai", inName: "in Dubai", en: "dubai|dubaj|emirát", country: "United Arab Emirates", iso: "784", lon: 55.27, lat: 25.2, m2: 4800, cost: [2200, 150, 345, 69, 100, 230, 172], dev: [63000, 90000, 117000], other: 1.71, trip: 300, child: 0, mock: true,
+  { id: "dubai", name: "Dubai", inName: "in Dubai", en: "dubai|dubaj|emirát", country: "United Arab Emirates", iso: "784", lon: 55.27, lat: 25.2, m2: 4800, cost: [2200, 150, 345, 69, 100, 230, 172], dev: [63000, 90000, 117000], other: 1.71, trip: 300, child: 0,
     tax: { ssc: [[I, 0]], sscDeductible: false, brackets: [[I, 0]] } },
   { id: "telaviv", name: "Tel Aviv", inName: "in Tel Aviv", en: "tel aviv|tel-aviv|izrael|israel", country: "Israel", iso: "376", lon: 34.78, lat: 32.09, m2: 9000, cost: [1700, 169, 390, 78, 40, 260, 195], dev: [77000, 110000, 143000], other: 1.8, trip: 250, child: 0, mock: true,
     tax: { ssc: [[I, 0.12]], sscDeductible: false, brackets: [[30000, 0.14], [90000, 0.31], [I, 0.47]] } },
-  { id: "istanbul", name: "Istanbul", inName: "in Istanbul", en: "istanbul|isztambul|turkey", country: "Türkiye", iso: "792", lon: 28.98, lat: 41.01, m2: 1800, cost: [700, 78, 180, 36, 40, 120, 90], dev: [21000, 30000, 39000], other: 0.43, trip: 150, child: 0, mock: true,
+  { id: "istanbul", name: "Istanbul", inName: "in Istanbul", en: "istanbul|isztambul|turkey", country: "Türkiye", iso: "792", lon: 28.98, lat: 41.01, m2: 1800, cost: [700, 78, 180, 36, 40, 120, 90], dev: [21000, 30000, 39000], other: 0.43, trip: 150, child: 0,
     tax: { ssc: [[I, 0.15]], sscDeductible: false, brackets: [[I, 0.27]] } },
   { id: "capetown", name: "Cape Town", inName: "in Cape Town", en: "cape town|fokváros|dél-afrik", country: "South Africa", iso: "710", lon: 18.42, lat: -33.92, m2: 1800, cost: [700, 78, 180, 36, 120, 120, 90], dev: [24500, 35000, 45500], other: 0.51, trip: 600, child: 0, mock: true,
     tax: { ssc: [[I, 0.01]], sscDeductible: false, brackets: [[13000, 0], [53000, 0.26], [I, 0.36]] } },
@@ -351,7 +355,7 @@ const MOCK_LIST: ApproxIn[] = [
     tax: { ssc: [[I, 0.05]], sscDeductible: false, brackets: [[I, 0.15]] } },
   { id: "shanghai", name: "Shanghai", inName: "in Shanghai", en: "shanghai|sanghaj|china", country: "China", iso: "156", lon: 121.47, lat: 31.23, m2: 9000, cost: [1200, 110, 255, 51, 60, 170, 128], dev: [35000, 50000, 65000], other: 0.77, trip: 550, child: 0, mock: true,
     tax: { ssc: [[I, 0.1]], sscDeductible: false, brackets: [[8000, 0], [33000, 0.2], [I, 0.3]] } },
-  { id: "tokyo", name: "Tokyo", inName: "in Tokyo", en: "tokyo|tokió|japán|japan", country: "Japan", iso: "392", lon: 139.69, lat: 35.69, m2: 9500, cost: [1100, 143, 330, 66, 0, 220, 165], dev: [38500, 55000, 71500], other: 1.63, trip: 650, child: 0, mock: true,
+  { id: "tokyo", name: "Tokyo", inName: "in Tokyo", en: "tokyo|tokió|japán|japan", country: "Japan", iso: "392", lon: 139.69, lat: 35.69, m2: 9500, cost: [1100, 143, 330, 66, 0, 220, 165], dev: [38500, 55000, 71500], other: 1.63, trip: 650, child: 0,
     tax: { ssc: [[I, 0.15]], sscDeductible: false, brackets: [[3000, 0], [I, 0.2]] } },
   { id: "seoul", name: "Seoul", inName: "in Seoul", en: "seoul|szöul|korea", country: "South Korea", iso: "410", lon: 126.98, lat: 37.57, m2: 10000, cost: [900, 130, 300, 60, 0, 200, 150], dev: [35000, 50000, 65000], other: 1.5, trip: 600, child: 0, mock: true,
     tax: { ssc: [[I, 0.09]], sscDeductible: false, brackets: [[5000, 0], [I, 0.2]] } },
@@ -501,8 +505,19 @@ for (const c of Object.values(LIVE_CITIES)) {
 
 /** Sourced housing facts (src/data/facts/housing.json) replace the built-in rent, flat price and transfer tax. */
 const RENT_BASE_M2 = 45; // same as engine BASE_M2: city rent refers to a 45 m² flat
+type RentFact = { perM2?: number; perFlat?: number; rooms?: string; currency: string; fxPerEur?: number };
+/**
+ * A rent fact the app can use: per m², or per flat of the base size (one bedroom or ~45 m²). A bigger flat's rent
+ * (e.g. Statistics Canada's two-bedroom) is not used: it would be read as a 45 m² flat's rent.
+ */
+export function usableRent(id: LiveCityId) {
+  const f = fact<RentFact>(`rent:${id}`);
+  if (!f) return undefined;
+  const rooms = f.value.rooms;
+  return f.value.perM2 !== undefined || !rooms || /^(1|one)\b/i.test(rooms) ? f : undefined;
+}
 for (const c of Object.values(LIVE_CITIES)) {
-  const rent = fact<{ perM2?: number; perFlat?: number; currency: string; fxPerEur?: number }>(`rent:${c.id}`);
+  const rent = usableRent(c.id);
   if (rent) {
     const v = rent.value, fx = v.currency === "HUF" ? FX_EUR_HUF : v.fxPerEur ?? 1;
     c.cost.rent = Math.round((v.perM2 !== undefined ? v.perM2 * RENT_BASE_M2 : v.perFlat!) / fx);
@@ -578,7 +593,7 @@ function hasReliableData(id: LiveCityId): boolean {
   // City database (complete spending only): rent, pay and net pay come from it; the flat price (owning) from the housing facts
   if (c.xlsx) return true;
   // every other city (user decision 2026-12-28): its own sourced rent, average wage and tax, as before the city database
-  if (!fact(`rent:${id}`)) return false;
+  if (!usableRent(id)) return false;
   const wage = c.country === "Hungary" || !!AVG_WAGE[c.iso];
   const tax = !c.approx || !!TAX_BY_ISO.get(c.iso);
   return wage && tax;

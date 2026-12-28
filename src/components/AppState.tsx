@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { DEFAULT_PROFILE, DEMO_SENTENCE, type Profile } from "@/lib/sim/profile";
+import { DEFAULT_PROFILE, DEMO_SENTENCE, moneyToEur, type Profile } from "@/lib/sim/profile";
 import { simulateAll, type ItemId, type Scenario, type Toggles } from "@/lib/sim/engine";
 import { isLiveCity, type LiveCityId } from "@/lib/data/cities";
 
@@ -77,6 +77,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           const p = { ...DEFAULT_PROFILE, ...s.profile };
           // profiles saved before "home now" and "home there" were split: the old housing and size were the home now
           if (!s.profile.homeNow) { p.homeNow = s.profile.housing === "own" ? "own" : "rent"; p.homeM2 = s.profile.flatM2 ?? DEFAULT_PROFILE.homeM2; }
+          moneyToEur(p, s.profile);
           if (!isLiveCity(p.home)) p.home = DEFAULT_PROFILE.home;
           if (!isLiveCity(p.targetCity) || p.targetCity === p.home) p.targetCity = p.home === "vienna" ? "budapest" : "vienna";
           p.spend = p.spend && typeof p.spend === "object" ? p.spend : {};

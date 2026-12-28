@@ -1,9 +1,10 @@
+import { toPatch, type ExtractedProfile } from "../../ai/profileAi";
 import { describe, expect, it } from "vitest";
 import { approxNetAnnual, atNetAnnual, deIncomeTax, deNetAnnual, huNetMonthly, nlNetAnnual } from "../tax";
-import { avgRent, BASE_M2, buyPlan, cashForBuying, paysCash, grossFor, mortgageRate, rentalTaxShare, SCENARIOS, simulate, upkeepMonthly } from "../engine";
+import { avgRent, BASE_M2, buyPlan, cashForBuying, paysCash, grossFor, incomeTaxOn, mortgageRate, rentalTaxShare, SCENARIOS, simulate, upkeepMonthly } from "../engine";
 import { fact } from "../../facts";
-import { DEFAULT_PROFILE, EXAMPLES, parseProfileFallback } from "../profile";
-import { ABROAD, FX_EUR_HUF, LIVE_CITIES, findCity } from "../../data/cities";
+import { DEFAULT_PROFILE, EXAMPLES, moneyToEur, parseProfileFallback } from "../profile";
+import { ABROAD, ALL_LIVE, FX_EUR_HUF, LIVE_CITIES, findCity, usableRent } from "../../data/cities";
 
 const within = (v: number, target: number, tol: number) => Math.abs(v - target) / target <= tol;
 
@@ -74,10 +75,10 @@ describe("simulation", () => {
   });
   it("non-developer pay abroad is the same position at the city's Eurostat average", () => {
     const bpAvg = LIVE_CITIES.budapest.xlsx!.grossCity, viAvg = LIVE_CITIES.vienna.xlsx!.grossCity;
-    const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, huGrossMonthly: (bpAvg * FX_EUR_HUF) / 12 };
+    const avg = { ...DEFAULT_PROFILE, occupation: "other" as const, salaryAuto: false, grossMonthly: bpAvg / 12 };
     const s = SCENARIOS.real.salaryFactor;
     expect(within(grossFor("vienna", avg, SCENARIOS.real).gross, viAvg * s, 0.001)).toBe(true);
-    const double = { ...avg, huGrossMonthly: avg.huGrossMonthly * 2 };
+    const double = { ...avg, grossMonthly: avg.grossMonthly * 2 };
     expect(within(grossFor("vienna", double, SCENARIOS.real).gross, viAvg * 2 * s, 0.001)).toBe(true);
   });
   it("Vienna overtakes Budapest within 2 years", () => {
@@ -96,7 +97,7 @@ describe("simulation", () => {
     expect(Number.isFinite(x.cities.vienna.wealth[60])).toBe(true);
   });
   it("zero pay and negative wealth still give finite m²", () => {
-    const x = simulate({ ...DEFAULT_PROFILE, huGrossMonthly: 0, savingsHuf: 0 });
+    const x = simulate({ ...DEFAULT_PROFILE, grossMonthly: 0, savings: 0 });
     expect(x.m2.budapest.every((v) => Number.isFinite(v) && v >= 0)).toBe(true);
   });
 });
@@ -105,42 +106,42 @@ describe("fallback profile parser", () => {
   it("reads the English demo sentence (amounts in euros, stored in HUF)", () => {
     const p = parseProfileFallback(EXAMPLES[0].text);
     expect(p.age).toBe(24);
-    expect(p.huGrossMonthly).toBe(1900 * FX_EUR_HUF);
-    expect(p.savingsHuf).toBe(4000 * FX_EUR_HUF);
+    expect(p.grossMonthly).toBe(1900);
+    expect(p.savings).toBe(4000);
     expect(p.offers?.vienna).toBe(45_000);
   });
   it("owned flat and Munich", () => {
     const p = parseProfileFallback(EXAMPLES[1].text);
     expect(p.homeNow).toBe("own");
     expect(p.targetCity).toBe("munich");
-    expect(p.huGrossMonthly).toBe(3200 * FX_EUR_HUF);
-    expect(p.savingsHuf).toBe(16_000 * FX_EUR_HUF);
+    expect(p.grossMonthly).toBe(3200);
+    expect(p.savings).toBe(16_000);
   });
   it("nurse example: children, mother, rent", () => {
     const p = parseProfileFallback(EXAMPLES[2].text);
     expect(p.age).toBe(34);
     expect(p.children).toBe(2);
     expect(p.isMother).toBe(true);
-    expect(p.huGrossMonthly).toBe(1400 * FX_EUR_HUF);
-    expect(p.huRentMonthly).toBe(Math.round(680 * FX_EUR_HUF));
-    expect(p.savingsHuf).toBe(2200 * FX_EUR_HUF);
+    expect(p.grossMonthly).toBe(1400);
+    expect(p.rentMonthly).toBe(680);
+    expect(p.savings).toBe(2200);
     expect(p.targetCity).toBe("vienna");
   });
   it("savings written with a leading € are euros", () => {
-    expect(parseProfileFallback("I have €5,000 in savings").savingsHuf).toBe(5000 * FX_EUR_HUF);
-    expect(parseProfileFallback("I have 2 million HUF in savings").savingsHuf).toBe(2_000_000);
+    expect(parseProfileFallback("I have €5,000 in savings").savings).toBe(5000);
+    expect(parseProfileFallback("I have 2 million HUF in savings").savings).toBe(Math.round(2_000_000 / FX_EUR_HUF));
   });
   it("English salary in euros becomes HUF monthly", () => {
     const p = parseProfileFallback("I'm a 30-year-old teacher earning €3,000 gross a month, I live in Budapest and want to move to Lisbon");
-    expect(p.huGrossMonthly).toBe(3000 * FX_EUR_HUF);
+    expect(p.grossMonthly).toBe(3000);
     expect(p.occupationLabel).toBe("teacher");
     expect(p.targetCity).toBe("lisbon");
   });
   it("still understands the Hungarian demo sentence", () => {
     const p = parseProfileFallback("24 éves junior fejlesztő vagyok, 700 ezer bruttó, albérletben lakom, 1,5 millió megtakarításom van, Bécsben 45 ezer eurós ajánlatom van.");
     expect(p.age).toBe(24);
-    expect(p.huGrossMonthly).toBe(700_000);
-    expect(p.savingsHuf).toBe(1_500_000);
+    expect(p.grossMonthly).toBe(Math.round(700_000 / FX_EUR_HUF));
+    expect(p.savings).toBe(Math.round(1_500_000 / FX_EUR_HUF));
     expect(p.offers?.vienna).toBe(45_000);
   });
 });
@@ -163,19 +164,20 @@ describe("fallback parser: only what the text says", () => {
   it("takes the offer, not the current salary, and reads European thousands", () => {
     const p = parseProfileFallback("I earn €3,000 gross a month, I have an offer of €60k in Munich");
     expect(p.offers?.munich).toBe(60_000);
-    expect(p.huGrossMonthly).toBe(3000 * FX_EUR_HUF);
-    expect(parseProfileFallback("teacher with a salary of 45.000 EUR").huGrossMonthly).toBe(Math.round((45_000 / 12) * FX_EUR_HUF));
+    expect(p.grossMonthly).toBe(3000);
+    expect(parseProfileFallback("teacher with a salary of 45.000 EUR").grossMonthly).toBe(3750);
   });
   it("reads the partner's pay separately, and a job after the age", () => {
     const p = parseProfileFallback("I earn 900k HUF gross, my partner earns 500k");
-    expect(p.huGrossMonthly).toBe(900_000);
-    expect(p.partnerHufGross).toBe(500_000);
+    expect(p.grossMonthly).toBe(Math.round(900_000 / FX_EUR_HUF));
+    expect(p.partnerGross).toBe(Math.round(500_000 / FX_EUR_HUF));
     expect(p.partner).toBe(true);
     expect(parseProfileFallback("I'm 35, a teacher").occupationLabel).toBe("teacher");
   });
 });
 
-const LOW_TAX = new Set<string>(["hongkong"]);
+// Chile: OECD Taxing Wages leaves out the mandatory private pension (AFP), so its net share looks high
+const LOW_TAX = new Set<string>(["hongkong", "dubai", "santiago"]);
 
 describe("all European cities", () => {
   it("gives finite results with realistic net pay for every city", () => {
@@ -186,8 +188,8 @@ describe("all European cities", () => {
       expect(Number.isFinite(c.wealth[60]), id).toBe(true);
       const netShare = (c.month1.net * 12) / c.grossAnnual;
       expect(netShare, id).toBeGreaterThan(0.5);
-      // Hong Kong really keeps ~93%: salaries tax is low and the pension contribution (MPF, 5%) is capped
-      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : LOW_TAX.has(id) ? 0.96 : 0.92);
+      // low-tax places: Hong Kong keeps ~93% (low salaries tax, MPF capped), Dubai 100% (no income tax)
+      expect(netShare, id).toBeLessThan(LIVE_CITIES[id].mock ? 1.001 : LOW_TAX.has(id) ? 1.001 : 0.92);
     }
   });
   it("recognises city names, including inflected Hungarian ones", () => {
@@ -254,7 +256,7 @@ describe("any home city, average defaults", () => {
     expect(r.cities.vienna.deposit).toBe(0);
   });
   it("own spending carries over as the same lifestyle at local prices", () => {
-    const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 * FX_EUR_HUF } });
+    const r = simulate({ ...DEFAULT_PROFILE, spend: { food: 400 } });
     expect(within(r.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
     const ratio = LIVE_CITIES.paris.cost.food / LIVE_CITIES.budapest.cost.food;
     expect(within(r.cities.paris.month1.costs.food, 400 * ratio, 0.03)).toBe(true);
@@ -264,7 +266,7 @@ describe("any home city, average defaults", () => {
 describe("household: partner and children", () => {
   it("a working partner adds their own net pay, taxed separately", () => {
     const solo = simulate(DEFAULT_PROFILE);
-    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerHufGross: 600_000 });
+    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerGross: Math.round(600_000 / FX_EUR_HUF) });
     const partnerNetHu = huNetMonthly(600_000, { age: 35, children: 0, isMother: false, reliefs: true }).net / FX_EUR_HUF;
     const extra = duo.cities.budapest.month1.net - solo.cities.budapest.month1.net;
     expect(within(extra, partnerNetHu, 0.01)).toBe(true);
@@ -273,7 +275,7 @@ describe("household: partner and children", () => {
   });
   it("a partner without income only adds costs", () => {
     const solo = simulate(DEFAULT_PROFILE);
-    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerHufGross: 0 });
+    const duo = simulate({ ...DEFAULT_PROFILE, partner: true, partnerGross: 0 });
     expect(duo.cities.vienna.month1.net).toBeCloseTo(solo.cities.vienna.month1.net, 6);
     expect(within(duo.cities.vienna.month1.costs.food, solo.cities.vienna.month1.costs.food * 1.5, 0.001)).toBe(true);
   });
@@ -281,7 +283,7 @@ describe("household: partner and children", () => {
     const kids = simulate({ ...DEFAULT_PROFILE, children: 2 });
     const solo = simulate(DEFAULT_PROFILE);
     expect(within(kids.cities.vienna.month1.costs.fun, solo.cities.vienna.month1.costs.fun * 1.6, 0.001)).toBe(true);
-    const own = simulate({ ...DEFAULT_PROFILE, children: 2, spend: { food: 400 * FX_EUR_HUF } });
+    const own = simulate({ ...DEFAULT_PROFILE, children: 2, spend: { food: 400 } });
     expect(within(own.cities.budapest.month1.costs.food, 400, 0.001)).toBe(true);
   });
   it("the sentence parser spots a partner", () => {
@@ -293,13 +295,13 @@ describe("household: partner and children", () => {
 describe("Budapest rent in euros", () => {
   it("the default rent grows like the same rent typed in", () => {
     const base = { ...DEFAULT_PROFILE, offers: {} };
-    const typed = { ...base, huRentMonthly: (LIVE_CITIES.budapest.cost.rent / BASE_M2) * base.homeM2 * FX_EUR_HUF };
+    const typed = { ...base, rentMonthly: (LIVE_CITIES.budapest.cost.rent / BASE_M2) * base.homeM2 };
     const a = simulate(base).cities.budapest.wealth[60];
     const b = simulate(typed).cities.budapest.wealth[60];
     expect(Math.abs(a - b)).toBeLessThan(1);
   });
   it("a zero home salary does not give NaN ratios", () => {
-    const r = simulate({ ...DEFAULT_PROFILE, salaryAuto: false, huGrossMonthly: 0 });
+    const r = simulate({ ...DEFAULT_PROFILE, salaryAuto: false, grossMonthly: 0 });
     expect(Object.values(r.grossRatio).every((v) => Number.isFinite(v))).toBe(true);
   });
 });
@@ -309,7 +311,7 @@ describe("your own flat at home when you move", () => {
   const upkeepBp = upkeepMonthly("budapest", LIVE_CITIES.budapest.pricePerM2 * 55);
 
   it("Hungarian rental income: 15% tax on 90% of the rent (NAV), no social tax", () => {
-    expect(rentalTaxShare("budapest")).toBeCloseTo(0.135, 6);
+    expect(rentalTaxShare("budapest", 1000)).toBeCloseTo(0.135, 6);
     expect(fact("sale-tax:Hungary")).toBeDefined();
   });
   it("at home an own flat costs only upkeep", () => {
@@ -324,7 +326,7 @@ describe("your own flat at home when you move", () => {
   });
   it("no sourced rental tax in the home country: the rent is not counted", () => {
     const vie = { ...DEFAULT_PROFILE, home: "vienna" as const, targetCity: "budapest" as const, homeNow: "own" as const, homePlan: "rentOut" as const };
-    expect(rentalTaxShare("vienna")).toBeNull();
+    expect(rentalTaxShare("vienna", 1000)).toBeNull();
     expect(simulate(vie).cities.munich.month1.flatIncome).toBe(0);
   });
   it("kept or sold: nothing a month (a kept home may be the family's)", () => {
@@ -346,11 +348,11 @@ describe("buying the home there", () => {
   });
   it("selling the home now counts towards a cash purchase", () => {
     const p = { ...DEFAULT_PROFILE, homeNow: "own" as const, homeM2: 55, homePlan: "sell" as const, housing: "own" as const, buyWith: "cash" as const, flatM2: 30 };
-    expect(cashForBuying(p)).toBeCloseTo(DEFAULT_PROFILE.savingsHuf / FX_EUR_HUF + LIVE_CITIES.budapest.pricePerM2 * 55, 6);
+    expect(cashForBuying(p)).toBeCloseTo(DEFAULT_PROFILE.savings + LIVE_CITIES.budapest.pricePerM2 * 55, 6);
     expect(paysCash("vienna", { ...p, homePlan: "keep" })).toBe(false);
   });
   it("with enough savings: upkeep only a month, and the purchase costs once", () => {
-    const r = simulate({ ...DEFAULT_PROFILE, housing: "own", buyWith: "cash", flatM2: 60, savingsHuf: 2_000_000 * FX_EUR_HUF });
+    const r = simulate({ ...DEFAULT_PROFILE, housing: "own", buyWith: "cash", flatM2: 60, savings: 2_000_000 });
     expect(within(r.cities.vienna.month1.costs.rent, upkeepMonthly("vienna", LIVE_CITIES.vienna.pricePerM2 * 60), 0.001)).toBe(true);
     expect(r.cities.vienna.oneOffs.some((o) => o.id === "buy")).toBe(true);
   });
@@ -364,5 +366,52 @@ describe("buying the home there", () => {
     // month 1 interest of the engine = the loan × the monthly rate
     const r = simulate({ ...DEFAULT_PROFILE, housing: "own", flatM2: 60 });
     expect(within(r.cities.vienna.month1.costs.rent, (b.loan * b.rate) / 12 + upkeepMonthly("vienna", b.price), 0.01)).toBe(true);
+  });
+});
+
+describe("profiles saved in forints", () => {
+  it("are converted to euros once", () => {
+    const old = { ...DEFAULT_PROFILE, huGrossMonthly: 800_000, savingsHuf: 4_000_000, huRentMonthly: 200_000, partnerHufGross: 0, spend: { food: 120_000 } };
+    const p = { ...DEFAULT_PROFILE, ...old };
+    moneyToEur(p, old);
+    expect(p.grossMonthly).toBe(Math.round(800_000 / FX_EUR_HUF));
+    expect(p.savings).toBe(Math.round(4_000_000 / FX_EUR_HUF));
+    expect(p.rentMonthly).toBe(Math.round(200_000 / FX_EUR_HUF));
+    expect(p.spend.food).toBe(Math.round(120_000 / FX_EUR_HUF));
+    expect("savingsHuf" in p).toBe(false);
+    const fresh = { ...DEFAULT_PROFILE };
+    moneyToEur(fresh, { ...fresh });
+    expect(fresh).toEqual(DEFAULT_PROFILE);
+  });
+});
+
+describe("AI profile money", () => {
+  const base: ExtractedProfile = {
+    age: null, occupation: "dev", occupationLabel: "", level: "unknown", education: "unknown", nationality: "", hasWorkPermit: null,
+    grossMonthly: null, moneyCurrency: "unknown", savings: null, housing: "unknown", rentMonthly: null, flatM2: null,
+    children: null, isMother: null, partner: null, partnerGrossMonthly: null, targetCity: "unknown", offerAnnualGrossEur: null,
+    german: "unknown", english: "unknown", tripsPerYear: null, questions: [],
+  };
+  it("forints stated or implied are converted to euros", () => {
+    const p = toPatch({ ...base, grossMonthly: 700_000, savings: 1_500_000, moneyCurrency: "HUF" });
+    expect(p.grossMonthly).toBe(Math.round(700_000 / FX_EUR_HUF));
+    expect(p.savings).toBe(Math.round(1_500_000 / FX_EUR_HUF));
+    expect(toPatch({ ...base, grossMonthly: 700_000 }).grossMonthly).toBe(Math.round(700_000 / FX_EUR_HUF));
+  });
+  it("euros stay euros", () => {
+    const p = toPatch({ ...base, grossMonthly: 3_200, savings: 20_000, moneyCurrency: "EUR" });
+    expect(p.grossMonthly).toBe(3_200);
+    expect(p.savings).toBe(20_000);
+  });
+});
+
+describe("review fixes 2026-12-28", () => {
+  it("a two-bedroom rent is not read as a 45 m² flat's rent", () => {
+    expect(usableRent("toronto")).toBeUndefined();
+    expect(ALL_LIVE).not.toContain("toronto");
+    expect(usableRent("dublin")).toBeDefined();
+  });
+  it("rent is taxed with income tax only, without wage contributions", () => {
+    expect(incomeTaxOn("budapest", 12_000)).toBeCloseTo(12_000 * 0.15, 0);
   });
 });

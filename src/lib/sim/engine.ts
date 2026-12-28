@@ -145,7 +145,7 @@ export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level"
 /** The user's monthly home spending in a category, EUR (own number or the home average) */
 export function homeSpend(p: Profile, cat: SpendCat) {
   const own = p.spend?.[cat];
-  return own !== undefined && own !== null ? hufToEur(own) : LIVE_CITIES[p.home].cost[cat];
+  return own !== undefined && own !== null ? own : LIVE_CITIES[p.home].cost[cat];
 }
 
 export const flatPrice = (id: LiveCityId, m2: number) => LIVE_CITIES[id].pricePerM2 * m2;
@@ -170,13 +170,58 @@ export const depositMonths = (id: LiveCityId) => fact<{ months: number }>(`depos
 /** Average rent for a flat of m² in the city (official rent per m²), today, EUR a month. */
 export const avgRent = (id: LiveCityId, m2: number) => (LIVE_CITIES[id].cost.rent / BASE_M2) * m2;
 
+/** The sourced rule for renting out a flat in a country (rental-tax:<country>). */
+type RentalTaxRule = {
+  regime?: "flat" | "progressive" | "exempt" | "other"; rate: number | null; taxableShare?: number; socialContributions?: number;
+};
+
 /**
- * Share of the rent paid as tax when you rent out a flat in that country (rental-tax:<country>):
- * rate × taxable share, e.g. Hungary 15% on 90% of the rent (NAV). null = no sourced rule.
+ * Share of the rent paid as tax when you rent out your flat at home while you work abroad (rental-tax:<country>).
+ * flat: rate (+ social contributions) on the taxable share, e.g. Hungary 15% on 90% of the rent (NAV).
+ * progressive: the taxable share is taxed with the country's normal income-tax rules; as you earn your wage
+ * abroad, the rent is the only income taxed there (tax treaties and foreign tax credits are not modelled).
+ * exempt: 0. null = no sourced rule, or a rule the app cannot model (e.g. the Dutch deemed return).
  */
-export function rentalTaxShare(id: LiveCityId): number | null {
-  const f = fact<{ rate: number; taxableShare: number }>(`rental-tax:${LIVE_CITIES[id].country}`);
-  return f ? f.value.rate * f.value.taxableShare : null;
+export function rentalTaxShare(id: LiveCityId, rentMonthly: number): number | null {
+  const f = fact<RentalTaxRule>(`rental-tax:${LIVE_CITIES[id].country}`);
+  if (!f) return null;
+  const v = f.value, share = v.taxableShare ?? 1, social = (v.socialContributions ?? 0) * share;
+  const regime = v.regime ?? "flat";
+  if (regime === "exempt") return 0;
+  if (regime === "flat") return v.rate === null ? null : v.rate * share + social;
+  if (regime === "progressive") {
+    if (!(rentMonthly > 0)) return social;
+    const taxable = rentMonthly * 12 * share;
+    const tax = incomeTaxOn(id, taxable);
+    return tax === null ? null : tax / (rentMonthly * 12) + social;
+  }
+  return null;
+}
+
+/**
+ * Income tax alone (no wage contributions) on a yearly income in the country, single person, no reliefs: the sourced
+ * tax rules (Eurostat/OECD tax points, tax rules), else the city's built-in model. Below the lowest Eurostat pay point
+ * the tax is scaled in proportion, without a tax-free allowance, so on a small rent it may be overstated.
+ * null = no model that keeps income tax apart from contributions.
+ */
+export function incomeTaxOn(id: LiveCityId, grossAnnual: number): number | null {
+  if (isHU(id)) return (huNetMonthly((grossAnnual * FX_EUR_HUF) / 12, { age: 40, children: 0, isMother: false, reliefs: false }).tax * 12) / FX_EUR_HUF;
+  const tf = taxFact(id);
+  if (tf) return factNetAnnual(grossAnnual, tf.value).tax;
+  const t = LIVE_CITIES[id].tax;
+  return t ? approxNetAnnual(grossAnnual, t).tax : null;
+}
+
+/** The sourced rule for selling your flat at home, in one plain line; null = no sourced rule. */
+export function saleTaxLine(id: LiveCityId): string | null {
+  const f = fact<{ regime?: string; rate: number | null; freeAfterYears: number | null; mainHomeExempt?: boolean; mainHomeRule?: string }>(`sale-tax:${LIVE_CITIES[id].country}`);
+  if (!f) return null;
+  const v = f.value, pctS = (x: number) => `${Math.round(x * 1000) / 10}%`;
+  if (v.regime === "exempt") return "No tax on the gain";
+  const rate = v.rate !== null && v.rate !== undefined ? `${pctS(v.rate)} of the gain` : "taxed with your income";
+  const parts = [v.freeAfterYears ? `none after ${v.freeAfterYears} years; before: ${rate}` : rate[0].toUpperCase() + rate.slice(1)];
+  if (v.mainHomeExempt) parts.push(v.mainHomeRule ? `main home: ${v.mainHomeRule}` : "none on your main home");
+  return parts.join("; ");
 }
 
 /** Buying a flat of m² in the city with a mortgage (20% down, 25 years) or all from savings: the numbers the Profile shows. */
@@ -196,15 +241,16 @@ export function buyPlan(id: LiveCityId, m2: number) {
 export function homeFlatIncome(p: Profile, rentG = 1, infl = 1) {
   if (p.homeNow !== "own" || p.homePlan !== "rentOut") return 0;
   // without a sourced rental tax rule the income is not counted at all (never assume 0% tax)
-  const tax = rentalTaxShare(p.home);
+  const rent = avgRent(p.home, p.homeM2) * rentG;
+  const tax = rentalTaxShare(p.home, rent);
   if (tax === null) return 0;
   const upkeep = upkeepMonthly(p.home, flatPrice(p.home, p.homeM2)) * infl;
-  return avgRent(p.home, p.homeM2) * rentG * (1 - tax) - upkeep;
+  return rent * (1 - tax) - upkeep;
 }
 
 /** Money you can put into a flat there: savings, plus your home now if you sell it (sale tax not deducted). */
 export const cashForBuying = (p: Profile) =>
-  p.savingsHuf / FX_EUR_HUF + (p.homeNow === "own" && p.homePlan === "sell" ? flatPrice(p.home, p.homeM2) : 0);
+  p.savings + (p.homeNow === "own" && p.homePlan === "sell" ? flatPrice(p.home, p.homeM2) : 0);
 
 /** Buying there from savings only counts where that money covers the price and purchase costs; otherwise it is a mortgage. */
 export const paysCash = (id: LiveCityId, p: Profile) =>
@@ -221,7 +267,7 @@ function ownCostMonthly(price: number, month: number, rate = MORTGAGE.rate, upke
 
 export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gross: number; source: CityResult["grossSource"] } {
   const home = p.home;
-  const mine = p.salaryAuto ? avgGross(home, p) : hufToEur(p.huGrossMonthly * 12);
+  const mine = p.salaryAuto ? avgGross(home, p) : p.grossMonthly * 12;
   if (id === home) return { gross: mine, source: p.salaryAuto ? "average" : "profile" };
   const offer = p.offers[id];
   if (offer) return { gross: offer, source: "offer" };
@@ -234,8 +280,8 @@ export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gros
 
 /** Partner's annual gross, EUR: their own pay at home; abroad the same job at local pay levels. 0 = no partner income. */
 export function partnerGrossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): number {
-  if (!p.partner || !(p.partnerHufGross > 0)) return 0;
-  const atHome = hufToEur(p.partnerHufGross * 12);
+  if (!p.partner || !(p.partnerGross > 0)) return 0;
+  const atHome = p.partnerGross * 12;
   if (id === p.home) return atHome;
   const other = { occupation: "other", level: p.level } as const;
   return atHome * (avgGross(id, other) / avgGross(p.home, other)) * sc.salaryFactor;
@@ -352,7 +398,7 @@ function breakdown(
   if (atHome) {
     // an own flat at home: upkeep only (a loan still on it is not asked)
     if (p.homeNow === "own") costs.rent = upkeepMonthly(id, flatPrice(id, m2)) * infl;
-    else costs.rent = p.huRentMonthly > 0 ? (p.huRentMonthly / FX_EUR_HUF) * rentG : avgRent(id, m2) * rentG;
+    else costs.rent = p.rentMonthly > 0 ? p.rentMonthly * rentG : avgRent(id, m2) * rentG;
   } else if (p.housing === "own") {
     const price = flatPrice(id, m2), upkeep = upkeepMonthly(id, price) * infl;
     costs.rent = paysCash(id, p) ? upkeep : ownCostMonthly(price, month, mortgageRate(id), upkeep);
@@ -385,7 +431,7 @@ function breakdown(
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
   const sc = SCENARIOS[scenario];
   const home = p.home;
-  const startWealth = p.savingsHuf / FX_EUR_HUF;
+  const startWealth = p.savings;
   const r = sc.returnRate / 12;
   const cities = {} as Record<LiveCityId, CityResult>;
 
