@@ -1,0 +1,93 @@
+{
+  "about": "Round 10, mea: official inputs for the price-per-m2 estimate (price per dwelling and average floor area of the same dwelling type). The ratio is computed in code, never here.",
+  "facts": [
+    {
+      "id": "derived-price:telaviv",
+      "claim": "Average price of a dwelling in Tel Aviv (city) was NIS 4,158.7 thousand in 2025 (CBS Israel), all sizes 1-6 rooms.",
+      "value": {
+        "amount": 4158700.0,
+        "unit": "NIS per dwelling",
+        "currency": "ILS",
+        "year": 2025,
+        "fxPerEur": 3.8927258823529,
+        "fxSource": "ECB reference rate, annual average 2025, ILS per EUR; unit conversion only",
+        "basis": "CBS Table 2.2, row 'Tel Aviv - 5000', 2025 annual average of dwelling transaction prices (NIS thousand x 1,000), 3,407 transactions, dwellings of 1-6 rooms in the Dwellings Price Index, no quality adjustment, excludes government-subsidised transactions; city proper.",
+        "city": {
+          "name": "Tel Aviv",
+          "country": "Israel",
+          "lat": 32.0853,
+          "lon": 34.7818
+        }
+      },
+      "source": {
+        "url": "https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price06aa/aa2_2_e.pdf",
+        "publisher": "Central Bureau of Statistics (Israel)",
+        "title": "Price Statistics Monthly No. 4/2026, Table 2.2 Average Prices of Dwellings (NIS Thousand), by Residential District, Big Cities and Size Group (Rooms)"
+      },
+      "quote": "Table 2.2 ... row 'Tel Aviv - 5000': 2025 annual average 4,158.7 (3,407 transactions)",
+      "sourceUpdated": "2026-05",
+      "research": "found",
+      "researchNote": "R10: CBS PDF text layer read; columns 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Price input only: the matching official average floor area (same dwelling set) was not found, so derived-area:telaviv is not-found.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "derived-area:telaviv",
+      "claim": "Average floor area of dwellings in Tel Aviv (CBS)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "derived-price:jerusalem",
+      "claim": "Average price of a dwelling in Jerusalem (city) was NIS 3,192.0 thousand in 2025 (CBS Israel), all sizes 1-6 rooms.",
+      "value": {
+        "amount": 3192000.0,
+        "unit": "NIS per dwelling",
+        "currency": "ILS",
+        "year": 2025,
+        "fxPerEur": 3.8927258823529,
+        "fxSource": "ECB reference rate, annual average 2025, ILS per EUR; unit conversion only",
+        "basis": "CBS Table 2.2, row 'Jerusalem - 3000', 2025 annual average of dwelling transaction prices (NIS thousand x 1,000), 4,177 transactions, dwellings of 1-6 rooms in the Dwellings Price Index, no quality adjustment, excludes government-subsidised transactions; city proper.",
+        "city": {
+          "name": "Jerusalem",
+          "country": "Israel",
+          "lat": 31.7683,
+          "lon": 35.2137
+        }
+      },
+      "source": {
+        "url": "https://www.cbs.gov.il/he/publications/Madad/DocLib/2026/price06aa/aa2_2_e.pdf",
+        "publisher": "Central Bureau of Statistics (Israel)",
+        "title": "Price Statistics Monthly No. 4/2026, Table 2.2 Average Prices of Dwellings (NIS Thousand), by Residential District, Big Cities and Size Group (Rooms)"
+      },
+      "quote": "Table 2.2 ... row 'Jerusalem - 3000': 2025 annual average 3,192.0 (4,177 transactions)",
+      "sourceUpdated": "2026-05",
+      "research": "found",
+      "researchNote": "R10: CBS PDF text layer read; columns 2024 VII-IX, X-XII, annual; 2025 I-III, IV-VI, VII-IX, X-XII, annual; 2026 I-III. Price input only: the matching official average floor area (same dwelling set) was not found, so derived-area:jerusalem is not-found.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null
+    },
+    {
+      "id": "derived-area:jerusalem",
+      "claim": "Average floor area of dwellings in Jerusalem (CBS)",
+      "value": null,
+      "source": null,
+      "quote": null,
+      "sourceUpdated": null,
+      "research": "not-found",
+      "researchNote": "R10: searched CBS (Statistical Abstract ch.20 tables 20.6 and 20.11, Register of Dwellings and Buildings, Housing and Land Survey) for an average dwelling area in m2 by city: none published in what could be read. Municipal tables (tel-aviv.gov.il transparency) give total area by zone only; dividing totals is not allowed.",
+      "checked": "2026-12-28",
+      "status": "unverified",
+      "review": null
+    }
+  ]
+}
