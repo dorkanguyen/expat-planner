@@ -5,7 +5,7 @@ import {
   HeartPulse, type LucideIcon,
 } from "lucide-react";
 import { useApp } from "./AppState";
-import { ALL_LIVE, FX_EUR_HUF, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
+import { ALL_LIVE, LIVE_CITIES, tierOf, type LiveCityId } from "@/lib/data/cities";
 import { avgGross } from "@/lib/sim/engine";
 
 /* ───────────── From → to search ───────────── */
@@ -106,7 +106,7 @@ export function RouteSearch({ dest, onDest }: { dest: LiveCityId | null; onDest:
   };
   const swap = () => { if (!dest) return; const h = home; setHome(dest); onDest(h); };
   const avg = profile.salaryAuto && profile.occupation === "other" && Object.keys(profile.spend).length === 0;
-  const grossM = (profile.salaryAuto ? avgGross(home, profile) : (profile.huGrossMonthly * 12) / FX_EUR_HUF) / 12;
+  const grossM = (profile.salaryAuto ? avgGross(home, profile) : profile.grossMonthly * 12) / 12;
 
   return (
     <div className="pointer-events-auto flex flex-col gap-2">

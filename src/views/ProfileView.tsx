@@ -7,18 +7,18 @@ import { CityCombo } from "@/components/MapControls";
 import { Modal } from "@/components/ui";
 import { WhatMatters } from "@/components/WhatMatters";
 import { DEFAULT_PROFILE, devLabel, EDUCATION, EXAMPLES, isMastersOrUp, type Profile } from "@/lib/sim/profile";
-import { FX_EUR_HUF, LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
+import { LIVE_CITIES, type LiveCityId } from "@/lib/data/cities";
 import { avgGross, avgRent, BASE_M2, flatPrice, grossFor, homeFlatIncome, householdScale, MORTGAGE, partnerGrossFor, rentalTaxShare, SCENARIOS, SPEND_CATS, upkeepMonthly, type SpendCat } from "@/lib/sim/engine";
 import { eur } from "@/lib/ui/format";
 import { NATIONALITIES, nationalityOf, rightToWork, shortVisit } from "@/lib/visa";
 import { cite, fact, type Citation } from "@/lib/facts";
 
-/* ───── profile money: stored in HUF, entered and shown in euros (for now the whole app is in €) ───── */
+/* ───── profile money: stored, entered and shown in euros ───── */
 function useMoney() {
   return {
     unit: "€",
-    show: (hufV: number) => Math.round(hufV / FX_EUR_HUF),
-    store: (v: number) => v * FX_EUR_HUF,
+    show: (v: number) => Math.round(v),
+    store: (v: number) => v,
     fromEur: (e: number) => Math.round(e),
     fmt: (e: number) => eur(e),
   };
@@ -27,9 +27,9 @@ function useMoney() {
 /** Field names shown in the "AI changed …" bar, keyed by the profile fields they cover. */
 const FIELD_NAMES: [keyof Profile, string][] = [
   ["age", "Age"], ["nationality", "Citizenship"], ["education", "Education"], ["children", "Children"],
-  ["partner", "Partner"], ["partnerHufGross", "Partner’s salary"],
-  ["occupationLabel", "Job"], ["level", "Experience"], ["huGrossMonthly", "Salary"], ["savingsHuf", "Savings"],
-  ["homeNow", "Home now"], ["homeM2", "Home size"], ["huRentMonthly", "Rent"], ["housing", "Home there"], ["flatM2", "Size there"], ["english", "English"], ["german", "German"],
+  ["partner", "Partner"], ["partnerGross", "Partner’s salary"],
+  ["occupationLabel", "Job"], ["level", "Experience"], ["grossMonthly", "Salary"], ["savings", "Savings"],
+  ["homeNow", "Home now"], ["homeM2", "Home size"], ["rentMonthly", "Rent"], ["housing", "Home there"], ["flatM2", "Size there"], ["english", "English"], ["german", "German"],
   ["tripsPerYear", "Trips home"], ["targetCity", "Destination"], ["offers", "Job offer"], ["hasWorkPermit", "Work permit"],
 ];
 
@@ -38,10 +38,10 @@ type Patch = Partial<Profile>;
 /** The fields come in tabs so the profile fits the half-screen panel; the keys mark a tab whose fields the AI changed. */
 type Section = "you" | "work" | "matters" | "home" | "costs";
 const SECTIONS: [Section, string, (keyof Profile)[]][] = [
-  ["you", "You", ["targetCity", "age", "nationality", "education", "children", "isMother", "partner", "partnerHufGross", "english", "german"]],
-  ["work", "Work & pay", ["occupation", "occupationLabel", "level", "huGrossMonthly", "salaryAuto", "offers", "savingsHuf", "hasWorkPermit"]],
+  ["you", "You", ["targetCity", "age", "nationality", "education", "children", "isMother", "partner", "partnerGross", "english", "german"]],
+  ["work", "Work & pay", ["occupation", "occupationLabel", "level", "grossMonthly", "salaryAuto", "offers", "savings", "hasWorkPermit"]],
   ["matters", "What matters", ["weights"]],
-  ["home", "Home", ["homeNow", "homeM2", "huRentMonthly", "homePlan", "housing", "flatM2", "buyWith"]],
+  ["home", "Home", ["homeNow", "homeM2", "rentMonthly", "homePlan", "housing", "flatM2", "buyWith"]],
   ["costs", "Costs", ["spend", "tripsPerYear"]],
 ];
 interface AiResult { patch: Patch; questions: string[]; source: "ai" | "fallback" }
@@ -157,10 +157,10 @@ export function ProfileView() {
             <Select value={profile.partner ? "yes" : "no"} onChange={(v) => set({ partner: v === "yes" })} aria="Partner"
               options={[["no", "Moving alone"], ["yes", "With a partner"]]} />
           </Card>
-          <Card label={`Partner’s gross / mo (${m.unit})`} hot={hot("partnerHufGross")} off={!profile.partner}
-            title={profile.partner && profile.partnerHufGross > 0 ? `${there.inName} we assume the same job at local pay: about ${m.fmt(partnerGrossFor(profile.targetCity, profile, SCENARIOS.real) / 12)} a month` : undefined}>
+          <Card label={`Partner’s gross / mo (${m.unit})`} hot={hot("partnerGross")} off={!profile.partner}
+            title={profile.partner && profile.partnerGross > 0 ? `${there.inName} we assume the same job at local pay: about ${m.fmt(partnerGrossFor(profile.targetCity, profile, SCENARIOS.real) / 12)} a month` : undefined}>
             {profile.partner
-              ? <NumInput value={profile.partnerHufGross > 0 ? m.show(profile.partnerHufGross) : null} aria="Partner’s gross salary a month" placeholder="0 = not working" onChange={(v) => set({ partnerHufGross: m.store(v) })} />
+              ? <NumInput value={profile.partnerGross > 0 ? m.show(profile.partnerGross) : null} aria="Partner’s gross salary a month" placeholder="0 = not working" onChange={(v) => set({ partnerGross: m.store(v) })} />
               : <span className="text-[15px] text-faint">no partner</span>}
           </Card>
           {(["english", "german"] as const).map((lang) => (
@@ -184,15 +184,15 @@ export function ProfileView() {
               onChange={(v) => { const level = v as Profile["level"]; set({ level, occupationLabel: profile.occupation === "dev" ? devLabel(level) : profile.occupationLabel }); }}
               options={[["junior", "Junior · 0–2 yrs"], ["mid", "Mid · 3–5 yrs"], ["senior", "Senior · 6+ yrs"]]} />
           </Card>
-          <Card label={`Gross / mo (${m.unit})`} hot={hot("huGrossMonthly", "salaryAuto")} right={<AvgReset on={!profile.salaryAuto} onReset={() => set({ salaryAuto: true })} />}>
-            <NumInput value={profile.salaryAuto ? null : m.show(profile.huGrossMonthly)} aria="Gross salary a month"
+          <Card label={`Gross / mo (${m.unit})`} hot={hot("grossMonthly", "salaryAuto")} right={<AvgReset on={!profile.salaryAuto} onReset={() => set({ salaryAuto: true })} />}>
+            <NumInput value={profile.salaryAuto ? null : m.show(profile.grossMonthly)} aria="Gross salary a month"
               placeholder={`${m.fromEur(avgMonthly).toLocaleString("en-GB")} avg`}
-              onChange={(v) => set(v > 0 ? { salaryAuto: false, huGrossMonthly: m.store(v) } : { salaryAuto: true })} />
+              onChange={(v) => set(v > 0 ? { salaryAuto: false, grossMonthly: m.store(v) } : { salaryAuto: true })} />
           </Card>
           <OfferCard id={profile.targetCity} hot={hot("offers")} />
 
-          <Card label={`Savings (${m.unit})`} hot={hot("savingsHuf")}>
-            <NumInput value={m.show(profile.savingsHuf)} aria="Savings" onChange={(v) => set({ savingsHuf: m.store(v) })} />
+          <Card label={`Savings (${m.unit})`} hot={hot("savings")}>
+            <NumInput value={m.show(profile.savings)} aria="Savings" onChange={(v) => set({ savings: m.store(v) })} />
           </Card>
           </>}
 
@@ -526,13 +526,13 @@ function HomeSection({ hot, set }: { hot: (...k: (keyof Profile)[]) => boolean; 
 
   return (
     <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-      <HomeBox title="Your home now" city={home.name} hot={hot("homeNow", "homeM2", "huRentMonthly")} onDetails={() => setInfo("now")}>
+      <HomeBox title="Your home now" city={home.name} hot={hot("homeNow", "homeM2", "rentMonthly")} onDetails={() => setInfo("now")}>
         <Seg aria="Your home now" value={p.homeNow} onChange={(v) => set({ homeNow: v })} options={[["rent", "Renting"], ["own", "I own it"]]} />
         <Line label="Size (m²)"><NumInput value={p.homeM2} max={250} aria="Size of your home now in square metres" onChange={(v) => set({ homeM2: v })} /></Line>
         {p.homeNow === "rent" ? (
           <Line label={`Rent / month (${m.unit})`}>
-            <NumInput value={p.huRentMonthly > 0 ? m.show(p.huRentMonthly) : null} aria="Rent a month"
-              placeholder={`${m.fromEur(rentNow).toLocaleString("en-GB")} avg`} onChange={(v) => set({ huRentMonthly: v > 0 ? m.store(v) : 0 })} />
+            <NumInput value={p.rentMonthly > 0 ? m.show(p.rentMonthly) : null} aria="Rent a month"
+              placeholder={`${m.fromEur(rentNow).toLocaleString("en-GB")} avg`} onChange={(v) => set({ rentMonthly: v > 0 ? m.store(v) : 0 })} />
           </Line>
         ) : (<>
           <Seg small aria="When you move" value={p.homePlan} onChange={(v) => set({ homePlan: v })} options={[["rentOut", "Rent it out"], ["sell", "Sell it"], ["keep", "Keep it"]]} />

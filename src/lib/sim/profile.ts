@@ -11,9 +11,9 @@ export interface Profile {
   /** true: use the home city's average wage (no own salary given) */
   salaryAuto: boolean;
   /** own monthly gross, stored in HUF (converted from EUR for non-Hungarian homes) */
-  huGrossMonthly: number;
+  grossMonthly: number;
   /** savings, HUF */
-  savingsHuf: number;
+  savings: number;
   /** your home in the city you move to: rent it, or buy it */
   housing: "rent" | "own";
   /** buying there: with a mortgage (20% down) or all from savings */
@@ -25,17 +25,17 @@ export interface Profile {
   /** size of your home now, m² */
   homeM2: number;
   /** monthly rent in HUF when renting now (0 = m² × city average) */
-  huRentMonthly: number;
+  rentMonthly: number;
   /** an own flat when you move: rent it out, sell it or keep it (no cost: family may live there) */
   homePlan: "rentOut" | "sell" | "keep";
-  /** own monthly spending in HUF per category; missing ones use the home average */
+  /** own monthly spending in EUR per category; missing ones use the home average */
   spend: Partial<Record<"food" | "transport" | "fun" | "other", number>>;
   children: number;
   isMother: boolean;
   /** moving together with a partner */
   partner: boolean;
   /** partner's monthly gross at home, HUF (0 = not working) */
-  partnerHufGross: number;
+  partnerGross: number;
   /** derived from education: master's degree or higher (used by the Dutch 30% ruling) */
   hasMasters: boolean;
   /** highest finished education */
@@ -79,20 +79,20 @@ export const DEFAULT_PROFILE: Profile = {
   occupationLabel: "average employee",
   level: "mid",
   salaryAuto: true,
-  huGrossMonthly: 760_000,
-  savingsHuf: 2_000_000,
+  grossMonthly: 1_911, // the Hungarian average (760,000 Ft)
+  savings: 5_000,
   housing: "rent",
   buyWith: "mortgage",
   flatM2: 50,
   homeNow: "rent",
   homeM2: 50,
-  huRentMonthly: 0,
+  rentMonthly: 0,
   homePlan: "rentOut",
   spend: {},
   children: 0,
   isMother: false,
   partner: false,
-  partnerHufGross: 0,
+  partnerGross: 0,
   hasMasters: false,
   education: "secondary",
   nationality: "",
@@ -140,8 +140,8 @@ function money(m: RegExpMatchArray | null, unitIdx = 2): number | null {
   if (unit.startsWith("ezer") || unit.startsWith("thousand") || unit === "k") return n * 1_000;
   return n;
 }
-/** HUF from an amount that may be in EUR (monthly if small, annual if large) */
-const toHufMonthly = (v: number, eur: boolean) => (eur || v < 30_000 ? (v > 25_000 ? (v / 12) * FX_EUR_HUF : v * FX_EUR_HUF) : v);
+/** monthly EUR from an amount that may be in HUF (large, without a euro sign) or EUR (monthly if small, annual if large) */
+const toEurMonthly = (v: number, eur: boolean) => (eur || v < 30_000 ? (v > 25_000 ? v / 12 : v) : v / FX_EUR_HUF);
 const NUM = String.raw`(\d[\d.,]*(?:\s\d{3})*)`;
 const WORDNUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, egy: 1, két: 2, kettő: 2, három: 3 };
 /** words after "I'm a …" that are not a job */
@@ -158,7 +158,7 @@ export function parseProfileFallback(text: string): Partial<Profile> {
   const partnerAmt = money(partnerPay);
   if (partnerPay && partnerAmt) {
     p.partner = true;
-    p.partnerHufGross = Math.round(toHufMonthly(partnerAmt, /€|eur/.test(partnerPay[0])));
+    p.partnerGross = Math.round(toEurMonthly(partnerAmt, /€|eur/.test(partnerPay[0])));
     t = t.replace(partnerPay[0], " ");
   }
 
@@ -188,21 +188,21 @@ export function parseProfileFallback(text: string): Partial<Profile> {
     t.match(new RegExp(`${NUM}\\s*${UNIT}\\s*(€|eur\\w*|huf|ft|forint)?\\s*(?:a month\\s*|per month\\s*|monthly\\s*)?(?:gross|bruttó)`)) ??
     t.match(new RegExp(`(?:earn\\w*|salary(?: is| of)?|gross|bruttó\\S*)\\s*(?:€|eur\\s*)?${NUM}\\s*${UNIT}\\s*(€|eur\\w*|huf|ft)?`));
   const gross = money(grossM);
-  if (gross && grossM) { p.huGrossMonthly = Math.round(toHufMonthly(gross, /€|eur/.test(grossM[0]))); p.salaryAuto = false; }
+  if (gross && grossM) { p.grossMonthly = Math.round(toEurMonthly(gross, /€|eur/.test(grossM[0]))); p.salaryAuto = false; }
 
   const savM = t.match(new RegExp(`(?:€\\s*)?${NUM}\\s*${UNIT}\\s*(?:€|eur\\w*|huf|ft|forint)?\\s*(?:in\\s+)?(?:savings|saved|megtakarít)`)) ??
     t.match(new RegExp(`(?:savings|megtakarít\\S*)\\s*(?:of|is|van)?\\s*(?:€)?${NUM}\\s*${UNIT}`));
   const sav = money(savM);
-  if (sav !== null && savM) p.savingsHuf = /€|eur/.test(savM[0]) ? sav * FX_EUR_HUF : sav;
+  if (sav !== null && savM) p.savings = Math.round(/€|eur/.test(savM[0]) ? sav : sav / FX_EUR_HUF);
 
   if (/\bown (?:a |my )?(?:flat|apartment|home|house)|homeowner|saját lakás/.test(t)) {
     p.homeNow = "own";
-    p.huRentMonthly = 0;
+    p.rentMonthly = 0;
   } else {
     const rentM = t.match(new RegExp(`(?:rent(?:\\s+is)?|albérlet\\S*)\\s*(?:€)?${NUM}\\s*${UNIT}`));
     const rent = money(rentM);
-    if (rent && rentM) { p.homeNow = "rent"; p.huRentMonthly = Math.round(toHufMonthly(rent, /€|eur/.test(rentM[0]))); }
-    else if (/\brent(?:ing)?\b|tenant|albérlet/.test(t)) { p.homeNow = "rent"; p.huRentMonthly = 0; }
+    if (rent && rentM) { p.homeNow = "rent"; p.rentMonthly = Math.round(toEurMonthly(rent, /€|eur/.test(rentM[0]))); }
+    else if (/\brent(?:ing)?\b|tenant|albérlet/.test(t)) { p.homeNow = "rent"; p.rentMonthly = 0; }
   }
 
   const m2 = t.match(/(\d{2,3})\s*(?:m2|m²|sqm|square met|nm|négyzetméter)/);
@@ -241,4 +241,17 @@ export function parseProfileFallback(text: string): Partial<Profile> {
     if (amounts.length) p.offers = { [p.targetCity]: Math.max(...amounts) };
   }
   return p;
+}
+
+/** Profiles saved before 2026-12-28 kept money in forints (huGrossMonthly, savingsHuf, huRentMonthly, partnerHufGross, spend).
+ *  Converts them in place to the euro fields; profiles saved later are left alone. */
+export function moneyToEur(p: Profile, saved: Record<string, unknown>) {
+  if (!("savingsHuf" in saved)) return;
+  const e = (v: unknown) => (typeof v === "number" ? Math.round(v / FX_EUR_HUF) : 0);
+  p.grossMonthly = e(saved.huGrossMonthly);
+  p.savings = e(saved.savingsHuf);
+  p.rentMonthly = e(saved.huRentMonthly);
+  p.partnerGross = e(saved.partnerHufGross);
+  p.spend = Object.fromEntries(Object.entries((saved.spend as Record<string, unknown>) ?? {}).map(([k, v]) => [k, e(v)]));
+  for (const k of ["huGrossMonthly", "savingsHuf", "huRentMonthly", "partnerHufGross"]) delete (p as unknown as Record<string, unknown>)[k];
 }

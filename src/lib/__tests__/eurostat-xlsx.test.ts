@@ -62,7 +62,7 @@ describe("city database (v0.4)", () => {
   });
 
   it("the simulation's first month reproduces 'Left over per month' for both cities", () => {
-    const r = simulate({ ...DEFAULT_PROFILE, flatM2: 50, housing: "rent", huRentMonthly: 0, life: {} }, {}, "real");
+    const r = simulate({ ...DEFAULT_PROFILE, flatM2: 50, housing: "rent", rentMonthly: 0, life: {} }, {}, "real");
     // trips home (0, no sourced fare) and the hidden-cost layer (e.g. Vienna's TV fee) are not in the workbook
     for (const [id, leftOver] of [["budapest", -129.699], ["vienna", 1283.310], ["london", 1068.670], ["oslo", 1562.296], ["belgrade", 115.214], ["podgorica", -247.167], ["sarajevo", 17.520], ["tirana", -339.334]] as const) {
       const b = r.cities[id].month1;

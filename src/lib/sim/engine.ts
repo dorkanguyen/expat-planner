@@ -145,7 +145,7 @@ export function avgGross(id: LiveCityId, p: Pick<Profile, "occupation" | "level"
 /** The user's monthly home spending in a category, EUR (own number or the home average) */
 export function homeSpend(p: Profile, cat: SpendCat) {
   const own = p.spend?.[cat];
-  return own !== undefined && own !== null ? hufToEur(own) : LIVE_CITIES[p.home].cost[cat];
+  return own !== undefined && own !== null ? own : LIVE_CITIES[p.home].cost[cat];
 }
 
 export const flatPrice = (id: LiveCityId, m2: number) => LIVE_CITIES[id].pricePerM2 * m2;
@@ -204,7 +204,7 @@ export function homeFlatIncome(p: Profile, rentG = 1, infl = 1) {
 
 /** Money you can put into a flat there: savings, plus your home now if you sell it (sale tax not deducted). */
 export const cashForBuying = (p: Profile) =>
-  p.savingsHuf / FX_EUR_HUF + (p.homeNow === "own" && p.homePlan === "sell" ? flatPrice(p.home, p.homeM2) : 0);
+  p.savings + (p.homeNow === "own" && p.homePlan === "sell" ? flatPrice(p.home, p.homeM2) : 0);
 
 /** Buying there from savings only counts where that money covers the price and purchase costs; otherwise it is a mortgage. */
 export const paysCash = (id: LiveCityId, p: Profile) =>
@@ -221,7 +221,7 @@ function ownCostMonthly(price: number, month: number, rate = MORTGAGE.rate, upke
 
 export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gross: number; source: CityResult["grossSource"] } {
   const home = p.home;
-  const mine = p.salaryAuto ? avgGross(home, p) : hufToEur(p.huGrossMonthly * 12);
+  const mine = p.salaryAuto ? avgGross(home, p) : p.grossMonthly * 12;
   if (id === home) return { gross: mine, source: p.salaryAuto ? "average" : "profile" };
   const offer = p.offers[id];
   if (offer) return { gross: offer, source: "offer" };
@@ -234,8 +234,8 @@ export function grossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): { gros
 
 /** Partner's annual gross, EUR: their own pay at home; abroad the same job at local pay levels. 0 = no partner income. */
 export function partnerGrossFor(id: LiveCityId, p: Profile, sc: ScenarioParams): number {
-  if (!p.partner || !(p.partnerHufGross > 0)) return 0;
-  const atHome = hufToEur(p.partnerHufGross * 12);
+  if (!p.partner || !(p.partnerGross > 0)) return 0;
+  const atHome = p.partnerGross * 12;
   if (id === p.home) return atHome;
   const other = { occupation: "other", level: p.level } as const;
   return atHome * (avgGross(id, other) / avgGross(p.home, other)) * sc.salaryFactor;
@@ -352,7 +352,7 @@ function breakdown(
   if (atHome) {
     // an own flat at home: upkeep only (a loan still on it is not asked)
     if (p.homeNow === "own") costs.rent = upkeepMonthly(id, flatPrice(id, m2)) * infl;
-    else costs.rent = p.huRentMonthly > 0 ? (p.huRentMonthly / FX_EUR_HUF) * rentG : avgRent(id, m2) * rentG;
+    else costs.rent = p.rentMonthly > 0 ? p.rentMonthly * rentG : avgRent(id, m2) * rentG;
   } else if (p.housing === "own") {
     const price = flatPrice(id, m2), upkeep = upkeepMonthly(id, price) * infl;
     costs.rent = paysCash(id, p) ? upkeep : ownCostMonthly(price, month, mortgageRate(id), upkeep);
@@ -385,7 +385,7 @@ function breakdown(
 export function simulate(p: Profile, t: Toggles = {}, scenario: Scenario = "real"): SimResult {
   const sc = SCENARIOS[scenario];
   const home = p.home;
-  const startWealth = p.savingsHuf / FX_EUR_HUF;
+  const startWealth = p.savings;
   const r = sc.returnRate / 12;
   const cities = {} as Record<LiveCityId, CityResult>;
 
